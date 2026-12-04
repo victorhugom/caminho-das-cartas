@@ -20,21 +20,36 @@
         "card_use_and_draw",
         "health_save_max_low",
         "health_save_max_high",
-        "touch_attack_inputs"
+        "touch_attack_inputs",
+        "combat_aim_360",
+        "combat_move_and_shoot",
+        "combat_aim_wall",
+        "combat_aim_camera_540",
+        "combat_aim_camera_720",
+        "combat_aim_camera_1080",
+        "combat_aim_eye"
       ]
     },
     {
       "glob": "cards/**",
       "scenarios": [
         "card_use_and_draw",
-        "combat_attack"
+        "combat_attack",
+        "combat_aim_360",
+        "combat_move_and_shoot",
+        "combat_aim_wall",
+        "combat_aim_camera_540",
+        "combat_aim_camera_720",
+        "combat_aim_camera_1080",
+        "combat_aim_eye"
       ]
     },
     {
       "glob": "enemies/**",
       "scenarios": [
         "combat_attack",
-        "damage_taken"
+        "damage_taken",
+        "combat_aim_eye"
       ]
     },
     {
@@ -87,7 +102,8 @@
       "glob": "interactable/**",
       "scenarios": [
         "lobby_idle",
-        "lobby_walk"
+        "lobby_walk",
+        "combat_aim_360"
       ]
     },
     {

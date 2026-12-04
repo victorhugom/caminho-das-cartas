@@ -43,17 +43,30 @@ func _wall(center: Vector2, size: Vector2) -> StaticBody2D:
 
 # ---- direction ---------------------------------------------------------------------------------------------------
 
+
 func test_every_angle_points_the_card_and_the_muzzle_exactly() -> void:
 	var aim := _aim()
 	for deg in ANGLES:
 		aim.aim_override = Vector2.from_angle(deg_to_rad(deg))
 		await get_tree().process_frame
 		var want := Vector2.from_angle(deg_to_rad(deg))
-		assert_vector(aim.aim_direction).override_failure_message("direction @%s" % deg).is_equal_approx(want, Vector2(0.0001, 0.0001))
+		assert_vector(aim.aim_direction).override_failure_message("direction @%s" % deg).is_equal_approx(
+			want, Vector2(0.0001, 0.0001)
+		)
 		var muzzle := aim.get_node("Pivot/Muzzle") as Marker2D
-		assert_vector(muzzle.global_position).override_failure_message("muzzle node @%s" % deg).is_equal_approx(aim.get_muzzle_position(), Vector2(0.001, 0.001))
-		assert_vector(aim.get_muzzle_position()).override_failure_message("muzzle @%s" % deg).is_equal_approx(FAR + want * (aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001))
-		assert_float(angle_difference(deg_to_rad(deg), (aim.get_node("Pivot") as Node2D).rotation)).is_equal_approx(0.0, 0.0001)
+		assert_vector(muzzle.global_position).override_failure_message("muzzle node @%s" % deg).is_equal_approx(
+			aim.get_muzzle_position(), Vector2(0.001, 0.001)
+		)
+		assert_vector(aim.get_muzzle_position()).override_failure_message("muzzle @%s" % deg).is_equal_approx(
+			FAR + want * (aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001)
+		)
+		assert_float(angle_difference(deg_to_rad(deg), (aim.get_node("Pivot") as Node2D).rotation)).is_equal_approx(
+			0.0, 0.0001
+		)
+		var card := aim.get_node("Pivot/OrbitCard") as Node2D
+		assert_float(card.global_rotation).override_failure_message("card upright @%s" % deg).is_equal_approx(
+			0.0, 0.0001
+		)
 
 
 func test_before_the_mouse_is_used_the_hint_is_the_aim_then_the_mouse_takes_over() -> void:
@@ -89,6 +102,7 @@ func test_sources_are_independent() -> void:
 
 # ---- camera, zoom, resolution ------------------------------------------------------------------------------------
 
+
 func _viewport(size: Vector2i) -> SubViewport:
 	var vp := SubViewport.new()
 	vp.size = size
@@ -114,11 +128,19 @@ func test_mouse_aim_is_correct_for_any_resolution_zoom_and_camera_position() -> 
 				await get_tree().process_frame
 				await get_tree().process_frame
 				# pick world points around the character and find the screen pixel that shows each one
-				for target: Vector2 in [Vector2(40, 25) + Vector2(60, 0), Vector2(40, 25) + Vector2(-35, 50), Vector2(40, 25) + Vector2(10, -80)]:
+				for target: Vector2 in [
+					Vector2(40, 25) + Vector2(60, 0),
+					Vector2(40, 25) + Vector2(-35, 50),
+					Vector2(40, 25) + Vector2(10, -80)
+				]:
 					var screen := vp.get_canvas_transform() * target
 					aim.set_mouse_view_position(screen)
 					var want := (target - aim.global_position).normalized()
-					assert_vector(aim.current_direction()).override_failure_message("size %s zoom %s cam %s target %s" % [size, z, cp, target]).is_equal_approx(want, Vector2(0.0001, 0.0001))
+					(
+						assert_vector(aim.current_direction())
+						. override_failure_message("size %s zoom %s cam %s target %s" % [size, z, cp, target])
+						. is_equal_approx(want, Vector2(0.0001, 0.0001))
+					)
 					# and the formula the real game relies on: screen = centre + (world - camera) * zoom
 					var expected_screen := Vector2(size) / 2.0 + (target - cp) * z
 					assert_vector(screen).is_equal_approx(expected_screen, Vector2(0.01, 0.01))
@@ -139,10 +161,13 @@ func test_aim_follows_a_moving_camera_with_the_mouse_standing_still() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var world_under_cursor := Vector2(100, -100) + Vector2(100, 0)  # zoom 1
-	assert_vector(aim.current_direction()).is_equal_approx((world_under_cursor - aim.global_position).normalized(), Vector2(0.0001, 0.0001))
+	assert_vector(aim.current_direction()).is_equal_approx(
+		(world_under_cursor - aim.global_position).normalized(), Vector2(0.0001, 0.0001)
+	)
 
 
 # ---- walls: the muzzle never ends up behind an obstacle ---------------------------------------------------------
+
 
 func test_free_space_spawns_at_the_card_tip() -> void:
 	var aim := _aim()
@@ -151,47 +176,69 @@ func test_free_space_spawns_at_the_card_tip() -> void:
 	var shot := aim.solve_shot()
 	assert_bool(shot.ok).is_true()
 	assert_bool(shot.pulled_back).is_false()
-	assert_vector(shot.origin).is_equal_approx(FAR + Vector2(aim.orbit_radius + aim.muzzle_extra, 0), Vector2(0.001, 0.001))
+	assert_vector(shot.origin).is_equal_approx(
+		FAR + Vector2(aim.orbit_radius + aim.muzzle_extra, 0), Vector2(0.001, 0.001)
+	)
 
 
-func test_wall_inside_the_orbit_pulls_the_muzzle_back_in_front_of_it() -> void:
+func test_wall_inside_the_orbit_pulls_the_muzzle_back_so_the_whole_projectile_fits() -> void:
 	var aim := _aim()
 	aim.aim_override = Vector2.RIGHT
-	_wall(FAR + Vector2(12, 0), Vector2(2, 80))  # thin wall faces at x = 11..13, between the pivot and the tip (18)
+	_wall(FAR + Vector2(22, 0), Vector2(2, 80))  # thin wall, face at x = 21: between the pivot and the end of the projectile
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var shot := aim.solve_shot()
 	assert_bool(shot.ok).is_true()
 	assert_bool(shot.pulled_back).is_true()
-	assert_float(shot.origin.x - FAR.x).is_less(11.0)  # strictly in front of the wall face
-	assert_float(shot.origin.x - FAR.x).is_equal_approx(11.0 - aim.wall_margin, 0.05)
+	# face (21) - half projectile length (7.75) - margin (1.5): the projectile front stops just short of the wall
+	assert_float(shot.origin.x - FAR.x).is_equal_approx(21.0 - 7.75 - 1.5, 0.05)
 	assert_float(shot.origin.y).is_equal_approx(FAR.y, 0.001)
+
+
+func test_wall_just_past_the_card_tip_also_pulls_back() -> void:
+	var aim := _aim()
+	aim.aim_override = Vector2.RIGHT
+	_wall(FAR + Vector2(25, 0), Vector2(2, 80))  # face at 24: beyond the tip (18) but inside the projectile reach
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var shot := aim.solve_shot()
+	assert_bool(shot.ok).is_true()
+	assert_bool(shot.pulled_back).is_true()
+	assert_float(shot.origin.x - FAR.x).is_equal_approx(24.0 - 7.75 - 1.5, 0.05)
 
 
 func test_point_blank_wall_blocks_the_shot() -> void:
 	var aim := _aim()
 	aim.aim_override = Vector2.RIGHT
-	_wall(FAR + Vector2(5, 0), Vector2(2, 80))  # face at x = 4: closer than min_spawn_distance + margin
+	_wall(FAR + Vector2(13, 0), Vector2(2, 80))  # face at 12: not even a visible gap would fit
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	assert_bool(aim.solve_shot().ok).is_false()
 
 
-func test_pivot_inside_an_obstacle_blocks_every_direction() -> void:
+func test_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it() -> void:
+	# standing right below a tall wall: the collider spans from 40 px above the pivot to 16 px below it, so it contains
+	# the pivot while the feet (18 px below) are free
 	var aim := _aim()
-	_wall(FAR, Vector2(40, 40))
+	_wall(FAR + Vector2(0, -12), Vector2(60, 56))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for deg in [0.0, 90.0, 180.0, 270.0]:
+	aim.aim_override = Vector2.DOWN
+	assert_bool(aim.solve_shot().ok).override_failure_message("shooting away from the wall must work").is_true()
+	for deg in [0.0, 180.0, 270.0]:
 		aim.aim_override = Vector2.from_angle(deg_to_rad(deg))
-		assert_bool(aim.solve_shot().ok).override_failure_message("inside obstacle @%s" % deg).is_false()
+		(
+			assert_bool(aim.solve_shot().ok)
+			. override_failure_message("toward/along the wall @%s must be blocked" % deg)
+			. is_false()
+		)
 
 
 func test_a_wall_behind_or_beyond_the_tip_does_not_matter() -> void:
 	var aim := _aim()
 	aim.aim_override = Vector2.RIGHT
 	_wall(FAR + Vector2(-12, 0), Vector2(2, 80))  # behind
-	_wall(FAR + Vector2(40, 0), Vector2(2, 80))  # beyond the tip: the projectile will meet it in flight, as it should
+	_wall(FAR + Vector2(40, 0), Vector2(2, 80))  # beyond the projectile reach: it will meet it in flight, as it should
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var shot := aim.solve_shot()
@@ -214,10 +261,13 @@ func test_a_volley_keeps_its_direction_when_solved_again() -> void:
 	await get_tree().physics_frame
 	var shot := aim.solve_shot(Vector2.DOWN)  # the volley started aiming down; the card has moved on
 	assert_vector(shot.direction).is_equal(Vector2.DOWN)
-	assert_vector(shot.origin).is_equal_approx(FAR + Vector2(0, aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001))
+	assert_vector(shot.origin).is_equal_approx(
+		FAR + Vector2(0, aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001)
+	)
 
 
 # ---- Shooter vector API ------------------------------------------------------------------------------------------
+
 
 func test_shooter_vector_shot_origin_direction_and_rotation() -> void:
 	var previous_scene := get_tree().current_scene
@@ -240,10 +290,14 @@ func test_shooter_vector_shot_origin_direction_and_rotation() -> void:
 				p = c
 		assert_object(p).override_failure_message("no projectile @%s" % deg).is_not_null()
 		assert_vector(p.global_position).is_equal_approx(Vector2(300, 200), Vector2(0.001, 0.001))
-		assert_vector(p.direction).override_failure_message("dir @%s" % deg).is_equal_approx(dir, Vector2(0.0001, 0.0001))
+		assert_vector(p.direction).override_failure_message("dir @%s" % deg).is_equal_approx(
+			dir, Vector2(0.0001, 0.0001)
+		)
 		# the sprite's visual heading (mirrored art for leftward shots) must equal the flight direction
 		var heading := Vector2.from_angle(p.rotation) * (-1.0 if p.basic_projectile.flip_h else 1.0)
-		assert_vector(heading).override_failure_message("sprite heading @%s" % deg).is_equal_approx(dir, Vector2(0.0001, 0.0001))
+		assert_vector(heading).override_failure_message("sprite heading @%s" % deg).is_equal_approx(
+			dir, Vector2(0.0001, 0.0001)
+		)
 	get_tree().current_scene = previous_scene
 	holder.queue_free()
 

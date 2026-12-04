@@ -1,0 +1,188 @@
+{
+  "name": "combat_aim_camera_1080",
+  "description": "COMBAT 2.0: mouse aim (REAL pipeline: scripted InputEventMouseMotion through the window transform) with a following camera, zoom 1/3/2 and a 1920x1080 window (canvas_items stretch). The cursor is put over the world point (1018,874) = pivot + (100,100), so the aim must be exactly 45 degrees at every zoom/resolution; then the player walks right with the cursor standing still on screen and the aim must stay 45 degrees (camera moves). Walking phase (frames 90-120): the aim follows the WORLD point under the still cursor; the follow camera has position smoothing, so the pivot moves relative to the camera and the aim drifts a few degrees while moving and settles back to 45 after stopping.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 150,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": 1
+    },
+    {
+      "op": "mouse_move",
+      "frame": 8,
+      "world": "Vector2(1018, 874)"
+    },
+    {
+      "op": "set",
+      "frame": 30,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": 3
+    },
+    {
+      "op": "mouse_move",
+      "frame": 36,
+      "world": "Vector2(1018, 874)"
+    },
+    {
+      "op": "set",
+      "frame": 58,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": 2
+    },
+    {
+      "op": "mouse_move",
+      "frame": 64,
+      "world": "Vector2(1018, 874)"
+    },
+    {
+      "op": "hold",
+      "frame": 90,
+      "until": 120,
+      "action": "ui_right"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "zoom1"
+    },
+    {
+      "frame": 50,
+      "name": "zoom3"
+    },
+    {
+      "frame": 80,
+      "name": "zoom2"
+    },
+    {
+      "frame": 118,
+      "name": "walking"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "spawn_dir",
+      "node": "Player",
+      "prop": "last_spawn_direction"
+    },
+    {
+      "name": "spawn_dist",
+      "node": "Player",
+      "prop": "last_spawn_distance"
+    },
+    {
+      "name": "proj_hit",
+      "node": "Player/Shooter",
+      "prop": "last_projectile_hit"
+    },
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "player_vel",
+      "node": "Player",
+      "prop": "velocity"
+    },
+    {
+      "name": "player_anim",
+      "node": "Player/AnimationPlayer",
+      "prop": "current_animation"
+    },
+    {
+      "name": "zoom",
+      "node": "/root/Globals",
+      "prop": "camera_zoom"
+    },
+    {
+      "name": "mouse_active",
+      "node": "Player/CardAim",
+      "prop": "mouse_active"
+    },
+    {
+      "name": "aim_r",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_rounded"
+    }
+  ],
+  "expect": [
+    {
+      "name": "zoom 1: cursor over pivot+(100,100) = exactly 45 degrees",
+      "probe": "aim_r",
+      "always": "45.0",
+      "from": 10,
+      "to": 29
+    },
+    {
+      "name": "zoom 3: exactly 45 degrees",
+      "probe": "aim_r",
+      "always": "45.0",
+      "from": 38,
+      "to": 57
+    },
+    {
+      "name": "zoom 2: exactly 45 degrees",
+      "probe": "aim_r",
+      "always": "45.0",
+      "from": 66,
+      "to": 89
+    },
+    {
+      "name": "the zoom really changed",
+      "probe": "zoom",
+      "eventually": "3.0",
+      "from": 32,
+      "to": 50
+    },
+    {
+      "name": "after walking and stopping (camera settled) the aim is exactly 45 degrees again",
+      "probe": "aim_r",
+      "final": "45.0"
+    },
+    {
+      "name": "mouse became the active aim device",
+      "probe": "mouse_active",
+      "final": "true"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

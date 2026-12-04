@@ -1,0 +1,335 @@
+{
+  "name": "combat_aim_360",
+  "description": "COMBAT 2.0: 360-degree aim. The CardAim is forced (aim op) to 10 angles, including intermediate ones, and one shot is fired at each with a plain ui_attack. Probes read how the Shooter REALLY spawned each projectile (direction, distance from the pivot) and the aim angle. No enemy: pure geometry. expect[] needs no baseline.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 270,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "op": "aim",
+      "frame": 8,
+      "angle_deg": 0
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 32,
+      "angle_deg": 22.5
+    },
+    {
+      "op": "action",
+      "frame": 34,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 35,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 56,
+      "angle_deg": 45
+    },
+    {
+      "op": "action",
+      "frame": 58,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 59,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 80,
+      "angle_deg": 90
+    },
+    {
+      "op": "action",
+      "frame": 82,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 83,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 104,
+      "angle_deg": 135
+    },
+    {
+      "op": "action",
+      "frame": 106,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 107,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 128,
+      "angle_deg": 180
+    },
+    {
+      "op": "action",
+      "frame": 130,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 131,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 152,
+      "angle_deg": 202.5
+    },
+    {
+      "op": "action",
+      "frame": 154,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 155,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 176,
+      "angle_deg": 270
+    },
+    {
+      "op": "action",
+      "frame": 178,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 179,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 200,
+      "angle_deg": 292.5
+    },
+    {
+      "op": "action",
+      "frame": 202,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 203,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 224,
+      "angle_deg": 337.5
+    },
+    {
+      "op": "action",
+      "frame": 226,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 227,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 64,
+      "name": "aim_45"
+    },
+    {
+      "frame": 136,
+      "name": "aim_180"
+    },
+    {
+      "frame": 184,
+      "name": "aim_270"
+    },
+    {
+      "frame": 232,
+      "name": "aim_337"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "spawn_dir",
+      "node": "Player",
+      "prop": "last_spawn_direction"
+    },
+    {
+      "name": "spawn_dist",
+      "node": "Player",
+      "prop": "last_spawn_distance"
+    },
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "shot 1 leaves at 0 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(1, 0)",
+      "from": 10,
+      "to": 14
+    },
+    {
+      "name": "shot 2 leaves at 22.5 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(0.9238795, 0.38268346)",
+      "from": 34,
+      "to": 38
+    },
+    {
+      "name": "shot 3 leaves at 45 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(0.7071068, 0.7071068)",
+      "from": 58,
+      "to": 62
+    },
+    {
+      "name": "shot 4 leaves at 90 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(-4.371139e-08, 1)",
+      "from": 82,
+      "to": 86
+    },
+    {
+      "name": "shot 5 leaves at 135 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(-0.7071068, 0.7071068)",
+      "from": 106,
+      "to": 110
+    },
+    {
+      "name": "shot 6 leaves at 180 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(-1, -8.742278e-08)",
+      "from": 130,
+      "to": 134
+    },
+    {
+      "name": "shot 7 leaves at 202.5 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(-0.92387956, -0.38268346)",
+      "from": 154,
+      "to": 158
+    },
+    {
+      "name": "shot 8 leaves at 270 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(1.1924881e-08, -1)",
+      "from": 178,
+      "to": 182
+    },
+    {
+      "name": "shot 9 leaves at 292.5 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(0.3826836, -0.92387944)",
+      "from": 202,
+      "to": 206
+    },
+    {
+      "name": "shot 10 leaves at 337.5 deg",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(0.92387956, -0.38268343)",
+      "from": 226,
+      "to": 230
+    },
+    {
+      "name": "every projectile is born exactly at the muzzle (18 px from the pivot)",
+      "probe": "spawn_dist",
+      "always": "18.0",
+      "from": 12,
+      "to": 269
+    },
+    {
+      "name": "ten shots fired",
+      "probe": "shots",
+      "final": "10"
+    },
+    {
+      "name": "no shot blocked in open ground",
+      "probe": "blocked",
+      "final": "0"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

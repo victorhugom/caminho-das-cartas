@@ -233,7 +233,7 @@ func _apply_op(op: Dictionary) -> void:
 			m.global_position = m.position
 			m.button_mask = (1 << (m.button_index - 1)) if m.pressed else 0
 			Input.parse_input_event(m)
-		"mouse_move":  # a scripted mouse MOTION. "pos" = canvas (screen) coordinates; "world" = a world point under the cursor
+		"mouse_move":  # scripted mouse MOTION: "pos" = screen coords; "world" = world point
 			var mm := InputEventMouseMotion.new()
 			var canvas_pos: Vector2
 			if op.has("world"):
@@ -287,6 +287,21 @@ func _apply_op(op: Dictionary) -> void:
 				parent.add_child(inst)
 				if op.has("pos") and inst is Node2D:
 					(inst as Node2D).global_position = _expr(op["pos"])
+			else:
+				ok = false
+		"spawn_wall":  # test-only wall obstacle (layer 4): {"pos": "Vector2(x, y)", "size": "Vector2(w, h)", "name": "..."}
+			var wall := StaticBody2D.new()
+			wall.collision_layer = 8
+			wall.name = str(op.get("name", "TestWall"))
+			var cs := CollisionShape2D.new()
+			var rect := RectangleShape2D.new()
+			rect.size = _expr(op["size"])
+			cs.shape = rect
+			wall.add_child(cs)
+			var wall_parent := get_tree().current_scene
+			if wall_parent:
+				wall_parent.add_child(wall)
+				wall.global_position = _expr(op["pos"])
 			else:
 				ok = false
 		"change_scene":
