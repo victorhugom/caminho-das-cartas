@@ -31,6 +31,13 @@ var last_spawn_position := Vector2.ZERO
 var last_spawn_direction := Vector2.ZERO
 var last_projectile: Projectile
 var _has_spawned := false
+var _last_hit_kind := ""
+## what ended the last projectile of the vector API: "enemy", "wall", "expired" or "" (state probe)
+var last_hit_kind: String:
+	get:
+		if is_instance_valid(last_projectile) and last_projectile.hit_kind != "":
+			_last_hit_kind = last_projectile.hit_kind
+		return _last_hit_kind
 ## true once the last projectile hit something or is gone (a freed object equals null, hence the flag)
 var last_projectile_hit: bool:
 	get:

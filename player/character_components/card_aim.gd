@@ -26,12 +26,26 @@ static var deterministic_input := false
 		if _glyph:
 			_glyph.color = CombatFx.element_color(value)
 			_glyph.queue_redraw()
-## Distance from this node to the card centre.
-@export var orbit_radius := 14.0
-## The muzzle is the card's tip: this far beyond the card centre.
+## Orbit of the card around the head, seen as a tilted circle (an ellipse): half-width, half-height and where its
+## centre sits relative to this node. The card is always ON the aim ray, at the ellipse radius for that direction, so
+## the aim origin, the card and the muzzle stay collinear. Defaults: the horizontal radius is the old circle (14 px);
+## the vertical one is a conservative flattening (10 px) that sells the 3D orbit. Refine them in the Inspector.
+@export var orbit_radius_x := 14.0
+@export var orbit_radius_y := 10.0
+@export var orbit_center_offset := Vector2.ZERO
+## The muzzle is the card's tip: this far beyond the card centre (along the aim ray).
 @export var muzzle_extra := 4.0
+## Dead zone (in aim-y units, -1..1) around the horizontal extremes where the card keeps its front/behind state.
+@export var depth_hysteresis := 0.05
+## The body sprite the card is ordered against (behind it while aiming up, in front of it otherwise). Local ordering
+## only: the Player keeps its place among enemies, walls and props.
+var body_sprite: Node2D
 ## Inside this distance from the pivot the aim keeps its last direction (the cursor over the character must not jitter).
 @export var min_aim_distance := 6.0
+## How far (px) the card's sort y sits from the body sprite's: enough to never tie, too little to matter to the world.
+const DEPTH_SORT_NUDGE := 0.1
+## Safety gap (px) in front of/behind the hull when the card tip itself is tested: touching is not enough.
+const TIP_MARGIN := 0.5
 ## Half the width of a player projectile (its box is ~6 px high): the wall check sweeps this much per side.
 @export var projectile_half_width := 3.0
 ## Half the length of a player projectile (collision box 15.5 px long, centred on its origin).
@@ -46,7 +60,6 @@ static var deterministic_input := false
 ## A wall farther than this but inside the orbit only pulls the muzzle back in front of it (the shot still leaves).
 @export var min_spawn_distance := 6.0
 @export var recoil_px := 3.0
-@export var use_custom_cursor := true
 
 ## Direction forced from outside (tests, scenarios). Vector2.ZERO = not forced.
 var aim_override := Vector2.ZERO
@@ -68,8 +81,16 @@ var _pivot: Node2D
 var _glyph: _CardGlyph
 var _muzzle: Marker2D
 var _sparks_anchor: Node2D
+## how far _update_depth has moved position.y away from where the node was put (and the y it left it at)
+var _sort_shift := 0.0
+var _sort_applied_y := 0.0
 var _recoil_tween: Tween
+var _recoil_amount := 0.0
 var _behind := false
+## true while the card is drawn behind the body (aiming away from the camera)
+var is_behind: bool:
+	get:
+		return _behind
 ## The camera/character pair of the LAST processed frame, i.e. what the player is looking at. Physics ticks and input
 ## run between frames: the character may already have moved while the (smoothed) camera has not caught up yet, so the
 ## shot direction is taken from this pair - "from the card you see to the cursor you see" - never from a mix.
@@ -97,27 +118,15 @@ func _ready() -> void:
 	_glyph = _CardGlyph.new()
 	_glyph.name = "OrbitCard"
 	_glyph.color = CombatFx.element_color(element)
-	_glyph.position = Vector2(orbit_radius, 0)
 	_pivot.add_child(_glyph)
 	_muzzle = Marker2D.new()
 	_muzzle.name = "Muzzle"
-	_muzzle.position = Vector2(orbit_radius + muzzle_extra, 0)
 	_pivot.add_child(_muzzle)
 	_apply(_current_direction())
 
 
 func _init() -> void:
 	process_priority = 100  # after the Camera2D has smoothed this frame, so the captured pair is the rendered one
-
-
-func _enter_tree() -> void:
-	if use_custom_cursor and aim_source == AimSource.MOUSE and not deterministic_input:
-		_set_crosshair_cursor()
-
-
-func _exit_tree() -> void:
-	if use_custom_cursor and aim_source == AimSource.MOUSE and not deterministic_input:
-		Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
 
 
 func _input(event: InputEvent) -> void:
@@ -152,10 +161,40 @@ func set_stick(vector: Vector2) -> void:
 	_stick = vector
 
 
+## Cursor position in VIEWPORT coordinates (a scripted run reports the scripted mouse, never the real one).
+func cursor_view_position() -> Vector2:
+	return _mouse_view_pos if deterministic_input else get_viewport().get_mouse_position()
+
+
+## False only in a scripted run where the script has not moved the mouse yet.
+func cursor_available() -> bool:
+	return mouse_active or not deterministic_input
+
+
+## The centre of the orbit and the origin of every aim ray (world space). The depth ordering moves position.y to a sort
+## key (see _update_depth); that shift is taken back out here, so it never moves the aim.
+func orbit_center() -> Vector2:
+	return global_position - Vector2(0.0, _sort_shift) + orbit_center_offset
+
+
+## Distance from the orbit centre to the card centre along `direction` (the ellipse radius in that direction).
+func orbit_distance(direction: Vector2) -> float:
+	var d := direction.normalized()
+	var denom := sqrt(pow(orbit_radius_y * d.x, 2.0) + pow(orbit_radius_x * d.y, 2.0))
+	return orbit_radius_x if denom < 0.0001 else orbit_radius_x * orbit_radius_y / denom
+
+
+## Distance from the orbit centre to the muzzle (where projectiles are born) along `direction`. It does NOT follow the
+## flattened orbit: it is the same in every direction (horizontal radius + muzzle_extra, 18 px by default, exactly the
+## approved shot origin). A muzzle that came closer when aiming up/down would be born inside the wall the player is
+## standing against; the card simply sits a little nearer the head than the muzzle in those directions.
+func muzzle_distance(_direction := Vector2.ZERO) -> float:
+	return maxf(orbit_radius_x, orbit_radius_y) + muzzle_extra
+
+
 ## Where the cursor points in WORLD coordinates (camera, zoom and stretch included).
 func mouse_world_position() -> Vector2:
-	var view := _mouse_view_pos if deterministic_input else get_viewport().get_mouse_position()
-	return get_viewport().get_canvas_transform().affine_inverse() * view
+	return get_viewport().get_canvas_transform().affine_inverse() * cursor_view_position()
 
 
 ## Unit direction of the aim right now, from the live mouse/camera/character state (used for the card visuals).
@@ -171,7 +210,7 @@ func shown_direction() -> Vector2:
 
 
 func get_muzzle_position() -> Vector2:
-	return global_position + aim_direction * (orbit_radius + muzzle_extra)
+	return orbit_center() + aim_direction * muzzle_distance(aim_direction)
 
 
 ## Solves where a shot born now would appear. `forced_direction` keeps the direction of a volley already under way.
@@ -185,44 +224,77 @@ func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 		shot.direction = _current_direction(true)
 	if forced_direction == Vector2.ZERO:
 		last_shot_live_error_deg = rad_to_deg(absf(shot.direction.angle_to(_current_direction())))
-	var tip := global_position + shot.direction * (orbit_radius + muzzle_extra)
+	var center := orbit_center()
+	var tip_distance := muzzle_distance(shot.direction)
+	var tip := center + shot.direction * tip_distance
 	shot.origin = tip
 	var world := get_world_2d()
 	if world == null or obstacle_mask == 0:
 		return shot
 	var space := world.direct_space_state
-	# Where do the sweep rays start? Normally at the pivot. A tall wall collider can contain the pivot itself
-	# (standing right below it): then the rays start at the body anchor (the feet), so shooting AWAY from the wall
-	# still works.
-	var anchor := global_position
+	# Where does the path start? Normally at the orbit centre. A tall wall collider can contain the centre itself
+	# (standing right below it): then it starts at the body anchor (the feet), so shooting AWAY still works.
+	var anchor := center
 	var point := PhysicsPointQueryParameters2D.new()
-	point.position = global_position
+	point.position = center
 	point.collision_mask = obstacle_mask
 	if not space.intersect_point(point, 1).is_empty():
 		anchor += body_anchor_offset
-	# sweep the path the projectile would really take: its width (three parallel rays) and its length (it extends
-	# projectile_half_length beyond its origin, so a wall just past the card tip would already overlap it at birth)
-	var reach := orbit_radius + muzzle_extra + projectile_half_length
-	var side := Vector2(-shot.direction.y, shot.direction.x)
-	var nearest := INF
-	for lateral in [-projectile_half_width, 0.0, projectile_half_width]:
-		var query := PhysicsRayQueryParameters2D.create(
-			anchor + side * lateral, global_position + shot.direction * reach + side * lateral, obstacle_mask
-		)
-		var hit := space.intersect_ray(query)
-		if not hit.is_empty():
-			nearest = minf(nearest, ((hit.position as Vector2) - global_position).dot(shot.direction))
-	if nearest == INF:
+	if _spawn_clear(space, anchor, center, shot.direction, tip_distance, TIP_MARGIN):
 		return shot
-	var safe_distance := nearest - projectile_half_length - wall_margin
-	if safe_distance >= orbit_radius + muzzle_extra:
-		return shot  # the wall is far enough: the tip is safe
-	if safe_distance < min_spawn_distance:
-		shot.ok = false
+	# The tip is not a legal birth place. Look for the largest distance (card tip first, then closer) at which the
+	# WHOLE projectile hull fits, then refine it so the projectile front stops just short of the obstacle.
+	var near := min_spawn_distance
+	var found := -1.0
+	var distance := tip_distance - 1.0
+	while distance >= near:
+		if _spawn_clear(space, anchor, center, shot.direction, distance, wall_margin):
+			found = distance
+			break
+		distance -= 1.0
+	if found < 0.0:
+		shot.ok = false  # point blank: nothing spawns, nothing is consumed
 		return shot
-	shot.origin = global_position + shot.direction * safe_distance
+	var low := found
+	var high := minf(found + 1.0, tip_distance)
+	for _i in range(12):
+		var mid := (low + high) * 0.5
+		if _spawn_clear(space, anchor, center, shot.direction, mid, wall_margin):
+			low = mid
+		else:
+			high = mid
+	shot.origin = center + shot.direction * low
 	shot.pulled_back = true
 	return shot
+
+
+## Can a projectile be born `distance` along `direction` from the orbit centre? Two conditions, both against the real
+## physics: its whole hull (length, width and `margin` in front and behind) overlaps nothing, and the path from the
+## anchor to that point crosses nothing (three parallel rays, so a thin wall between card and character is not skipped).
+## The hull test is what a ray cannot do: a thin pole or a corner beside the line still kills a projectile at birth.
+func _spawn_clear(
+	space: PhysicsDirectSpaceState2D,
+	anchor: Vector2,
+	center: Vector2,
+	direction: Vector2,
+	distance: float,
+	margin: float
+) -> bool:
+	var at := center + direction * distance
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2((projectile_half_length + margin) * 2.0, projectile_half_width * 2.0)
+	var overlap := PhysicsShapeQueryParameters2D.new()
+	overlap.shape = rect
+	overlap.transform = Transform2D(direction.angle(), at)
+	overlap.collision_mask = obstacle_mask
+	if not space.intersect_shape(overlap, 1).is_empty():
+		return false
+	var side := Vector2(-direction.y, direction.x)
+	for lateral in [-projectile_half_width + 0.1, 0.0, projectile_half_width - 0.1]:
+		var ray := PhysicsRayQueryParameters2D.create(anchor + side * lateral, at + side * lateral, obstacle_mask)
+		if not space.intersect_ray(ray).is_empty():
+			return false
+	return true
 
 
 ## Recoil + flash + a few sparks at the muzzle. `color` defaults to the element colour.
@@ -234,11 +306,9 @@ func play_recoil(color := Color.TRANSPARENT) -> void:
 	_glyph.queue_redraw()
 	if _recoil_tween:
 		_recoil_tween.kill()
-	_glyph.position.x = orbit_radius - recoil_px
+	_recoil_amount = recoil_px
 	_recoil_tween = create_tween().set_parallel(true)
-	_recoil_tween.tween_property(_glyph, "position:x", orbit_radius, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(
-		Tween.EASE_OUT
-	)
+	_recoil_tween.tween_property(self, "_recoil_amount", 0.0, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_recoil_tween.tween_property(_glyph, "flash", 0.0, 0.12)
 	CombatFx.burst(_fx_parent(), _muzzle.global_position, c, aim_direction, 5, 80.0, 0.2, 35.0)
 
@@ -249,12 +319,12 @@ func play_fizzle() -> void:
 		return
 	if _recoil_tween:
 		_recoil_tween.kill()
-	_glyph.position.x = orbit_radius - recoil_px * 0.5
+	_recoil_amount = recoil_px * 0.5
 	_recoil_tween = create_tween()
-	_recoil_tween.tween_property(_glyph, "position:x", orbit_radius, 0.06)
+	_recoil_tween.tween_property(self, "_recoil_amount", 0.0, 0.06)
 	CombatFx.burst(
 		_fx_parent(),
-		global_position + aim_direction * (orbit_radius * 0.5),
+		orbit_center() + aim_direction * (orbit_distance(aim_direction) * 0.5),
 		Color(0.7, 0.7, 0.75),
 		-aim_direction,
 		3,
@@ -273,7 +343,7 @@ func _fx_parent() -> Node:
 
 func _capture_shown() -> void:
 	_shown_canvas = get_viewport().get_canvas_transform()
-	_shown_pivot = global_position
+	_shown_pivot = orbit_center()
 	_shown_valid = true
 
 
@@ -283,10 +353,9 @@ func _current_direction(shown := false) -> Vector2:
 	match aim_source:
 		AimSource.MOUSE:
 			if mouse_active:
-				var to_cursor := mouse_world_position() - global_position
+				var to_cursor := mouse_world_position() - orbit_center()
 				if shown and _shown_valid:
-					var view := _mouse_view_pos if deterministic_input else get_viewport().get_mouse_position()
-					to_cursor = _shown_canvas.affine_inverse() * view - _shown_pivot
+					to_cursor = _shown_canvas.affine_inverse() * cursor_view_position() - _shown_pivot
 				if to_cursor.length() >= min_aim_distance:
 					return to_cursor.normalized()
 				return aim_direction
@@ -302,30 +371,45 @@ func _current_direction(shown := false) -> Vector2:
 
 func _apply(direction: Vector2) -> void:
 	aim_direction = direction
+	_update_depth(direction)  # first: it may shift position.y, which the pivot below has to take back out
 	if _pivot:
+		_pivot.position = Vector2(0.0, -_sort_shift) + orbit_center_offset
 		_pivot.rotation = direction.angle()
 		if _glyph:
+			_glyph.position.x = orbit_distance(direction) - _recoil_amount
 			_glyph.rotation = -_pivot.rotation  # the card always stands upright while orbiting
-	# draw the card behind the character while aiming away from the camera (up), in front otherwise
-	var behind := direction.y < -0.35
-	if behind != _behind and get_parent():
-		_behind = behind
-		get_parent().move_child(self, 0 if behind else get_parent().get_child_count() - 1)
+		if _muzzle:
+			_muzzle.position.x = muzzle_distance(direction)
 	aimed.emit(direction)
 
 
-func _set_crosshair_cursor() -> void:
-	var img := Image.create(15, 15, false, Image.FORMAT_RGBA8)
-	var ink := Color(1, 1, 1, 1)
-	var edge := Color(0, 0, 0, 0.85)
-	for i in range(15):
-		if abs(i - 7) >= 3:
-			for o in [-1, 0, 1]:
-				var c := ink if o == 0 else edge
-				img.set_pixel(i, 7 + o, c)
-				img.set_pixel(7 + o, i, c)
-	img.set_pixel(7, 7, ink)
-	Input.set_custom_mouse_cursor(ImageTexture.create_from_image(img), Input.CURSOR_ARROW, Vector2(7, 7))
+## Simulated depth: aiming up the card is on the far side of the head (drawn behind the body), aiming down it is on the
+## near side (in front). The switch sits at the horizontal extremes of the orbit, where the card is beside the body, so
+## it never pops over the silhouette.
+## HOW: the Player is a y-sorted node, so the tree order of its children is ignored: each child is drawn by its own y.
+## The card therefore takes the body sprite's y, a hair below it (in front) or above it (behind): it sorts exactly like
+## the character does against every enemy, wall and prop (the Player's place in the world is untouched; no z_index is
+## used), and only against the body sprite does it flip. The tree order is also kept in step for parents that are not
+## y-sorted. The aim does not move (see orbit_center).
+func _update_depth(direction: Vector2) -> void:
+	var behind := direction.y < (depth_hysteresis if _behind else -depth_hysteresis)
+	_behind = behind
+	var parent := get_parent()
+	if parent == null:
+		return
+	if body_sprite != null and body_sprite.get_parent() == parent:
+		if not is_equal_approx(position.y, _sort_applied_y):
+			_sort_shift = 0.0  # somebody else moved the node since: its position is the logical one again
+		var logical_y := position.y - _sort_shift
+		var key_y := body_sprite.position.y + (-DEPTH_SORT_NUDGE if behind else DEPTH_SORT_NUDGE)
+		_sort_shift = key_y - logical_y
+		_sort_applied_y = key_y
+		position.y = key_y
+		var in_back := get_index() < body_sprite.get_index()
+		if behind != in_back:
+			parent.move_child(self, body_sprite.get_index())
+	else:
+		parent.move_child(self, 0 if behind else parent.get_child_count() - 1)
 
 
 ## PLACEHOLDER art for the orbiting card (drawn in code, no asset): a small gold-rimmed card tinted by element,

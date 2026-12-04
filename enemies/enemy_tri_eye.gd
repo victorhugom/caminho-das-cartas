@@ -93,6 +93,7 @@ func update_target():
 	
 func _on_damaged() -> void:
 	if is_dying: return
+	CombatFx.hit_flash(sprite_2d)
 	animation_player.play("hit_" + direction)
 
 func _on_health_empty():

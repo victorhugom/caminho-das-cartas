@@ -5,6 +5,9 @@ const DECK_BUILDER = preload("res://cards/deckBuilder.tscn")
 const CARD_HAND = preload("res://player/character_components/cardHand.tscn")
 const SAUSAGE_MONSTER = preload("res://player/sausage_monster.tscn")
 const DEATH_SCREEN = preload("res://gui/deathScreen.tscn")
+## The shot sound the attack animations used to trigger (an audio track at 0.1 s of attack_*). Those animations
+## no longer play (the shot leaves on input), so the sound is played by the real shot, see try_fire.
+const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 
 @onready var health: Health = $Health
 @onready var hurt_box: HurtBox  = $HurtBox
@@ -47,6 +50,14 @@ var is_transforming = false
 ## retry delay after a shot blocked by a point-blank wall (nothing consumed)
 const BLOCKED_RETRY := 0.12
 var card_aim: CardAim
+var crosshair: AimCrosshair
+var shot_player: AudioStreamPlayer2D
+## state probe: shot sounds started (exactly one per shot that really leaves)
+var shot_sounds_played := 0
+## state probe: shots that really left minus shot sounds started (must stay 0: one sound per shot, none per rejection)
+var shot_sound_balance: int:
+	get:
+		return shots_fired - shot_sounds_played
 var fire_cooldown_timer := 0.0
 var shots_fired := 0
 const CADENCE_REFERENCE_ANIMATION := "attack_down"
@@ -62,7 +73,7 @@ var _aim_face_timer := 0.0
 ## state probe: distance (rounded to 0.01 px) between the aim pivot and where the last projectile was really born
 var last_spawn_distance: float:
 	get:
-		return snappedf(shooter.last_spawn_position.distance_to(card_aim.global_position), 0.01)
+		return snappedf(shooter.last_spawn_position.distance_to(card_aim.orbit_center()), 0.01)
 ## state probe: uses left on the selected card (-1 = none selected)
 var selected_card_usage: int:
 	get:
@@ -91,7 +102,25 @@ func _ready() -> void:
 	card_aim.name = "CardAim"
 	card_aim.position = Vector2(0, -16)
 	card_aim.aim_source = CardAim.AimSource.MOVE_DIRECTION if OS.has_feature("mobile") else CardAim.AimSource.MOUSE
+	card_aim.body_sprite = $LittleMage
 	add_child(card_aim)
+
+	# the aiming crosshair: the only cursor system while the player has control (hides itself in menus/dialogs/touch)
+	crosshair = AimCrosshair.new()
+	crosshair.name = "AimCrosshair"
+	crosshair.card_aim = card_aim
+	crosshair.subject = self
+	add_child(crosshair)
+
+	# shot sound: same bus and volume as the character's own AudioStreamPlayer2D (footsteps, dash, ...)
+	var voice: AudioStreamPlayer2D = $AudioStreamPlayer2D
+	shot_player = AudioStreamPlayer2D.new()
+	shot_player.name = "ShotSound"
+	shot_player.stream = SHOT_SOUND
+	shot_player.bus = voice.bus
+	shot_player.volume_db = voice.volume_db
+	shot_player.max_polyphony = 2
+	add_child(shot_player)
 
 	last_anim_direction = "down"
 	animation_player.play("idle_down")
@@ -270,6 +299,8 @@ func try_fire() -> bool:
 	card_aim.element = card_data.projectile_config.element
 	card_aim.play_recoil(CombatFx.element_color(card_data.projectile_config.element))
 	card_hand.use_selected_card()
+	shot_player.play()
+	shot_sounds_played += 1
 	fire_cooldown_timer = fire_cooldown_for(card_data, shot.direction)
 	last_fire_cooldown = fire_cooldown_timer
 	_aim_face_timer = aim_face_duration

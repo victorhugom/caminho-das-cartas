@@ -16,6 +16,31 @@ static func element_color(element: Enums.ELEMENTS) -> Color:
 	return ELEMENT_COLORS.get(element, Color.WHITE)
 
 
+## Contact with an enemy: a punchy burst in the element colour plus a few bright white sparks.
+static func impact_enemy(parent: Node, world_pos: Vector2, color: Color, direction: Vector2) -> void:
+	burst(parent, world_pos, color, -direction, 8, 95.0, 0.28, 80.0)
+	burst(parent, world_pos, Color(1, 1, 1), -direction, 3, 55.0, 0.16, 110.0)
+
+
+## Contact with a wall / furniture: a smaller, duller, shorter puff of grey dust, clearly different from an enemy hit.
+static func impact_wall(parent: Node, world_pos: Vector2, direction: Vector2) -> void:
+	burst(parent, world_pos, Color(0.72, 0.7, 0.78), -direction, 4, 42.0, 0.2, 95.0)
+
+
+## Short brightening of a sprite (a hit flash). Safe to call again while one is running.
+static func hit_flash(item: CanvasItem, strength := 2.2, duration := 0.12) -> void:
+	if item == null or not item.is_inside_tree():
+		return
+	if item.has_meta("_hit_flash_tween"):
+		var running: Variant = item.get_meta("_hit_flash_tween")
+		if running is Tween and (running as Tween).is_valid():
+			(running as Tween).kill()
+	item.modulate = Color(strength, strength, strength, item.modulate.a)
+	var tween := item.create_tween()
+	item.set_meta("_hit_flash_tween", tween)
+	tween.tween_property(item, "modulate", Color(1, 1, 1, item.modulate.a), duration)
+
+
 ## One-shot burst of square pixels at a world position. `direction` is the main emission direction (world space).
 static func burst(
 	parent: Node, world_pos: Vector2, color: Color, direction: Vector2, amount := 6, speed := 70.0, life := 0.25, spread := 40.0

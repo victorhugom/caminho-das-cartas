@@ -133,6 +133,7 @@ func is_seeing_player() -> bool:
 	
 func _on_damaged() -> void:
 	if is_dying: return
+	CombatFx.hit_flash(sprite_2d)
 	animation_player.play("hit")
 
 func _on_health_empty():

@@ -7,6 +7,9 @@ var direction: Vector2
 var speed = 36 * 5
 var projectile_config: ProjectileConfig
 var hit: bool
+## What ended this projectile: "enemy" (a hurt box), "wall" (a body: wall/furniture), "expired" (lifetime) or "other".
+## State probe, and what picks the impact feedback.
+var hit_kind := ""
 ## spark burst on impact (set by Shooter.spawn_impact_fx; off for enemy projectiles)
 var impact_fx := false
 var _impact_fx_done := false
@@ -58,24 +61,30 @@ func shoot(player_direction: String, target_location: Vector2 = Vector2(0,0)) ->
 		direction = (target_location + Vector2(16,0) - global_position).normalized()
 			
 func _on_destruction_timer_timeout() -> void:
-	show_hit()
+	show_hit("expired")
 
-func _on_area_entered(_area: Area2D) -> void:
-	show_hit()
+func _on_area_entered(area: Area2D) -> void:
+	show_hit("enemy" if area is HurtBox else "other")
 
-func _on_area_shape_entered(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	show_hit()
+func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	show_hit("enemy" if area is HurtBox else "other")
 
 func _on_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
-	show_hit()
+	show_hit("wall")
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "projectile_dismiss":
 		queue_free()
 		
-func show_hit():
-	if impact_fx and not _impact_fx_done and projectile_config:
+func show_hit(kind := "other"):
+	if hit_kind == "":
+		hit_kind = kind
+	# contact feedback (the player's projectiles only; an expired projectile touched nothing, so it just fades)
+	if impact_fx and not _impact_fx_done and projectile_config and kind != "expired":
 		_impact_fx_done = true
-		CombatFx.burst(get_parent(), global_position, CombatFx.element_color(projectile_config.element), -direction, 6, 60.0, 0.25, 70.0)
+		if kind == "wall":
+			CombatFx.impact_wall(get_parent(), global_position, direction)
+		else:
+			CombatFx.impact_enemy(get_parent(), global_position, CombatFx.element_color(projectile_config.element), direction)
 	hit = true
 	animation_player.play("projectile_dismiss")
