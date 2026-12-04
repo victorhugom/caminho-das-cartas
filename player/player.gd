@@ -37,8 +37,24 @@ var transformation: Node2D
 var is_dying = false
 var is_dashing = false
 var is_being_hit = false
+## true while the fire cooldown runs (name kept: scenarios and probes read it). It no longer blocks movement.
 var is_atatcking = false
 var is_transforming = false
+
+#region Combat 2.0 (360-degree aim)
+## seconds the body keeps facing the aim (left/right) after a shot
+@export var aim_face_duration := 0.4
+## retry delay after a shot blocked by a point-blank wall (nothing consumed)
+const BLOCKED_RETRY := 0.12
+var card_aim: CardAim
+var fire_cooldown_timer := 0.0
+var shots_fired := 0
+var shots_blocked := 0
+var last_shot_origin := Vector2.ZERO
+var last_shot_direction := Vector2.ZERO
+var _attack_held := false
+var _aim_face_timer := 0.0
+#endregion
 
 var last_anim_direction = "down"
 var move_direction_vector = Vector2(0,0)
@@ -51,7 +67,15 @@ func _ready() -> void:
 	user_data = load_game()
 	
 	shooter.projectile_config = PROJECTILE_BASIC_CONFIG
-	
+	shooter.spawn_impact_fx = true
+
+	#aim setup: the orbiting card sits at chest height (the old side markers were at y = -16)
+	card_aim = CardAim.new()
+	card_aim.name = "CardAim"
+	card_aim.position = Vector2(0, -16)
+	card_aim.aim_source = CardAim.AimSource.MOVE_DIRECTION if OS.has_feature("mobile") else CardAim.AimSource.MOUSE
+	add_child(card_aim)
+
 	last_anim_direction = "down"
 	animation_player.play("idle_down")
 	
@@ -98,8 +122,10 @@ func _physics_process(_delta: float) -> void:
 	#hide card hand in lobby
 	card_hand.visible = not get_tree().current_scene.scene_file_path.contains("lobby")
 	
-	if is_dying || is_being_hit || animation_player.current_animation.begins_with("attack"): return
-	
+	_update_firing(_delta)
+
+	if is_dying || is_being_hit: return
+
 	handle_movement_input()
 	update_animation()
 	
@@ -114,15 +140,25 @@ func _physics_process(_delta: float) -> void:
 			speed = walk_speed
 			dash_cooldown_timer = dash_cooldown  # Começa o cooldown depois que o dash acabou
 	
-	if is_atatcking == false && is_transforming == false:
+	if is_transforming == false:
 		move_and_slide()
 
-func _input(event):
-	
+## Attack input. _unhandled_input (not _input): a click that a UI control consumed (cards, menus) never shoots.
+## Mouse events synthesised from touch are ignored exactly as before (touching the virtual joystick must not attack);
+## the mobile AttackButton sends an InputEventAction and still works.
+func _unhandled_input(event: InputEvent) -> void:
 	if is_dying: return
-	
-	if event.is_action_pressed("ui_attack") and not Helper.is_touch_emulated_mouse(event):
-		prepare_attack()
+	if Helper.is_touch_emulated_mouse(event): return
+	if event.is_action_pressed("ui_attack"):
+		_attack_held = true
+		try_fire()
+	elif event.is_action_released("ui_attack"):
+		_attack_held = false
+
+func _input(event):
+
+	if is_dying: return
+
 	if event.is_action_pressed("ui_dash"):
 		dash()
 	if event.is_action_pressed("ui_draw_cards"):
@@ -162,30 +198,93 @@ func update_animation():
 	else: #walking
 		animation_type = "idle_"
 		
+	# while shooting the body faces the aim horizontally (the card shows the exact angle); walking/dash direction is independent
+	if _aim_face_timer > 0.0 and not is_dashing:
+		direction = "right" if card_aim.aim_direction.x >= 0.0 else "left"
+
 	last_anim_direction = direction
-	if is_atatcking == false && is_transforming == false:
+	if is_transforming == false:
 		if animation_type == "dash_":
 			animation_player.play(animation_type + direction, -1, 2)
 		else:
 			animation_player.play(animation_type + direction)
 	
-func prepare_attack() -> void:
-	
-	if is_atatcking: return
-	is_atatcking = true
-	
-	var shoot_speed = (card_hand.card_selected.card_config.CardData as CardDataProjectile).shoot_speed
-	animation_player.play("attack_" + last_anim_direction, -1, shoot_speed)
+## Per-frame firing: cooldown, hold-to-fire, and the aim hints (facing before the mouse is used / mobile movement).
+func _update_firing(delta: float) -> void:
+	fire_cooldown_timer = maxf(fire_cooldown_timer - delta, 0.0)
+	_aim_face_timer = maxf(_aim_face_timer - delta, 0.0)
+	is_atatcking = fire_cooldown_timer > 0.0
+	card_aim.set_hint(move_direction_vector if move_direction_vector != Vector2.ZERO else _facing_vector())
+	if _attack_held:
+		if not Input.is_action_pressed("ui_attack"):
+			_attack_held = false  # a release was lost (pause, focus): do not keep firing
+		else:
+			try_fire()
 
-func attack() -> void:
-	
-	var card_data = (card_hand.card_selected.card_config.CardData as CardDataProjectile)
+func _facing_vector() -> Vector2:
+	match last_anim_direction:
+		"left": return Vector2.LEFT
+		"right": return Vector2.RIGHT
+		"up": return Vector2.UP
+		_: return Vector2.DOWN
+
+## Fires the selected projectile card toward the aim, from the card's muzzle. Returns true if a volley was fired.
+## Nothing is consumed unless a volley really leaves: no projectile card, cooldown, pause, or a point-blank wall all
+## return false without touching the card.
+func try_fire() -> bool:
+	if is_dying or is_transforming or get_tree().paused or fire_cooldown_timer > 0.0:
+		return false
+	var card: Card = card_hand.card_selected
+	if card == null or card.card_config.CardType != Enums.CARD_TYPE.Projectile:
+		return false
+	var card_data := card.card_config.CardData as CardDataProjectile
+	var shot := card_aim.solve_shot()
+	if not shot.ok:
+		shots_blocked += 1
+		fire_cooldown_timer = BLOCKED_RETRY
+		card_aim.play_fizzle()
+		return false
 	shooter.shoot_interval = card_data.shoot_interval
 	shooter.projectile_speed = card_data.projectile_speed
-	shooter.projectile_scale  = card_data.projectile_scale
-	shooter.shoot(last_anim_direction, card_data.DPS)
+	shooter.projectile_scale = card_data.projectile_scale
+	shooter.shoot_vector(shot.origin, shot.direction, card_data.DPS, _follow_up_origin)
+	card_aim.element = card_data.projectile_config.element
+	card_aim.play_recoil(CombatFx.element_color(card_data.projectile_config.element))
 	card_hand.use_selected_card()
-	
+	fire_cooldown_timer = fire_cooldown_for(card_data, shot.direction)
+	_aim_face_timer = aim_face_duration
+	shots_fired += 1
+	last_shot_origin = shot.origin
+	last_shot_direction = shot.direction
+	return true
+
+## Origin of the 2nd..nth projectile of a volley: the muzzle follows the moving character, the direction stays.
+func _follow_up_origin(direction: Vector2) -> Variant:
+	var shot := card_aim.solve_shot(direction)
+	return shot.origin if shot.ok else null
+
+## Seconds between shots. Default = what the game did before Combat 2.0: attack animation length / shoot_speed
+## (the length depends on the quadrant of the aim: right is 0.6 s, the others 0.5 s - kept on purpose, see decisions.md).
+func fire_cooldown_for(card_data: CardDataProjectile, direction: Vector2) -> float:
+	if card_data.fire_cooldown >= 0.0:
+		return card_data.fire_cooldown
+	var anim_name := "attack_" + _quadrant(direction)
+	var length := animation_player.get_animation(anim_name).length
+	return length / maxf(float(card_data.shoot_speed), 0.01)
+
+static func _quadrant(direction: Vector2) -> String:
+	var angle := atan2(direction.y, direction.x)
+	if absf(angle) < 0.25 * PI:
+		return "right"
+	if absf(angle) > 0.75 * PI:
+		return "left"
+	return "down" if angle > 0.0 else "up"
+
+## Legacy entry point of the attack_* animation call tracks. Those animations are no longer played (the shot leaves on
+## input, see try_fire); kept so a stale track can never call a missing method.
+func attack() -> void:
+	pass
+
 func dash():
 	# Só executa o dash se o cooldown já passou
 	if dash_cooldown_timer <= 0:
@@ -194,8 +293,6 @@ func dash():
 		dash_cooldown_timer = dash_cooldown  # Reseta o cooldown após um dash
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name.begins_with("attack_"):
-		is_atatcking = false
 	if anim_name.begins_with("hit"):
 		is_being_hit = false
 	if anim_name.begins_with("transform"):

@@ -94,6 +94,7 @@ var _rel_snapshot_frames := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # keep running even if the game pauses the tree
+	CardAim.deterministic_input = true  # a real mouse over the window must not change a scripted run
 	var args := _parse_user_args()
 	if not args.has("scenario"):
 		push_error("ScenarioDriver: missing --scenario=<path>")
@@ -228,9 +229,33 @@ func _apply_op(op: Dictionary) -> void:
 			m.button_index = int(op.get("button", MOUSE_BUTTON_LEFT))
 			m.pressed = bool(op.get("pressed", true))
 			m.position = _to_window(_expr(op["pos"]))
+			m.device = int(op.get("device", 0))
 			m.global_position = m.position
 			m.button_mask = (1 << (m.button_index - 1)) if m.pressed else 0
 			Input.parse_input_event(m)
+		"mouse_move":  # a scripted mouse MOTION. "pos" = canvas (screen) coordinates; "world" = a world point under the cursor
+			var mm := InputEventMouseMotion.new()
+			var canvas_pos: Vector2
+			if op.has("world"):
+				canvas_pos = get_viewport().get_canvas_transform() * (_expr(op["world"]) as Vector2)
+			else:
+				canvas_pos = _expr(op["pos"])
+			mm.position = _to_window(canvas_pos)
+			mm.global_position = mm.position
+			mm.device = CardAim.SCRIPTED_DEVICE
+			Input.parse_input_event(mm)
+		"aim":  # forces the CardAim direction: "angle_deg" (0 = right, 90 = down), or "world" (a point), or "clear"
+			var ca := _node(str(op.get("node", "Player/CardAim"))) as CardAim
+			if ca == null:
+				ok = false
+			elif op.get("clear", false):
+				ca.aim_override = Vector2.ZERO
+			elif op.has("angle_deg"):
+				ca.aim_override = Vector2.from_angle(deg_to_rad(float(op["angle_deg"])))
+			elif op.has("world"):
+				ca.aim_override = ((_expr(op["world"]) as Vector2) - ca.global_position).normalized()
+			else:
+				ok = false
 		"key":
 			var k := InputEventKey.new()
 			k.keycode = int(op["keycode"])

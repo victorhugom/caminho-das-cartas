@@ -7,6 +7,21 @@ var direction: Vector2
 var speed = 36 * 5
 var projectile_config: ProjectileConfig
 var hit: bool
+## spark burst on impact (set by Shooter.spawn_impact_fx; off for enemy projectiles)
+var impact_fx := false
+var _impact_fx_done := false
+
+## Combat 2.0: fly toward ANY world-space direction. The sprite art points right: a leftward shot mirrors it (as the old
+## "left" did) and rotates the mirrored sprite, so the art is never upside down.
+func launch(dir: Vector2) -> void:
+	direction = dir.normalized()
+	if direction.x < 0.0:
+		basic_projectile.flip_h = true
+		rotation = (-direction).angle()
+	else:
+		basic_projectile.flip_h = false
+		rotation = direction.angle()
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -59,5 +74,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		queue_free()
 		
 func show_hit():
+	if impact_fx and not _impact_fx_done and projectile_config:
+		_impact_fx_done = true
+		CombatFx.burst(get_parent(), global_position, CombatFx.element_color(projectile_config.element), -direction, 6, 60.0, 0.25, 70.0)
 	hit = true
 	animation_player.play("projectile_dismiss")

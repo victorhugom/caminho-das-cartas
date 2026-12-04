@@ -14,7 +14,47 @@ const PROJECTILE = preload("res://player/projectile.tscn")
 ## delay between shoots, only works if projectile count > 1
 @export var shoot_interval:= 0.01
 
+## spark burst when this shooter's projectiles hit something (the player's shooter turns it on; enemies keep their look)
+@export var spawn_impact_fx := false
+
 var projectile_config: ProjectileConfig
+
+
+## Combat 2.0 API: any direction, any origin (world space). `origin_resolver` (optional) is called for every projectile
+## after the first and returns the origin for it (Vector2) or null to skip it: it lets a volley follow the moving
+## muzzle while the direction stays the one chosen when the volley started.
+func shoot_vector(origin: Vector2, direction: Vector2, projectile_count: int, origin_resolver := Callable()) -> void:
+	var dir := direction.normalized()
+	_spawn_vector(origin, dir)
+	if projectile_count > 1:
+		var tween := create_tween()
+		tween.set_loops(projectile_count - 1)
+		tween.tween_callback(_follow_up.bind(origin, dir, origin_resolver)).set_delay(shoot_interval)
+
+
+func _follow_up(first_origin: Vector2, dir: Vector2, origin_resolver: Callable) -> void:
+	var origin := first_origin
+	if origin_resolver.is_valid():
+		var resolved: Variant = origin_resolver.call(dir)
+		if resolved == null:
+			return
+		origin = resolved
+	_spawn_vector(origin, dir)
+
+
+func _spawn_vector(origin: Vector2, dir: Vector2) -> void:
+	var projectile := PROJECTILE.instantiate()
+	projectile.set_config(projectile_config)
+	projectile.collision_layer = collision_layer
+	projectile.collision_mask = collision_mask
+	projectile.scale = Vector2(projectile_scale, projectile_scale)
+	projectile.speed = projectile_speed
+	projectile.impact_fx = spawn_impact_fx
+	var first_node := get_tree().current_scene.get_child(0)
+	(first_node as Node2D).add_sibling(projectile)
+	projectile.global_position = origin
+	projectile.launch(dir)
+
 
 func shoot(direction: String, projectile_count: int, target_location: Vector2 = Vector2(0, 0)):
 	
