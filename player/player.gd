@@ -120,7 +120,7 @@ func _input(event):
 	
 	if is_dying: return
 	
-	if event.is_action_pressed("ui_attack"):
+	if event.is_action_pressed("ui_attack") and not Helper.is_touch_emulated_mouse(event):
 		prepare_attack()
 	if event.is_action_pressed("ui_dash"):
 		dash()

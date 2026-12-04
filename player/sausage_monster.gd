@@ -77,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 func _input(event):
 	if is_transforming: return
 	
-	if event.is_action_pressed("ui_attack"):
+	if event.is_action_pressed("ui_attack") and not Helper.is_touch_emulated_mouse(event):
 		attack()
 	if event.is_action_pressed("ui_special_attack"):
 		trigger_special_attack()

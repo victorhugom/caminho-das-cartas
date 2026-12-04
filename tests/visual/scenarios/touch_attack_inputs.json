@@ -1,0 +1,161 @@
+{
+  "name": "touch_attack_inputs",
+  "description": "REGRESSION (defect A): touching the virtual joystick must not trigger an attack, while a real desktop mouse click and the mobile AttackButton still attack, even with the joystick held. Simulated input through the engine pipeline (NOT a physical device). Expectations (expect[]) are assertions that need no baseline.",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 190,
+  "inputs": [
+    {
+      "op": "mouse",
+      "frame": 10,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(576, 120)"
+    },
+    {
+      "op": "mouse",
+      "frame": 12,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(576, 120)"
+    },
+    {
+      "op": "set",
+      "frame": 60,
+      "node": "/root/Hud/MobileButtons",
+      "prop": "visible",
+      "value": true
+    },
+    {
+      "op": "touch",
+      "frame": 70,
+      "index": 0,
+      "pressed": true,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(30, 0)"
+      }
+    },
+    {
+      "op": "drag",
+      "frame": 72,
+      "index": 0,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(70, 0)"
+      },
+      "relative": "Vector2(40, 0)"
+    },
+    {
+      "op": "touch",
+      "frame": 110,
+      "index": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/AttackButton"
+      }
+    },
+    {
+      "op": "touch",
+      "frame": 112,
+      "index": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/AttackButton"
+      }
+    },
+    {
+      "op": "touch",
+      "frame": 170,
+      "index": 0,
+      "pressed": false,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(70, 0)"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "desktop_click_attack"
+    },
+    {
+      "frame": 95,
+      "name": "joystick_held_no_attack"
+    },
+    {
+      "frame": 125,
+      "name": "button_attack_joystick_held"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_attacking",
+      "node": "Player",
+      "prop": "is_atatcking"
+    },
+    {
+      "name": "player_anim",
+      "node": "Player/AnimationPlayer",
+      "prop": "current_animation"
+    },
+    {
+      "name": "joy_pressed",
+      "node": "/root/Hud/MobileButtons/Virtual Joystick",
+      "prop": "is_pressed"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "desktop real mouse click attacks",
+      "probe": "player_attacking",
+      "eventually": "true",
+      "from": 10,
+      "to": 45
+    },
+    {
+      "name": "joystick actually received the touch",
+      "probe": "joy_pressed",
+      "eventually": "true",
+      "from": 70,
+      "to": 108
+    },
+    {
+      "name": "DEFECT A: touching the joystick does not attack",
+      "probe": "player_attacking",
+      "never": "true",
+      "from": 70,
+      "to": 108
+    },
+    {
+      "name": "mobile AttackButton attacks while joystick is held",
+      "probe": "player_attacking",
+      "eventually": "true",
+      "from": 110,
+      "to": 150
+    },
+    {
+      "name": "joystick stays engaged during the attack",
+      "probe": "joy_pressed",
+      "always": "true",
+      "from": 75,
+      "to": 165
+    },
+    {
+      "name": "joystick released at the end",
+      "probe": "joy_pressed",
+      "final": "false"
+    }
+  ]
+}
