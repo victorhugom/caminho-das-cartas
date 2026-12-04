@@ -4,7 +4,7 @@ extends Control
 @onready var animation_player: AnimationPlayer = $CanvasLayer/AnimationPlayer
 @onready var commands: VBoxContainer = $CanvasLayer/Commands
 @onready var mobile_buttons: CanvasLayer = $MobileButtons
-@onready var virtual_joystick: VirtualJoystick = $"MobileButtons/Virtual Joystick"
+@onready var virtual_joystick: CardGameVirtualJoystick = $"MobileButtons/Virtual Joystick"
 @onready var key_count_label: RichTextLabel = $CanvasLayer/KeyBox/CenterContainer/HBoxContainer/KeyCountLabel
 
 var inventory: Inventory:

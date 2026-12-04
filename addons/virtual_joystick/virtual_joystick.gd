@@ -1,4 +1,7 @@
-class_name VirtualJoystick
+# Renamed from "VirtualJoystick": Godot 4.7 ships a native VirtualJoystick class, so the original
+# global name now collides ("hides a native class"). See
+# https://github.com/MarcoFazioRandom/Virtual-Joystick-Godot/issues/107
+class_name CardGameVirtualJoystick
 
 extends Control
 
