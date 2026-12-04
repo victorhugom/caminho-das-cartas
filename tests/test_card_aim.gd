@@ -22,7 +22,6 @@ func after_test() -> void:
 
 func _aim(pos := FAR, parent: Node = null) -> CardAim:
 	var a := CardAim.new()
-	a.use_custom_cursor = false
 	a.position = pos
 	(parent if parent else _root).add_child(a)
 	return a
@@ -58,7 +57,7 @@ func test_every_angle_points_the_card_and_the_muzzle_exactly() -> void:
 			aim.get_muzzle_position(), Vector2(0.001, 0.001)
 		)
 		assert_vector(aim.get_muzzle_position()).override_failure_message("muzzle @%s" % deg).is_equal_approx(
-			FAR + want * (aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001)
+			FAR + want * aim.muzzle_distance(want), Vector2(0.001, 0.001)
 		)
 		assert_float(angle_difference(deg_to_rad(deg), (aim.get_node("Pivot") as Node2D).rotation)).is_equal_approx(
 			0.0, 0.0001
@@ -199,7 +198,7 @@ func test_free_space_spawns_at_the_card_tip() -> void:
 	assert_bool(shot.ok).is_true()
 	assert_bool(shot.pulled_back).is_false()
 	assert_vector(shot.origin).is_equal_approx(
-		FAR + Vector2(aim.orbit_radius + aim.muzzle_extra, 0), Vector2(0.001, 0.001)
+		FAR + Vector2(aim.muzzle_distance(Vector2.RIGHT), 0), Vector2(0.001, 0.001)
 	)
 
 
@@ -239,10 +238,11 @@ func test_point_blank_wall_blocks_the_shot() -> void:
 
 
 func test_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it() -> void:
-	# standing right below a tall wall: the collider spans from 40 px above the pivot to 16 px below it, so it contains
-	# the pivot while the feet (18 px below) are free
+	# standing right below a tall wall: the collider spans from 47 px above the pivot to 9 px below it (the player's own
+	# collision capsule ends 11 px below the pivot, so this is as close as a wall can get), so it contains the pivot
+	# while the feet are free
 	var aim := _aim()
-	_wall(FAR + Vector2(0, -12), Vector2(60, 56))
+	_wall(FAR + Vector2(0, -19), Vector2(60, 56))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	aim.aim_override = Vector2.DOWN
@@ -284,7 +284,7 @@ func test_a_volley_keeps_its_direction_when_solved_again() -> void:
 	var shot := aim.solve_shot(Vector2.DOWN)  # the volley started aiming down; the card has moved on
 	assert_vector(shot.direction).is_equal(Vector2.DOWN)
 	assert_vector(shot.origin).is_equal_approx(
-		FAR + Vector2(0, aim.orbit_radius + aim.muzzle_extra), Vector2(0.001, 0.001)
+		FAR + Vector2(0, aim.muzzle_distance(Vector2.DOWN)), Vector2(0.001, 0.001)
 	)
 
 
