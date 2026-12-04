@@ -64,6 +64,7 @@ func _ready() -> void:
 	#health setup
 	health.health_empty.connect(_on_health_empty)
 	health.max_health = user_data.max_health
+	health.current_health = health.max_health  # Health._ready() already ran with the scene's default (9); start full
 	hurt_box.damaged.connect(_on_hit)
 	Hud.health_bar.health = health
 	

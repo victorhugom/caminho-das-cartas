@@ -1,0 +1,121 @@
+{
+  "name": "health_save_max_low",
+  "description": "REGRESSION (defect B): the save says max_health=5. The player must START at 5/5 HP with 2 hearts, take damage, heal and reach 0 without engine errors. Probes sample HP and heart count every frame. (Damage by calling Health methods; dying is avoided.) Healing is exact (Health.increase_health does not clamp to max; see docs).",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 70,
+  "user_data": {
+    "max_health": 5,
+    "deck": []
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 15,
+      "node": "Player/Health",
+      "method": "decrease_health",
+      "args": [
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 25,
+      "node": "Player/Health",
+      "method": "decrease_health",
+      "args": [
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 40,
+      "node": "Player/Health",
+      "method": "increase_health",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 50,
+      "node": "Player/Health",
+      "method": "increase_health",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "full"
+    },
+    {
+      "frame": 20,
+      "name": "damaged"
+    },
+    {
+      "frame": 35,
+      "name": "low"
+    },
+    {
+      "frame": 65,
+      "name": "healed"
+    }
+  ],
+  "probes": [
+    {
+      "name": "hp",
+      "node": "Player/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "max",
+      "node": "Player/Health",
+      "prop": "max_health"
+    },
+    {
+      "name": "hearts",
+      "node": "/root/Hud/CanvasLayer/HealthBar",
+      "method": "get_child_count"
+    }
+  ],
+  "expect": [
+    {
+      "name": "starts at full health (5/5)",
+      "probe": "hp",
+      "always": "5",
+      "from": 1,
+      "to": 14
+    },
+    {
+      "name": "bar has 2 hearts from the start",
+      "probe": "hearts",
+      "always": "2",
+      "from": 1,
+      "to": 69
+    },
+    {
+      "name": "damage applied (2)",
+      "probe": "hp",
+      "eventually": "3",
+      "from": 15,
+      "to": 24
+    },
+    {
+      "name": "healing back to max works",
+      "probe": "hp",
+      "final": "5"
+    },
+    {
+      "name": "no engine errors (the bar must not throw)",
+      "no_errors": true
+    }
+  ]
+}

@@ -25,10 +25,11 @@ func set_max_hearts(value: int = 3, transformation = false):
 	var hearts = get_children()
 	for h in hearts:
 		remove_child(h)
-	
+		h.queue_free()  # removed hearts were never freed (orphan nodes)
+
 	max_health = value
-	@warning_ignore("integer_division")
-	for i in range(0, max_health/3): # on full hearth for each 3 hearts
+	# One heart per 3 HP, rounded UP: a max that is not a multiple of 3 (e.g. 5) still gets its last, partial heart.
+	for i in range(0, ceili(max_health / 3.0)):
 		var heart = HEART.instantiate()
 		if transformation:
 			heart.set_texture(preload("res://assets/heart_transformation.png"))
@@ -38,16 +39,15 @@ func set_max_hearts(value: int = 3, transformation = false):
 func update_hearts(current_health: int):
 
 	var hearts = get_children()
-	
-	var small_hearts = current_health % 3
-	@warning_ignore("integer_division")
-	var full_hearts = (current_health - small_hearts)/3
-	
-	for i in range(full_hearts):
-		hearts[i].update(true)
-	
-	if small_hearts != 0:
-		hearts[full_hearts].update(false, small_hearts)
-	
-	for i in range(full_hearts + 1, hearts.size()):
-		hearts[i].update(false);
+
+	# Health can be above the max or below zero (overkill damage): the bar only ever shows 0..max_health.
+	var remaining = clampi(current_health, 0, max_health)
+
+	# Heart i holds the thirds [3*i, 3*i+3). EVERY heart is redrawn: the old code skipped the heart at index
+	# `full_hearts` when current % 3 == 0, leaving a stale frame (e.g. 4 -> 3 HP kept showing one third).
+	for i in range(hearts.size()):
+		var thirds = clampi(remaining - i * 3, 0, 3)
+		if thirds == 3:
+			hearts[i].update(true)
+		else:
+			hearts[i].update(false, thirds)
