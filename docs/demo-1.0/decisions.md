@@ -9,12 +9,12 @@ Status: `PENDENTE` · `APROVADA (data)` · `REJEITADA` · `PLAYTEST` (provisóri
 |---|---|---|---|---|
 | D-00 | Consolidar a base no Git antes da produção | (a) executar localmente os commits 1–5 de `docs/ai-dev-environment/git-consolidation.md` numa branch, sem push; (b) produzir em cima do estado não commitado | (a) — hoje **nada** da etapa anterior está commitado; sem isso não há ponto de recuperação por marco | PENDENTE |
 | D-00b | Baselines visuais pendentes (7 cenários) | aprovar após revisão / manter pendentes | revisar e aprovar antes do M1; senão G5/G6 ficam vermelhos de propósito e mascaram regressões novas | PENDENTE |
-| D-01 | Ataque básico × cartas especiais | **A** botão único: carta selecionada é a "munição"; básico infinito é sempre o slot 0 e é o retorno automático quando a especial acaba · **B** dois botões: esquerdo = básico sempre, direito = especial selecionada (esquiva vai para Shift/Espaço) · **C** básico com superaquecimento/mana · **D** sem básico (só cartas) + cartas comuns abundantes | **A** — é o que o código já faz parcialmente (`base_card`), mantém 1 botão no celular, deixa a escolha da carta significativa. **B** é a alternativa a testar se o jogo pedir mais combinação. C e D adicionam sistema/risco de travar o jogador | PENDENTE |
+| D-01 | Ataque básico × cartas especiais | **A** botão único: carta selecionada é a "munição"; básico infinito é sempre o slot 0 e é o retorno automático quando a especial acaba · **B** dois botões: esquerdo = básico sempre, direito = especial selecionada (esquiva vai para Shift/Espaço) · **C** básico com superaquecimento/mana · **D** sem básico (só cartas) + cartas comuns abundantes | **A** — é o que o código já faz parcialmente (`base_card`), mantém 1 botão no celular, deixa a escolha da carta significativa. **B** é a alternativa a testar se o jogo pedir mais combinação. C e D adicionam sistema/risco de travar o jogador | APROVADA (A) · implementada no M1 |
 | D-02 | Mira no PC | mouse 360° (proposta) | aprovar | PENDENTE |
-| D-03 | Animação ao atirar | A corpo vira para o quadrante da mira, sem pose de ataque · B pose curta sem bloqueio · C arte nova (braço/andar conjurando) | A no protótipo; C entra no backlog de arte se o playtest pedir | PENDENTE |
-| D-04 | Segurar para atirar | sim (cadência automática) / não (1 clique = 1 disparo, como hoje) | sim | PENDENTE |
+| D-03 | Animação ao atirar | A corpo vira para o quadrante da mira, sem pose de ataque · B pose curta sem bloqueio · C arte nova (braço/andar conjurando) | A no protótipo; C entra no backlog de arte se o playtest pedir | APROVADA (A, corpo segue a mira na horizontal) · implementada no M1 |
+| D-04 | Segurar para atirar | sim (cadência automática) / não (1 clique = 1 disparo, como hoje) | sim | APROVADA (sim) · implementada no M1 |
 | D-05 | Mobile no M1 | manter `AttackButton`; mira = direção contínua do movimento; joystick direito só preparado | aprovar | PENDENTE |
-| D-06 | Disparo com o muzzle atrás da parede | impacto imediato (consome) / bloquear sem consumir | impacto imediato | PENDENTE |
+| D-06 | Disparo com o muzzle atrás da parede | impacto imediato (consome) / bloquear sem consumir | **REVISADA pelo usuário e implementada:** 3 raios paralelos medem a parede; parede perto → o projétil nasce recuado, na frente dela (o tiro sai e não desperdiça carta); só encostado (< 6 px) o tiro é bloqueado SEM consumir carta. Medido nos mapas reais (ver `m1-combat-2.0/evidence.md`) | APROVADA (revisada) · implementada no M1, aguarda validação manual |
 
 ## Card System 2.0 (M2) — podem ser decididas depois do protótipo de combate
 
@@ -37,3 +37,13 @@ Status: `PENDENTE` · `APROVADA (data)` · `REJEITADA` · `PLAYTEST` (provisóri
 | D-21 | Filtro de textura do projeto é `Nearest Mipmap` (`default_texture_filter=3`): nítido, mas mipmaps podem tremular com zoom < 1 | verificar visualmente no M3; provavelmente trocar para `Nearest` | PENDENTE |
 | D-22 | Resolução-base e stretch (hoje `canvas_items` sem tamanho-base definido) | propor 640×360 ou 480×270 + escala inteira no M3/M4 | PENDENTE |
 | D-30 | Conclusão narrativa do Vazio, transformações dos personagens e o que acontece após o chefe | ver perguntas em `m5-void-world/` (só fatos que você fornecer) | PENDENTE |
+
+## Achados do M1 que pedem decisão do usuário
+
+| # | Achado | Opções | Recomendação |
+|---|--------|--------|--------------|
+| D-31 | Cadência do quadrante direito é 0,6 s e dos demais 0,5 s (vem do comprimento das animações `attack_*`/`shoot_speed`). Mantida de propósito para preservar parâmetros | uniformizar em 0,5 s / manter | uniformizar em 0,5 s num passo próprio |
+| D-32 | Projéteis do jogador e do inimigo colidem entre si (camadas 64↔512, mecânica já existente). Com o cano na altura da cabeça, um duelo frontal na MESMA altura anula os dois tiros (o `combat_attack` antigo caiu nisso) | manter (tiros se anulam) / jogador ignora projéteis inimigos / só projéteis especiais atravessam | manter por ora; decidir no playtest |
+| D-33 | A câmera suaviza o movimento (`position_smoothing`), então a mira em movimento deriva até ~3,2° e volta | manter / desligar suavização / compensar | manter; compensar só se o playtest reclamar |
+| D-34 | Carta de órbita: sempre em pé, orbitando a cabeça, pode sobrepor o corpo (desenho do usuário em 2026-12-04). Arte atual é placeholder em código | — | feito; arte real no M3 |
+
