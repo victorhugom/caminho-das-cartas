@@ -81,7 +81,8 @@ func test_shoot_passes_speed_scale_and_collision_to_the_projectile() -> void:
 	assert_int(p.speed).is_equal(123)
 	assert_vector(p.scale).is_equal(Vector2(3, 3))
 	assert_int(p.collision_layer).is_equal(64)
-	assert_int(p.collision_mask).is_equal(780)
+	# 780 minus the enemy-projectile layer (512): ordinary projectiles no longer collide with each other (D-32)
+	assert_int(p.collision_mask).is_equal(780 & ~512)
 
 
 func test_volley_spawns_count_projectiles_from_the_locked_origin() -> void:

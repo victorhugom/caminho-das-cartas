@@ -1,6 +1,6 @@
 {
   "name": "combat_attack",
-  "description": "COMBAT + COLLISIONS + ENEMY BEHAVIOUR: a stationary EnemyEye (speed=0, a public @export) is placed 160px to the player's left on the playground level; the deck is pre-seeded in the isolated user data. The player faces left and attacks with ui_attack; the enemy sees and shoots back. Probes sample both healths, positions and attack states every frame.",
+  "description": "COMBAT + COLLISIONS + ENEMY BEHAVIOUR: a stationary EnemyEye (speed=0, a public @export) is placed 160px to the player's left on the playground level; the deck is pre-seeded in the isolated user data. The player faces left and attacks with ui_attack; the enemy sees and shoots back. Probes sample both healths, positions and attack states every frame. M1 refinement (D-32): ordinary projectiles no longer collide with each other, so the player's head-on shots cross the Eye's shots and hit it (3 hits kill it) while the Eye keeps hitting the player.",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4242,
   "window": [
@@ -158,6 +158,56 @@
       "name": "player_being_hit",
       "node": "Player",
       "prop": "is_being_hit"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the player's shot reaches the Eye (crosses its projectiles): 3 -> 2",
+      "probe": "enemy_hp",
+      "eventually": "2",
+      "from": 30,
+      "to": 60
+    },
+    {
+      "name": "second hit: 2 -> 1",
+      "probe": "enemy_hp",
+      "eventually": "1",
+      "from": 60,
+      "to": 100
+    },
+    {
+      "name": "third hit kills it",
+      "probe": "enemy_dying",
+      "eventually": "true",
+      "from": 100,
+      "to": 140
+    },
+    {
+      "name": "the Eye is gone at the end",
+      "probe": "enemy_hp",
+      "final": "<missing>"
+    },
+    {
+      "name": "the Eye still shoots and hits the player (string Shooter API intact)",
+      "probe": "player_hp",
+      "eventually": "8",
+      "from": 20,
+      "to": 60
+    },
+    {
+      "name": "the Eye keeps hitting the player while alive",
+      "probe": "player_hp",
+      "eventually": "7",
+      "from": 60,
+      "to": 120
+    },
+    {
+      "name": "the player ends with 7 hp (no hits after the Eye died)",
+      "probe": "player_hp",
+      "final": "7"
+    },
+    {
+      "no_errors": true
     }
   ]
 }

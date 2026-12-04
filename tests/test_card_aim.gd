@@ -166,6 +166,28 @@ func test_aim_follows_a_moving_camera_with_the_mouse_standing_still() -> void:
 	)
 
 
+func test_shot_uses_the_cursor_as_rendered_not_a_half_updated_frame() -> void:
+	# A physics tick can move the character after the last rendered frame while the smoothed camera has not caught up.
+	# The shot must go from the card you SEE to the cursor you see, and match what the card showed.
+	var vp := _viewport(Vector2i(640, 360))
+	var cam := Camera2D.new()
+	vp.add_child(cam)
+	cam.make_current()
+	var aim := _aim(Vector2.ZERO, vp)
+	aim.set_mouse_view_position(Vector2(320 + 100, 180 - 100))  # up-right of the screen centre, zoom 1
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var shown := aim.aim_direction
+	assert_vector(shown).is_equal_approx(Vector2(1, -1).normalized(), Vector2(0.0001, 0.0001))
+	aim.global_position += Vector2(40, 0)  # a physics step moved the character; no frame rendered yet
+	var live := aim.current_direction()
+	assert_float(absf(live.angle_to(shown))).is_greater(0.05)  # a mixed read WOULD have been wrong by several degrees
+	var shot := aim.solve_shot()
+	assert_vector(shot.direction).is_equal_approx(shown, Vector2(0.0001, 0.0001))
+	assert_vector(aim.shown_direction()).is_equal_approx(shown, Vector2(0.0001, 0.0001))
+	assert_float(aim.last_shot_live_error_deg).is_greater(2.0)
+
+
 # ---- walls: the muzzle never ends up behind an obstacle ---------------------------------------------------------
 
 

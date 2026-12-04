@@ -27,7 +27,9 @@
         "combat_aim_camera_540",
         "combat_aim_camera_720",
         "combat_aim_camera_1080",
-        "combat_aim_eye"
+        "combat_aim_eye",
+        "combat_aim_cursor_while_moving",
+        "combat_click_over_ui"
       ]
     },
     {
@@ -103,7 +105,10 @@
       "scenarios": [
         "lobby_idle",
         "lobby_walk",
-        "combat_aim_360"
+        "combat_aim_360",
+        "combat_aim_eye",
+        "combat_aim_cursor_while_moving",
+        "combat_click_over_ui"
       ]
     },
     {

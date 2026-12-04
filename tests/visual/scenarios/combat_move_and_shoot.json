@@ -1,6 +1,6 @@
 {
   "name": "combat_move_and_shoot",
-  "description": "COMBAT 2.0: movement is independent from aim and the shot does not freeze the character. The player walks LEFT (ui_left held) while HOLDING ui_attack aimed RIGHT (aim op). Probes: velocity every frame, how every projectile was really born, shot count (hold-to-fire at the card cadence).",
+  "description": "COMBAT 2.0: movement is independent from aim and the shot does not freeze the character. The player walks LEFT (ui_left held) while HOLDING ui_attack aimed RIGHT (aim op). Probes: velocity every frame, how every projectile was really born, shot count (hold-to-fire at the card cadence). M1 refinement D-31: the cadence is 0.5 s in every direction (it was 0.6 s aiming right).",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4242,
   "window": [
@@ -92,6 +92,16 @@
       "name": "player_anim",
       "node": "Player/AnimationPlayer",
       "prop": "current_animation"
+    },
+    {
+      "name": "live_err_deg",
+      "node": "Player/CardAim",
+      "prop": "last_shot_live_error_deg"
+    },
+    {
+      "name": "fire_cd",
+      "node": "Player",
+      "prop": "last_fire_cooldown"
     }
   ],
   "expect": [
@@ -117,12 +127,17 @@
       "to": 30
     },
     {
-      "name": "hold-to-fire repeats at the old cadence (aim right: 0.6 s) = 4 volleys in 2.3 s",
+      "name": "hold-to-fire repeats at 0.5 s (D-31: same cadence in every direction) = 5 volleys in 2.3 s",
       "probe": "shots",
-      "final": "4"
+      "final": "5"
     },
     {
       "no_errors": true
+    },
+    {
+      "name": "the cooldown aiming right is 0.5 s, not the old 0.6 s",
+      "probe": "fire_cd",
+      "final": "0.5"
     }
   ]
 }

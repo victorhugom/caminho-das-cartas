@@ -1,0 +1,193 @@
+{
+  "scene": "res://levels/lobby.tscn",
+  "seed": 4242,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "name": "combat_click_over_ui",
+  "description": "InteractionUI side effects (mouse_filter IGNORE): REAL left-clicks (mouse op, device 0) at the world, over the HUD card hand, and while the pause menu is open. A click in the world fires; a click while paused never fires (try_fire refuses and the tree is paused); the HUD card click is recorded as-is (the cards are PASS controls: it reaches the game like it did before Combat 2.0 through _input).",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 130,
+  "inputs": [
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 10,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 11,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 40,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(480, 490)"
+    },
+    {
+      "op": "mouse",
+      "frame": 41,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(480, 490)"
+    },
+    {
+      "op": "action",
+      "frame": 70,
+      "action": "ui_pause",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 72,
+      "action": "ui_pause",
+      "pressed": false
+    },
+    {
+      "op": "mouse",
+      "frame": 80,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(480, 270)"
+    },
+    {
+      "op": "mouse",
+      "frame": 81,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(480, 270)"
+    },
+    {
+      "op": "mouse",
+      "frame": 90,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 91,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "action",
+      "frame": 100,
+      "action": "ui_pause",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 102,
+      "action": "ui_pause",
+      "pressed": false
+    },
+    {
+      "op": "mouse",
+      "frame": 115,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 116,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(700, 150)"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "paused",
+      "node": "@tree",
+      "prop": "paused"
+    },
+    {
+      "name": "hand",
+      "node": "Player/CardHand",
+      "prop": "visible"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "after_world_click"
+    },
+    {
+      "frame": 85,
+      "name": "paused_click"
+    },
+    {
+      "frame": 125,
+      "name": "resumed_click"
+    }
+  ],
+  "expect": [
+    {
+      "name": "a real click in the world fires",
+      "probe": "shots",
+      "eventually": "1",
+      "from": 10,
+      "to": 20
+    },
+    {
+      "name": "a click over the HUD card hand reaches the game (PASS controls), as it did before Combat 2.0",
+      "probe": "shots",
+      "eventually": "2",
+      "from": 40,
+      "to": 50
+    },
+    {
+      "name": "the pause screen opens",
+      "probe": "paused",
+      "eventually": "true",
+      "from": 70,
+      "to": 80
+    },
+    {
+      "name": "clicks while paused never fire",
+      "probe": "shots",
+      "always": "2",
+      "from": 74,
+      "to": 102
+    },
+    {
+      "name": "after resuming a click fires again",
+      "probe": "shots",
+      "eventually": "3",
+      "from": 115,
+      "to": 130
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}
