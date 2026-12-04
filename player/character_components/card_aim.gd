@@ -32,8 +32,12 @@ static var deterministic_input := false
 @export var muzzle_extra := 4.0
 ## Inside this distance from the pivot the aim keeps its last direction (the cursor over the character must not jitter).
 @export var min_aim_distance := 6.0
-## Half the width of a player projectile (its collision box is ~6 px high): the wall check sweeps this much to each side.
+## Half the width of a player projectile (its box is ~6 px high): the wall check sweeps this much per side.
 @export var projectile_half_width := 3.0
+## Half the length of a player projectile (collision box 15.5 px long, centred on its origin).
+@export var projectile_half_length := 7.75
+## From this node to a point on the body never inside a wall (feet): ray origin when the pivot is in a collider.
+@export var body_anchor_offset := Vector2(0, 18)
 ## Physics layers that stop a shot being born: furniture (3) + wall (4). Same layers projectiles collide with.
 @export_flags_2d_physics var obstacle_mask := 12
 ## Gap kept between a wall and a muzzle that had to be pulled back.
@@ -51,6 +55,10 @@ var aim_direction := Vector2.DOWN
 var aim_angle_deg: float:
 	get:
 		return rad_to_deg(aim_direction.angle())
+## aim angle rounded to 0.001 degree (stable text for scenario probes; 0 = right, 90 = down on screen)
+var aim_angle_rounded: float:
+	get:
+		return snappedf(aim_angle_deg, 0.001)
 var mouse_active := false
 
 var _hint := Vector2.DOWN
@@ -113,6 +121,7 @@ func _process(_delta: float) -> void:
 
 # ---- public API -------------------------------------------------------------------------------------------------
 
+
 ## Mouse position in VIEWPORT coordinates (what mouse events carry). Marks the mouse as the active aim device.
 func set_mouse_view_position(view_pos: Vector2) -> void:
 	_mouse_view_pos = view_pos
@@ -157,24 +166,32 @@ func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 	if world == null or obstacle_mask == 0:
 		return shot
 	var space := world.direct_space_state
-	# the pivot itself is already inside an obstacle: any projectile would die at birth
+	# Where do the sweep rays start? Normally at the pivot. A tall wall collider can contain the pivot itself
+	# (standing right
+	# below it): then the rays start at the body anchor (the feet), so shooting AWAY from the wall still works.
+	var anchor := global_position
 	var point := PhysicsPointQueryParameters2D.new()
 	point.position = global_position
 	point.collision_mask = obstacle_mask
 	if not space.intersect_point(point, 1).is_empty():
-		shot.ok = false
-		return shot
-	# sweep the path a projectile would really take (its ~6 px width = three parallel rays) from the pivot to the tip
+		anchor += body_anchor_offset
+	# sweep the path the projectile would really take: its width (three parallel rays) and its length (it extends
+	# projectile_half_length beyond its origin, so a wall just past the card tip would already overlap it at birth)
+	var reach := orbit_radius + muzzle_extra + projectile_half_length
 	var side := Vector2(-shot.direction.y, shot.direction.x)
 	var nearest := INF
 	for lateral in [-projectile_half_width, 0.0, projectile_half_width]:
-		var query := PhysicsRayQueryParameters2D.create(global_position + side * lateral, tip + side * lateral, obstacle_mask)
+		var query := PhysicsRayQueryParameters2D.create(
+			anchor + side * lateral, global_position + shot.direction * reach + side * lateral, obstacle_mask
+		)
 		var hit := space.intersect_ray(query)
 		if not hit.is_empty():
 			nearest = minf(nearest, ((hit.position as Vector2) - global_position).dot(shot.direction))
 	if nearest == INF:
 		return shot
-	var safe_distance := nearest - wall_margin
+	var safe_distance := nearest - projectile_half_length - wall_margin
+	if safe_distance >= orbit_radius + muzzle_extra:
+		return shot  # the wall is far enough: the tip is safe
 	if safe_distance < min_spawn_distance:
 		shot.ok = false
 		return shot
@@ -194,7 +211,9 @@ func play_recoil(color := Color.TRANSPARENT) -> void:
 		_recoil_tween.kill()
 	_glyph.position.x = orbit_radius - recoil_px
 	_recoil_tween = create_tween().set_parallel(true)
-	_recoil_tween.tween_property(_glyph, "position:x", orbit_radius, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_recoil_tween.tween_property(_glyph, "position:x", orbit_radius, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(
+		Tween.EASE_OUT
+	)
 	_recoil_tween.tween_property(_glyph, "flash", 0.0, 0.12)
 	CombatFx.burst(_fx_parent(), _muzzle.global_position, c, aim_direction, 5, 80.0, 0.2, 35.0)
 
@@ -208,10 +227,20 @@ func play_fizzle() -> void:
 	_glyph.position.x = orbit_radius - recoil_px * 0.5
 	_recoil_tween = create_tween()
 	_recoil_tween.tween_property(_glyph, "position:x", orbit_radius, 0.06)
-	CombatFx.burst(_fx_parent(), global_position + aim_direction * (orbit_radius * 0.5), Color(0.7, 0.7, 0.75), -aim_direction, 3, 30.0, 0.15, 60.0)
+	CombatFx.burst(
+		_fx_parent(),
+		global_position + aim_direction * (orbit_radius * 0.5),
+		Color(0.7, 0.7, 0.75),
+		-aim_direction,
+		3,
+		30.0,
+		0.15,
+		60.0
+	)
 
 
 # ---- internals --------------------------------------------------------------------------------------------------
+
 
 func _fx_parent() -> Node:
 	return get_tree().current_scene if get_tree().current_scene else get_parent()
@@ -241,6 +270,8 @@ func _apply(direction: Vector2) -> void:
 	aim_direction = direction
 	if _pivot:
 		_pivot.rotation = direction.angle()
+		if _glyph:
+			_glyph.rotation = -_pivot.rotation  # the card always stands upright while orbiting
 	# draw the card behind the character while aiming away from the camera (up), in front otherwise
 	var behind := direction.y < -0.35
 	if behind != _behind and get_parent():
@@ -263,8 +294,9 @@ func _set_crosshair_cursor() -> void:
 	Input.set_custom_mouse_cursor(ImageTexture.create_from_image(img), Input.CURSOR_ARROW, Vector2(7, 7))
 
 
-## PLACEHOLDER art for the orbiting card (drawn in code, no asset): a small gold-rimmed card tinted by element, long
-## axis along the aim, with a bright tip marking the muzzle. Replaced by real art in Visual Identity 2.0.
+## PLACEHOLDER art for the orbiting card (drawn in code, no asset): a small gold-rimmed card tinted by element,
+## always upright
+## (never rotates with the aim; it orbits the head and may overlap the body). Replaced in Visual Identity 2.0.
 class _CardGlyph:
 	extends Node2D
 	var color := Color.WHITE
@@ -273,10 +305,10 @@ class _CardGlyph:
 	func _draw() -> void:
 		var gold := Color(0.96, 0.78, 0.25)
 		draw_circle(Vector2.ZERO, 8.0, Color(color.r, color.g, color.b, 0.16))
-		draw_rect(Rect2(-5, -4, 10, 8), Color(0.12, 0.08, 0.2))
-		draw_rect(Rect2(-5, -4, 10, 8), gold, false, 1.0)
-		draw_rect(Rect2(-4, -3, 8, 6), color.lerp(Color.WHITE, flash))
-		draw_rect(Rect2(3, -1, 2, 2), Color.WHITE)
+		draw_rect(Rect2(-4, -6, 8, 12), Color(0.12, 0.08, 0.2))
+		draw_rect(Rect2(-4, -6, 8, 12), gold, false, 1.0)
+		draw_rect(Rect2(-3, -5, 6, 10), color.lerp(Color.WHITE, flash))
+		draw_rect(Rect2(-1, -1, 2, 2), Color.WHITE)
 
 	func _process(_delta: float) -> void:
 		if flash > 0.0:

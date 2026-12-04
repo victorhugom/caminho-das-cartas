@@ -54,6 +54,18 @@ var last_shot_origin := Vector2.ZERO
 var last_shot_direction := Vector2.ZERO
 var _attack_held := false
 var _aim_face_timer := 0.0
+## state probe: distance (rounded to 0.01 px) between the aim pivot and where the last projectile was really born
+var last_spawn_distance: float:
+	get:
+		return snappedf(shooter.last_spawn_position.distance_to(card_aim.global_position), 0.01)
+## state probe: uses left on the selected card (-1 = none selected)
+var selected_card_usage: int:
+	get:
+		return card_hand.card_selected.current_usage if card_hand and card_hand.card_selected else -1
+## state probe: the last projectile's direction as the Shooter really spawned it
+var last_spawn_direction: Vector2:
+	get:
+		return shooter.last_spawn_direction
 #endregion
 
 var last_anim_direction = "down"
@@ -213,6 +225,8 @@ func update_animation():
 func _update_firing(delta: float) -> void:
 	fire_cooldown_timer = maxf(fire_cooldown_timer - delta, 0.0)
 	_aim_face_timer = maxf(_aim_face_timer - delta, 0.0)
+	if _attack_held:
+		_aim_face_timer = aim_face_duration  # keep facing the aim for as long as the button is held (no flip-flop between shots)
 	is_atatcking = fire_cooldown_timer > 0.0
 	card_aim.set_hint(move_direction_vector if move_direction_vector != Vector2.ZERO else _facing_vector())
 	if _attack_held:
@@ -264,7 +278,7 @@ func _follow_up_origin(direction: Vector2) -> Variant:
 	return shot.origin if shot.ok else null
 
 ## Seconds between shots. Default = what the game did before Combat 2.0: attack animation length / shoot_speed
-## (the length depends on the quadrant of the aim: right is 0.6 s, the others 0.5 s - kept on purpose, see decisions.md).
+## (the length depends on the aim quadrant: right 0.6 s, others 0.5 s - kept on purpose, see decisions.md).
 func fire_cooldown_for(card_data: CardDataProjectile, direction: Vector2) -> float:
 	if card_data.fire_cooldown >= 0.0:
 		return card_data.fire_cooldown

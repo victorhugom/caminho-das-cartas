@@ -18,6 +18,15 @@ const PROJECTILE = preload("res://player/projectile.tscn")
 @export var spawn_impact_fx := false
 
 var projectile_config: ProjectileConfig
+## where / which way the last projectile of the vector API was really spawned (state probes for scenarios and tests)
+var last_spawn_position := Vector2.ZERO
+var last_spawn_direction := Vector2.ZERO
+var last_projectile: Projectile
+var _has_spawned := false
+## true once the last projectile hit something or is gone (a freed object equals null, hence the flag)
+var last_projectile_hit: bool:
+	get:
+		return _has_spawned and (not is_instance_valid(last_projectile) or last_projectile.hit)
 
 
 ## Combat 2.0 API: any direction, any origin (world space). `origin_resolver` (optional) is called for every projectile
@@ -54,6 +63,10 @@ func _spawn_vector(origin: Vector2, dir: Vector2) -> void:
 	(first_node as Node2D).add_sibling(projectile)
 	projectile.global_position = origin
 	projectile.launch(dir)
+	last_spawn_position = projectile.global_position
+	last_spawn_direction = projectile.direction
+	last_projectile = projectile
+	_has_spawned = true
 
 
 func shoot(direction: String, projectile_count: int, target_location: Vector2 = Vector2(0, 0)):
