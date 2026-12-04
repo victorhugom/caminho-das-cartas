@@ -1,0 +1,14 @@
+{
+  "name": "lobby_idle",
+  "description": "Lobby loaded directly, player idle. Animated scene (candles/NPC) so frames change over time.",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [960, 540],
+  "fps": 30,
+  "frames": 90,
+  "snapshots": [ { "frame": 20, "name": "start" }, { "frame": 80, "name": "later" } ],
+  "probes": [
+    { "name": "player_pos", "node": "Player", "prop": "global_position" },
+    { "name": "player_hp", "node": "Player/Health", "prop": "current_health" }
+  ]
+}

@@ -14,3 +14,9 @@ export_presets.cfg
 .mono/
 data_*/
 mono_crash.*.json
+# local, machine-specific dev tooling settings and personal Claude Code settings
+tools/local.config.ps1
+.claude/settings.local.json
+
+# Godot MCP editor addon = LOCAL dev infrastructure (reproduced by tools/mcp/setup.ps1; never shipped or pushed)
+addons/godot_mcp/

@@ -1,0 +1,10 @@
+{
+  "name": "boot_landing",
+  "description": "Game boot: default main scene (landing screen). No inputs.",
+  "scene": "",
+  "seed": 1234,
+  "window": [960, 540],
+  "fps": 30,
+  "frames": 45,
+  "snapshots": [ { "frame": 30, "name": "landing" } ]
+}

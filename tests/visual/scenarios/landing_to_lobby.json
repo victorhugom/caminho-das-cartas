@@ -1,0 +1,55 @@
+{
+  "name": "landing_to_lobby",
+  "description": "SCENE TRANSITION: landing screen -> Start button handler -> loading screen -> lobby. The loading screen uses threaded resource loading, so WHEN the lobby appears varies from run to run (observed 54..76 frames); the scenario therefore waits for the lobby (anchor) and counts frames from there. Determinism is asserted from the anchor on.",
+  "scene": "",
+  "seed": 1234,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 400,
+  "image_determinism": false,
+  "image_determinism_reason": "Frames after the anchor still differ in pixels because the anchor frame (when threaded loading finishes) varies by 1-3 frames and four shaders (crt, shine, stars, wind) animate with the global TIME uniform. Game STATE is identical; images are compared by SSIM.",
+  "ssim_min": 0.97,
+  "anchor": {
+    "scene": "res://levels/lobby.tscn",
+    "frames_after": 60
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 15,
+      "node": ".",
+      "method": "_on_start_button_pressed",
+      "args": []
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 10,
+      "name": "landing"
+    },
+    {
+      "frame": 35,
+      "name": "loading"
+    },
+    {
+      "frame": 40,
+      "name": "lobby_loaded",
+      "rel": true
+    }
+  ],
+  "probes": [
+    {
+      "name": "scene",
+      "node": ".",
+      "prop": "scene_file_path"
+    },
+    {
+      "name": "player_pos",
+      "node": "/root/Globals",
+      "prop": "player"
+    }
+  ]
+}

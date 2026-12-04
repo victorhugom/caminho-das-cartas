@@ -1,0 +1,48 @@
+{
+  "name": "hud_pause",
+  "description": "INTERFACE/HUD: lobby HUD, then the pause screen opened with the ui_pause action (event delivered via the input pipeline).",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 80,
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 20,
+      "action": "ui_pause",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 22,
+      "action": "ui_pause",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 15,
+      "name": "hud"
+    },
+    {
+      "frame": 60,
+      "name": "pause_menu"
+    }
+  ],
+  "probes": [
+    {
+      "name": "tree_paused",
+      "node": "@tree",
+      "prop": "paused"
+    },
+    {
+      "name": "hud_keys",
+      "node": "/root/Hud",
+      "prop": "keys_quantity"
+    }
+  ]
+}

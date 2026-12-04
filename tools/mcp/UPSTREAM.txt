@@ -1,0 +1,4 @@
+# Pinned upstream of the LOCAL Godot MCP infrastructure (see docs/ai-dev-environment/godot-mcp-local.md)
+url = https://github.com/signalcompose/godot-mcp.git
+commit = dd8d105e36f7fd39945fa636b9e1945784d9e580
+version = 0.1.0

@@ -1,0 +1,56 @@
+# Backlog técnico — problemas conhecidos (registrados; **nenhum corrigido nesta etapa**)
+
+Legenda. **Gravidade** (do defeito em si): Alta · Média · Baixa. **Impacto no jogador** (hoje): o que o jogador percebe.
+**Prioridade**: **P1** antes de lançar/ampliar o que o afeta · **P2** ao mexer na área (corrigir junto, com teste) · **P3** oportunista.
+"Evidência" = o que foi observado, não suposição; o que é só leitura de código está marcado.
+
+| # | Problema | Gravidade | Impacto no jogador hoje | Prioridade |
+|---|---|---|---|---|
+| B1 | Sem validação em **dispositivo móvel** | **Alta** (risco) | desconhecido: joystick, ataque por botão, toque em menus e layout só foram **simulados** | **P1** (antes de qualquer build Android/iOS) |
+| B2 | Mecânicas **sem cenário** automatizado | **Média** | nenhum direto; regressões em chefe, diálogos, portas etc. passariam despercebidas | **P2** (cobrir ao tocar cada área) |
+| B3 | `Health.increase_health` ultrapassa a vida máxima | Média (latente) | nenhum hoje (poção cura 1 por vez e só quando `atual < máx`); apareceria com carta de cura > 1 | **P2** (antes de criar cartas de cura maiores) |
+| B4 | `HealthBar` reconecta sinais sem desconectar | Baixa | nenhum observado; risco de a barra mostrar a vida do `Health` errado após transformações | P3 |
+| B5 | Rotação do HUD pelo joystick | Baixa | **nenhum visível** (o conteúdo está em `CanvasLayer`s, que ignoram a rotação do pai; capturas confirmam HUD estável) | P3 |
+| B6 | Script inválido em `props/chair.tscn` | Baixa | nenhum (protótipo sem referências); mas **vai na build** e gera erro ao ser carregada | P3 |
+
+## Detalhes
+
+**B1 — Sem validação mobile** · `Alta` (risco) · `P1`
+Existe preset Android/Web e `HUD` com `MobileButtons`, mas tudo foi validado só com entradas injetadas no motor. Não testados: entrega
+de toque pelo SO, multitoque real, DPI/áreas seguras, desempenho, latência e o layout real (`OS.get_name()` Android/iOS).
+Sugestão: checklist de `joystick-validation.md` em 1 aparelho real; depois decidir se vale automatizar (ex.: emulador).
+Critério de pronto: checklist executado e registrado; defeitos novos entram aqui.
+
+**B2 — Cobertura de cenários** · `Média` · `P2`
+Cobertos (12 cenários): boot, lobby, movimentação, HUD/pausa, transição landing→lobby, cartas (usar/comprar), combate (inimigo estacionário),
+dano recebido, joystick/ataque por toque, `HealthBar` com saves 5 e 12.
+**Sem cenário:** chefe `VoidBoss` (+ tentáculos), `TriEye`, perseguição por navegação dos inimigos, diálogos (`conversation`), portas/chaves e
+interáveis, inventário e itens coletáveis, deck builder (UI), transformação em salsicha, tela de morte/reinício, esquiva (`ui_dash`),
+ataque especial, dungeons 1–4 e `main.tscn`, saves além de `max_health`, áudio.
+Política: cobrir a área **quando for alterada** (o `gate.ps1` já bloqueia script de gameplay sem regra em `coverage.json`).
+
+**B3 — `Health.increase_health`** · `Média` (latente) · `P2`
+`player/character_components/health.gd:30–38`: só recusa se `current_health >= max_health`; depois faz `current_health += value` sem limitar.
+Chamadores: `player.gd:220` (`recover_life`) e `player.gd:284` (carta de vida; `health = 1` hoje). A barra já mostra o valor limitado.
+Sugestão (não aplicada): `current_health = mini(current_health + value, max_health)` + teste gdUnit. Relacionado: `decrease_health` deixa PV negativo no dano excedente.
+
+**B4 — Reconexão de sinais** · `Baixa` · `P3`
+`gui/healthBar/health_bar.gd`: o setter de `health` chama `health.health_changed.connect(update_hearts)` a cada atribuição, sem desconectar o
+`Health` anterior (transformar e voltar, `sausage_monster.gd:51/150`). Duplicatas são idempotentes hoje; **manifestação em jogo não demonstrada**
+(achado por leitura). Sugestão: desconectar o anterior (ou checar `is_connected`) + teste.
+
+**B5 — Rotação do HUD** · `Baixa` · `P3`
+`gui/hud.gd:_process`: `rotation = virtual_joystick.output.angle()` no nó raiz `Control`. O conteúdo vive em `CanvasLayer`s (`CanvasLayer`,
+`MobileButtons`), que não herdam a rotação: sem efeito visível nas capturas. Provável código legado morto; há teste de caracterização
+(`test_hud_follows_joystick_state`) que precisará mudar junto. Sugestão: remover após confirmar em aparelho (B1).
+
+**B6 — `props/chair.tscn`** · `Baixa` · `P3`
+Script embutido declara `class_name Chair` (inválido): `Parse Error: "class_name" isn't allowed in built-in scripts` ao carregar. Sem referências.
+Vai no pacote (`chair.scn` aparece na exportação) e está numa lista de dívidas conhecidas em `tests/test_project_integrity.gd`.
+Sugestão: remover a cena ou mover o script para arquivo `.gd`; depois tirar a entrada de `KNOWN_BROKEN_SCENES`.
+
+## Outros itens já registrados (menores)
+
+14 arquivos `*.tmp` versionados (resíduos do Godot) · lint legado (18 avisos) e 48/58 scripts fora do `gdformat` · tipagem ~1/3 ·
+aviso de navegação (572 arestas sobrepostas) · `origin` de outro dono e pastas irmãs antigas · captura de janela do SO (método complementar)
+não implementada · comparação visual presa a esta GPU (fora dela: SSIM + estado) · sem teste em Godot 4.3.

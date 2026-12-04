@@ -1,0 +1,19 @@
+{
+  "name": "lobby_walk",
+  "description": "MOVEMENT: player walks right then down in the lobby (held actions through the engine input pipeline). State probes sample position/velocity every frame.",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [960, 540],
+  "fps": 30,
+  "frames": 120,
+  "inputs": [
+    { "op": "hold", "frame": 10, "until": 50, "action": "ui_right" },
+    { "op": "hold", "frame": 55, "until": 85, "action": "ui_down" }
+  ],
+  "snapshots": [ { "frame": 8, "name": "before" }, { "frame": 52, "name": "after_right" }, { "frame": 110, "name": "after_down" } ],
+  "probes": [
+    { "name": "player_pos", "node": "Player", "prop": "global_position" },
+    { "name": "player_vel", "node": "Player", "prop": "velocity" },
+    { "name": "player_dir", "node": "Player", "prop": "last_anim_direction" }
+  ]
+}

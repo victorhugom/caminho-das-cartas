@@ -1,0 +1,282 @@
+diff --git a/godot_mcp/mcp_auth.gd b/godot_mcp/mcp_auth.gd
+new file mode 100644
+index 0000000..be653d6
+--- /dev/null
++++ b/godot_mcp/mcp_auth.gd
+@@ -0,0 +1,81 @@
++@tool
++extends RefCounted
++## Local authentication helpers for the Godot MCP WebSocket (HMAC-SHA256 challenge/response).
++##
++## Threat model: the editor control API must only accept commands from the local MCP server that
++## shares a secret token with this addon. The token lives in a per-user file (never in project files,
++## command-line arguments or logs). The secret is never sent over the socket: only HMACs of fresh
++## nonces are exchanged, so a captured exchange cannot be replayed and a rogue listener cannot
++## impersonate the editor (the server proves knowledge of the token too).
++##
++## Protocol (JSON text frames):
++##   Godot -> MCP : {"type":"auth_challenge","nonce":<server_nonce hex>,"auth":"hmac-sha256-v1"}
++##   MCP -> Godot : {"type":"auth","client_nonce":<hex>,"response":HMAC(token,"client|"+sn+"|"+cn)}
++##   Godot -> MCP : {"type":"auth_ok","server_proof":HMAC(token,"server|"+sn+"|"+cn)}   (then "welcome")
++##   Godot -> MCP : {"type":"auth_error","message":"authentication failed"} + close(4401)  on failure
++
++const MIN_TOKEN_LENGTH := 32
++const NONCE_BYTES := 32
++const AUTH_SCHEME := "hmac-sha256-v1"
++
++
++## Path of the token file. Override with env GODOT_MCP_TOKEN_FILE (the variable holds a PATH, not the secret).
++static func token_path() -> String:
++	var override := OS.get_environment("GODOT_MCP_TOKEN_FILE")
++	if override != "":
++		return override
++	var base := OS.get_environment("LOCALAPPDATA")
++	if base != "":
++		return base.path_join("godot-mcp").path_join("auth_token")
++	var home := OS.get_environment("HOME")
++	if home == "":
++		return ""
++	return home.path_join(".config").path_join("godot-mcp").path_join("auth_token")
++
++
++## Returns the token, or "" when missing/too short (callers must fail closed).
++static func load_token() -> String:
++	var path := token_path()
++	if path == "" or not FileAccess.file_exists(path):
++		return ""
++	var file := FileAccess.open(path, FileAccess.READ)
++	if file == null:
++		return ""
++	var token := file.get_as_text().strip_edges()
++	if token.length() < MIN_TOKEN_LENGTH:
++		return ""
++	return token
++
++
++static func new_nonce() -> String:
++	return Crypto.new().generate_random_bytes(NONCE_BYTES).hex_encode()
++
++
++static func hmac_hex(token: String, message: String) -> String:
++	return Crypto.new().hmac_digest(HashingContext.HASH_SHA256, token.to_utf8_buffer(), message.to_utf8_buffer()).hex_encode()
++
++
++static func client_proof(token: String, server_nonce: String, client_nonce: String) -> String:
++	return hmac_hex(token, "client|%s|%s" % [server_nonce, client_nonce])
++
++
++static func server_proof(token: String, server_nonce: String, client_nonce: String) -> String:
++	return hmac_hex(token, "server|%s|%s" % [server_nonce, client_nonce])
++
++
++## Constant-time string comparison (avoids leaking the position of the first mismatch).
++static func constant_time_equals(a: String, b: String) -> bool:
++	var x := a.to_utf8_buffer()
++	var y := b.to_utf8_buffer()
++	var diff := x.size() ^ y.size()
++	var n := mini(x.size(), y.size())
++	for i in n:
++		diff |= x[i] ^ y[i]
++	return diff == 0
++
++
++static func is_valid_nonce(value: Variant) -> bool:
++	if not value is String:
++		return false
++	var s: String = value
++	return s.length() == NONCE_BYTES * 2 and s.is_valid_hex_number(false)
+diff --git a/godot_mcp/plugin.gd b/godot_mcp/plugin.gd
+index 0d70f70..eacdf94 100644
+--- a/godot_mcp/plugin.gd
++++ b/godot_mcp/plugin.gd
+@@ -1,7 +1,22 @@
+ @tool
+ extends EditorPlugin
+ 
+-const PORT = 6505
++const McpAuth := preload("res://addons/godot_mcp/mcp_auth.gd")
++
++const BIND_ADDRESS = "127.0.0.1"
++# Port can be overridden with GODOT_MCP_PORT (used by isolated tests); default unchanged.
++var PORT: int = int(OS.get_environment("GODOT_MCP_PORT")) if OS.get_environment("GODOT_MCP_PORT") != "" else 6505
++
++# --- Authentication limits (see mcp_auth.gd for the protocol) ---
++const AUTH_TIMEOUT_MS := 5000          # time allowed between WebSocket open and successful auth
++const MAX_PREAUTH_PACKET_BYTES := 1024 # anything bigger before auth is an attack, not a login
++const MAX_AUTH_FAILURES := 5           # failures within FAILURE_WINDOW_MS trigger a lockout
++const FAILURE_WINDOW_MS := 60000
++const LOCKOUT_MS := 30000
++
++var _auth_token := ""
++var _recent_failures: Array[int] = []
++var _lockout_until_ms := 0
+ 
+ var tcp_server := TCPServer.new()
+ var clients := {}
+@@ -19,6 +34,9 @@ class WebSocketClient:
+ 	var ws: WebSocketPeer
+ 	var state: int = -1  # -1: handshaking, 0: connected, 1: closed
+ 	var handshake_time: int
++	var authenticated := false  # NO command is routed until this is true
++	var server_nonce := ""
++	var auth_deadline_ms := 0
+ 
+ 	func _init(p_tcp: StreamPeerTCP, p_id: int) -> void:
+ 		tcp = p_tcp
+@@ -161,9 +179,16 @@ func _register_handlers() -> void:
+ 	print("[Godot MCP] Registered %d command handlers" % command_handlers.size())
+ 
+ func _start_server() -> void:
+-	var err = tcp_server.listen(PORT)
++	# SECURITY (fail closed): without a token there is no server at all.
++	_auth_token = McpAuth.load_token()
++	if _auth_token == "":
++		push_error("[Godot MCP] Auth token missing/too short (expected file: %s). Server NOT started. Run generate-token.ps1." % McpAuth.token_path())
++		return
++	# SECURITY: bind to loopback only. listen(PORT) alone binds to all interfaces ("*"),
++	# exposing the editor-control API to the LAN.
++	var err = tcp_server.listen(PORT, BIND_ADDRESS)
+ 	if err == OK:
+-		print("[Godot MCP] Server started on port %d" % PORT)
++		print("[Godot MCP] Server started on %s:%d" % [BIND_ADDRESS, PORT])
+ 		set_process(true)
+ 	else:
+ 		push_error("[Godot MCP] Failed to start server on port %d: %d" % [PORT, err])
+@@ -182,6 +207,9 @@ func _process(_delta: float) -> void:
+ 	# Accept new connections
+ 	while tcp_server.is_connection_available():
+ 		var tcp = tcp_server.take_connection()
++		if Time.get_ticks_msec() < _lockout_until_ms:
++			tcp.disconnect_from_host()  # lockout after repeated auth failures: drop silently
++			continue
+ 		var id = next_client_id
+ 		next_client_id += 1
+ 
+@@ -207,10 +235,11 @@ func _process(_delta: float) -> void:
+ 				var ws_state = client.ws.get_ready_state()
+ 
+ 				if ws_state == WebSocketPeer.STATE_OPEN:
+-					print("[Godot MCP] Client %d: Connected" % id)
++					print("[Godot MCP] Client %d: Connected (awaiting authentication)" % id)
+ 					client.state = 0
+-					client_connected.emit(id)
+-					_send_welcome(client)
++					client.server_nonce = McpAuth.new_nonce()
++					client.auth_deadline_ms = current_time + AUTH_TIMEOUT_MS
++					_send_auth_challenge(client)
+ 				elif ws_state != WebSocketPeer.STATE_CONNECTING:
+ 					to_remove.append(id)
+ 				elif current_time - client.handshake_time > 5000:
+@@ -223,19 +252,92 @@ func _process(_delta: float) -> void:
+ 			var ws_state = client.ws.get_ready_state()
+ 			if ws_state != WebSocketPeer.STATE_OPEN:
+ 				print("[Godot MCP] Client %d: Disconnected" % id)
+-				client_disconnected.emit(id)
++				if client.authenticated:
++					client_disconnected.emit(id)
++				to_remove.append(id)
++				continue
++
++			if not client.authenticated and current_time > client.auth_deadline_ms:
++				print("[Godot MCP] Client %d: authentication timeout" % id)
++				_reject_client(client, "authentication timeout")
+ 				to_remove.append(id)
+ 				continue
+ 
+ 			# Process messages
++			var rejected := false
+ 			while client.ws.get_available_packet_count() > 0:
+ 				var packet = client.ws.get_packet()
++				if not client.authenticated:
++					# Pre-auth: ONLY a small, well-formed auth message is considered. Nothing is routed.
++					if packet.size() > MAX_PREAUTH_PACKET_BYTES or not _handle_auth_message(client, packet.get_string_from_utf8()):
++						_register_auth_failure()
++						_reject_client(client, "authentication failed")
++						to_remove.append(id)
++						rejected = true
++						break
++					continue
+ 				var text = packet.get_string_from_utf8()
+ 				_handle_message(id, text)
++			if rejected:
++				continue
+ 
+ 	for id in to_remove:
+ 		clients.erase(id)
+ 
++func _send_auth_challenge(client: WebSocketClient) -> void:
++	client.ws.send_text(JSON.stringify({
++		"type": "auth_challenge",
++		"nonce": client.server_nonce,
++		"auth": McpAuth.AUTH_SCHEME,
++	}))
++
++
++## Returns true when the client authenticated successfully. Never logs nonces, proofs or the token.
++func _handle_auth_message(client: WebSocketClient, text: String) -> bool:
++	var json := JSON.new()
++	if json.parse(text) != OK or not json.get_data() is Dictionary:
++		return false
++	var data: Dictionary = json.get_data()
++	if data.get("type", "") != "auth":
++		return false  # any other message before auth (e.g. a command) is a violation
++	var client_nonce: Variant = data.get("client_nonce", null)
++	var response: Variant = data.get("response", null)
++	if not McpAuth.is_valid_nonce(client_nonce) or not response is String:
++		return false
++	var expected := McpAuth.client_proof(_auth_token, client.server_nonce, client_nonce)
++	if not McpAuth.constant_time_equals(expected, response):
++		return false
++	client.authenticated = true
++	client.ws.send_text(JSON.stringify({
++		"type": "auth_ok",
++		"server_proof": McpAuth.server_proof(_auth_token, client.server_nonce, client_nonce),
++	}))
++	print("[Godot MCP] Client %d: authenticated" % client.id)
++	client_connected.emit(client.id)
++	_send_welcome(client)
++	return true
++
++
++func _register_auth_failure() -> void:
++	var now := Time.get_ticks_msec()
++	_recent_failures.append(now)
++	_recent_failures = _recent_failures.filter(func(t: int) -> bool: return now - t <= FAILURE_WINDOW_MS)
++	print("[Godot MCP] Authentication failure (%d in the last minute)" % _recent_failures.size())
++	if _recent_failures.size() >= MAX_AUTH_FAILURES:
++		_lockout_until_ms = now + LOCKOUT_MS
++		_recent_failures.clear()
++		print("[Godot MCP] Too many authentication failures: refusing new connections for %d s" % (LOCKOUT_MS / 1000))
++
++
++func _reject_client(client: WebSocketClient, reason: String) -> void:
++	if client.ws != null and client.ws.get_ready_state() == WebSocketPeer.STATE_OPEN:
++		client.ws.send_text(JSON.stringify({"type": "auth_error", "message": reason}))
++		client.ws.close(4401, reason)
++		client.ws.poll()
++	if client.tcp != null:
++		client.tcp.disconnect_from_host()
++
++
+ func _send_welcome(client: WebSocketClient) -> void:
+ 	var msg = JSON.stringify({
+ 		"type": "welcome",
+@@ -245,6 +347,9 @@ func _send_welcome(client: WebSocketClient) -> void:
+ 	client.ws.send_text(msg)
+ 
+ func _handle_message(client_id: int, text: String) -> void:
++	# Defense in depth: even if a caller forgets the pre-auth gate, nothing is routed unauthenticated.
++	if not clients.has(client_id) or not (clients[client_id] as WebSocketClient).authenticated:
++		return
+ 	var json = JSON.new()
+ 	var parse_result = json.parse(text)
+ 
+@@ -305,7 +410,7 @@ func _get_status() -> Dictionary:
+ 		"godot_version": Engine.get_version_info().string,
+ 		"project_name": project_name,
+ 		"project_path": project_path,
+-		"connected_clients": clients.size()
++		"connected_clients": clients.values().filter(func(c): return c.authenticated).size()
+ 	}
+ 
+ func _send_result(client_id: int, request_id: String, result: Variant) -> void:

@@ -1,0 +1,111 @@
+{
+  "name": "joystick_touch",
+  "description": "VIRTUAL JOYSTICK through the real engine input pipeline: the mobile layout is forced visible, then touch/drag/release events are injected on the joystick; the player must move with the joystick output and stop on release. (Simulated touch - NOT a physical device.)",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 1234,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 150,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 2,
+      "node": "/root/Hud/MobileButtons",
+      "prop": "visible",
+      "value": true
+    },
+    {
+      "op": "touch",
+      "frame": 10,
+      "index": 0,
+      "pressed": true,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(30, 0)"
+      }
+    },
+    {
+      "op": "drag",
+      "frame": 14,
+      "index": 0,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(70, 0)"
+      },
+      "relative": "Vector2(40, 0)"
+    },
+    {
+      "op": "drag",
+      "frame": 40,
+      "index": 0,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(0, 60)"
+      },
+      "relative": "Vector2(-70, 60)"
+    },
+    {
+      "op": "touch",
+      "frame": 70,
+      "index": 0,
+      "pressed": false,
+      "pos": {
+        "node_center": "/root/Hud/MobileButtons/Virtual Joystick/Base",
+        "offset": "Vector2(0, 60)"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "idle"
+    },
+    {
+      "frame": 30,
+      "name": "pushed_right"
+    },
+    {
+      "frame": 60,
+      "name": "pushed_down"
+    },
+    {
+      "frame": 110,
+      "name": "released"
+    }
+  ],
+  "probes": [
+    {
+      "name": "joy_pressed",
+      "node": "/root/Hud/MobileButtons/Virtual Joystick",
+      "prop": "is_pressed"
+    },
+    {
+      "name": "joy_output",
+      "node": "/root/Hud/MobileButtons/Virtual Joystick",
+      "prop": "output"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "player_vel",
+      "node": "Player",
+      "prop": "velocity"
+    },
+    {
+      "name": "player_attacking",
+      "node": "Player",
+      "prop": "is_atatcking"
+    },
+    {
+      "name": "player_anim",
+      "node": "Player/AnimationPlayer",
+      "prop": "current_animation"
+    }
+  ]
+}

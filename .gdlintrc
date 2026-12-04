@@ -1,0 +1,15 @@
+# gdlint configuration (gdtoolkit 4.5.0). Tuned to the EXISTING code base so that the linter
+# reports only actionable issues. Rules disabled below are systematically violated by the
+# legacy scripts (see docs/ai-dev-environment/ for the measured baseline); new code should
+# still follow them. Re-enable a rule once the legacy code is migrated.
+disable:
+  - class-definitions-order   # 122 legacy hits: scripts mix var/signal/const order
+  - class-variable-name       # PascalCase @export names are used on purpose (CardConfig.Name ...)
+  - enum-element-name         # Enums use PascalCase members (Enums.CARD_TYPE.Projectile)
+  - enum-name                 # enums.gd declares lower-case "enums" class
+  - trailing-whitespace       # 429 legacy hits; enforced on changed files only (tools/check.ps1)
+max-line-length: 120
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  addons: null

@@ -1,0 +1,38 @@
+<#
+.SYNOPSIS  Proves that development-only files (gdUnit4, godot_mcp, tests, tools, docs) do NOT ship in a distributed build.
+.DESCRIPTION
+  Exports a PCK from the isolated testbed copy using the project's REAL export_presets.cfg
+  (--export-pack needs no export templates and writes only to -OutDir), parses its directory and fails
+  if any development path is inside. -Boot additionally runs the packed game briefly and fails on
+  script/parse errors. The real project and its export paths are never touched.
+  Exit 0 = clean.
+#>
+param([string]$Preset = "Windows Desktop", [switch]$Boot, [switch]$NoSync, [int]$TimeoutSec = 240,
+    [string]$Testbed = "", [string]$OutDir = "",
+    [string]$Godot = "")
+$ErrorActionPreference = "Continue"
+$project = Split-Path -Parent $PSScriptRoot
+. "$PSScriptRoot\lib\config.ps1"
+if (-not $Testbed) { $Testbed = $OMDC.Testbed }
+if (-not $OutDir) { $OutDir = $OMDC.Export }
+if (-not $Godot) { $Godot = $OMDC.Godot }
+
+if ($Testbed -notmatch "testbed") { throw "Testbed path must contain 'testbed'." }
+New-Item -ItemType Directory -Force $OutDir | Out-Null
+if (-not $NoSync) { robocopy $project $Testbed /MIR /XD ".git" "reports" "baselines" "docs" /XF "*.log" "*.log.err" /NFL /NDL /NJH /NJS /NP | Out-Null }
+$pck = Join-Path $OutDir "check.pck"; if (Test-Path $pck) { Remove-Item $pck -Force }
+$p = Start-Process $Godot -ArgumentList @("--headless", "--path", "`"$Testbed`"", "--export-pack", "`"$Preset`"", "`"$pck`"") -PassThru -NoNewWindow `
+    -RedirectStandardOutput (Join-Path $OutDir "export.out") -RedirectStandardError (Join-Path $OutDir "export.err")
+if (-not $p.WaitForExit($TimeoutSec * 1000)) { Stop-Process -Id $p.Id -Force; Write-Host "[check_export] TIMEOUT"; exit 124 }
+if (-not (Test-Path $pck)) { Write-Host "[check_export] no PCK produced (preset '$Preset' missing/invalid?)"; exit 2 }
+node (Join-Path $PSScriptRoot "check_export_pck.mjs") $pck --show 2
+$code = $LASTEXITCODE
+if ($code -eq 0 -and $Boot) {
+    $run = Start-Process $Godot -ArgumentList @("--main-pack", "`"$pck`"", "--resolution", "640x360", "--position", "40,40", "--audio-driver", "Dummy", "--quit-after", "150") `
+        -WorkingDirectory $OutDir -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $OutDir "boot.out") -RedirectStandardError (Join-Path $OutDir "boot.err")
+    if (-not $run.WaitForExit(90000)) { Stop-Process -Id $run.Id -Force }
+    $bad = Get-Content (Join-Path $OutDir "boot.err") -ErrorAction SilentlyContinue | Select-String "SCRIPT ERROR|Parse Error|Failed to load|Compile Error"
+    if ($bad) { Write-Host "[check_export] packaged game logged errors:"; $bad | Select-Object -First 5 | ForEach-Object { "  $_" }; $code = 1 }
+    else { Write-Host "[check_export] packaged game boots without script/parse errors" }
+}
+exit $code

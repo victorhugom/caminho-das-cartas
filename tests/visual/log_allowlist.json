@@ -1,0 +1,8 @@
+{
+  "_comment": "Engine log lines that are NOT regressions. Each entry needs a reason. Patterns are JavaScript regexes matched against single log lines. Keep this list short; prefer fixing the cause.",
+  "ignore": [
+    { "pattern": "leaked at exit|RIDs? of type .* (was|were) leaked|ObjectDB instances were leaked", "reason": "Godot reports RID/ObjectDB leaks when the process quits via SceneTree.quit(); shutdown noise, not gameplay" },
+    { "pattern": "resources still in use at exit", "reason": "shutdown noise (see above)" },
+    { "pattern": "Cannot get class 'GitPlugin'|nullptr VCS extension", "reason": "editor-only VCS plugin missing in game/headless runs" }
+  ]
+}

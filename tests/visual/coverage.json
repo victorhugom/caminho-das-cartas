@@ -1,0 +1,160 @@
+{
+  "_comment": "Maps changed files to the visual/behaviour scenarios that MUST pass for a task touching them (tools/gate.ps1). First matching rules are all applied. '*' = every scenario. A changed gameplay script with no matching rule fails the gate: add a scenario first.",
+  "rules": [
+    {
+      "glob": "gui/healthBar/**",
+      "scenarios": [
+        "health_save_max_low",
+        "health_save_max_high",
+        "combat_attack",
+        "damage_taken",
+        "card_use_and_draw"
+      ]
+    },
+    {
+      "glob": "player/**",
+      "scenarios": [
+        "lobby_walk",
+        "combat_attack",
+        "damage_taken",
+        "card_use_and_draw",
+        "health_save_max_low",
+        "health_save_max_high",
+        "touch_attack_inputs"
+      ]
+    },
+    {
+      "glob": "cards/**",
+      "scenarios": [
+        "card_use_and_draw",
+        "combat_attack"
+      ]
+    },
+    {
+      "glob": "enemies/**",
+      "scenarios": [
+        "combat_attack",
+        "damage_taken"
+      ]
+    },
+    {
+      "glob": "gui/hud*",
+      "scenarios": [
+        "hud_pause",
+        "joystick_touch",
+        "lobby_idle",
+        "combat_attack",
+        "touch_attack_inputs"
+      ]
+    },
+    {
+      "glob": "gui/**",
+      "scenarios": [
+        "boot_landing",
+        "landing_to_lobby",
+        "hud_pause"
+      ]
+    },
+    {
+      "glob": "addons/virtual_joystick/**",
+      "scenarios": [
+        "joystick_touch",
+        "touch_attack_inputs"
+      ]
+    },
+    {
+      "glob": "addons/shaker/**",
+      "scenarios": [
+        "combat_attack"
+      ]
+    },
+    {
+      "glob": "levels/**",
+      "scenarios": [
+        "lobby_idle",
+        "landing_to_lobby",
+        "lobby_walk"
+      ]
+    },
+    {
+      "glob": "props/**",
+      "scenarios": [
+        "lobby_idle",
+        "lobby_walk"
+      ]
+    },
+    {
+      "glob": "interactable/**",
+      "scenarios": [
+        "lobby_idle",
+        "lobby_walk"
+      ]
+    },
+    {
+      "glob": "inventory/**",
+      "scenarios": [
+        "lobby_idle",
+        "card_use_and_draw"
+      ]
+    },
+    {
+      "glob": "conversation/**",
+      "scenarios": [
+        "lobby_idle"
+      ]
+    },
+    {
+      "glob": "utils/**",
+      "scenarios": [
+        "*"
+      ]
+    },
+    {
+      "glob": "globals.gd",
+      "scenarios": [
+        "*"
+      ]
+    },
+    {
+      "glob": "project.godot",
+      "scenarios": [
+        "*"
+      ]
+    },
+    {
+      "glob": "assets/**",
+      "scenarios": [
+        "*"
+      ]
+    },
+    {
+      "glob": "default_user_data.tres",
+      "scenarios": [
+        "*"
+      ]
+    }
+  ],
+  "non_behavioural": [
+    "docs/**",
+    "tests/**",
+    "tools/**",
+    "CLAUDE.md",
+    ".gdlintrc",
+    ".claude/**",
+    "addons/gdUnit4/**",
+    "addons/godot_mcp/**",
+    "**/*.uid",
+    "export_presets.cfg"
+  ],
+  "graphics_extensions": [
+    ".tscn",
+    ".tres",
+    ".gdshader",
+    ".png",
+    ".svg",
+    ".webp",
+    ".jpg",
+    ".ttf",
+    ".import"
+  ]
+}

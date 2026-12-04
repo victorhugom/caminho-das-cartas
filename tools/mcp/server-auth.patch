@@ -1,0 +1,518 @@
+diff --git a/src/auth.ts b/src/auth.ts
+new file mode 100644
+index 0000000..925398b
+--- /dev/null
++++ b/src/auth.ts
+@@ -0,0 +1,68 @@
++/**
++ * Local authentication helpers (HMAC-SHA256 challenge/response) shared by the MCP server.
++ * Must stay byte-compatible with addons/godot_mcp/mcp_auth.gd (same message formats).
++ *
++ * The token never leaves the machine and is never logged, passed as a CLI argument or sent on the
++ * socket: only HMACs of fresh nonces are exchanged (see the protocol description in mcp_auth.gd).
++ */
++
++import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { homedir } from 'node:os';
++
++export const MIN_TOKEN_LENGTH = 32;
++export const NONCE_BYTES = 32;
++export const AUTH_SCHEME = 'hmac-sha256-v1';
++
++/** Path of the token file (the env var holds a PATH, never the secret itself). */
++export function tokenPath(env: NodeJS.ProcessEnv = process.env): string {
++  if (env.GODOT_MCP_TOKEN_FILE) return env.GODOT_MCP_TOKEN_FILE;
++  if (env.LOCALAPPDATA) return join(env.LOCALAPPDATA, 'godot-mcp', 'auth_token');
++  return join(env.HOME || homedir(), '.config', 'godot-mcp', 'auth_token');
++}
++
++/** Reads the token or throws an error that mentions only the PATH, never any secret. */
++export function loadToken(env: NodeJS.ProcessEnv = process.env): string {
++  const path = tokenPath(env);
++  let raw: string;
++  try {
++    raw = readFileSync(path, 'utf8');
++  } catch {
++    throw new Error(
++      `Godot MCP auth token not found at ${path}. Create it with generate-token.ps1 (never commit it).`
++    );
++  }
++  const token = raw.trim();
++  if (token.length < MIN_TOKEN_LENGTH) {
++    throw new Error(`Godot MCP auth token at ${path} is too short (need >= ${MIN_TOKEN_LENGTH} chars).`);
++  }
++  return token;
++}
++
++export function newNonce(): string {
++  return randomBytes(NONCE_BYTES).toString('hex');
++}
++
++export function isValidNonce(value: unknown): value is string {
++  return typeof value === 'string' && /^[0-9a-f]{64}$/i.test(value);
++}
++
++function hmacHex(token: string, message: string): string {
++  return createHmac('sha256', Buffer.from(token, 'utf8')).update(message, 'utf8').digest('hex');
++}
++
++export function clientProof(token: string, serverNonce: string, clientNonce: string): string {
++  return hmacHex(token, `client|${serverNonce}|${clientNonce}`);
++}
++
++export function serverProof(token: string, serverNonce: string, clientNonce: string): string {
++  return hmacHex(token, `server|${serverNonce}|${clientNonce}`);
++}
++
++/** Constant-time comparison of two strings (false on length mismatch). */
++export function safeEqual(a: string, b: string): boolean {
++  const x = Buffer.from(a, 'utf8');
++  const y = Buffer.from(b, 'utf8');
++  return x.length === y.length && timingSafeEqual(x, y);
++}
+diff --git a/src/godot-client.ts b/src/godot-client.ts
+index d2e4c77..59bb08a 100644
+--- a/src/godot-client.ts
++++ b/src/godot-client.ts
+@@ -5,6 +5,7 @@
+ import WebSocket from 'ws';
+ import { HttpProxyAgent } from 'http-proxy-agent';
+ import { GodotRequest, GodotResponse, isErrorResponse } from './types.js';
++import { loadToken, newNonce, isValidNonce, clientProof, serverProof, safeEqual } from './auth.js';
+ 
+ interface PendingRequest {
+   resolve: (value: unknown) => void;
+@@ -12,17 +13,33 @@ interface PendingRequest {
+   timeout: NodeJS.Timeout;
+ }
+ 
++/** Per-connection authentication state (exists only while the handshake is in progress). */
++interface AuthContext {
++  token: string;
++  clientNonce: string | null;
++  serverNonce: string | null;
++  succeed: () => void;
++  fail: (error: Error) => void;
++}
++
+ export class GodotClient {
+   private ws: WebSocket | null = null;
+   private connected = false;
+   private pendingRequests: Map<string, PendingRequest> = new Map();
+   private requestId = 0;
+   private reconnecting = false;
++  private authToken: string | null = null;
++  private authContext: AuthContext | null = null;
+ 
++  /**
++   * @param requireAuth SECURITY: must stay true in production (getGodotClient always uses true).
++   *   It exists only so unit tests can exercise the transport without a token file.
++   */
+   constructor(
+     private host: string = 'localhost',
+     private port: number = 6505,
+-    private timeout: number = 30000
++    private timeout: number = 30000,
++    private requireAuth: boolean = true
+   ) {}
+ 
+   /**
+@@ -78,6 +95,16 @@ export class GodotClient {
+     return new Promise((resolve, reject) => {
+       console.error(`[GodotClient] Connecting to ${this.url}...`);
+ 
++      // Fail closed: no token => never open a socket. The error mentions only the file PATH.
++      if (this.requireAuth && this.authToken === null) {
++        try {
++          this.authToken = loadToken();
++        } catch (error) {
++          reject(error as Error);
++          return;
++        }
++      }
++
+       const proxyUrl = process.env.HTTP_PROXY || process.env.http_proxy;
+       const wsOptions: WebSocket.ClientOptions = {
+         handshakeTimeout: 10000,
+@@ -92,6 +119,11 @@ export class GodotClient {
+       this.ws = new WebSocket(this.url, wsOptions);
+ 
+       const connectionTimeout = setTimeout(() => {
++        if (this.authContext) {
++          // Socket is open but the peer never completed authentication: do not hang forever.
++          this.authContext.fail(new Error('Authentication timeout'));
++          return;
++        }
+         if (this.ws && this.ws.readyState !== WebSocket.OPEN) {
+           this.ws.terminate();
+           this.ws = null;
+@@ -100,10 +132,34 @@ export class GodotClient {
+       }, this.timeout);
+ 
+       this.ws.on('open', () => {
+-        clearTimeout(connectionTimeout);
+-        this.connected = true;
+-        console.error('[GodotClient] Connected to Godot');
+-        resolve();
++        if (!this.requireAuth) {
++          clearTimeout(connectionTimeout);
++          this.connected = true;
++          console.error('[GodotClient] Connected to Godot');
++          resolve();
++          return;
++        }
++        // Authenticated mode: the socket is NOT usable until the mutual HMAC handshake succeeds.
++        console.error('[GodotClient] Socket open, authenticating...');
++        this.authContext = {
++          token: this.authToken as string,
++          clientNonce: null,
++          serverNonce: null,
++          succeed: () => {
++            clearTimeout(connectionTimeout);
++            this.authContext = null;
++            this.connected = true;
++            console.error('[GodotClient] Authenticated with Godot');
++            resolve();
++          },
++          fail: (error: Error) => {
++            clearTimeout(connectionTimeout);
++            this.authContext = null;
++            this.connected = false;
++            this.ws?.terminate();
++            reject(error);
++          },
++        };
+       });
+ 
+       this.ws.on('message', (data: Buffer) => {
+@@ -132,6 +188,7 @@ export class GodotClient {
+       this.ws.on('close', () => {
+         console.error('[GodotClient] Disconnected from Godot');
+         this.connected = false;
++        this.authContext?.fail(new Error('Connection closed during authentication'));
+         this.rejectAllPending('Connection closed');
+       });
+     });
+@@ -160,6 +217,12 @@ export class GodotClient {
+       return;
+     }
+ 
++    // While the authentication handshake is pending, ONLY auth messages are considered.
++    if (this.requireAuth && !this.connected) {
++      this.handleAuthMessage(response as unknown as Record<string, unknown>);
++      return;
++    }
++
+     try {
+       // Handle welcome message
+       if ('type' in response && (response as Record<string, unknown>).type === 'welcome') {
+@@ -204,6 +267,52 @@ export class GodotClient {
+     }
+   }
+ 
++  /** Mutual challenge/response: verifies the addon knows the token before we trust or command it. */
++  private handleAuthMessage(msg: Record<string, unknown>): void {
++    const ctx = this.authContext;
++    if (!ctx) return;
++    switch (msg.type) {
++      case 'auth_challenge': {
++        if (!isValidNonce(msg.nonce) || ctx.serverNonce !== null) {
++          ctx.fail(new Error('Godot sent an invalid authentication challenge'));
++          return;
++        }
++        ctx.serverNonce = msg.nonce;
++        ctx.clientNonce = newNonce();
++        this.ws?.send(
++          JSON.stringify({
++            type: 'auth',
++            client_nonce: ctx.clientNonce,
++            response: clientProof(ctx.token, ctx.serverNonce, ctx.clientNonce),
++          })
++        );
++        return;
++      }
++      case 'auth_ok': {
++        if (ctx.serverNonce === null || ctx.clientNonce === null || typeof msg.server_proof !== 'string') {
++          ctx.fail(new Error('Godot sent an unexpected auth_ok'));
++          return;
++        }
++        const expected = serverProof(ctx.token, ctx.serverNonce, ctx.clientNonce);
++        if (!safeEqual(expected, msg.server_proof)) {
++          ctx.fail(new Error('Godot failed to prove knowledge of the auth token (wrong or rogue listener)'));
++          return;
++        }
++        ctx.succeed();
++        return;
++      }
++      case 'auth_error':
++        ctx.fail(new Error('Godot rejected authentication (token mismatch?)'));
++        return;
++      case 'welcome':
++        // An addon without authentication support (old/unpatched) would answer like this.
++        ctx.fail(new Error('Godot addon does not support authentication; refusing to talk to it'));
++        return;
++      default:
++        ctx.fail(new Error('Unexpected message from Godot before authentication'));
++    }
++  }
++
+   private rejectAllPending(reason: string): void {
+     for (const pending of this.pendingRequests.values()) {
+       clearTimeout(pending.timeout);
+diff --git a/tests/auth.test.ts b/tests/auth.test.ts
+new file mode 100644
+index 0000000..5e89bce
+--- /dev/null
++++ b/tests/auth.test.ts
+@@ -0,0 +1,92 @@
++import { describe, it, expect } from 'vitest';
++import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import {
++  clientProof,
++  serverProof,
++  safeEqual,
++  isValidNonce,
++  newNonce,
++  loadToken,
++  tokenPath,
++} from '../src/auth.js';
++
++// Known-answer vectors: addons/godot_mcp/mcp_auth.gd MUST produce the same values (see tests/test_mcp_auth.gd).
++const TOKEN = '0123456789abcdef'.repeat(4);
++const SN = '11'.repeat(32);
++const CN = '22'.repeat(32);
++
++describe('auth primitives', () => {
++  it('matches the shared known-answer vectors', () => {
++    expect(clientProof(TOKEN, SN, CN)).toBe(
++      '9fcf48b724eaf5c46ddc2e63b750c9fc090c5928962adad11af1ad3f5b27aed9'
++    );
++    expect(serverProof(TOKEN, SN, CN)).toBe(
++      '46ddc838e9b1d48626146d839cf26cec27000a19d6fa74eba53fcd2724543329'
++    );
++  });
++
++  it('client and server proofs differ (no reflection attack)', () => {
++    expect(clientProof(TOKEN, SN, CN)).not.toBe(serverProof(TOKEN, SN, CN));
++  });
++
++  it('proof depends on both nonces and the token', () => {
++    const base = clientProof(TOKEN, SN, CN);
++    expect(clientProof(TOKEN, '33'.repeat(32), CN)).not.toBe(base);
++    expect(clientProof(TOKEN, SN, '33'.repeat(32))).not.toBe(base);
++    expect(clientProof(TOKEN + 'x', SN, CN)).not.toBe(base);
++  });
++
++  it('nonces are 64 hex chars and unique', () => {
++    const a = newNonce();
++    expect(isValidNonce(a)).toBe(true);
++    expect(newNonce()).not.toBe(a);
++    expect(isValidNonce('zz')).toBe(false);
++    expect(isValidNonce(42)).toBe(false);
++  });
++
++  it('safeEqual compares correctly', () => {
++    expect(safeEqual('abc', 'abc')).toBe(true);
++    expect(safeEqual('abc', 'abd')).toBe(false);
++    expect(safeEqual('abc', 'abcd')).toBe(false);
++  });
++});
++
++describe('token loading', () => {
++  it('reads and trims the token file named by GODOT_MCP_TOKEN_FILE', () => {
++    const dir = mkdtempSync(join(tmpdir(), 'gmcp-'));
++    try {
++      const file = join(dir, 'tok');
++      writeFileSync(file, TOKEN + '\n');
++      expect(loadToken({ GODOT_MCP_TOKEN_FILE: file })).toBe(TOKEN);
++      expect(tokenPath({ GODOT_MCP_TOKEN_FILE: file })).toBe(file);
++    } finally {
++      rmSync(dir, { recursive: true, force: true });
++    }
++  });
++
++  it('fails closed when missing, and the error mentions the path but never a secret', () => {
++    expect(() => loadToken({ GODOT_MCP_TOKEN_FILE: join(tmpdir(), 'does-not-exist-gmcp') })).toThrow(
++      /not found at .*does-not-exist-gmcp/
++    );
++  });
++
++  it('rejects a token that is too short and does not echo it', () => {
++    const dir = mkdtempSync(join(tmpdir(), 'gmcp-'));
++    try {
++      const file = join(dir, 'tok');
++      writeFileSync(file, 'short-secret');
++      let message = '';
++      try {
++        loadToken({ GODOT_MCP_TOKEN_FILE: file });
++      } catch (e) {
++        message = (e as Error).message;
++      }
++      expect(message).toMatch(/too short/);
++      expect(message).not.toContain('short-secret');
++    } finally {
++      rmSync(dir, { recursive: true, force: true });
++    }
++  });
++});
+diff --git a/tests/godot-client-auth.test.ts b/tests/godot-client-auth.test.ts
+new file mode 100644
+index 0000000..323735d
+--- /dev/null
++++ b/tests/godot-client-auth.test.ts
+@@ -0,0 +1,138 @@
++/**
++ * Integration tests of the authenticated handshake against an in-process FAKE Godot (real WebSockets,
++ * no mocks): legitimate peer, old addon without auth, wrong token, rogue listener, silent peer.
++ */
++import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
++import { WebSocketServer } from 'ws';
++import type { AddressInfo } from 'node:net';
++import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { GodotClient } from '../src/godot-client.js';
++import { clientProof, serverProof, newNonce, safeEqual } from '../src/auth.js';
++
++const TOKEN = 'a'.repeat(64);
++const OTHER = 'b'.repeat(64);
++
++type Mode = 'legit' | 'old-addon' | 'rogue' | 'silent' | 'bad-challenge';
++
++let wss: WebSocketServer;
++let dir: string;
++let tokenFile: string;
++const seenCommands: string[] = [];
++const seenAuthFrames: unknown[] = [];
++
++function startFakeGodot(mode: Mode, serverToken = TOKEN): Promise<number> {
++  wss = new WebSocketServer({ port: 0, host: '127.0.0.1' });
++  wss.on('connection', (ws) => {
++    const sn = newNonce();
++    let authed = false;
++    if (mode === 'old-addon') {
++      ws.send(JSON.stringify({ type: 'welcome', version: '0.1.0' }));
++    } else if (mode === 'bad-challenge') {
++      ws.send(JSON.stringify({ type: 'auth_challenge', nonce: 'not-hex' }));
++    } else if (mode !== 'silent') {
++      ws.send(JSON.stringify({ type: 'auth_challenge', nonce: sn, auth: 'hmac-sha256-v1' }));
++    }
++    ws.on('message', (data) => {
++      const msg = JSON.parse(data.toString());
++      if (!authed) {
++        seenAuthFrames.push(msg);
++        if (msg.type !== 'auth') return ws.close(4401);
++        const expected = clientProof(serverToken, sn, msg.client_nonce);
++        if (!safeEqual(expected, msg.response)) {
++          ws.send(JSON.stringify({ type: 'auth_error', message: 'authentication failed' }));
++          return ws.close(4401);
++        }
++        authed = true;
++        const proofToken = mode === 'rogue' ? OTHER : serverToken;
++        ws.send(JSON.stringify({ type: 'auth_ok', server_proof: serverProof(proofToken, sn, msg.client_nonce) }));
++        ws.send(JSON.stringify({ type: 'welcome' }));
++        return;
++      }
++      seenCommands.push(msg.method);
++      ws.send(JSON.stringify({ id: msg.id, result: { pong: true } }));
++    });
++  });
++  return new Promise((resolve) => wss.on('listening', () => resolve((wss.address() as AddressInfo).port)));
++}
++
++beforeEach(() => {
++  seenCommands.length = 0;
++  seenAuthFrames.length = 0;
++  dir = mkdtempSync(join(tmpdir(), 'gmcp-int-'));
++  tokenFile = join(dir, 'tok');
++  writeFileSync(tokenFile, TOKEN);
++  vi.stubEnv('GODOT_MCP_TOKEN_FILE', tokenFile);
++  vi.spyOn(console, 'error').mockImplementation(() => {});
++});
++
++afterEach(async () => {
++  vi.unstubAllEnvs();
++  vi.restoreAllMocks();
++  await new Promise<void>((r) => wss.close(() => r()));
++  rmSync(dir, { recursive: true, force: true });
++});
++
++describe('authenticated handshake', () => {
++  it('legitimate server+token: connects and commands flow', async () => {
++    const port = await startFakeGodot('legit');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await client.connect();
++    expect(client.isConnected()).toBe(true);
++    await expect(client.sendRequest('connection.ping')).resolves.toEqual({ pong: true });
++    expect(seenCommands).toEqual(['connection.ping']);
++    client.disconnect();
++  });
++
++  it('never sends the token (or anything derived beyond HMACs) over the socket', async () => {
++    const port = await startFakeGodot('legit');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await client.connect();
++    expect(JSON.stringify(seenAuthFrames)).not.toContain(TOKEN);
++    client.disconnect();
++  });
++
++  it('wrong token on the client: rejected, no command ever reaches Godot', async () => {
++    writeFileSync(tokenFile, OTHER);
++    const port = await startFakeGodot('legit');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await expect(client.sendRequest('scene.read')).rejects.toThrow(/rejected authentication|Connection closed/);
++    expect(seenCommands).toEqual([]);
++    expect(client.isConnected()).toBe(false);
++  });
++
++  it('addon WITHOUT auth support (sends welcome): refused, fail closed', async () => {
++    const port = await startFakeGodot('old-addon');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await expect(client.connect()).rejects.toThrow(/does not support authentication/);
++    expect(seenCommands).toEqual([]);
++  });
++
++  it('rogue listener that cannot prove the token: refused', async () => {
++    const port = await startFakeGodot('rogue');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await expect(client.connect()).rejects.toThrow(/failed to prove knowledge/);
++    expect(client.isConnected()).toBe(false);
++  });
++
++  it('malformed challenge: refused', async () => {
++    const port = await startFakeGodot('bad-challenge');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await expect(client.connect()).rejects.toThrow(/invalid authentication challenge/);
++  });
++
++  it('silent peer: times out instead of hanging', async () => {
++    const port = await startFakeGodot('silent');
++    const client = new GodotClient('127.0.0.1', port, 600);
++    await expect(client.connect()).rejects.toThrow(/timeout/i);
++  });
++
++  it('missing token file: never opens a socket', async () => {
++    vi.stubEnv('GODOT_MCP_TOKEN_FILE', join(dir, 'nope'));
++    const port = await startFakeGodot('legit');
++    const client = new GodotClient('127.0.0.1', port, 3000);
++    await expect(client.connect()).rejects.toThrow(/token not found/);
++    expect(wss.clients.size).toBe(0);
++  });
++});
+diff --git a/tests/godot-client.test.ts b/tests/godot-client.test.ts
+index f9f27d8..3d03cce 100644
+--- a/tests/godot-client.test.ts
++++ b/tests/godot-client.test.ts
+@@ -19,7 +19,7 @@ describe('GodotClient', () => {
+ 
+   beforeEach(() => {
+     vi.clearAllMocks();
+-    client = new GodotClient('localhost', 6505, 5000);
++    client = new GodotClient('localhost', 6505, 5000, false);
+   });
+ 
+   afterEach(() => {

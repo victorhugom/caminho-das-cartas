@@ -1,0 +1,113 @@
+# O Mistério das Cartas — guia para o Claude Code
+
+Jogo 2D top-down de ação com cartas (Godot **4.7.2**, GDScript, Forward+). O repositório remoto é de outro dono
+(`origin` = victorhugom/caminho-das-cartas): **nunca `git push`** sem autorização explícita.
+Documentação do ambiente: `docs/ai-dev-environment/README.md` (estado real, procedimentos, limitações).
+
+## Regras invioláveis
+
+1. **Não altere mecânicas nem arquitetura** sem pedido explícito. Refatorar ≠ corrigir bug.
+2. **Não modifique assets artísticos** (`assets/`, `*.png`, `*.svg`, `*.mp3`, `*.wav`, `*.import`).
+3. **Não edite `.tscn`/`.tres` como texto**: use as ferramentas MCP do Godot (mantêm UIDs coerentes).
+4. **Sem commit/push/reset/descarte** sem autorização. Ponto de recuperação: `docs/ai-dev-environment/recovery.md`.
+5. **Migração 4.3 → 4.7 não consolidada** (formato sem volta, remoto de outro dono). Plano: `tools\git_groups.ps1`.
+6. Sem skills/plugins/addons de terceiros sem auditoria e autorização. Sem serviços pagos.
+7. **Nunca feche/reinicie o editor do usuário** nem mate processos que não sejam seus (o sistema bloqueia; peça).
+8. Segredos: o token do MCP (`%LOCALAPPDATA%\godot-mcp\auth_token`) nunca vai para log, argumento, repositório ou resposta.
+
+## Estrutura e autoloads
+
+`player/` jogador+transformações+projéteis · `cards/` cartas (`cards/configs/*.tres` = `CardConfig`+`CardData*`) ·
+`enemies/` (eye, tri-eye, void boss) · `conversation/` diálogos (`Conversation`→`ChatMessage[]`) · `interactable/`, `inventory/` ·
+`gui/` landing/HUD/pausa/morte/loading · `levels/` (`Level`→`Lobby`, `main.tscn`, `dungeons/`, `_test/` playgrounds) ·
+`props/` · `utils/` (shaders, materiais) · `tests/` gdUnit4 + visual · `tools/` verificação · `addons/` (`shaker`,
+`virtual_joystick`, `safe_resource_loader` de terceiros; `godot_mcp`, `gdUnit4` ferramental — **fora das builds**).
+
+Autoloads: `Globals` (estado: `player`, cenas next/previous, zoom, tela cheia) · `Helper` (quase vazio) · `InteractionCall`
+(UI de interação) · `Enums` (`CARD_TYPE`, `ELEMENTS`, `TransformationsENUM`, `ITEM_TYPE`) · `Shaker` (screen shake) ·
+`Hud` (HUD, inventário, joystick virtual `CardGameVirtualJoystick`) · `GlobalAudio`. Autoload = estado compartilhado/serviços;
+lógica de entidade fica na cena. Não crie autoloads novos sem justificar.
+
+## Convenções GDScript
+
+Tabs; `snake_case`; `PascalCase` para `class_name`. `@export` de Resources em PascalCase é **intencional** (`CardConfig.Name`).
+Sinais > referências diretas; `@onready var x: Tipo = $Caminho`. **Código novo tipado**; legado não se tipa em massa.
+Dados = `Resource`. Camadas de física nomeadas em `project.godot`. Inputs `ui_*` (E interage, Espaço/mouse ataca, botão direito
+esquiva, Q compra cartas). `gdformat --line-length 120` só em arquivos **novos** ou que você está criando.
+
+## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
+
+**Os 9 passos** valem para toda implementação; o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
+
+1. **Entender** o pedido e a arquitetura afetada (ler os scripts/cenas envolvidos, autoloads usados, `tests/visual/coverage.json`). Dúvida real → perguntar; senão, decidir e registrar.
+2. **Snapshot inicial**: `.\tools\gate.ps1 -Snapshot` (registra o que já estava modificado).
+3. **Planejar** (curto): o que muda, onde, como será provado. Mecânica nova ou mudança de comportamento → usar `superpowers:brainstorming`/plano e **apresentar antes** de implementar.
+4. **Testes proporcionais**: o teste/cenário que **falha antes** (gdUnit para lógica/dados; cenário com `expect` para comportamento de jogo). Correção de bug = teste que reproduz o bug primeiro.
+5. **Implementar** só o escopo pedido (sem refatoração oportunista; cenas/recursos via MCP, nunca texto).
+6. **Executar e inspecionar o jogo**: rodar os cenários afetados e **olhar os PNGs/o resumo** (`summarize.mjs`), não só o veredito.
+7. **Corrigir** o que apareceu e repetir 5–6 até estável (mensagens do motor e logs contam: erro novo = falha).
+8. **Gates aplicáveis** (`gate.ps1 -AllowedPaths "<globs>"`): os não aplicáveis aparecem como SKIP com motivo.
+9. **Evidências para aprovação**: o que mudou, saídas dos comandos, capturas antes/depois, diferenças visuais esperadas × inesperadas, limitações. **Baselines só com aprovação humana explícita.**
+
+| Risco da alteração | Exemplos | Mínimo exigido |
+|---|---|---|
+| **Trivial** | texto, comentário, nome de variável local, constante sem efeito em jogo, documentação | passos 1, 5 e `check.ps1`; sem snapshot/cenário |
+| **Padrão** | ajuste/bug em 1 mecânica ou tela, novo dado (carta/diálogo), balanceamento | 2 + teste proporcional (4) + cenários mapeados (6) + `gate.ps1` |
+| **Alto** | mecânica nova, `Player`/`Hud`/autoloads/combate/inimigos, cena principal, assets, exportação, entrada/mobile | tudo: plano apresentado (3), cenário novo + regra em `coverage.json` (determinismo medido), inspeção visual, gate completo, aprovação humana |
+
+Atalhos de laço interno (rápidos, não substituem o gate):
+```powershell
+.\tools\check.ps1                             # parse + lint + format dos arquivos tocados
+.\tools\run_tests.ps1                         # gdUnit4 headless em cópia isolada (seguro com o editor aberto)
+.\tools\visual\run_suite.ps1 -Only <cenários> # mecânica afetada (veja tests\visual\coverage.json)
+```
+Cenas/recursos só via MCP (`mcp__godot__*`, 126 ferramentas; editor aberto). Se `godot_status` disser desconectado: `docs/ai-dev-environment/godot-mcp-local.md`.
+Não inicie funcionalidade nova sem pedido explícito. Achado fora do escopo → registrar em `docs/ai-dev-environment/technical-backlog.md`, não corrigir de passagem.
+
+## Exportação
+
+`export_presets.cfg` é local (não versionado). Após criar/recriar presets em qualquer máquina: `.\tools\apply_export_filters.ps1` (mescla filtros que mantêm
+dev/testes/arquivos sensíveis fora da build, preservando os existentes) e `.\tools\check_export.ps1 -Boot` (prova o que vai no pacote).
+
+## Validação visual/comportamental (como o agente "vê" o jogo)
+
+* `tools\visual\run_scenario.ps1 -Scenario <nome>` roda o jogo em **janela real** (testbed isolado, `--fixed-fps`, seed fixa) e
+  gera `report.json`, PNGs reais do Viewport, hash de **cada quadro**, estado por quadro (sondas), erros do motor **com o quadro**.
+  Resumo para ler: `node tools\visual\summarize.mjs <runDir>`; veredito: `compare.mjs compare` (HTML com baseline×run×diferença).
+* **Leia os PNGs** (ferramenta Read) ao validar algo visual; não confie só em hash. Mudança visual intencional ⇒ revisar e
+  `run_suite.ps1 -Approve` (decisão humana, nunca automática).
+* Cenários novos: JSON em `tests\visual\scenarios\` (formato em `docs\ai-dev-environment\visual-validation.md`), seed fixa,
+  sondas que provem a mecânica (estado, não só imagem), `coverage.json` mapeando os arquivos. Teste determinismo
+  (`determinism.ps1 -Runs 3`) antes de aprovar o baseline. Cena com carregamento assíncrono ⇒ âncora por evento.
+* Headless **não captura imagem**; testes lógicos = headless, visuais = janela. A janela aparece ~5 s por cenário.
+* Entradas simuladas **não** equivalem a toque físico em aparelho (documente como "simulado").
+
+## Critérios de pronto (gates G1–G8 de `tools\gate.ps1`)
+
+G1 escopo · G2 parse/lint/format (novos limpos; legados não pioram) · G3 gdUnit4 (≥1 caso, 0 falhas) · G4 sem erro de parse ·
+G5 cenários mapeados passam (**estado exato**, sem erro novo no log; script de gameplay sem cenário ⇒ falha) · G6 evidência
+visual se houver mudança gráfica · G7 build sem gdUnit4/godot_mcp/tests/tools/docs · G8 limitações documentadas em `docs/`.
+"Cena carregou" ou "exit 0" **não** aprovam uma mecânica. Relate saídas dos comandos, nunca "deve funcionar".
+
+## Godot MCP (infraestrutura LOCAL)
+
+O addon `addons/godot_mcp` e o servidor MCP **não** são versionados: reproduza com `tools\mcp\setup.ps1` (upstream pinado + patches de loopback/autenticação +
+hashes esperados; `-DryRun` só verifica). WebSocket só em `127.0.0.1:6505` com autenticação HMAC. Instalação, versão, autenticação e recuperação:
+`docs/ai-dev-environment/godot-mcp-local.md`. Conferir a postura de segurança: `tools\mcp\verify-auth.ps1`. Clientes MCP sem autenticação são recusados: use sessão nova.
+Não use `npm audit fix --force`.
+
+## Configuração local
+
+Nada da máquina é versionado: `tools/lib/config.ps1` resolve `OMDC_GODOT` / `OMDC_TOOLS` (variável → `tools/local.config.ps1` ignorado →
+autodetecção). Documentos usam `<TOOLS>`, `<PROJETO>`, `<GODOT_EXE>`. Resultado dos testes: confie no **resumo do gdUnit**, não no código de
+saída do Godot.
+
+## Estado conhecido (não "consertar" sem pedido)
+
+* Migração 4.7 **não consolidada** (nada commitado; plano em `docs/ai-dev-environment/git-consolidation.md`). Baselines com diferença
+  **esperada** (defeitos A e B) e 3 cenários novos aguardam aprovação humana: até lá G5/G6 reprovam de propósito.
+* Corrigidos: `VirtualJoystick`→`CardGameVirtualJoystick`; tocar no joystick não ataca mais (filtro do mouse emulado; emulação **mantida**);
+  `HealthBar` respeita `max_health` e o jogador começa com vida cheia.
+* Pré-existentes: `props/chair.tscn`; 14 `*.tmp` versionados; `Health.increase_health` não limita ao máximo; `HealthBar.health` reconecta o
+  sinal sem desconectar; `Hud` rotaciona pelo joystick; aviso de navegação (572 arestas); lint legado 18; 48/58 scripts fora do `gdformat`.
+* Sem cenário: chefe, TriEye, diálogos, portas/chaves, perseguição por navegação. Joystick/ataque **sem teste em aparelho móvel**.
