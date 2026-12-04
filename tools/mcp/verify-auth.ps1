@@ -12,7 +12,7 @@ $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\..\lib\config.ps1"
 $port = if ($env:GODOT_MCP_PORT) { $env:GODOT_MCP_PORT } else { "6505" }
 if (-not $ServerDir) {
-    $ServerDir = Get-ChildItem (Join-Path $OMDC.Tools "godot-mcp") -Directory -Filter "server-*-auth" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1 -ExpandProperty FullName
+    $ServerDir = Get-ChildItem (Join-Path $OMDC.Tools "godot-mcp") -Directory -Filter "server-*-auth*" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1 -ExpandProperty FullName
 }
 if (-not $ServerDir -or -not (Test-Path "$ServerDir\dist\index.js")) { Write-Host "Built MCP server not found (run tools\mcp\setup.ps1)."; exit 2 }
 
