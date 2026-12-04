@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://bl0d17mfkbly6"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bl0d17mfkbly6"]
 
-[ext_resource type="Shader" path="res://utils/shader/burn_dissolver.gdshader" id="1_4r1d3"]
+[ext_resource type="Shader" uid="uid://tbikw6ahxx1b" path="res://utils/shader/burn_dissolver.gdshader" id="1_4r1d3"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_v640x"]
 

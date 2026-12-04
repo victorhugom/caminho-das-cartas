@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="CardConfig" load_steps=4 format=3 uid="uid://cn3uqq2dv70em"]
+[gd_resource type="Resource" script_class="CardConfig" format=3 uid="uid://cn3uqq2dv70em"]
 
-[ext_resource type="Script" path="res://cards/configs/definitions/card_data_health.gd" id="1_kt5uq"]
-[ext_resource type="Script" path="res://cards/configs/definitions/card_config.gd" id="1_scs0f"]
+[ext_resource type="Script" uid="uid://ijsmp2uqneis" path="res://cards/configs/definitions/card_data_health.gd" id="1_kt5uq"]
+[ext_resource type="Script" uid="uid://bhyviwfsgncd" path="res://cards/configs/definitions/card_config.gd" id="1_scs0f"]
 
 [sub_resource type="Resource" id="Resource_pv76e"]
 script = ExtResource("1_kt5uq")

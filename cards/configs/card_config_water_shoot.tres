@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="CardConfig" load_steps=5 format=3 uid="uid://dexujr406hrb1"]
+[gd_resource type="Resource" script_class="CardConfig" format=3 uid="uid://dexujr406hrb1"]
 
 [ext_resource type="Resource" uid="uid://odr68qjpxkcd" path="res://player/projectile/playerProjectile/water_projectile.tres" id="1_0pjhq"]
-[ext_resource type="Script" path="res://cards/configs/definitions/card_data_projectile.gd" id="2_8t07w"]
-[ext_resource type="Script" path="res://cards/configs/definitions/card_config.gd" id="3_j7bda"]
+[ext_resource type="Script" uid="uid://4wlj382tcuv1" path="res://cards/configs/definitions/card_data_projectile.gd" id="2_8t07w"]
+[ext_resource type="Script" uid="uid://bhyviwfsgncd" path="res://cards/configs/definitions/card_config.gd" id="3_j7bda"]
 
 [sub_resource type="Resource" id="Resource_vx4vs"]
 script = ExtResource("2_8t07w")
 DPS = 1
 projectile_speed = 200
-projectile_scale = 1
 shoot_speed = 2
 shoot_interval = 0.3
 projectile_config = ExtResource("1_0pjhq")
@@ -17,5 +16,4 @@ projectile_config = ExtResource("1_0pjhq")
 script = ExtResource("3_j7bda")
 Name = "Tiro de Água"
 MaxCardUsage = 10
-CardType = 0
 CardData = SubResource("Resource_vx4vs")

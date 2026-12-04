@@ -1,15 +1,12 @@
-[gd_resource type="Resource" script_class="CardConfig" load_steps=5 format=3 uid="uid://cley1gty1qtl1"]
+[gd_resource type="Resource" script_class="CardConfig" format=3 uid="uid://cley1gty1qtl1"]
 
 [ext_resource type="Resource" uid="uid://cdkpna2ajgkap" path="res://player/projectile/playerProjectile/fire_projectile.tres" id="1_8tb1w"]
-[ext_resource type="Script" path="res://cards/configs/definitions/card_config.gd" id="1_40bso"]
-[ext_resource type="Script" path="res://cards/configs/definitions/card_data_projectile.gd" id="2_36kfy"]
+[ext_resource type="Script" uid="uid://bhyviwfsgncd" path="res://cards/configs/definitions/card_config.gd" id="1_40bso"]
+[ext_resource type="Script" uid="uid://4wlj382tcuv1" path="res://cards/configs/definitions/card_data_projectile.gd" id="2_36kfy"]
 
 [sub_resource type="Resource" id="Resource_6yw5n"]
 script = ExtResource("2_36kfy")
 DPS = 3
-projectile_speed = 180
-projectile_scale = 1
-shoot_speed = 1
 shoot_interval = 0.15
 projectile_config = ExtResource("1_8tb1w")
 
@@ -17,5 +14,4 @@ projectile_config = ExtResource("1_8tb1w")
 script = ExtResource("1_40bso")
 Name = "Tiro de Fogo"
 MaxCardUsage = 7
-CardType = 0
 CardData = SubResource("Resource_6yw5n")

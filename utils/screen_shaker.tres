@@ -1,27 +1,13 @@
-[gd_resource type="Resource" script_class="ShakerPreset2D" load_steps=6 format=3 uid="uid://sptwx27u6rc6"]
+[gd_resource type="Resource" script_class="ShakerPreset2D" format=3 uid="uid://sptwx27u6rc6"]
 
-[ext_resource type="Script" path="res://addons/shaker/data/Vector2/BaseShakerType2D.gd" id="1_qg6el"]
-[ext_resource type="Script" path="res://addons/shaker/data/Single/BaseShakerType1D.gd" id="2_m5vng"]
-[ext_resource type="Script" path="res://addons/shaker/data/Vector2/ShakerTypeRandom2D.gd" id="2_ntqw0"]
-[ext_resource type="Script" path="res://addons/shaker/data/Vector2/ShakerPreset2D.gd" id="3_cevni"]
+[ext_resource type="Script" uid="uid://bn7ala1cvl76d" path="res://addons/shaker/data/Vector2/BaseShakerType2D.gd" id="1_qg6el"]
+[ext_resource type="Script" uid="uid://cd5junlaei10s" path="res://addons/shaker/data/Single/BaseShakerType1D.gd" id="2_m5vng"]
+[ext_resource type="Script" uid="uid://dqda68vnytxui" path="res://addons/shaker/data/Vector2/ShakerTypeRandom2D.gd" id="2_ntqw0"]
+[ext_resource type="Script" uid="uid://cx8neov86br58" path="res://addons/shaker/data/Vector2/ShakerPreset2D.gd" id="3_cevni"]
 
 [sub_resource type="Resource" id="Resource_s3j00"]
 script = ExtResource("2_ntqw0")
-seed = 0
-amplitude = Vector2(1, 1)
-offset = Vector2(0, 0)
-BlendingMode = 0
-fade_in = 0.0
-fade_out = 0.0
-start_percent = 0.0
-end_percent = 1.0
-_temp_graph = false
-bake_internal = 64
 
 [resource]
 script = ExtResource("3_cevni")
 PositionShake = Array[ExtResource("1_qg6el")]([SubResource("Resource_s3j00")])
-RotationShake = Array[ExtResource("2_m5vng")]([])
-ScaleShake = Array[ExtResource("1_qg6el")]([])
-bake_internal = 64
-__follow_timeline = false

@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://b14vx40lufkms"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b14vx40lufkms"]
 
-[ext_resource type="Shader" path="res://utils/shader/stars.gdshader" id="1_i78a1"]
+[ext_resource type="Shader" uid="uid://cib6dy21tg3ai" path="res://utils/shader/stars.gdshader" id="1_i78a1"]
 
 [sub_resource type="Gradient" id="Gradient_pnsqr"]
 colors = PackedColorArray(0, 0, 0.0862745, 1, 1, 1, 1, 1)
@@ -11,15 +11,16 @@ fractal_type = 2
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ltgj4"]
 generate_mipmaps = false
+noise = SubResource("FastNoiseLite_38hd4")
+color_ramp = SubResource("Gradient_pnsqr")
 as_normal_map = true
 bump_strength = 1.7
-color_ramp = SubResource("Gradient_pnsqr")
-noise = SubResource("FastNoiseLite_38hd4")
 
 [resource]
 shader = ExtResource("1_i78a1")
 shader_parameter/stars_on = true
 shader_parameter/timeScaleFactor = 0.05
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_ltgj4")
 shader_parameter/colour_muiltiplier = Color(0.395168, 0.331839, 0.634855, 1)
 shader_parameter/colour_muiltiplier2 = Color(0.640364, 0.0932701, 0.68547, 1)
 shader_parameter/brightness = 0.82
@@ -32,4 +33,3 @@ shader_parameter/clouds_alpha = 0.6
 shader_parameter/movement = 0.99
 shader_parameter/blur = 2.0
 shader_parameter/blur2 = 0.0025
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_ltgj4")

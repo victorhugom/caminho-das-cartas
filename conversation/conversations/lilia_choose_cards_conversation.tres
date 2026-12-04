@@ -1,21 +1,19 @@
-[gd_resource type="Resource" script_class="Conversation" load_steps=6 format=3 uid="uid://odt02j6r6ewm"]
+[gd_resource type="Resource" script_class="Conversation" format=3 uid="uid://odt02j6r6ewm"]
 
-[ext_resource type="Script" path="res://conversation/chat_message.gd" id="1_1vtao"]
-[ext_resource type="Script" path="res://conversation/conversation.gd" id="1_n4kma"]
+[ext_resource type="Script" uid="uid://bon8008no35ey" path="res://conversation/chat_message.gd" id="1_1vtao"]
+[ext_resource type="Script" uid="uid://b1oujunnc6s42" path="res://conversation/conversation.gd" id="1_n4kma"]
 
 [sub_resource type="Resource" id="Resource_1tyrd"]
 script = ExtResource("1_1vtao")
 message_id = "OLA"
 char_name = "Lilia"
 message = "Olá maguinho, vai se aventurar?"
-has_cancel = false
 
 [sub_resource type="Resource" id="Resource_krrxt"]
 script = ExtResource("1_1vtao")
 message_id = "OLA2"
 char_name = "Lilia"
 message = "Não vá sozinho, o futuro é incerto"
-has_cancel = false
 
 [sub_resource type="Resource" id="Resource_4ajdk"]
 script = ExtResource("1_1vtao")

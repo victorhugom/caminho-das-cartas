@@ -1,21 +1,18 @@
-[gd_resource type="Resource" script_class="Conversation" load_steps=5 format=3 uid="uid://b2n4w3lt5jw1l"]
+[gd_resource type="Resource" script_class="Conversation" format=3 uid="uid://b2n4w3lt5jw1l"]
 
-[ext_resource type="Script" path="res://conversation/chat_message.gd" id="1_raprf"]
-[ext_resource type="Script" path="res://conversation/conversation.gd" id="2_cmqkc"]
+[ext_resource type="Script" uid="uid://bon8008no35ey" path="res://conversation/chat_message.gd" id="1_raprf"]
+[ext_resource type="Script" uid="uid://b1oujunnc6s42" path="res://conversation/conversation.gd" id="2_cmqkc"]
 
 [sub_resource type="Resource" id="Resource_x08uv"]
 script = ExtResource("1_raprf")
 message_id = "a"
 char_name = "Mensagem da Lilia"
 message = "\"No pé da estátua tem uma chave que te dará acesso aos santuários.\""
-has_cancel = false
 
 [sub_resource type="Resource" id="Resource_yt8ta"]
 script = ExtResource("1_raprf")
-message_id = ""
 char_name = "Mensagem da Lilia"
 message = " \"E uma carta que vai te dar poder para superar os obstáculos.\""
-has_cancel = false
 
 [resource]
 script = ExtResource("2_cmqkc")

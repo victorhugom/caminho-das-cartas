@@ -8,13 +8,17 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="O Misterio das Cartas"
 run/main_scene="res://gui/landing.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/stretch_mode=0
 boot_splash/image="res://assets/spalshScreen.png"
-boot_splash/fullsize=false
 config/icon="res://icon512.png"
 
 [aseprite_importers]
@@ -27,7 +31,7 @@ Globals="*res://globals.gd"
 Helper="*res://utils/helper.gd"
 InteractionCall="*res://interactable/InteractionUI.tscn"
 Enums="*res://utils/enums.gd"
-Shaker="*res://addons/shaker/src/Shaker.gd"
+Shaker="*uid://ei4y8t77ovak"
 Hud="*res://gui/HUD.tscn"
 GlobalAudio="*res://utils/globalAudio.tscn"
 
