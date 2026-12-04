@@ -47,3 +47,16 @@ Status: `PENDENTE` · `APROVADA (data)` · `REJEITADA` · `PLAYTEST` (provisóri
 | D-33 | Mira deriva com a suavização da câmera | manter / desligar suavização / compensar | **DECIDIDA pelo usuário (2026-12-04): investigar e corrigir sem tocar na suavização.** Resultado: o tiro usa o par câmera+personagem do último quadro renderizado (`CardAim.shown_direction`), não uma leitura mista; ver `m1-combat-2.0/refinement.md`. O ângulo ainda muda com o personagem andando (ele se desloca na tela), e isso é a posição real do cursor | FEITO · aguarda playtest |
 | D-34 | Carta de órbita sempre em pé, orbitando a cabeça, pode sobrepor o corpo (desenho do usuário) | — | **DECIDIDA pelo usuário (2026-12-04): manter o placeholder até o M3**, preservando orientação vertical e órbita | MANTIDA |
 
+
+## M1 — Polimento final (2026-12-04, após o playtest do usuário)
+
+O usuário aprovou o núcleo mecânico (disparo, cadência 0,5 s, projéteis, movimento, mira em movimento, câmera, Eye, carta em pé, bloqueio em pausa/diálogo) e pediu os ajustes abaixo. Nada foi alterado nas funcionalidades aprovadas.
+
+| ID | Decisão | Status |
+|---|---|---|
+| D-35 | Crosshair próprio (cruz branca com contorno escuro, 1 px, desenhada em espaço de tela no ponto real do mouse), independente da carta. Único sistema de cursor: o cursor customizado do SO foi removido. Aparece só com o jogador no controle; pausa, diálogo, tela de morte, UI interativa, fora da janela e toque usam o cursor convencional | FEITO · aguarda playtest |
+| D-36 | Profundidade da carta: cima = atrás do corpo, baixo = à frente. Feita pela chave de y-sort local (o `Player` é y-sort e ignora a ordem na árvore), sem `z_index` e sem mudar a posição do Player entre inimigos/paredes/objetos. Órbita elíptica com parâmetros no Inspector (raio X, raio Y, deslocamento do centro); padrão = raio X atual (14) e raio Y 10 | FEITO · aguarda playtest |
+| D-37 | O Muzzle (onde o projétil nasce) **não** acompanha o achatamento da órbita: continua a 18 px em todas as direções (a origem aprovada). Encurtá-lo faria o tiro nascer dentro da parede quando o jogador está encostado nela | FEITO |
+| D-38 | Som de tiro restaurado com o asset original (`assets/sounds/magicshoot.mp3`), tocado pelo tiro que realmente sai (não mais por animação). Mesmo bus/volume do `AudioStreamPlayer2D` do personagem. Nenhum asset foi trocado | FEITO · audibilidade depende do usuário |
+| D-39 | Nascimento do projétil junto a paredes: o teste agora usa o casco real do projétil e o caminho (não 3 raios). Tiro que ficaria sobreposto a parede passa a ser recuado ou bloqueado (sem consumir carta) | FEITO · aguarda playtest |
+| D-40 | Impactos: faíscas diferentes para inimigo (cor do elemento + brancas) e parede (poeira cinza menor); sem faíscas ao expirar; flash branco curto no Eye/TriEye. **Sem som de impacto novo**: nenhum asset existente pode ser julgado adequado sem audição (candidatos em `final-polish.md`) | FEITO · decisão de som PENDENTE |

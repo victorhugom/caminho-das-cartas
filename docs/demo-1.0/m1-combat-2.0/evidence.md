@@ -32,3 +32,8 @@ baselines não aprovados; D-31..D-34 em `decisions.md`.
 
 ## Refinamento (D-31..D-34)
 Ver `refinement.md` (resultados, vídeos `m1r_*.mp4`, hunk de `project.godot`) e `playtest.md` (roteiro manual).
+
+
+## Polimento final
+
+Ver `final-polish.md` (relatório) e `playtest-final.md` (roteiro curto). Vídeos e pranchas `m1f_*` em `_tools\omdc-evidence\`.
