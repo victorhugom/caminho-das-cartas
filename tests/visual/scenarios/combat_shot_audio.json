@@ -1,0 +1,179 @@
+{
+  "name": "combat_shot_audio",
+  "description": "M1 FINAL POLISH: the restored shot sound is triggered by the shot that really leaves. Holding the button (continuous fire) starts exactly one sound per shot; a shot blocked by a point-blank wall and a click rejected by the cooldown start none (shot_sound_balance = shots_fired - sounds started stays 0). This proves the TRIGGER only: that the sound is audible is for a human (see the audio recording). (The AudioStreamPlayer2D.playing flag is NOT probed: it follows the real-time audio mixer, not the fixed-step clock, and made the run non-deterministic.)",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 110,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 30
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "sounds",
+      "node": "Player",
+      "prop": "shot_sounds_played"
+    },
+    {
+      "name": "balance",
+      "node": "Player",
+      "prop": "shot_sound_balance"
+    },
+    {
+      "name": "bus",
+      "node": "Player/ShotSound",
+      "prop": "bus"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 50,
+      "name": "continuous_fire"
+    },
+    {
+      "frame": 80,
+      "name": "blocked_by_wall"
+    }
+  ],
+  "inputs": [
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 0
+    },
+    {
+      "op": "hold",
+      "frame": 6,
+      "until": 62,
+      "action": "ui_attack"
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 66,
+      "name": "WallB",
+      "pos": "Vector2(906, 758)",
+      "size": "Vector2(2, 120)"
+    },
+    {
+      "op": "aim",
+      "frame": 68,
+      "angle_deg": 180
+    },
+    {
+      "op": "action",
+      "frame": 75,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 76,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 77,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 78,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 88,
+      "angle_deg": 0
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 92,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 93,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "expect": [
+    {
+      "name": "one sound per shot, never more, never fewer",
+      "probe": "balance",
+      "always": "0",
+      "from": 2,
+      "to": 110
+    },
+    {
+      "name": "continuous fire: 4 shots in the first 2 s",
+      "probe": "shots",
+      "eventually": "4",
+      "from": 50,
+      "to": 64
+    },
+    {
+      "name": "a shot blocked by the point-blank wall starts no sound (the click inside the 0.12 s retry delay is ignored)",
+      "probe": "blocked",
+      "eventually": "1",
+      "from": 76,
+      "to": 86
+    },
+    {
+      "name": "the shot after the block leaves, with its sound",
+      "probe": "sounds",
+      "eventually": "5",
+      "from": 90,
+      "to": 100
+    },
+    {
+      "name": "the click rejected by the cooldown starts no sound",
+      "probe": "sounds",
+      "final": "5"
+    },
+    {
+      "name": "the shot sound plays on the same bus as the character's own audio player",
+      "probe": "bus",
+      "final": "Master"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

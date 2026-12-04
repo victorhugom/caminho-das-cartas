@@ -1,0 +1,255 @@
+{
+  "name": "combat_walls_corners",
+  "description": "M1 FINAL POLISH: shots next to a wall and a corner, finite card (Tiro de Terra, 10 uses). Wall on the right (face 6 px from the pivot): toward it (0 deg, 315 deg) = BLOCKED, nothing spawns, no use consumed; away (180), along it (270 up, 90 down) = leave. Box on the upper left whose corner is 20 px left / 16 px up: shots at 219, 200, 238 deg pass its corner. Every shot that leaves must be born clear of the obstacles (no projectile dies at birth) and costs exactly 1 use.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_earth_shoot.tres",
+        "quantity": 5
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "uses",
+      "node": "Player",
+      "prop": "selected_card_usage"
+    },
+    {
+      "name": "spawn_dist",
+      "node": "Player",
+      "prop": "last_spawn_distance"
+    },
+    {
+      "name": "spawn_dir",
+      "node": "Player",
+      "prop": "last_spawn_direction"
+    },
+    {
+      "name": "hit_kind",
+      "node": "Player/Shooter",
+      "prop": "last_hit_kind"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "toward_wall"
+    },
+    {
+      "frame": 40,
+      "name": "along_wall_up"
+    },
+    {
+      "frame": 88,
+      "name": "corner_219"
+    },
+    {
+      "frame": 120,
+      "name": "corner_238"
+    }
+  ],
+  "inputs": [
+    {
+      "op": "key",
+      "frame": 3,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 4,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 1,
+      "name": "WallR",
+      "pos": "Vector2(925, 758)",
+      "size": "Vector2(2, 120)"
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 1,
+      "name": "CornerBox",
+      "pos": "Vector2(878, 722)",
+      "size": "Vector2(40, 40)"
+    },
+    {
+      "op": "aim",
+      "frame": 5,
+      "angle_deg": 0
+    },
+    {
+      "op": "action",
+      "frame": 7,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 8,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 21,
+      "angle_deg": 180
+    },
+    {
+      "op": "action",
+      "frame": 23,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 24,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 37,
+      "angle_deg": 270
+    },
+    {
+      "op": "action",
+      "frame": 39,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 40,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 53,
+      "angle_deg": 90
+    },
+    {
+      "op": "action",
+      "frame": 55,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 56,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 69,
+      "angle_deg": 315
+    },
+    {
+      "op": "action",
+      "frame": 71,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 72,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 85,
+      "angle_deg": 219
+    },
+    {
+      "op": "action",
+      "frame": 87,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 88,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 101,
+      "angle_deg": 200
+    },
+    {
+      "op": "action",
+      "frame": 103,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 104,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 117,
+      "angle_deg": 238
+    },
+    {
+      "op": "action",
+      "frame": 119,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 120,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "expect": [
+    {
+      "name": "6 shots leave",
+      "probe": "shots",
+      "final": "6"
+    },
+    {
+      "name": "2 shots are blocked (toward the wall)",
+      "probe": "blocked",
+      "final": "2"
+    },
+    {
+      "name": "blocked shots cost no use: 10 - 6 shots = 4 uses left",
+      "probe": "uses",
+      "final": "4"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

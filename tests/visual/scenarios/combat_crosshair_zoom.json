@@ -1,0 +1,170 @@
+{
+  "name": "combat_crosshair_zoom",
+  "description": "Same as combat_crosshair at 1280x720 with the camera zoom at 3.5: the crosshair is screen space, independent of the camera. Mouse positions are canvas (viewport) coordinates, 1152x648 whatever the window size.",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 4242,
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "frames": 100,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 30
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "cross",
+      "node": "Player/AimCrosshair",
+      "prop": "crosshair_visible"
+    },
+    {
+      "name": "cross_pos",
+      "node": "Player/AimCrosshair",
+      "prop": "draw_position_rounded"
+    },
+    {
+      "name": "mouse_mode",
+      "node": "Player/AimCrosshair",
+      "prop": "wanted_mouse_mode"
+    },
+    {
+      "name": "paused",
+      "node": "@tree",
+      "prop": "paused"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 15,
+      "name": "gameplay"
+    },
+    {
+      "frame": 30,
+      "name": "moved"
+    },
+    {
+      "frame": 52,
+      "name": "paused"
+    },
+    {
+      "frame": 70,
+      "name": "resumed"
+    }
+  ],
+  "inputs": [
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "pos": "Vector2(841, 181)"
+    },
+    {
+      "op": "set",
+      "frame": 2,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": 3.5
+    },
+    {
+      "op": "mouse_move",
+      "frame": 20,
+      "pos": "Vector2(346, 453)"
+    },
+    {
+      "op": "action",
+      "frame": 40,
+      "action": "ui_pause",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 42,
+      "action": "ui_pause",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 62,
+      "pos": "Vector2(576, 324)"
+    },
+    {
+      "op": "action",
+      "frame": 56,
+      "action": "ui_pause",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 58,
+      "action": "ui_pause",
+      "pressed": false
+    }
+  ],
+  "expect": [
+    {
+      "name": "the crosshair is visible at the mouse position during gameplay",
+      "probe": "cross_pos",
+      "eventually": "Vector2(841, 181)",
+      "from": 8,
+      "to": 18
+    },
+    {
+      "name": "it follows the mouse",
+      "probe": "cross_pos",
+      "eventually": "Vector2(346, 453)",
+      "from": 24,
+      "to": 38
+    },
+    {
+      "name": "the crosshair is visible while playing",
+      "probe": "cross",
+      "always": "true",
+      "from": 8,
+      "to": 38
+    },
+    {
+      "name": "the OS cursor is hidden while playing (mode 1 = HIDDEN)",
+      "probe": "mouse_mode",
+      "always": "1",
+      "from": 8,
+      "to": 38
+    },
+    {
+      "name": "the pause screen opens",
+      "probe": "paused",
+      "eventually": "true",
+      "from": 43,
+      "to": 52
+    },
+    {
+      "name": "in the pause screen the crosshair is gone and the conventional cursor is requested (mode 0 = VISIBLE)",
+      "probe": "mouse_mode",
+      "always": "0",
+      "from": 46,
+      "to": 56
+    },
+    {
+      "name": "the crosshair hides while paused",
+      "probe": "cross",
+      "always": "false",
+      "from": 46,
+      "to": 56
+    },
+    {
+      "name": "after resuming the crosshair is back",
+      "probe": "cross",
+      "eventually": "true",
+      "from": 62,
+      "to": 78
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

@@ -29,7 +29,15 @@
         "combat_aim_camera_1080",
         "combat_aim_eye",
         "combat_aim_cursor_while_moving",
-        "combat_click_over_ui"
+        "combat_click_over_ui",
+        "combat_orbit_depth",
+        "combat_orbit_full",
+        "combat_crosshair",
+        "combat_crosshair_1080p",
+        "combat_crosshair_zoom",
+        "combat_shot_audio",
+        "combat_walls_corners",
+        "combat_impacts"
       ]
     },
     {
@@ -43,7 +51,15 @@
         "combat_aim_camera_540",
         "combat_aim_camera_720",
         "combat_aim_camera_1080",
-        "combat_aim_eye"
+        "combat_aim_eye",
+        "combat_orbit_depth",
+        "combat_orbit_full",
+        "combat_crosshair",
+        "combat_crosshair_1080p",
+        "combat_crosshair_zoom",
+        "combat_shot_audio",
+        "combat_walls_corners",
+        "combat_impacts"
       ]
     },
     {
@@ -51,7 +67,15 @@
       "scenarios": [
         "combat_attack",
         "damage_taken",
-        "combat_aim_eye"
+        "combat_aim_eye",
+        "combat_orbit_depth",
+        "combat_orbit_full",
+        "combat_crosshair",
+        "combat_crosshair_1080p",
+        "combat_crosshair_zoom",
+        "combat_shot_audio",
+        "combat_walls_corners",
+        "combat_impacts"
       ]
     },
     {
@@ -108,7 +132,15 @@
         "combat_aim_360",
         "combat_aim_eye",
         "combat_aim_cursor_while_moving",
-        "combat_click_over_ui"
+        "combat_click_over_ui",
+        "combat_orbit_depth",
+        "combat_orbit_full",
+        "combat_crosshair",
+        "combat_crosshair_1080p",
+        "combat_crosshair_zoom",
+        "combat_shot_audio",
+        "combat_walls_corners",
+        "combat_impacts"
       ]
     },
     {
