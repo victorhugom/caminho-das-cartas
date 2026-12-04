@@ -70,6 +70,14 @@ var _muzzle: Marker2D
 var _sparks_anchor: Node2D
 var _recoil_tween: Tween
 var _behind := false
+## The camera/character pair of the LAST processed frame, i.e. what the player is looking at. Physics ticks and input
+## run between frames: the character may already have moved while the (smoothed) camera has not caught up yet, so the
+## shot direction is taken from this pair - "from the card you see to the cursor you see" - never from a mix.
+var _shown_valid := false
+var _shown_canvas := Transform2D.IDENTITY
+var _shown_pivot := Vector2.ZERO
+## Debug/evidence: angle (degrees) between the direction of the last shot and what a live (mixed) read would have given.
+var last_shot_live_error_deg := 0.0
 
 
 ## The unit-length world-space result of solving a shot at this instant.
@@ -98,6 +106,10 @@ func _ready() -> void:
 	_apply(_current_direction())
 
 
+func _init() -> void:
+	process_priority = 100  # after the Camera2D has smoothed this frame, so the captured pair is the rendered one
+
+
 func _enter_tree() -> void:
 	if use_custom_cursor and aim_source == AimSource.MOUSE and not deterministic_input:
 		_set_crosshair_cursor()
@@ -116,6 +128,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	_capture_shown()
 	_apply(_current_direction())
 
 
@@ -145,9 +158,16 @@ func mouse_world_position() -> Vector2:
 	return get_viewport().get_canvas_transform().affine_inverse() * view
 
 
-## Unit direction of the aim right now. Computed from the current mouse/camera state (zero frames of lag).
+## Unit direction of the aim right now, from the live mouse/camera/character state (used for the card visuals).
 func current_direction() -> Vector2:
 	return _current_direction()
+
+
+## Unit direction as the player SEES it: the cursor against the card/character of the last rendered frame. This is
+## what a shot uses: the camera smoothing moves the character on screen, and the shot must go where the cursor is
+## on screen at that moment, even if a physics tick has already moved the character.
+func shown_direction() -> Vector2:
+	return _current_direction(true)
 
 
 func get_muzzle_position() -> Vector2:
@@ -159,7 +179,12 @@ func get_muzzle_position() -> Vector2:
 ## point-blank wall blocks the shot (ok = false) so no card is wasted.
 func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 	var shot := AimShot.new()
-	shot.direction = forced_direction.normalized() if forced_direction != Vector2.ZERO else _current_direction()
+	if forced_direction != Vector2.ZERO:
+		shot.direction = forced_direction.normalized()
+	else:
+		shot.direction = _current_direction(true)
+	if forced_direction == Vector2.ZERO:
+		last_shot_live_error_deg = rad_to_deg(absf(shot.direction.angle_to(_current_direction())))
 	var tip := global_position + shot.direction * (orbit_radius + muzzle_extra)
 	shot.origin = tip
 	var world := get_world_2d()
@@ -167,8 +192,8 @@ func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 		return shot
 	var space := world.direct_space_state
 	# Where do the sweep rays start? Normally at the pivot. A tall wall collider can contain the pivot itself
-	# (standing right
-	# below it): then the rays start at the body anchor (the feet), so shooting AWAY from the wall still works.
+	# (standing right below it): then the rays start at the body anchor (the feet), so shooting AWAY from the wall
+	# still works.
 	var anchor := global_position
 	var point := PhysicsPointQueryParameters2D.new()
 	point.position = global_position
@@ -246,13 +271,22 @@ func _fx_parent() -> Node:
 	return get_tree().current_scene if get_tree().current_scene else get_parent()
 
 
-func _current_direction() -> Vector2:
+func _capture_shown() -> void:
+	_shown_canvas = get_viewport().get_canvas_transform()
+	_shown_pivot = global_position
+	_shown_valid = true
+
+
+func _current_direction(shown := false) -> Vector2:
 	if aim_override != Vector2.ZERO:
 		return aim_override.normalized()
 	match aim_source:
 		AimSource.MOUSE:
 			if mouse_active:
 				var to_cursor := mouse_world_position() - global_position
+				if shown and _shown_valid:
+					var view := _mouse_view_pos if deterministic_input else get_viewport().get_mouse_position()
+					to_cursor = _shown_canvas.affine_inverse() * view - _shown_pivot
 				if to_cursor.length() >= min_aim_distance:
 					return to_cursor.normalized()
 				return aim_direction

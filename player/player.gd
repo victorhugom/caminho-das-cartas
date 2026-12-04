@@ -49,7 +49,12 @@ const BLOCKED_RETRY := 0.12
 var card_aim: CardAim
 var fire_cooldown_timer := 0.0
 var shots_fired := 0
+const CADENCE_REFERENCE_ANIMATION := "attack_down"
 var shots_blocked := 0
+## the cooldown the last shot started (evidence: it must be the same for every aim direction)
+var last_fire_cooldown := 0.0
+## angle between the last shot and the direction the card showed in the last rendered frame (must be 0)
+var last_shot_card_error_deg := 0.0
 var last_shot_origin := Vector2.ZERO
 var last_shot_direction := Vector2.ZERO
 var _attack_held := false
@@ -266,10 +271,12 @@ func try_fire() -> bool:
 	card_aim.play_recoil(CombatFx.element_color(card_data.projectile_config.element))
 	card_hand.use_selected_card()
 	fire_cooldown_timer = fire_cooldown_for(card_data, shot.direction)
+	last_fire_cooldown = fire_cooldown_timer
 	_aim_face_timer = aim_face_duration
 	shots_fired += 1
 	last_shot_origin = shot.origin
 	last_shot_direction = shot.direction
+	last_shot_card_error_deg = snappedf(rad_to_deg(absf(shot.direction.angle_to(card_aim.aim_direction))), 0.001)
 	return true
 
 ## Origin of the 2nd..nth projectile of a volley: the muzzle follows the moving character, the direction stays.
@@ -277,13 +284,13 @@ func _follow_up_origin(direction: Vector2) -> Variant:
 	var shot := card_aim.solve_shot(direction)
 	return shot.origin if shot.ok else null
 
-## Seconds between shots. Default = what the game did before Combat 2.0: attack animation length / shoot_speed
-## (the length depends on the aim quadrant: right 0.6 s, others 0.5 s - kept on purpose, see decisions.md).
-func fire_cooldown_for(card_data: CardDataProjectile, direction: Vector2) -> float:
+## Seconds between shots: the SAME in every direction (D-31). Reference = the length of the attack_down animation
+## (0.5 s) / shoot_speed, i.e. the cadence of the left/up/down shots the game always had; attack_right (0.6 s) used to
+## make the right side slower and no longer counts. `direction` is kept for per-direction rules in the future.
+func fire_cooldown_for(card_data: CardDataProjectile, _direction: Vector2) -> float:
 	if card_data.fire_cooldown >= 0.0:
 		return card_data.fire_cooldown
-	var anim_name := "attack_" + _quadrant(direction)
-	var length := animation_player.get_animation(anim_name).length
+	var length := animation_player.get_animation(CADENCE_REFERENCE_ANIMATION).length
 	return length / maxf(float(card_data.shoot_speed), 0.01)
 
 static func _quadrant(direction: Vector2) -> String:
