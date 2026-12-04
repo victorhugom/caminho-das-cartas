@@ -29,3 +29,6 @@ Tiro encostado (< 6 px) é bloqueado sem gastar carta (provado por `shots_blocke
 ## Pendente / limites
 Mouse real do SO e gamepad não têm prova automática (só eventos roteirizados); mobile sem aparelho; arte da carta é placeholder;
 baselines não aprovados; D-31..D-34 em `decisions.md`.
+
+## Refinamento (D-31..D-34)
+Ver `refinement.md` (resultados, vídeos `m1r_*.mp4`, hunk de `project.godot`) e `playtest.md` (roteiro manual).

@@ -49,6 +49,11 @@ Script embutido declara `class_name Chair` (inválido): `Parse Error: "class_nam
 Vai no pacote (`chair.scn` aparece na exportação) e está numa lista de dívidas conhecidas em `tests/test_project_integrity.gd`.
 Sugestão: remover a cena ou mover o script para arquivo `.gd`; depois tirar a entrada de `KNOWN_BROKEN_SCENES`.
 
+**B7 — `tools/check.ps1` com exatamente 1 `.gd` novo** · `Média` · `P2`
+`$new = if (...) {...} else { @(git ls-files ...) | Where-Object ... }`: com um único arquivo novo o resultado é uma *string*, e `gdlint @new` /
+`gdformat @new` espalham a string em caracteres (`Cannot open file 't'`) e acabam varrendo outro projeto (`/Dev\Gamedev\...`), travando por minutos.
+Contorno usado: `check.ps1 -Files <arquivo>`. Correção sugerida: `$new = @(...)` (embrulhar em array). Achado no refinamento do M1 (2026-12-04), não corrigido por estar fora do escopo.
+
 ## Outros itens já registrados (menores)
 
 14 arquivos `*.tmp` versionados (resíduos do Godot) · lint legado (18 avisos) e 48/58 scripts fora do `gdformat` · tipagem ~1/3 ·
