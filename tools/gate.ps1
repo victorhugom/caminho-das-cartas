@@ -7,7 +7,7 @@
     2. do the work
     3. WHEN you think you are done:  .\tools\gate.ps1 -AllowedPaths "player/**","tests/**","docs/**"
   Gates (a gate that does not apply is SKIPped with the reason; nothing is silently skipped):
-    G1 scope        every file changed since the snapshot matches -AllowedPaths
+    G1 scope        every file changed since the snapshot (and, with -BaseRef <commit>, since that commit) matches -AllowedPaths
     G2 static       gdparse (all scripts) + gdlint/gdformat on changed scripts            (tools\check.ps1)
     G3 tests        gdUnit4 suite, headless, isolated copy                                (tools\run_tests.ps1)
     G4 parse        no parse/compile errors in the import and test logs of the isolated copy
@@ -27,7 +27,8 @@ param(
     [switch]$StrictHash,
     [switch]$SkipExport,
     [switch]$ScopeOnly,
-    [string]$GateDir = ""
+    [string]$GateDir = "",
+    [string]$BaseRef = ""
 )
 $ErrorActionPreference = "Continue"
 $here = $PSScriptRoot
@@ -72,7 +73,14 @@ $now = Get-DirtyMap
 $changed = @()
 foreach ($k in $now.Keys) { if (-not $before.ContainsKey($k) -or $before[$k] -ne $now[$k]) { $changed += $k } }
 foreach ($k in $before.Keys) { if (-not $now.ContainsKey($k)) { $changed += $k } }   # reverted/removed since the snapshot
-$changed = $changed | Sort-Object -Unique
+# -BaseRef <commit>: the work is committed as it goes, so the working tree alone says nothing about it. Every file that
+# differs between <commit> and HEAD counts as changed too (the snapshot keeps covering only the uncommitted rest).
+if ($BaseRef) {
+    git rev-parse --verify --quiet "$BaseRef^{commit}" *> $null
+    if ($LASTEXITCODE -ne 0) { Write-Host "[gate] -BaseRef '$BaseRef' is not a commit"; exit 2 }
+    $changed += @(git diff --name-only "$BaseRef" HEAD) | Where-Object { $_ -and $_ -notmatch '^(\.godot/|.*\.tmp$)' }
+}
+$changed = @($changed | Sort-Object -Unique)
 
 $cov = Get-Content (Join-Path $project "tests\visual\coverage.json") -Raw | ConvertFrom-Json
 $results = New-Object System.Collections.ArrayList

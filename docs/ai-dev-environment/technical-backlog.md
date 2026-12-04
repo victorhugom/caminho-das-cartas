@@ -52,7 +52,7 @@ Sugestão: remover a cena ou mover o script para arquivo `.gd`; depois tirar a e
 **B7 — `tools/check.ps1` com exatamente 1 `.gd` novo** · `Média` · `P2`
 `$new = if (...) {...} else { @(git ls-files ...) | Where-Object ... }`: com um único arquivo novo o resultado é uma *string*, e `gdlint @new` /
 `gdformat @new` espalham a string em caracteres (`Cannot open file 't'`) e acabam varrendo outro projeto (`/Dev\Gamedev\...`), travando por minutos.
-Contorno usado: `check.ps1 -Files <arquivo>`. Correção sugerida: `$new = @(...)` (embrulhar em array). Achado no refinamento do M1 (2026-12-04), não corrigido por estar fora do escopo.
+**Corrigido (2026-12-04, M1 Final Polish):** `$new` e `$modified` agora são sempre arrays (`@(...)` em volta da expressão inteira). Testado com 0, 1 e 2 `.gd` novos: o escopo fica no repositório (71/72/73 arquivos varridos) e termina em segundos. Também: `gate.ps1 -BaseRef <commit>` faz o G1 enxergar o trabalho já commitado (antes só via a árvore de trabalho).
 
 ## Outros itens já registrados (menores)
 

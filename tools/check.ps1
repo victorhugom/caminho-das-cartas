@@ -36,8 +36,9 @@ foreach ($f in $all) {
 }
 
 $isTarget = { $_ -and $_ -notmatch "^(addons|\.godot)/" -and (Test-Path $_) }
-$new = if ($Files.Count) { $Files } else { @(git ls-files --others --exclude-standard -- "*.gd") | Where-Object $isTarget }
-$modified = @(git diff --name-only HEAD -- "*.gd") | Where-Object $isTarget | Where-Object { $new -notcontains $_ }
+# @(...) around the WHOLE expression: a single result would otherwise be a bare string and `@new` would splat it into characters (B7)
+$new = @(if ($Files.Count) { $Files } else { @(git ls-files --others --exclude-standard -- "*.gd") | Where-Object $isTarget })
+$modified = @(@(git diff --name-only HEAD -- "*.gd") | Where-Object $isTarget | Where-Object { $new -notcontains $_ })
 
 Write-Host "== gdlint baseline of ALL scripts (informational): $(Get-ProblemCount $all) problems"
 
