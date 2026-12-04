@@ -45,6 +45,14 @@ var is_atatcking = false
 var is_transforming = false
 
 #region Combat 2.0 (360-degree aim)
+## Orbit of the aiming card around the head (edit here, in the Player Inspector: CardAim is created by code). Defaults:
+## the old circle radius horizontally, a conservative flattening vertically, centre on the chest anchor.
+@export_group("Card orbit")
+@export var card_orbit_radius_x := 14.0
+@export var card_orbit_radius_y := 10.0
+## shifts the orbit centre (and the origin of the aim) from the chest anchor (0, -16)
+@export var card_orbit_center_offset := Vector2.ZERO
+@export_group("")
 ## seconds the body keeps facing the aim (left/right) after a shot
 @export var aim_face_duration := 0.4
 ## retry delay after a shot blocked by a point-blank wall (nothing consumed)
@@ -102,6 +110,9 @@ func _ready() -> void:
 	card_aim.name = "CardAim"
 	card_aim.position = Vector2(0, -16)
 	card_aim.aim_source = CardAim.AimSource.MOVE_DIRECTION if OS.has_feature("mobile") else CardAim.AimSource.MOUSE
+	card_aim.orbit_radius_x = card_orbit_radius_x
+	card_aim.orbit_radius_y = card_orbit_radius_y
+	card_aim.orbit_center_offset = card_orbit_center_offset
 	card_aim.body_sprite = $LittleMage
 	add_child(card_aim)
 

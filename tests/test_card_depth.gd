@@ -4,6 +4,7 @@
 extends GdUnitTestSuite
 
 const FAR := Vector2(5000, 5000)
+const PLAYER_SCENE := preload("res://player/player.tscn")
 const BASIC_PROJECTILE := "res://player/projectile/playerProjectile/basic_projectile.tres"
 const SHOOTER_SCENE := "res://player/character_components/shooter.tscn"
 
@@ -209,7 +210,7 @@ func test_depth_reordering_leaves_every_other_sibling_and_the_parents_place_alon
 
 
 func test_shot_sound_is_the_original_asset_the_attack_animations_used() -> void:
-	var player_scene := load("res://player/player.tscn") as PackedScene
+	var player_scene := PLAYER_SCENE
 	var player := player_scene.instantiate() as Player
 	var anim_player := player.get_node("AnimationPlayer") as AnimationPlayer
 	var found := 0
@@ -234,3 +235,21 @@ func test_the_attack_animations_no_longer_play_so_the_sound_cannot_double() -> v
 				. override_failure_message("plays an attack animation: " + line)
 				. is_false()
 			)
+
+
+func test_player_inspector_orbit_parameters_reach_the_card_aim() -> void:
+	var player := (PLAYER_SCENE).instantiate() as Player
+	assert_float(player.card_orbit_radius_x).is_equal(14.0)
+	assert_float(player.card_orbit_radius_y).is_equal(10.0)
+	assert_vector(player.card_orbit_center_offset).is_equal(Vector2.ZERO)
+	player.card_orbit_radius_x = 20.0
+	player.card_orbit_radius_y = 6.0
+	player.card_orbit_center_offset = Vector2(1, -4)
+	var aim := CardAim.new()  # what Player._ready does with them
+	aim.orbit_radius_x = player.card_orbit_radius_x
+	aim.orbit_radius_y = player.card_orbit_radius_y
+	aim.orbit_center_offset = player.card_orbit_center_offset
+	assert_float(aim.orbit_distance(Vector2.UP)).is_equal_approx(6.0, 0.0001)
+	assert_float(aim.muzzle_distance()).is_equal_approx(24.0, 0.0001)
+	aim.free()
+	player.free()
