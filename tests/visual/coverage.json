@@ -37,6 +37,7 @@
         "combat_crosshair_zoom",
         "combat_shot_audio",
         "combat_walls_corners",
+        "combat_shot_in_deck_area",
         "combat_impacts"
       ]
     },
@@ -59,6 +60,7 @@
         "combat_crosshair_zoom",
         "combat_shot_audio",
         "combat_walls_corners",
+        "combat_shot_in_deck_area",
         "combat_impacts"
       ]
     },
@@ -75,6 +77,7 @@
         "combat_crosshair_zoom",
         "combat_shot_audio",
         "combat_walls_corners",
+        "combat_shot_in_deck_area",
         "combat_impacts"
       ]
     },
@@ -133,6 +136,7 @@
         "combat_aim_eye",
         "combat_aim_cursor_while_moving",
         "combat_click_over_ui",
+        "combat_click_over_prompt",
         "combat_orbit_depth",
         "combat_orbit_full",
         "combat_crosshair",
@@ -140,6 +144,7 @@
         "combat_crosshair_zoom",
         "combat_shot_audio",
         "combat_walls_corners",
+        "combat_shot_in_deck_area",
         "combat_impacts"
       ]
     },

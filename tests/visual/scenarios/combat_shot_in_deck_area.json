@@ -1,0 +1,220 @@
+{
+  "scene": "res://levels/lobby.tscn",
+  "seed": 4242,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "name": "combat_shot_in_deck_area",
+  "description": "Bug M1 (2nd playtest report): in the lobby above/right of the red portal (inside CheckDeckArea, a trigger on the furniture layer) shots were fired and destroyed in their first physics frame (sparks next to the card). Real window, real Player: 6 shots at different angles from inside the trigger must all leave and survive their first frames (last_hit_kind stays empty).",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(840, 930)"
+    },
+    {
+      "op": "aim",
+      "frame": 9,
+      "angle_deg": 135
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 29,
+      "angle_deg": 90
+    },
+    {
+      "op": "action",
+      "frame": 30,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 31,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 49,
+      "angle_deg": 45
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 69,
+      "angle_deg": 160
+    },
+    {
+      "op": "action",
+      "frame": 70,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 71,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 89,
+      "angle_deg": 20
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 109,
+      "angle_deg": 110
+    },
+    {
+      "op": "action",
+      "frame": 110,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 111,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "kind",
+      "node": "Player/Shooter",
+      "prop": "last_hit_kind"
+    }
+  ],
+  "expect": [
+    {
+      "name": "all 6 shots left the card",
+      "probe": "shots",
+      "eventually": "6",
+      "from": 110,
+      "to": 125
+    },
+    {
+      "name": "no shot was blocked by solve_shot",
+      "probe": "blocked",
+      "always": "0",
+      "from": 1,
+      "to": 140
+    },
+    {
+      "name": "shot at 135 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 12,
+      "to": 19
+    },
+    {
+      "name": "shot at 90 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 32,
+      "to": 39
+    },
+    {
+      "name": "shot at 45 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 52,
+      "to": 59
+    },
+    {
+      "name": "shot at 160 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 72,
+      "to": 79
+    },
+    {
+      "name": "shot at 20 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 92,
+      "to": 99
+    },
+    {
+      "name": "shot at 110 deg is not destroyed in its first frames",
+      "probe": "kind",
+      "always": "",
+      "from": 112,
+      "to": 119
+    },
+    {
+      "no_errors": true
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 14,
+      "name": "first_shot"
+    },
+    {
+      "frame": 55,
+      "name": "third_shot"
+    }
+  ]
+}

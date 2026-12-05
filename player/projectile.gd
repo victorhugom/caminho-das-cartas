@@ -63,11 +63,19 @@ func shoot(player_direction: String, target_location: Vector2 = Vector2(0,0)) ->
 func _on_destruction_timer_timeout() -> void:
 	show_hit("expired")
 
+## Only areas that are meant to be hit stop a projectile: hurt boxes, melee boxes and other projectiles (the interceptor
+## door, see Shooter.intercepts_projectiles). A plain trigger area (e.g. the lobby's CheckDeckArea, which sits on the
+## "furniture" layer that the projectile mask contains) must never destroy a shot: it killed it in its first frame.
+static func stops_projectile(area: Area2D) -> bool:
+	return area is HurtBox or area is MeleeCollisionBox or area is Projectile
+
 func _on_area_entered(area: Area2D) -> void:
-	show_hit("enemy" if area is HurtBox else "other")
+	if stops_projectile(area):
+		show_hit("enemy" if area is HurtBox else "other")
 
 func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	show_hit("enemy" if area is HurtBox else "other")
+	if stops_projectile(area):
+		show_hit("enemy" if area is HurtBox else "other")
 
 func _on_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
 	show_hit("wall")
