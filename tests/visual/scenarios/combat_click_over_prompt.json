@@ -1,0 +1,192 @@
+{
+  "scene": "res://levels/lobby.tscn",
+  "seed": 4242,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "name": "combat_click_over_prompt",
+  "description": "Bug M1 (playtest): in the lobby next to DoorMain the 'E - Entrar' prompt is visible. A REAL click in the world fires; a click ON the prompt used to be swallowed by its RichTextLabel (STOP) so the shot 'did not happen' near portals; a click beside the prompt fires. Expectation = the prompt never eats a shot.",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 170,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(783, 975)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 19,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 20,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 21,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 59,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/CenterContainer/RichTextLabel"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 60,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/CenterContainer/RichTextLabel"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 61,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/CenterContainer/RichTextLabel"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 99,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/TextureRect"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 100,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/TextureRect"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 101,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "/root/InteractionCall/CanvasLayer/HBoxContainer/TextureRect"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 139,
+      "pos": "Vector2(380, 420)"
+    },
+    {
+      "op": "mouse",
+      "frame": 140,
+      "button": 1,
+      "pressed": true,
+      "pos": "Vector2(380, 420)"
+    },
+    {
+      "op": "mouse",
+      "frame": 141,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(380, 420)"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "prompt",
+      "node": "/root/InteractionCall/CanvasLayer",
+      "prop": "visible"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the door prompt is showing",
+      "probe": "prompt",
+      "eventually": "true",
+      "from": 5,
+      "to": 18
+    },
+    {
+      "name": "world click fires",
+      "probe": "shots",
+      "eventually": "1",
+      "from": 20,
+      "to": 30
+    },
+    {
+      "name": "click ON the prompt text still fires",
+      "probe": "shots",
+      "eventually": "2",
+      "from": 60,
+      "to": 75
+    },
+    {
+      "name": "click ON the key icon of the prompt still fires",
+      "probe": "shots",
+      "eventually": "3",
+      "from": 100,
+      "to": 115
+    },
+    {
+      "name": "click down-left, beside the prompt, fires",
+      "probe": "shots",
+      "eventually": "4",
+      "from": 140,
+      "to": 155
+    },
+    {
+      "name": "no shot was blocked by a wall in this spot",
+      "probe": "blocked",
+      "always": "0",
+      "from": 1,
+      "to": 170
+    },
+    {
+      "no_errors": true
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 59,
+      "name": "before_click_on_prompt"
+    },
+    {
+      "frame": 64,
+      "name": "after_click_on_prompt"
+    }
+  ]
+}
