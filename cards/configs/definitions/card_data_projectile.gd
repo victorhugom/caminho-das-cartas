@@ -10,3 +10,6 @@ class_name CardDataProjectile extends CardDataInterface
 ## interval in wich each projectiles goes after the first
 @export var shoot_interval: float = 0.1
 @export var projectile_config: ProjectileConfig
+## Seconds between two shots. Negative (default) = derive it from the attack animation length / shoot_speed, i.e. the
+## cadence the game had before Combat 2.0. Set a value only when a card needs its own rhythm.
+@export var fire_cooldown: float = -1.0

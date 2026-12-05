@@ -1,0 +1,79 @@
+{
+  "scenario": "combat_walls_corners",
+  "approved_at": "2026-12-05T04:45:51.997Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "seed": 4242,
+  "trail_digest": "776f0120cc51e67bac657f6ee9e9a0b649d93349f2730924da1363607d430dd0",
+  "probe_digest": "77e869d86d53716ec43ffc41c4daff8a8eb5eb201e08afdeb5fc3ab8eafd7ae7",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "toward_wall",
+      "frame": 8,
+      "sha256": "d106f694c65266fc60d3f73b86b2024226f5dcba5893a8fcd326f91509ef1e88",
+      "state": {
+        "blocked": "1",
+        "hit_kind": "\"\"",
+        "shots": "0",
+        "spawn_dir": "Vector2(0, 0)",
+        "spawn_dist": "1199.19",
+        "uses": "10"
+      }
+    },
+    {
+      "name": "along_wall_up",
+      "frame": 40,
+      "sha256": "042bcaac20d15892256e9c019a5d5fda91da40a5b2ce3ae7d8b68a2f90c96441",
+      "state": {
+        "blocked": "1",
+        "hit_kind": "\"\"",
+        "shots": "2",
+        "spawn_dir": "Vector2(1.1924881e-08, -1)",
+        "spawn_dist": "18.0",
+        "uses": "8"
+      }
+    },
+    {
+      "name": "corner_219",
+      "frame": 88,
+      "sha256": "62ea014a506146f6da0958470c845be5a03cd3a61e4b907a2ef1e3b4c5ce6856",
+      "state": {
+        "blocked": "2",
+        "hit_kind": "\"\"",
+        "shots": "4",
+        "spawn_dir": "Vector2(-0.7771459, -0.62932044)",
+        "spawn_dist": "18.0",
+        "uses": "6"
+      }
+    },
+    {
+      "name": "corner_238",
+      "frame": 120,
+      "sha256": "64c0c5a8be087e737ea3cfeca9c129e7adaf408e4969478ffd284bce71c125ac",
+      "state": {
+        "blocked": "2",
+        "hit_kind": "\"wall\"",
+        "shots": "6",
+        "spawn_dir": "Vector2(-0.5299194, -0.84804803)",
+        "spawn_dist": "18.0",
+        "uses": "4"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

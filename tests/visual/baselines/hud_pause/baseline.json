@@ -1,0 +1,53 @@
+{
+  "scenario": "hud_pause",
+  "approved_at": "2026-12-05T04:42:54.428Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 80,
+  "seed": 1234,
+  "trail_digest": "41b2725103fc5d8a737750950999d4bdf6083de14874cc81de1bc247cb4cc1aa",
+  "probe_digest": "c602cf21342c3218ac8bbef3e75e5aa37c6549748e9d75ce3d024a40d62523fc",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "hud",
+      "frame": 15,
+      "sha256": "07da2568bb3cb30622fdcf78cb6b44935d5fa0514b790947a385b73c60db5646",
+      "state": {
+        "hud_keys": "0",
+        "tree_paused": "false"
+      }
+    },
+    {
+      "name": "pause_menu",
+      "frame": 60,
+      "sha256": "f766866ce0c8e753111cecb7dbea47112bb0fdde718ff16b6dadc236eeb11a77",
+      "state": {
+        "hud_keys": "0",
+        "tree_paused": "true"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    },
+    {
+      "level": "warning",
+      "key": "warning|WARNING: Navigation map synchronization had N edge error(s)."
+    },
+    {
+      "level": "warning",
+      "key": "warning|Navigation map synchronization had N edge error(s). More than N edges tried to occupy the same map rasterization space. This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too"
+    }
+  ]
+}

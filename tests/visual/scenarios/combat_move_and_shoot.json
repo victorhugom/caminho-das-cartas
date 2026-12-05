@@ -1,0 +1,143 @@
+{
+  "name": "combat_move_and_shoot",
+  "description": "COMBAT 2.0: movement is independent from aim and the shot does not freeze the character. The player walks LEFT (ui_left held) while HOLDING ui_attack aimed RIGHT (aim op). Probes: velocity every frame, how every projectile was really born, shot count (hold-to-fire at the card cadence). M1 refinement D-31: the cadence is 0.5 s in every direction (it was 0.6 s aiming right).",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 100,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 0
+    },
+    {
+      "op": "hold",
+      "frame": 8,
+      "until": 80,
+      "action": "ui_left"
+    },
+    {
+      "op": "hold",
+      "frame": 10,
+      "until": 80,
+      "action": "ui_attack"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 40,
+      "name": "walking_left_shooting_right"
+    },
+    {
+      "frame": 75,
+      "name": "later"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "spawn_dir",
+      "node": "Player",
+      "prop": "last_spawn_direction"
+    },
+    {
+      "name": "spawn_dist",
+      "node": "Player",
+      "prop": "last_spawn_distance"
+    },
+    {
+      "name": "proj_hit",
+      "node": "Player/Shooter",
+      "prop": "last_projectile_hit"
+    },
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "player_vel",
+      "node": "Player",
+      "prop": "velocity"
+    },
+    {
+      "name": "player_anim",
+      "node": "Player/AnimationPlayer",
+      "prop": "current_animation"
+    },
+    {
+      "name": "live_err_deg",
+      "node": "Player/CardAim",
+      "prop": "last_shot_live_error_deg"
+    },
+    {
+      "name": "fire_cd",
+      "node": "Player",
+      "prop": "last_fire_cooldown"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the character keeps walking left at full speed during every frame of the burst",
+      "probe": "player_vel",
+      "always": "Vector2(-160, 0)",
+      "from": 12,
+      "to": 78
+    },
+    {
+      "name": "the body faces the aim (right) while it walks left: no flip-flop between shots",
+      "probe": "player_anim",
+      "always": "walk_right",
+      "from": 12,
+      "to": 78
+    },
+    {
+      "name": "every shot leaves to the right",
+      "probe": "spawn_dir",
+      "eventually": "Vector2(1, 0)",
+      "from": 10,
+      "to": 30
+    },
+    {
+      "name": "hold-to-fire repeats at 0.5 s (D-31: same cadence in every direction) = 5 volleys in 2.3 s",
+      "probe": "shots",
+      "final": "5"
+    },
+    {
+      "no_errors": true
+    },
+    {
+      "name": "the cooldown aiming right is 0.5 s, not the old 0.6 s",
+      "probe": "fire_cd",
+      "final": "0.5"
+    }
+  ]
+}

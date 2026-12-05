@@ -1,0 +1,87 @@
+{
+  "scenario": "combat_attack",
+  "approved_at": "2026-12-05T04:44:01.260Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 260,
+  "seed": 4242,
+  "trail_digest": "27967491e5551ebfc3dbc2698fc37d06b8eb0aabee1f3916ca49423bab7fe208",
+  "probe_digest": "75d87d841eab501f3cda890b4c9dab4a24a5c85ce8ab7d7307421fefbdc9d3a1",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "ready",
+      "frame": 15,
+      "sha256": "aeb0713f18fdfab128ed5fa548ae16c79230b182d6f6ae907853bf81a2037f42",
+      "state": {
+        "enemy_attacking": "true",
+        "enemy_dying": "false",
+        "enemy_hp": "3",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_attacking": "false",
+        "player_being_hit": "false",
+        "player_hp": "9",
+        "player_pos": "Vector2(907.33325, 790)"
+      }
+    },
+    {
+      "name": "first_shot",
+      "frame": 45,
+      "sha256": "9d0123e64902ae0aef050ba97249cc039bcf1941efa66e670b1765ecff5ac754",
+      "state": {
+        "enemy_attacking": "true",
+        "enemy_dying": "false",
+        "enemy_hp": "2",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_attacking": "false",
+        "player_being_hit": "true",
+        "player_hp": "8",
+        "player_pos": "Vector2(907.33325, 790)"
+      }
+    },
+    {
+      "name": "mid_fight",
+      "frame": 90,
+      "sha256": "1491d7fea7a480ae22a78dd1efaaacb404981fbe4b72b175c07d2f1f2f5de43a",
+      "state": {
+        "enemy_attacking": "false",
+        "enemy_dying": "false",
+        "enemy_hp": "1",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_attacking": "false",
+        "player_being_hit": "false",
+        "player_hp": "8",
+        "player_pos": "Vector2(907.33325, 790)"
+      }
+    },
+    {
+      "name": "after",
+      "frame": 240,
+      "sha256": "9287f032cf7dae8c4090b6e2e4c0f3f668c3b34e73d9519b611cb616c290e54c",
+      "state": {
+        "enemy_attacking": "<missing>",
+        "enemy_dying": "<missing>",
+        "enemy_hp": "<missing>",
+        "enemy_pos": "<missing>",
+        "player_attacking": "false",
+        "player_being_hit": "false",
+        "player_hp": "7",
+        "player_pos": "Vector2(907.33325, 790)"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

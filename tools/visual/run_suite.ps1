@@ -15,6 +15,7 @@ if (-not $OutRoot) { $OutRoot = $OMDC.Runs }
 
 $project = Split-Path -Parent (Split-Path -Parent $here)
 $scenarios = Get-ChildItem (Join-Path $project "tests\visual\scenarios") -Filter *.json | ForEach-Object { $_.BaseName } | Sort-Object
+$allCount = @($scenarios).Count
 if ($Only.Count) { $scenarios = $scenarios | Where-Object { $Only -contains $_ } }
 if (-not $scenarios) { Write-Host "no scenarios selected"; exit 2 }
 
@@ -41,15 +42,30 @@ foreach ($s in $scenarios) {
         $row.Compare = if ($LASTEXITCODE -eq 0) { "PASS" } else { "FAIL" }
         $row.Detail = ($o | Select-Object -First 3) -join " | "
     } else {
-        # no baseline yet: the scenario's own expectations (if any) are still evaluated and reported
-        $o = node "$here\compare.mjs" assert $runDir 2>&1
-        $row.Compare = "NO-BASELINE"; $row.Detail = "expectations: " + ($o | Select-Object -Last 1)
+        # no approved baseline: judged by the scenario's policy (tools/visual/policy.mjs): unclassified => FAIL;
+        # expectations_only / baseline_deferred => explicit expectations + engine log must be clean
+        $o = node "$here\compare.mjs" nobaseline $runDir $s 2>&1
+        $head = "$($o | Select-Object -First 1)"
+        $row.Compare = if ($LASTEXITCODE -ne 0) { if ($head -like "*category=required*") { "NO-BASELINE" } else { "FAIL" } } elseif ($head -like "DEFERRED*") { "DEFERRED" } else { "EXPECT-ONLY" }
+        $row.Detail = ($o | Select-Object -First 3) -join " | "
     }
     $results += [pscustomobject]$row
 }
 $results | Format-Table Scenario, Run, Compare -AutoSize | Out-String | Write-Host
-$bad = $results | Where-Object { $_.Run -ne "ok" -or $_.Compare -in @("FAIL", "NO-BASELINE") }
+$bad = $results | Where-Object { $_.Run -ne "ok" -or $_.Compare -in @("FAIL", "NO-BASELINE", "REFUSED") }
+$pending = $results | Where-Object { $_.Compare -eq "DEFERRED" }
+foreach ($d in $pending) { Write-Host ("  ~ {0}: baseline DEFERRED (pending, see coverage.json scenario_policy)" -f $d.Scenario) }
 foreach ($b in $bad) { Write-Host ("  ! {0}: {1} {2}" -f $b.Scenario, $b.Compare, $b.Detail) }
+$summary = [ordered]@{
+    full = (@($scenarios).Count -eq $allCount); total = $results.Count
+    baseline_pass = @($results | Where-Object { $_.Compare -eq "PASS" }).Count
+    baseline_fail = @($results | Where-Object { $_.Compare -eq "FAIL" }).Count
+    expectations_only = @($results | Where-Object { $_.Compare -eq "EXPECT-ONLY" }).Count
+    deferred = @($results | Where-Object { $_.Compare -eq "DEFERRED" } | ForEach-Object { $_.Scenario })
+    unclassified_no_baseline = @($results | Where-Object { $_.Compare -eq "NO-BASELINE" }).Count
+    run_failures = @($results | Where-Object { $_.Run -ne "ok" }).Count
+}
+if (-not $Approve) { $summary | ConvertTo-Json -Compress | Set-Content (Join-Path $OutRoot "last-suite-summary.json") -Encoding utf8 }
 if ($Approve) { Write-Host "Baselines recorded under tests\visual\baselines (review before committing)."; exit 0 }
 if ($bad) { Write-Host "[suite] FAILED"; exit 1 }
 Write-Host "[suite] ALL PASSED ($($results.Count) scenarios)"; exit 0

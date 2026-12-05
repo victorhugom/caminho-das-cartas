@@ -1,0 +1,63 @@
+{
+  "scenario": "combat_impacts",
+  "approved_at": "2026-12-05T04:45:36.472Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 120,
+  "seed": 4242,
+  "trail_digest": "773718cc7db4efe7c91e96b981d393737d872c8b35a7132360e23788910d5db8",
+  "probe_digest": "aad71b066c4e5fcb192a037714ea0596814ee7aed7b18354d0ddbffee4d5ee66",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "enemy_hit",
+      "frame": 42,
+      "sha256": "961c88ddd1e7eb48840f7f09c51ec570ba2f1a8cca87d8b9b383a9ec48b469a3",
+      "state": {
+        "enemy_hp": "2",
+        "enemy_mod": "Color(1.5333333, 1.5333333, 1.5333333, 1)",
+        "hit_kind": "\"enemy\"",
+        "player_pos": "Vector2(907.33325, 790)",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "enemy_hit_late",
+      "frame": 45,
+      "sha256": "87fc681e89aa1275df5b833f4c0357b0b1cfc981639081db89d64a54a7b06824",
+      "state": {
+        "enemy_hp": "2",
+        "enemy_mod": "Color(1, 1, 1, 1)",
+        "hit_kind": "\"enemy\"",
+        "player_pos": "Vector2(907.33325, 790)",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "wall_hit",
+      "frame": 97,
+      "sha256": "f99e894a99ae1e8be5f742eea94d0582fe669be85ee08a98240d0811199a7e1c",
+      "state": {
+        "enemy_hp": "1",
+        "enemy_mod": "Color(1, 1, 1, 1)",
+        "hit_kind": "\"wall\"",
+        "player_pos": "Vector2(907.33325, 790)",
+        "shots": "3"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+## THROWAWAY DIAGNOSTIC (not part of the suite once the rule is decided): compares candidate wall rules on the REAL maps.
+## For every walkable position near a wall and 8 aim directions it asks the physics world the ground-truth question
+## "would a projectile born at the OLD marker / at the card tip overlap a wall at birth?" and compares rule variants.
+extends GdUnitTestSuite
+
+const MAPS := ["res://levels/main.tscn", "res://levels/dungeons/dungeon_2.tscn"]
+const MASK := 12  # furniture + wall
+const R := 18.0
+const BODY_FEET := Vector2(0, 2)
+const PIVOT := Vector2(0, -16)
+
+
+func _free_at(space: PhysicsDirectSpaceState2D, pos: Vector2, dir: Vector2) -> bool:
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(15.5, 6)
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = rect
+	q.transform = Transform2D(dir.angle(), pos)
+	q.collision_mask = MASK
+	return space.intersect_shape(q, 1).is_empty()
+
+
+func _walkable(space: PhysicsDirectSpaceState2D, feet: Vector2) -> bool:
+	var cap := CapsuleShape2D.new()
+	cap.radius = 2.0
+	cap.height = 17.9
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = cap
+	q.transform = Transform2D(PI / 2.0, feet + Vector2(0, 2))
+	q.collision_mask = 8 | 4 | 2  # whatever the body collides with in practice: wall/furniture
+	return space.intersect_shape(q, 1).is_empty()
+
+
+# variant A (current): pivot inside -> block; three rays from the pivot
+func _variant_a(space: PhysicsDirectSpaceState2D, pivot: Vector2, dir: Vector2) -> Array:
+	var pt := PhysicsPointQueryParameters2D.new()
+	pt.position = pivot
+	pt.collision_mask = MASK
+	if not space.intersect_point(pt, 1).is_empty():
+		return [false, pivot]
+	return _rays(space, pivot, dir, pivot)
+
+
+# variant B: rays start at the body anchor (feet), never inside a wall
+func _variant_b(space: PhysicsDirectSpaceState2D, pivot: Vector2, dir: Vector2) -> Array:
+	return _rays(space, pivot, dir, pivot + Vector2(0, 18))
+
+
+func _rays(space: PhysicsDirectSpaceState2D, pivot: Vector2, dir: Vector2, from_anchor: Vector2) -> Array:
+	var tip := pivot + dir * R
+	var side := Vector2(-dir.y, dir.x)
+	var nearest := INF
+	for lat in [-3.0, 0.0, 3.0]:
+		var q := PhysicsRayQueryParameters2D.create(from_anchor + side * lat, tip + side * lat, MASK)
+		var hit := space.intersect_ray(q)
+		if not hit.is_empty():
+			nearest = minf(nearest, ((hit.position as Vector2) - pivot).dot(dir))
+	if nearest == INF:
+		return [true, tip]
+	var safe := nearest - 1.5
+	if safe < 6.0:
+		return [false, tip]
+	return [true, pivot + dir * safe]
+
+
+func test_compare_wall_rules_on_real_maps() -> void:
+	var report := ""
+	for map_path in MAPS:
+		var map := (load(map_path) as PackedScene).instantiate()
+		add_child(map)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var space := (map as Node2D).get_world_2d().direct_space_state
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		var dirs: Array[Vector2] = []
+		for i in 8:
+			dirs.append(Vector2.from_angle(i * PI / 4.0))
+		var samples := 0
+		# counters per variant: false_block (rule blocks, truth says the tip spawn is free), unsafe (rule lets it spawn
+		# where the projectile is overlapping a wall at birth), and totals
+		var aim := CardAim.new()
+		aim.use_custom_cursor = false
+		(map as Node2D).add_child(aim)
+		var total := 0
+		var blocked := 0
+		var blocked_tip_free := 0
+		var pulled := 0
+		var overlap_at_birth := 0
+		var tries := 0
+		while samples < 1500 and tries < 200000:
+			tries += 1
+			var feet := Vector2(rng.randf_range(0, 5000), rng.randf_range(0, 4500))
+			if not _walkable(space, feet):
+				continue
+			# only positions within 40 px of a wall/furniture: where the rule matters
+			var near := false
+			for d in dirs:
+				var q := PhysicsRayQueryParameters2D.create(feet + PIVOT, feet + PIVOT + d * 40.0, MASK)
+				if not space.intersect_ray(q).is_empty():
+					near = true
+					break
+			if not near:
+				continue
+			samples += 1
+			var pivot := feet + PIVOT
+			aim.global_position = pivot
+			for d in dirs:
+				var truth_free := _free_at(space, pivot + d * R, d)
+				aim.aim_override = d
+				var shot := aim.solve_shot()
+				total += 1
+				if not shot.ok:
+					blocked += 1
+					if truth_free:
+						blocked_tip_free += 1
+				else:
+					if shot.pulled_back:
+						pulled += 1
+					if not _free_at(space, shot.origin, d):
+						overlap_at_birth += 1
+
+		report += "%s: %d positions near walls, %d tries\n" % [map_path, samples, tries]
+		report += "   CardAim.solve_shot: blocked %d (%.1f%%) [of which the card tip itself was free: %d], pulled back %d (%.1f%%), projectile overlapping a wall at birth among shots that leave: %d (%.2f%%) of %d shots
+" % [blocked, 100.0 * blocked / total, blocked_tip_free, pulled, 100.0 * pulled / total, overlap_at_birth, 100.0 * overlap_at_birth / maxi(total - blocked, 1), total]
+		map.queue_free()
+		await get_tree().process_frame
+	print("DIAG_REPORT\n", report)
+	assert_bool(true).is_true()
+
+
+# variant C: pivot inside a collider -> use the body anchor (feet) for the rays; otherwise the pivot
+func _variant_c(space: PhysicsDirectSpaceState2D, pivot: Vector2, dir: Vector2) -> Array:
+	var pt := PhysicsPointQueryParameters2D.new()
+	pt.position = pivot
+	pt.collision_mask = MASK
+	var inside := not space.intersect_point(pt, 1).is_empty()
+	return _rays(space, pivot, dir, pivot + Vector2(0, 18) if inside else pivot)

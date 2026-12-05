@@ -141,3 +141,7 @@ igual) → FAIL por SSIM 0,9848 < 0,995; chamada inexistente → FAIL por erro n
 * **Comparação estrita por padrão no mesmo ambiente** (ver quality-gates.md). `--lenient` força SSIM.
 * Configuração de caminhos: `tools/lib/config.ps1` (nada da máquina no repositório).
 * `tests/visual/baselines/.gdignore`: o Godot não importa os PNG dos baselines (antes o editor gerava 27 `.png.import`).
+
+## Política de cenários sem baseline (2026-12-05)
+
+Um cenário **sem baseline aprovado** só passa se estiver classificado em `tests/visual/coverage.json` → `scenario_policy` (`expectations_only` ou `baseline_deferred`, com `reason`; o diferido também com `until`). Passa se todas as expectativas forem atendidas e não houver erro/aviso fora da lista `known_log`. Cenário não listado e sem baseline **reprova**. Baseline existente é sempre comparado. `node tools/visual/policy.mjs check` valida o arquivo; `node --test tools/visual/test_policy.mjs` testa a lógica; o `gate.ps1` roda os dois. O G6 exige a suíte completa, todos os baselines íntegros e nenhum cenário não classificado. Detalhes e lista dos 19 cenários: `docs/demo-1.0/m1-combat-2.0/closure.md` §14.

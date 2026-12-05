@@ -1,0 +1,964 @@
+{
+  "name": "combat_orbit_full",
+  "description": "M1 FINAL POLISH: one full turn of the aim (2 deg per frame, starting at up) - source of the orbit video. The card passes behind the body at the top and in front at the bottom.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 190,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 30
+      }
+    ]
+  },
+  "probes": [
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "behind",
+      "node": "Player/CardAim",
+      "prop": "is_behind"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 60,
+      "name": "quarter"
+    },
+    {
+      "frame": 120,
+      "name": "half"
+    }
+  ],
+  "inputs": [
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 270.0
+    },
+    {
+      "op": "aim",
+      "frame": 5,
+      "angle_deg": 272.0
+    },
+    {
+      "op": "aim",
+      "frame": 6,
+      "angle_deg": 274.0
+    },
+    {
+      "op": "aim",
+      "frame": 7,
+      "angle_deg": 276.0
+    },
+    {
+      "op": "aim",
+      "frame": 8,
+      "angle_deg": 278.0
+    },
+    {
+      "op": "aim",
+      "frame": 9,
+      "angle_deg": 280.0
+    },
+    {
+      "op": "aim",
+      "frame": 10,
+      "angle_deg": 282.0
+    },
+    {
+      "op": "aim",
+      "frame": 11,
+      "angle_deg": 284.0
+    },
+    {
+      "op": "aim",
+      "frame": 12,
+      "angle_deg": 286.0
+    },
+    {
+      "op": "aim",
+      "frame": 13,
+      "angle_deg": 288.0
+    },
+    {
+      "op": "aim",
+      "frame": 14,
+      "angle_deg": 290.0
+    },
+    {
+      "op": "aim",
+      "frame": 15,
+      "angle_deg": 292.0
+    },
+    {
+      "op": "aim",
+      "frame": 16,
+      "angle_deg": 294.0
+    },
+    {
+      "op": "aim",
+      "frame": 17,
+      "angle_deg": 296.0
+    },
+    {
+      "op": "aim",
+      "frame": 18,
+      "angle_deg": 298.0
+    },
+    {
+      "op": "aim",
+      "frame": 19,
+      "angle_deg": 300.0
+    },
+    {
+      "op": "aim",
+      "frame": 20,
+      "angle_deg": 302.0
+    },
+    {
+      "op": "aim",
+      "frame": 21,
+      "angle_deg": 304.0
+    },
+    {
+      "op": "aim",
+      "frame": 22,
+      "angle_deg": 306.0
+    },
+    {
+      "op": "aim",
+      "frame": 23,
+      "angle_deg": 308.0
+    },
+    {
+      "op": "aim",
+      "frame": 24,
+      "angle_deg": 310.0
+    },
+    {
+      "op": "aim",
+      "frame": 25,
+      "angle_deg": 312.0
+    },
+    {
+      "op": "aim",
+      "frame": 26,
+      "angle_deg": 314.0
+    },
+    {
+      "op": "aim",
+      "frame": 27,
+      "angle_deg": 316.0
+    },
+    {
+      "op": "aim",
+      "frame": 28,
+      "angle_deg": 318.0
+    },
+    {
+      "op": "aim",
+      "frame": 29,
+      "angle_deg": 320.0
+    },
+    {
+      "op": "aim",
+      "frame": 30,
+      "angle_deg": 322.0
+    },
+    {
+      "op": "aim",
+      "frame": 31,
+      "angle_deg": 324.0
+    },
+    {
+      "op": "aim",
+      "frame": 32,
+      "angle_deg": 326.0
+    },
+    {
+      "op": "aim",
+      "frame": 33,
+      "angle_deg": 328.0
+    },
+    {
+      "op": "aim",
+      "frame": 34,
+      "angle_deg": 330.0
+    },
+    {
+      "op": "aim",
+      "frame": 35,
+      "angle_deg": 332.0
+    },
+    {
+      "op": "aim",
+      "frame": 36,
+      "angle_deg": 334.0
+    },
+    {
+      "op": "aim",
+      "frame": 37,
+      "angle_deg": 336.0
+    },
+    {
+      "op": "aim",
+      "frame": 38,
+      "angle_deg": 338.0
+    },
+    {
+      "op": "aim",
+      "frame": 39,
+      "angle_deg": 340.0
+    },
+    {
+      "op": "aim",
+      "frame": 40,
+      "angle_deg": 342.0
+    },
+    {
+      "op": "aim",
+      "frame": 41,
+      "angle_deg": 344.0
+    },
+    {
+      "op": "aim",
+      "frame": 42,
+      "angle_deg": 346.0
+    },
+    {
+      "op": "aim",
+      "frame": 43,
+      "angle_deg": 348.0
+    },
+    {
+      "op": "aim",
+      "frame": 44,
+      "angle_deg": 350.0
+    },
+    {
+      "op": "aim",
+      "frame": 45,
+      "angle_deg": 352.0
+    },
+    {
+      "op": "aim",
+      "frame": 46,
+      "angle_deg": 354.0
+    },
+    {
+      "op": "aim",
+      "frame": 47,
+      "angle_deg": 356.0
+    },
+    {
+      "op": "aim",
+      "frame": 48,
+      "angle_deg": 358.0
+    },
+    {
+      "op": "aim",
+      "frame": 49,
+      "angle_deg": 0.0
+    },
+    {
+      "op": "aim",
+      "frame": 50,
+      "angle_deg": 2.0
+    },
+    {
+      "op": "aim",
+      "frame": 51,
+      "angle_deg": 4.0
+    },
+    {
+      "op": "aim",
+      "frame": 52,
+      "angle_deg": 6.0
+    },
+    {
+      "op": "aim",
+      "frame": 53,
+      "angle_deg": 8.0
+    },
+    {
+      "op": "aim",
+      "frame": 54,
+      "angle_deg": 10.0
+    },
+    {
+      "op": "aim",
+      "frame": 55,
+      "angle_deg": 12.0
+    },
+    {
+      "op": "aim",
+      "frame": 56,
+      "angle_deg": 14.0
+    },
+    {
+      "op": "aim",
+      "frame": 57,
+      "angle_deg": 16.0
+    },
+    {
+      "op": "aim",
+      "frame": 58,
+      "angle_deg": 18.0
+    },
+    {
+      "op": "aim",
+      "frame": 59,
+      "angle_deg": 20.0
+    },
+    {
+      "op": "aim",
+      "frame": 60,
+      "angle_deg": 22.0
+    },
+    {
+      "op": "aim",
+      "frame": 61,
+      "angle_deg": 24.0
+    },
+    {
+      "op": "aim",
+      "frame": 62,
+      "angle_deg": 26.0
+    },
+    {
+      "op": "aim",
+      "frame": 63,
+      "angle_deg": 28.0
+    },
+    {
+      "op": "aim",
+      "frame": 64,
+      "angle_deg": 30.0
+    },
+    {
+      "op": "aim",
+      "frame": 65,
+      "angle_deg": 32.0
+    },
+    {
+      "op": "aim",
+      "frame": 66,
+      "angle_deg": 34.0
+    },
+    {
+      "op": "aim",
+      "frame": 67,
+      "angle_deg": 36.0
+    },
+    {
+      "op": "aim",
+      "frame": 68,
+      "angle_deg": 38.0
+    },
+    {
+      "op": "aim",
+      "frame": 69,
+      "angle_deg": 40.0
+    },
+    {
+      "op": "aim",
+      "frame": 70,
+      "angle_deg": 42.0
+    },
+    {
+      "op": "aim",
+      "frame": 71,
+      "angle_deg": 44.0
+    },
+    {
+      "op": "aim",
+      "frame": 72,
+      "angle_deg": 46.0
+    },
+    {
+      "op": "aim",
+      "frame": 73,
+      "angle_deg": 48.0
+    },
+    {
+      "op": "aim",
+      "frame": 74,
+      "angle_deg": 50.0
+    },
+    {
+      "op": "aim",
+      "frame": 75,
+      "angle_deg": 52.0
+    },
+    {
+      "op": "aim",
+      "frame": 76,
+      "angle_deg": 54.0
+    },
+    {
+      "op": "aim",
+      "frame": 77,
+      "angle_deg": 56.0
+    },
+    {
+      "op": "aim",
+      "frame": 78,
+      "angle_deg": 58.0
+    },
+    {
+      "op": "aim",
+      "frame": 79,
+      "angle_deg": 60.0
+    },
+    {
+      "op": "aim",
+      "frame": 80,
+      "angle_deg": 62.0
+    },
+    {
+      "op": "aim",
+      "frame": 81,
+      "angle_deg": 64.0
+    },
+    {
+      "op": "aim",
+      "frame": 82,
+      "angle_deg": 66.0
+    },
+    {
+      "op": "aim",
+      "frame": 83,
+      "angle_deg": 68.0
+    },
+    {
+      "op": "aim",
+      "frame": 84,
+      "angle_deg": 70.0
+    },
+    {
+      "op": "aim",
+      "frame": 85,
+      "angle_deg": 72.0
+    },
+    {
+      "op": "aim",
+      "frame": 86,
+      "angle_deg": 74.0
+    },
+    {
+      "op": "aim",
+      "frame": 87,
+      "angle_deg": 76.0
+    },
+    {
+      "op": "aim",
+      "frame": 88,
+      "angle_deg": 78.0
+    },
+    {
+      "op": "aim",
+      "frame": 89,
+      "angle_deg": 80.0
+    },
+    {
+      "op": "aim",
+      "frame": 90,
+      "angle_deg": 82.0
+    },
+    {
+      "op": "aim",
+      "frame": 91,
+      "angle_deg": 84.0
+    },
+    {
+      "op": "aim",
+      "frame": 92,
+      "angle_deg": 86.0
+    },
+    {
+      "op": "aim",
+      "frame": 93,
+      "angle_deg": 88.0
+    },
+    {
+      "op": "aim",
+      "frame": 94,
+      "angle_deg": 90.0
+    },
+    {
+      "op": "aim",
+      "frame": 95,
+      "angle_deg": 92.0
+    },
+    {
+      "op": "aim",
+      "frame": 96,
+      "angle_deg": 94.0
+    },
+    {
+      "op": "aim",
+      "frame": 97,
+      "angle_deg": 96.0
+    },
+    {
+      "op": "aim",
+      "frame": 98,
+      "angle_deg": 98.0
+    },
+    {
+      "op": "aim",
+      "frame": 99,
+      "angle_deg": 100.0
+    },
+    {
+      "op": "aim",
+      "frame": 100,
+      "angle_deg": 102.0
+    },
+    {
+      "op": "aim",
+      "frame": 101,
+      "angle_deg": 104.0
+    },
+    {
+      "op": "aim",
+      "frame": 102,
+      "angle_deg": 106.0
+    },
+    {
+      "op": "aim",
+      "frame": 103,
+      "angle_deg": 108.0
+    },
+    {
+      "op": "aim",
+      "frame": 104,
+      "angle_deg": 110.0
+    },
+    {
+      "op": "aim",
+      "frame": 105,
+      "angle_deg": 112.0
+    },
+    {
+      "op": "aim",
+      "frame": 106,
+      "angle_deg": 114.0
+    },
+    {
+      "op": "aim",
+      "frame": 107,
+      "angle_deg": 116.0
+    },
+    {
+      "op": "aim",
+      "frame": 108,
+      "angle_deg": 118.0
+    },
+    {
+      "op": "aim",
+      "frame": 109,
+      "angle_deg": 120.0
+    },
+    {
+      "op": "aim",
+      "frame": 110,
+      "angle_deg": 122.0
+    },
+    {
+      "op": "aim",
+      "frame": 111,
+      "angle_deg": 124.0
+    },
+    {
+      "op": "aim",
+      "frame": 112,
+      "angle_deg": 126.0
+    },
+    {
+      "op": "aim",
+      "frame": 113,
+      "angle_deg": 128.0
+    },
+    {
+      "op": "aim",
+      "frame": 114,
+      "angle_deg": 130.0
+    },
+    {
+      "op": "aim",
+      "frame": 115,
+      "angle_deg": 132.0
+    },
+    {
+      "op": "aim",
+      "frame": 116,
+      "angle_deg": 134.0
+    },
+    {
+      "op": "aim",
+      "frame": 117,
+      "angle_deg": 136.0
+    },
+    {
+      "op": "aim",
+      "frame": 118,
+      "angle_deg": 138.0
+    },
+    {
+      "op": "aim",
+      "frame": 119,
+      "angle_deg": 140.0
+    },
+    {
+      "op": "aim",
+      "frame": 120,
+      "angle_deg": 142.0
+    },
+    {
+      "op": "aim",
+      "frame": 121,
+      "angle_deg": 144.0
+    },
+    {
+      "op": "aim",
+      "frame": 122,
+      "angle_deg": 146.0
+    },
+    {
+      "op": "aim",
+      "frame": 123,
+      "angle_deg": 148.0
+    },
+    {
+      "op": "aim",
+      "frame": 124,
+      "angle_deg": 150.0
+    },
+    {
+      "op": "aim",
+      "frame": 125,
+      "angle_deg": 152.0
+    },
+    {
+      "op": "aim",
+      "frame": 126,
+      "angle_deg": 154.0
+    },
+    {
+      "op": "aim",
+      "frame": 127,
+      "angle_deg": 156.0
+    },
+    {
+      "op": "aim",
+      "frame": 128,
+      "angle_deg": 158.0
+    },
+    {
+      "op": "aim",
+      "frame": 129,
+      "angle_deg": 160.0
+    },
+    {
+      "op": "aim",
+      "frame": 130,
+      "angle_deg": 162.0
+    },
+    {
+      "op": "aim",
+      "frame": 131,
+      "angle_deg": 164.0
+    },
+    {
+      "op": "aim",
+      "frame": 132,
+      "angle_deg": 166.0
+    },
+    {
+      "op": "aim",
+      "frame": 133,
+      "angle_deg": 168.0
+    },
+    {
+      "op": "aim",
+      "frame": 134,
+      "angle_deg": 170.0
+    },
+    {
+      "op": "aim",
+      "frame": 135,
+      "angle_deg": 172.0
+    },
+    {
+      "op": "aim",
+      "frame": 136,
+      "angle_deg": 174.0
+    },
+    {
+      "op": "aim",
+      "frame": 137,
+      "angle_deg": 176.0
+    },
+    {
+      "op": "aim",
+      "frame": 138,
+      "angle_deg": 178.0
+    },
+    {
+      "op": "aim",
+      "frame": 139,
+      "angle_deg": 180.0
+    },
+    {
+      "op": "aim",
+      "frame": 140,
+      "angle_deg": 182.0
+    },
+    {
+      "op": "aim",
+      "frame": 141,
+      "angle_deg": 184.0
+    },
+    {
+      "op": "aim",
+      "frame": 142,
+      "angle_deg": 186.0
+    },
+    {
+      "op": "aim",
+      "frame": 143,
+      "angle_deg": 188.0
+    },
+    {
+      "op": "aim",
+      "frame": 144,
+      "angle_deg": 190.0
+    },
+    {
+      "op": "aim",
+      "frame": 145,
+      "angle_deg": 192.0
+    },
+    {
+      "op": "aim",
+      "frame": 146,
+      "angle_deg": 194.0
+    },
+    {
+      "op": "aim",
+      "frame": 147,
+      "angle_deg": 196.0
+    },
+    {
+      "op": "aim",
+      "frame": 148,
+      "angle_deg": 198.0
+    },
+    {
+      "op": "aim",
+      "frame": 149,
+      "angle_deg": 200.0
+    },
+    {
+      "op": "aim",
+      "frame": 150,
+      "angle_deg": 202.0
+    },
+    {
+      "op": "aim",
+      "frame": 151,
+      "angle_deg": 204.0
+    },
+    {
+      "op": "aim",
+      "frame": 152,
+      "angle_deg": 206.0
+    },
+    {
+      "op": "aim",
+      "frame": 153,
+      "angle_deg": 208.0
+    },
+    {
+      "op": "aim",
+      "frame": 154,
+      "angle_deg": 210.0
+    },
+    {
+      "op": "aim",
+      "frame": 155,
+      "angle_deg": 212.0
+    },
+    {
+      "op": "aim",
+      "frame": 156,
+      "angle_deg": 214.0
+    },
+    {
+      "op": "aim",
+      "frame": 157,
+      "angle_deg": 216.0
+    },
+    {
+      "op": "aim",
+      "frame": 158,
+      "angle_deg": 218.0
+    },
+    {
+      "op": "aim",
+      "frame": 159,
+      "angle_deg": 220.0
+    },
+    {
+      "op": "aim",
+      "frame": 160,
+      "angle_deg": 222.0
+    },
+    {
+      "op": "aim",
+      "frame": 161,
+      "angle_deg": 224.0
+    },
+    {
+      "op": "aim",
+      "frame": 162,
+      "angle_deg": 226.0
+    },
+    {
+      "op": "aim",
+      "frame": 163,
+      "angle_deg": 228.0
+    },
+    {
+      "op": "aim",
+      "frame": 164,
+      "angle_deg": 230.0
+    },
+    {
+      "op": "aim",
+      "frame": 165,
+      "angle_deg": 232.0
+    },
+    {
+      "op": "aim",
+      "frame": 166,
+      "angle_deg": 234.0
+    },
+    {
+      "op": "aim",
+      "frame": 167,
+      "angle_deg": 236.0
+    },
+    {
+      "op": "aim",
+      "frame": 168,
+      "angle_deg": 238.0
+    },
+    {
+      "op": "aim",
+      "frame": 169,
+      "angle_deg": 240.0
+    },
+    {
+      "op": "aim",
+      "frame": 170,
+      "angle_deg": 242.0
+    },
+    {
+      "op": "aim",
+      "frame": 171,
+      "angle_deg": 244.0
+    },
+    {
+      "op": "aim",
+      "frame": 172,
+      "angle_deg": 246.0
+    },
+    {
+      "op": "aim",
+      "frame": 173,
+      "angle_deg": 248.0
+    },
+    {
+      "op": "aim",
+      "frame": 174,
+      "angle_deg": 250.0
+    },
+    {
+      "op": "aim",
+      "frame": 175,
+      "angle_deg": 252.0
+    },
+    {
+      "op": "aim",
+      "frame": 176,
+      "angle_deg": 254.0
+    },
+    {
+      "op": "aim",
+      "frame": 177,
+      "angle_deg": 256.0
+    },
+    {
+      "op": "aim",
+      "frame": 178,
+      "angle_deg": 258.0
+    },
+    {
+      "op": "aim",
+      "frame": 179,
+      "angle_deg": 260.0
+    },
+    {
+      "op": "aim",
+      "frame": 180,
+      "angle_deg": 262.0
+    },
+    {
+      "op": "aim",
+      "frame": 181,
+      "angle_deg": 264.0
+    },
+    {
+      "op": "aim",
+      "frame": 182,
+      "angle_deg": 266.0
+    },
+    {
+      "op": "aim",
+      "frame": 183,
+      "angle_deg": 268.0
+    }
+  ],
+  "expect": [
+    {
+      "name": "the card is in front at the end of the downward half",
+      "probe": "behind",
+      "eventually": "false",
+      "from": 50,
+      "to": 100
+    },
+    {
+      "name": "and behind again on the way up",
+      "probe": "behind",
+      "eventually": "true",
+      "from": 150,
+      "to": 186
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

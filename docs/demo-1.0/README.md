@@ -1,19 +1,21 @@
-# Demo 1.0 — Mundo do Vazio (documentação de produção)
+# Demo 1.0 — Mundo do Vazio (documentação de produção) · Roadmap V2.2
 
 Documentação de **produto** (o que o jogo deve ser e como provamos). Ferramental, gates, MCP e recuperação **não** se repetem aqui:
 ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos técnicos conhecidos: [`technical-backlog.md`](../ai-dev-environment/technical-backlog.md).
 
-| Arquivo | Conteúdo | Quando nasce |
-|---|---|---|
-| [roadmap.md](roadmap.md) | marcos, dependências, backlog P0/P1/P2, estimativas, riscos, critérios de aceite, branches | agora |
-| [decisions.md](decisions.md) | decisões de design/arte/narrativa: opções, recomendação, status | agora (vivo) |
-| `m1-combat-2.0/plan.md` | plano de implementação do Combat 2.0 | agora |
-| `m1-combat-2.0/evidence.md` | saídas, cenários, gravações, avaliação de sensação | ao concluir M1 |
-| `m2-card-system-2.0/spec.md` | estado atual, regras, fluxo, migração, testes | agora |
-| `m3-visual-identity/` | `asset-audit.md`, `palettes.md` (guia dos 5 mundos), `void-sample/` antes×depois | início do M3 |
-| `m4-ui-ux/` | `wireframes.md`, `design-system.md` (tokens → `Theme` do Godot) | início do M4 |
-| `m5-void-world/` | `content-audit.md`, `journey.md` (estrutura da jornada), `narrative-questions.md` | agora (auditoria) / M5 |
-| `m6-demo/` | `playtest-plan.md`, `playtest-log.md`, `release-checklist.md` | M6 |
+| Arquivo / pasta | Marco V2.2 | Conteúdo | Estado |
+|---|---|---|---|
+| [roadmap.md](roadmap.md) | todos | marcos, correspondência com a V2.1, dependências, backlog, riscos, critérios de aceite, governança, branches | **vigente (V2.2)** |
+| [decisions.md](decisions.md) | todos | decisões e hipóteses (D-00..D-53); as superadas ficam marcadas, não apagadas | vivo |
+| [m1-combat-2.0/](m1-combat-2.0/) | M1 | plano, refinamento, polimento final, **closure.md** (G5/G6, baselines, `.uid`), roteiros de playtest, evidências | combate aprovado; aguarda baselines, merge e tag (closure.md §13) |
+| [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) | M2 | estratégia de palette swap | proposta; bloqueada pela paleta |
+| [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) | M3 | cartas-habilidade, mana, cooldown, inventário, tiragem de tarô | proposta |
+| [m4-balance-progression/spec.md](m4-balance-progression/spec.md) | M4 | valores experimentais e análise da economia | hipóteses |
+| [m5-monster-transformation/spec.md](m5-monster-transformation/spec.md) | M5 | ultimate de transformação | proposta |
+| [m6-level-design-narrative/](m6-level-design-narrative/) | M6 | `scope.md` + `content-audit.md` (auditoria do Vazio) | proposta |
+| [m7-score-ranking/spec.md](m7-score-ranking/spec.md) | M7 | pontuação e ranking global | proposta |
+| [m8-polish-release/scope.md](m8-polish-release/scope.md) | M8 | polimento e publicação (itch.io) | proposta |
+| [archive/](archive/) | — | roadmap V2.1 e spec do Card System V2.1, **superados** (com aviso no topo) | histórico |
 
-Regras deste diretório: um documento por assunto; decisão só em `decisions.md` (os demais apontam para o ID); resultado comprovado ≠ hipótese
-(marcar `HIPÓTESE`); imagens pesadas fora do Git até decidirmos LFS.
+Regras deste diretório: um documento por assunto; decisão só em `decisions.md` (os demais apontam para o ID); resultado comprovado ≠ proposta ≠ hipótese
+(marcar `PROPOSTA`/`HIPÓTESE`/`IMPLEMENTADO`/`VALIDADO`); nada em `archive/` é especificação ativa; imagens pesadas fora do Git até decidirmos LFS.

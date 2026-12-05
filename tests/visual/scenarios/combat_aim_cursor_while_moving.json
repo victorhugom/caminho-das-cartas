@@ -1,0 +1,110 @@
+{
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_basic_shoot.tres",
+        "quantity": 20
+      }
+    ]
+  },
+  "name": "combat_aim_cursor_while_moving",
+  "description": "COMBAT 2.0 / D-33: the cursor stands still on screen (REAL scripted mouse pipeline) while the character walks right with the smoothed follow camera and holds fire. The camera lags, so the character drifts on screen and the aim angle changes: that is the cursor's real position relative to the card you see. Every shot must leave exactly along the direction the card showed in the last rendered frame (last_shot_card_error_deg = 0), even though physics ticks move the character between frames. live_err_deg records how far a mixed (physics position x rendered camera) read would have been off.",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 130,
+  "inputs": [
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "pos": "Vector2(700, 150)"
+    },
+    {
+      "op": "hold",
+      "frame": 10,
+      "until": 100,
+      "action": "ui_right"
+    },
+    {
+      "op": "hold",
+      "frame": 12,
+      "until": 100,
+      "action": "ui_attack"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "card_err",
+      "node": "Player",
+      "prop": "last_shot_card_error_deg"
+    },
+    {
+      "name": "live_err_deg",
+      "node": "Player/CardAim",
+      "prop": "last_shot_live_error_deg"
+    },
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "shot_dir",
+      "node": "Player",
+      "prop": "last_shot_direction"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "cam_pos",
+      "node": "Player/FollowCamera",
+      "prop": "global_position"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 14,
+      "name": "start"
+    },
+    {
+      "frame": 70,
+      "name": "moving"
+    },
+    {
+      "frame": 125,
+      "name": "settled"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the character fired while walking",
+      "probe": "shots",
+      "eventually": "4",
+      "from": 12,
+      "to": 130
+    },
+    {
+      "name": "every shot leaves exactly along the direction the card showed",
+      "probe": "card_err",
+      "always": "0.0",
+      "from": 12,
+      "to": 130
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

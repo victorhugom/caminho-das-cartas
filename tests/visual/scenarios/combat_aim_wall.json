@@ -1,0 +1,223 @@
+{
+  "name": "combat_aim_wall",
+  "description": "COMBAT 2.0: shots next to obstacles. Player pivot at (918,774). WallA (thin, face at x=939, 21 px from the pivot) is between the pivot and the END of the projectile: the muzzle is pulled back so the whole projectile fits in front of it (born 11.75 px from the pivot, never behind the wall) and it hits at once. WallB (face at x=906, 12 px from the pivot, clear of the body) is point blank: the shot is BLOCKED, nothing spawns and no card use is consumed. Then a free shot downwards. The deck holds a finite card (Tiro de Terra, 10 uses): the selected card is switched to it with key 2, and its uses are probed: a shot that leaves costs 1 use, a BLOCKED shot costs nothing.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4242,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 100,
+  "user_data": {
+    "max_health": 9,
+    "deck": [
+      {
+        "card": "res://cards/configs/card_config_earth_shoot.tres",
+        "quantity": 5
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "op": "key",
+      "frame": 3,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 4,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "WallA",
+      "pos": "Vector2(940, 774)",
+      "size": "Vector2(2, 80)"
+    },
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 0
+    },
+    {
+      "op": "action",
+      "frame": 6,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 7,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 30,
+      "name": "WallB",
+      "pos": "Vector2(905, 774)",
+      "size": "Vector2(2, 80)"
+    },
+    {
+      "op": "aim",
+      "frame": 32,
+      "angle_deg": 180
+    },
+    {
+      "op": "action",
+      "frame": 36,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 37,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 60,
+      "angle_deg": 90
+    },
+    {
+      "op": "action",
+      "frame": 64,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 65,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 12,
+      "name": "wall_inside_orbit"
+    },
+    {
+      "frame": 42,
+      "name": "point_blank_blocked"
+    },
+    {
+      "frame": 72,
+      "name": "free_shot_down"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "spawn_dir",
+      "node": "Player",
+      "prop": "last_spawn_direction"
+    },
+    {
+      "name": "spawn_dist",
+      "node": "Player",
+      "prop": "last_spawn_distance"
+    },
+    {
+      "name": "proj_hit",
+      "node": "Player/Shooter",
+      "prop": "last_projectile_hit"
+    },
+    {
+      "name": "aim_deg",
+      "node": "Player/CardAim",
+      "prop": "aim_angle_deg"
+    },
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "player_vel",
+      "node": "Player",
+      "prop": "velocity"
+    },
+    {
+      "name": "player_anim",
+      "node": "Player/AnimationPlayer",
+      "prop": "current_animation"
+    },
+    {
+      "name": "usage",
+      "node": "Player",
+      "prop": "selected_card_usage"
+    }
+  ],
+  "expect": [
+    {
+      "name": "wall inside the projectile reach: muzzle pulled back to 11.75 px (face 21 - half length 7.75 - margin 1.5)",
+      "probe": "spawn_dist",
+      "eventually": "11.75",
+      "from": 6,
+      "to": 10
+    },
+    {
+      "name": "that projectile hits the wall at once (never born behind it)",
+      "probe": "proj_hit",
+      "eventually": "true",
+      "from": 7,
+      "to": 14
+    },
+    {
+      "name": "the shot that left cost exactly 1 use (10 -> 9)",
+      "probe": "usage",
+      "eventually": "9",
+      "from": 8,
+      "to": 20
+    },
+    {
+      "name": "POINT-BLANK wall: the shot is blocked",
+      "probe": "blocked",
+      "eventually": "1",
+      "from": 36,
+      "to": 40
+    },
+    {
+      "name": "a blocked shot consumes NOTHING (usage stays 9 until the next shot)",
+      "probe": "usage",
+      "always": "9",
+      "from": 8,
+      "to": 62
+    },
+    {
+      "name": "free shot downwards is born at the card tip (18 px)",
+      "probe": "spawn_dist",
+      "eventually": "18.0",
+      "from": 64,
+      "to": 70
+    },
+    {
+      "name": "free shot costs 1 use (9 -> 8)",
+      "probe": "usage",
+      "final": "8"
+    },
+    {
+      "name": "only two volleys left in total",
+      "probe": "shots",
+      "final": "2"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

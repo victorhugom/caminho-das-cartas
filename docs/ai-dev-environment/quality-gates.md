@@ -95,3 +95,5 @@ Observação: `export_presets.cfg` não é versionado — se for recriado, reapl
   erro. O backup do arquivo original foi gravado fora do projeto (um primeiro teste o gravou dentro do projeto, onde poderia ser exportado ou parar no Git: corrigido).
 * Sem `export_presets.cfg` (máquina nova): crie os presets no editor (Project → Export) e rode o script; ele explica isso se o arquivo não existir.
 * O gate G7 continua sendo a verificação final (lê o diretório do PCK); `check_export_pck.mjs` também recusa `export_presets.cfg*`, `.env*`, `auth_token`, `local.config.ps1`.
+
+**Atualização (2026-12-05):** G5 julga cenários sem baseline pela política `scenario_policy` (obrigatório / expectations_only / baseline_deferred) e G6 tem critérios próprios (suíte completa + todos os baselines comparados e íntegros + nada sem classificação); o gate ganhou "G3 infra" (testes node da política). Ver `docs/demo-1.0/m1-combat-2.0/closure.md` §14.
