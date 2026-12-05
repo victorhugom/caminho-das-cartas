@@ -9,7 +9,8 @@
   3. gdformat: NEW scripts must be formatted (gdformat --line-length 120). Modified legacy scripts are only
                reported (forcing a whole-file reformat would bury a small change in diff noise).
   Requires gdtoolkit 4.5.0:  uv tool install "gdtoolkit==4.5.0"
-.PARAMETER Files  Optional explicit list of .gd files to treat as "new" (strict) files.
+.PARAMETER Files  Optional explicit list of .gd files to check instead of "everything git reports". Each is classified by git:
+                  untracked = NEW (strict lint + format); tracked = legacy (lint must not get worse; format only reported).
 #>
 param([string[]]$Files = @())
 $ErrorActionPreference = "Continue"
@@ -37,8 +38,17 @@ foreach ($f in $all) {
 
 $isTarget = { $_ -and $_ -notmatch "^(addons|\.godot)/" -and (Test-Path $_) }
 # @(...) around the WHOLE expression: a single result would otherwise be a bare string and `@new` would splat it into characters (B7)
-$new = @(if ($Files.Count) { $Files } else { @(git ls-files --others --exclude-standard -- "*.gd") | Where-Object $isTarget })
-$modified = @(@(git diff --name-only HEAD -- "*.gd") | Where-Object $isTarget | Where-Object { $new -notcontains $_ })
+# -Files: a TRACKED file is legacy even if named explicitly (it used to be forced into the strict "new" rules, which wrongly
+# demanded a whole-file gdformat of legacy code); an untracked one is new. Paths are normalised to the git form (forward slashes).
+if ($Files.Count) {
+    $given = @($Files | ForEach-Object { ($_ -replace "\\", "/") -replace "^\./", "" } | Where-Object $isTarget)
+    $tracked = @(@(git ls-files -- "*.gd") | Where-Object { $given -contains $_ })
+    $new = @($given | Where-Object { $tracked -notcontains $_ })
+    $modified = $tracked
+} else {
+    $new = @(@(git ls-files --others --exclude-standard -- "*.gd") | Where-Object $isTarget)
+    $modified = @(@(git diff --name-only HEAD -- "*.gd") | Where-Object $isTarget | Where-Object { $new -notcontains $_ })
+}
 
 Write-Host "== gdlint baseline of ALL scripts (informational): $(Get-ProblemCount $all) problems"
 

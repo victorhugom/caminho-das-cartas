@@ -54,6 +54,9 @@ Sugestão: remover a cena ou mover o script para arquivo `.gd`; depois tirar a e
 `gdformat @new` espalham a string em caracteres (`Cannot open file 't'`) e acabam varrendo outro projeto (`/Dev\Gamedev\...`), travando por minutos.
 **Corrigido (2026-12-04, M1 Final Polish):** `$new` e `$modified` agora são sempre arrays (`@(...)` em volta da expressão inteira). Testado com 0, 1 e 2 `.gd` novos: o escopo fica no repositório (71/72/73 arquivos varridos) e termina em segundos. Também: `gate.ps1 -BaseRef <commit>` faz o G1 enxergar o trabalho já commitado (antes só via a árvore de trabalho).
 
+**B8 — `tools/check.ps1 -Files` tratava arquivo legado como novo** · `Baixa` · `P3`
+Passar um `.gd` já rastreado em `-Files` o submetia à regra estrita de "novo" (lint zero + `gdformat` do arquivo inteiro), o que exigiria reformatar código legado. **Corrigido (2026-12-04):** com `-Files`, cada arquivo é classificado pelo Git (não rastreado = novo/estrito; rastreado = legado, só "não piorar"). Uso: `.	ools\check.ps1 -Files a.gd,b.gd` (com `-File` do PowerShell só o 1º argumento é lido; use `-Command` ou a chamada direta).
+
 ## Outros itens já registrados (menores)
 
 14 arquivos `*.tmp` versionados (resíduos do Godot) · lint legado (18 avisos) e 48/58 scripts fora do `gdformat` · tipagem ~1/3 ·
