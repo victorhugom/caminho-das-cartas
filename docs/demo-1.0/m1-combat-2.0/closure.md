@@ -19,7 +19,7 @@ Relatório do gate: `D:\Dev\Gamedev\_tools\omdc-gate-m1-final\last-gate.md`. Nad
 O G6 só se aplica quando uma extensão gráfica de `tests/visual/coverage.json` (`graphics_extensions`) muda em arquivos do diff; então exige a suíte completa e os relatórios HTML. O M1 **não adicionou nem alterou nenhum asset gráfico**: o crosshair e a carta orbital são desenhados em código; `assets/` está intacto (G1 confirma, e o gate registrou SKIP "no graphics file changed"). A revisão humana das mudanças visuais que o G6 protegeria **já é feita pelo G5 + sua aprovação dos baselines** (§3). Rodar o G6 não é necessário para encerrar o M1. **Critério do gate não foi alterado.** O G6 passa a ser aplicável no M2 (assets recoloridos).
 
 ## 3. G5 — por que falhou e o que precisa de aprovação
-Os 25 cenários rodam sem erro e sem erro novo no log. Os 14 cenários novos aparecem como `NO-BASELINE` com **todas as expectativas atendidas** (isso não reprova). A falha vem de 5 cenários com baseline de 2026-12-02 cujo resultado difere (limite SSIM ≥ 0,995, modo estrito):
+Os 25 cenários rodam sem erro e sem erro novo no log. Os 14 cenários novos apareciam como `NO-BASELINE` com todas as expectativas atendidas. **Correção (§14): na época isso REPROVAVA no código; a afirmação "não reprova" estava errada e foi resolvida com a política de cenários.** A falha vem de 5 cenários com baseline de 2026-12-02 cujo resultado difere (limite SSIM ≥ 0,995, modo estrito):
 
 | Cenário | SSIM | Estado do jogo | Causa |
 |---|---|---|---|
@@ -144,3 +144,48 @@ eport.html`):**
 4. Tag anotada `demo-m1-accepted` no commit do merge.
 5. Só então o M2 começa (paleta oficial ainda não localizada: D-58).
 
+## 14. Infraestrutura de validação: política de cenários (2026-12-05, autorizada pelo usuário) — D-65/D-66
+
+**Por que:** o §3 acima afirmava que `NO-BASELINE` "não reprova", mas o código reprovava (o `run_suite` e o `gate.ps1` tratavam cenário sem baseline como falha). A estratégia aprovada (baseline só para os visualmente estáveis; os demais só com expectativas) não cabia no gate. Correção **sem enfraquecer** critérios:
+
+| Categoria | Como é julgada |
+|---|---|
+| **Baseline obrigatório** (padrão: cenário *não listado*) | precisa de baseline aprovado; sem baseline ⇒ **FAIL** |
+| **`expectations_only`** (listado em `tests/visual/coverage.json` → `scenario_policy`, com `reason`) | todas as expectativas explícitas atendidas **e** nenhum erro/aviso inesperado no log |
+| **`baseline_deferred`** (idem, com `reason` e `until`) | igual ao anterior, mas aparece como **DEFERRED** (pendência rastreada), nunca como PASS comum |
+
+Garantias (testadas): baseline existente é **sempre** comparado (entrada de política com baseline é "stale" e reprova o `policy.mjs check`); expectativa não atendida reprova; cenário sem nenhuma expectativa não pode ser classificado; erro/aviso de log fora de `known_log` reprova (lista compartilhada `scenario_policy_known_log`: `emulate_mouse_from_touch` — emulação mantida de propósito — e o aviso do navmesh do lobby, 572 arestas, backlog; ambos já constam no `log_baseline` dos cenários com baseline); cenário não classificado sem baseline reprova. **G6 tem critérios próprios** (não é "G5 passou"): suíte **completa**, **todos** os baselines aprovados em disco comparados e PASS, nenhum cenário não classificado, política válida, relatórios HTML; a revisão humana de gráficos sem cenário (cenas de dungeon) continua valendo.
+
+**Código:** `tools/visual/policy.mjs` (lógica pura + `check`), `compare.mjs nobaseline`, `run_suite.ps1` (EXPECT-ONLY/DEFERRED, `last-suite-summary.json`), `gate.ps1` (G3 infra, G5, G6). **Testes da infraestrutura:** `tools/visual/test_policy.mjs` (14 testes node, rodam no gate como "G3 infra") e `tests/test_visual_policy.gd` (6 casos gdUnit4).
+
+**Os 19 cenários sem baseline (justificativas em `coverage.json`, repetidas aqui):**
+
+| Cenário | Categoria | Justificativa |
+|---|---|---|
+| `combat_aim_360` | expectations_only | Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline. |
+| `combat_aim_wall` | expectations_only | Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline. |
+| `combat_aim_eye` | expectations_only | Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline. |
+| `combat_aim_cursor_while_moving` | expectations_only | Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline. |
+| `combat_aim_camera_540` | expectations_only | Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS). |
+| `combat_aim_camera_720` | expectations_only | Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS). |
+| `combat_aim_camera_1080` | expectations_only | Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS). |
+| `combat_crosshair_1080p` | expectations_only | Crosshair size/position at 1080p and zoom 3.5 is proven by state (centre pixel, symmetry); heavy baselines (4.5 and 2.4 MB) were declined in closure.md section 13. |
+| `combat_crosshair_zoom` | expectations_only | Crosshair size/position at 1080p and zoom 3.5 is proven by state (centre pixel, symmetry); heavy baselines (4.5 and 2.4 MB) were declined in closure.md section 13. |
+| `combat_click_over_ui` | expectations_only | Behaviour scenario: a click over a UI control must not shoot; proven by explicit expectations (shots and ammo), not by pixels. |
+| `combat_move_and_shoot` | expectations_only | Movement plus simultaneous shots: proven by state expectations (positions, shot count, ammo); frames are in motion and the orbit baseline covers the visuals. |
+| `combat_orbit_full` | expectations_only | Full 360 degree orbit sweep: expectations prove depth switches (only two per turn, at the extremes); combat_orbit_depth holds the approved key-angle baseline. |
+| `combat_shot_audio` | expectations_only | Audio balance (one sound per shot fired, zero per rejection) is a counter, not an image; the mixer is not reproducible frame by frame. |
+| `health_save_max_low` | expectations_only | Health bar / save-state behaviour proven by explicit expectations; scenario never had a baseline (pre-M1). |
+| `health_save_max_high` | expectations_only | Health bar / save-state behaviour proven by explicit expectations; scenario never had a baseline (pre-M1). |
+| `touch_attack_inputs` | expectations_only | Simulated touch vs mouse attack input routing proven by state expectations (not a physical-device test). |
+| `combat_crosshair` | baseline_deferred | Runs in the lobby (crosshair, pause and resume over the lobby floor), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory. **Pendência obrigatória do M2** (M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item). |
+| `combat_shot_in_deck_area` | baseline_deferred | Runs in the lobby (shots near the portal/deck trigger (D-62)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory. **Pendência obrigatória do M2** (M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item). |
+| `combat_click_over_prompt` | baseline_deferred | Runs in the lobby (clicks over the 'E - Enter' prompt (D-60)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory. **Pendência obrigatória do M2** (M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item). |
+
+**Pendência obrigatória do M2:** criar e aprovar os baselines de `combat_crosshair`, `combat_shot_in_deck_area` e `combat_click_over_prompt` **depois** da recoloração aprovada do lobby (os testes funcionais continuam ativos e obrigatórios). O M2 não fecha sem isso.
+
+**`tests/visual/baselines/.gdignore`** (arquivo vazio, versionado): impede o Godot de importar os PNG dos baselines (sem ele o editor gerava 27 `.png.import`); a suíte lê os baselines do disco via node, então não a afeta (os 12 baselines passam com ele presente).
+
+**Baselines versionados (sem Git LFS, 13 MB):** `269b04a` (5 "só carta" + `boot_landing` e `landing_to_lobby` inalterados), `c0e7809` (`combat_attack`, D-32), `2b7bd58` (`joystick_touch`, defeito A pré-M1), `5cca4a7` (`combat_orbit_depth`, `combat_impacts`, `combat_walls_corners`). Aprovação do usuário: pranchas `m1g5_final_*` e `m1g5_final_new_scenarios` (2026-12-05).
+
+**Gates finais (`gate-m1-close3.txt`):** G1 PASS · G2 PASS · G3 PASS (**116** casos gdUnit4 = 110 anteriores + 6 novos; 0 falhas) · G3 infra PASS (14 testes node) · G4 PASS · G5 PASS (31 cenários: 12 baselines PASS estritos, 16 expectations-only, 3 deferred) · **G6 PASS** (12/12 baselines íntegros, 31 relatórios HTML) · G7 PASS (pck 48,1 MB) · G8 PASS.

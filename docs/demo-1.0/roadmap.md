@@ -10,7 +10,7 @@ Prioridade: **P0** essencial para a demo · **P1** importante · **P2** adiável
 
 | V2.2 | Marco | Estado | Era (V2.1) | Documento |
 |---|---|---|---|---|
-| **M1** | Refinamento do combate | IMPLEMENTADO; **combate aprovado manualmente pelo usuário (2026-12-05, D-64)**; bugs do portal corrigidos (D-60, D-62); TriEye fora da dungeon 2 (D-63); 110 testes; **aguarda aprovação dos baselines, merge e tag `demo-m1-accepted` (closure.md §13)** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
+| **M1** | Refinamento do combate | IMPLEMENTADO; **combate aprovado manualmente pelo usuário (2026-12-05, D-64)**; bugs do portal corrigidos (D-60, D-62); TriEye fora da dungeon 2 (D-63); 116 testes gdUnit4 + 14 node; baselines aprovados (12) e gates G1–G8 PASS (closure.md §14); **ENCERRADO: merge em `production/demo-1.0` e tag `demo-m1-accepted` (2026-12-05)** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
 | **M2** | Adequação cromática (palette swap) | PROPOSTA de estratégia; **bloqueado pela paleta oficial** (ver §4) | parte do M3 (identidade visual) — **reformulação de arte descartada** | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) |
 | **M3** | Cartas, mana e inventário | PROPOSTA | M2 Card System (**substituído**: sem munição limitada) + parte do M4 (UI de cartas) | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) |
 | **M4** | Balanceamento e progressão | HIPÓTESES | parte do M2/M5 (loot, upgrades) | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) |
@@ -26,9 +26,9 @@ Marco anterior **M0** (base consolidada): FEITO localmente (branches `chore/godo
 | Item | Achado |
 |---|---|
 | Repositório | `O Mistério das Cartas (GIT)/aprendendoGodot`; `origin` = `victorhugom/caminho-das-cartas` (outro dono) — **sem push** |
-| Branch de trabalho | `demo/m1-combat-aim` (local). Sem merge em `production/demo-1.0` até você aprovar o M1 |
+| Branch de trabalho | `demo/m1-combat-aim` (local). Merge em `production/demo-1.0` e tag `demo-m1-accepted` feitos em 2026-12-05 (ver `closure.md` §14) |
 | Branch remota `card_system` | existe (`22c5be0 Card System projectiles`); **comparar antes do M3** para não duplicar trabalho |
-| Baselines visuais | 9 cenários com baseline de 2026-12-02; 7 reprovam no G5 (5 só pela carta/crosshair, `combat_attack` por D-32, `joystick_touch` por defeito A antigo) por mudanças do M1 (aprovação pendente: [m1-combat-2.0/closure.md](m1-combat-2.0/closure.md)) |
+| Baselines visuais | 12 baselines aprovados e versionados (sem LFS, 13 MB); 16 cenários `expectations_only`; **3 `baseline_deferred` (lobby) = pendência obrigatória do M2** (D-65/D-66, [closure.md §14](m1-combat-2.0/closure.md)) |
 | Combate (M1) | mira 360° pelo mouse, carta orbital em pé com profundidade, crosshair próprio, origem do projétil na carta, projéteis comuns não colidem, impactos por tipo, som de tiro restaurado. Detalhes: `m1-combat-2.0/final-polish.md` |
 | Cartas hoje (pré-M3) | cada carta é um "pente" de N usos; compra aleatória com `Q` (1 HP); saves sem versão. **Será substituído pelo M3.** Estado do código lido: [archive/m2-card-system-spec-v2.1.md §1](archive/m2-card-system-spec-v2.1.md) |
 | Mundo | fluxo completo do lobby ao chefe; faltam ritmo, tutorial, fases do chefe, reset na derrota, tela de conclusão. [m6-level-design-narrative/content-audit.md](m6-level-design-narrative/content-audit.md) |
