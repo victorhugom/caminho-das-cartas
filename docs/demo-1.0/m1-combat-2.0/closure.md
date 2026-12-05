@@ -112,7 +112,7 @@ Estado do repositório: branch `demo/m1-combat-aim`, código idêntico ao do gat
 
 **Último ajuste de gameplay (D-63):** TriEye removido da dungeon 2 (ver `m4-balance-progression/spec.md` §6, M4-1). Dungeon de "duas chaves" = `requires_key` + `required_quantity = 2` na porta `Dungeon2` de `main.tscn`. Config do TriEye: `speed = 64` e dois `move_and_slide()` por quadro (≈128 px/s, 4× o Eye; **leitura do código, não medida em jogo**). 12 instâncias removidas, 6 Eyes ficam; chave (`PickableGoldKey`), saída, interruptor e cartas não dependem de inimigos (sem contagem/drop). Cena/script/sprites intactos; segue nas dungeons 1, 3, 4 e em `main`. Teste: `test_dungeon2_enemies.gd`. **Desvio de regra, declarado:** `dungeon_2.tscn` foi editado por **remoção de blocos de nó** em texto (a ferramenta MCP do Godot não estava disponível nesta sessão); nenhum UID nem recurso foi tocado, e o `ext_resource` do TriEye ficou na cena (não usado). Abrir a cena no editor e salvá-la o normaliza, se quiser.
 
-**Commits desta etapa (locais):** `fe71da0` (prompt) · `69a1647` (projétil × áreas-gatilho, D-62) · `7a5b6f1` (`check.ps1`, B8) · `4502b51` (TriEye na dungeon 2). Os `.uid` dos dois testes novos entraram nos commits; **`tests/test_dungeon2_enemies.gd.uid` ainda não existe** (só o editor o gera; o runner usa uma cópia isolada) e `*.uid` de qualquer teste novo deve ser commitado depois de o editor abri-lo.
+**Commits desta etapa (locais):** `fe71da0` (prompt) · `69a1647` (projétil × áreas-gatilho, D-62) · `7a5b6f1` (`check.ps1`, B8) · `4502b51` (TriEye na dungeon 2). Os `.uid` dos três testes novos foram versionados (o do `test_dungeon2_enemies.gd` foi gerado pelo editor depois, e entrou em commit próprio).
 
 **Gates (`gate-m1-close.txt`, snapshot de `omdc-gate-m1-final`, `-BaseRef 1a4744a`):**
 | Gate | Resultado |
@@ -127,7 +127,8 @@ Estado do repositório: branch `demo/m1-combat-aim`, código idêntico ao do gat
 | G8 limitações | PASS |
 (a D-53 "G6 não aplicável" valia até a edição da cena; fica **superada** por este registro)
 
-**G5 — os 7 baselines (pranchas `m1g5_final_*.png` e relatórios HTML em `_tools\omdc-evidence\g5-final-reports\<cenário>eport.html`):**
+**G5 — os 7 baselines (pranchas `m1g5_final_*.png` e relatórios HTML em `_tools\omdc-evidence\g5-final-reports\<cenário>
+eport.html`):**
 | Cenário | Estado do jogo | Diferença visual | Natureza |
 |---|---|---|---|
 | `lobby_idle`, `lobby_walk`, `damage_taken`, `card_use_and_draw`, `hud_pause` | **idêntico** | SSIM 0,9986–0,9992 (modo estrito por hash) | só a carta orbital/crosshair novos |
