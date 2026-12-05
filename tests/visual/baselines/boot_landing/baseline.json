@@ -1,0 +1,33 @@
+{
+  "scenario": "boot_landing",
+  "approved_at": "2026-12-02T14:28:16.998Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 45,
+  "seed": 1234,
+  "trail_digest": "25b45923a036a28ea12c38af07f786e71149a7628644fe39d59f91944b8d350a",
+  "probe_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "landing",
+      "frame": 30,
+      "sha256": "eb7a4a01c41747a7787c7bcad6c591a364d835d496efc67b0b41dc59f2c58986",
+      "state": {}
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

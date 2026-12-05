@@ -1,0 +1,63 @@
+{
+  "scenario": "damage_taken",
+  "approved_at": "2026-12-05T04:42:47.441Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 240,
+  "seed": 777,
+  "trail_digest": "f5f96e56cb788e06c0e9c04b11ee7aea657845498bbebc896bd8227d839cf27e",
+  "probe_digest": "b689507923847a37e7e9889d12a804dde8850e8b7846682699429d196057d8bd",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "start",
+      "frame": 10,
+      "sha256": "5c40c56d8ff1e0d86dd9ae6376f9fefaee7f6d0281719c34d8df63a1759f27e3",
+      "state": {
+        "enemy_attacking": "true",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_being_hit": "false",
+        "player_hp": "9",
+        "player_pos": "Vector2(918, 790)"
+      }
+    },
+    {
+      "name": "under_fire",
+      "frame": 90,
+      "sha256": "97b1c9569479205b4f9373ca3188b31fec1006bd8338b5b5651432144da2cbd7",
+      "state": {
+        "enemy_attacking": "true",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_being_hit": "false",
+        "player_hp": "7",
+        "player_pos": "Vector2(918, 790)"
+      }
+    },
+    {
+      "name": "later",
+      "frame": 220,
+      "sha256": "88ee57933f4b29721e35e25a129c55161000937dccd10956ec3cad272243edd1",
+      "state": {
+        "enemy_attacking": "true",
+        "enemy_pos": "Vector2(758, 790)",
+        "player_being_hit": "false",
+        "player_hp": "2",
+        "player_pos": "Vector2(918, 790)"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scenario": "lobby_idle",
+  "approved_at": "2026-12-05T04:43:01.267Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 90,
+  "seed": 1234,
+  "trail_digest": "7d7e4095e6c3a434e063d66b1f7677423257dc4c0dc56c42f4ec00b37740e320",
+  "probe_digest": "77ab5a5625ebb792985748c77b8f51f139b6af68b8439aaa1c3deafc9e58c871",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "start",
+      "frame": 20,
+      "sha256": "fc39228bcadbb81f3ebadd22d2cc64b1a13ec6c6c7274f0a644215b89b901786",
+      "state": {
+        "player_hp": "9",
+        "player_pos": "Vector2(974, 650)"
+      }
+    },
+    {
+      "name": "later",
+      "frame": 80,
+      "sha256": "672f581ff4abe231c6fc7695c9afa7479072debb6604da04039b7f9626b108ae",
+      "state": {
+        "player_hp": "9",
+        "player_pos": "Vector2(974, 650)"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    },
+    {
+      "level": "warning",
+      "key": "warning|WARNING: Navigation map synchronization had N edge error(s)."
+    },
+    {
+      "level": "warning",
+      "key": "warning|Navigation map synchronization had N edge error(s). More than N edges tried to occupy the same map rasterization space. This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too"
+    }
+  ]
+}

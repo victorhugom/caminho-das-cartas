@@ -1,0 +1,62 @@
+{
+  "scenario": "landing_to_lobby",
+  "approved_at": "2026-12-02T14:28:50.896Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 400,
+  "seed": 1234,
+  "trail_digest": "446793a42febf9b47402b170d8a23cac130f31e1357dbc4ddea84adda0afc4da",
+  "probe_digest": "6c0dc6c6d91b7ad208141d397521c6fd27b58b653cb98c8378c625dbe8f77550",
+  "image_determinism": false,
+  "image_determinism_reason": "Frames after the anchor still differ in pixels because the anchor frame (when threaded loading finishes) varies by 1-3 frames and four shaders (crt, shine, stars, wind) animate with the global TIME uniform. Game STATE is identical; images are compared by SSIM.",
+  "ssim_min": 0.97,
+  "snapshots": [
+    {
+      "name": "landing",
+      "frame": 10,
+      "sha256": "eb7a4a01c41747a7787c7bcad6c591a364d835d496efc67b0b41dc59f2c58986",
+      "state": {
+        "player_pos": "null",
+        "scene": "\"res://gui/landing.tscn\""
+      }
+    },
+    {
+      "name": "loading",
+      "frame": 35,
+      "sha256": "fe31b257fd0b6c6b9425a8a15b044d0b5b41d3437558eb19d22b7d9b6059ff3c",
+      "state": {
+        "player_pos": "null",
+        "scene": "\"res://gui/loadingScreen.tscn\""
+      }
+    },
+    {
+      "name": "lobby_loaded",
+      "frame": 77,
+      "sha256": "8517df2eefd956b22e51fc8675132c1ae4df66275a2da7020094f3f2e098b4d1",
+      "state": {
+        "player_pos": "<CharacterBody2D>",
+        "scene": "\"res://levels/lobby.tscn\""
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    },
+    {
+      "level": "warning",
+      "key": "warning|WARNING: Navigation map synchronization had N edge error(s)."
+    },
+    {
+      "level": "warning",
+      "key": "warning|Navigation map synchronization had N edge error(s). More than N edges tried to occupy the same map rasterization space. This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too"
+    }
+  ]
+}
