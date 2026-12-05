@@ -1,0 +1,432 @@
+{
+  "world": "vazio",
+  "map": "vazio_lobby_map.json",
+  "map_sha256": "2c77ddb43dec4f00d9e0ce92dede366b8b64498b4836813e5158ec1207dd6989",
+  "package": "EP01_Vazio_Palette_Package_v1.0",
+  "package_palette_json_sha256": "aedc78d5838e4eab48f88355eb92f761ea4994d1dd0c7e3e79d937a50c359a59",
+  "sets": {
+    "vazio_poc": {
+      "assets/world/Tilesets.png": {
+        "category": "terreno_estrutura",
+        "output": "tools/m2_chromatic/out/vazio_poc/Tilesets.png",
+        "output_sha256": "96933512ec584428073700f850de584f9ed34dd0ff8572bfe6c2c56b1a1969ee",
+        "pixels_changed": 176073,
+        "rows": [
+          {
+            "from": "#100D35",
+            "to": "#0B0C28",
+            "pkg": [
+              "atm.sombra_contato"
+            ],
+            "pixels": 67198
+          },
+          {
+            "from": "#3E1735",
+            "to": "#0E1434",
+            "pkg": [
+              "chao.mix_escuro"
+            ],
+            "pixels": 10108
+          },
+          {
+            "from": "#4F2045",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1",
+              "rocha.c1"
+            ],
+            "pixels": 31643
+          },
+          {
+            "from": "#65163F",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1"
+            ],
+            "pixels": 381
+          },
+          {
+            "from": "#6A3643",
+            "to": "#213A5C",
+            "pkg": [
+              "chao.c2",
+              "marca.orbita"
+            ],
+            "pixels": 31142
+          },
+          {
+            "from": "#4A3388",
+            "to": "#263A66",
+            "pkg": [
+              "rocha.c2"
+            ],
+            "pixels": 25649
+          },
+          {
+            "from": "#845082",
+            "to": "#4A4E6E",
+            "pkg": [
+              "chao.c3"
+            ],
+            "pixels": 9601
+          },
+          {
+            "from": "#95647E",
+            "to": "#6C70AC",
+            "pkg": [
+              "rocha_v3.c3"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#D78CA0",
+            "to": "#B6A47C",
+            "pkg": [
+              "rim.arco"
+            ],
+            "pixels": 351
+          },
+          {
+            "from": "#CE93D7",
+            "to": "#C9A24A",
+            "pkg": [
+              "rocha.c3",
+              "rim.preset"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#45283C",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite"
+            ],
+            "pixels": 0
+          }
+        ],
+        "unmapped_colours_kept_identical": 2,
+        "mapped_rows_absent_from_this_atlas": [
+          "#95647E",
+          "#CE93D7",
+          "#45283C"
+        ],
+        "tones_merged_into_one_target": {
+          "#16163A": 3
+        }
+      },
+      "assets/world/vegetation.png": {
+        "category": "terreno_estrutura",
+        "output": "tools/m2_chromatic/out/vazio_poc/vegetation.png",
+        "output_sha256": "2229fc6126efb429b50355b489dd07f8ffeb8b06db84f1018ad6b17055124536",
+        "pixels_changed": 18888,
+        "rows": [
+          {
+            "from": "#100D35",
+            "to": "#0B0C28",
+            "pkg": [
+              "atm.sombra_contato"
+            ],
+            "pixels": 9291
+          },
+          {
+            "from": "#3E1735",
+            "to": "#0E1434",
+            "pkg": [
+              "chao.mix_escuro"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#4F2045",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1",
+              "rocha.c1"
+            ],
+            "pixels": 3232
+          },
+          {
+            "from": "#65163F",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1"
+            ],
+            "pixels": 438
+          },
+          {
+            "from": "#6A3643",
+            "to": "#213A5C",
+            "pkg": [
+              "chao.c2",
+              "marca.orbita"
+            ],
+            "pixels": 3058
+          },
+          {
+            "from": "#4A3388",
+            "to": "#263A66",
+            "pkg": [
+              "rocha.c2"
+            ],
+            "pixels": 2546
+          },
+          {
+            "from": "#845082",
+            "to": "#4A4E6E",
+            "pkg": [
+              "chao.c3"
+            ],
+            "pixels": 323
+          },
+          {
+            "from": "#95647E",
+            "to": "#6C70AC",
+            "pkg": [
+              "rocha_v3.c3"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#D78CA0",
+            "to": "#B6A47C",
+            "pkg": [
+              "rim.arco"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#CE93D7",
+            "to": "#C9A24A",
+            "pkg": [
+              "rocha.c3",
+              "rim.preset"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#45283C",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite"
+            ],
+            "pixels": 0
+          }
+        ],
+        "unmapped_colours_kept_identical": 7,
+        "mapped_rows_absent_from_this_atlas": [
+          "#3E1735",
+          "#95647E",
+          "#D78CA0",
+          "#CE93D7",
+          "#45283C"
+        ],
+        "tones_merged_into_one_target": {
+          "#16163A": 3
+        }
+      },
+      "assets/world/propsandbuildings.png": {
+        "category": "terreno_estrutura",
+        "output": "tools/m2_chromatic/out/vazio_poc/propsandbuildings.png",
+        "output_sha256": "658fa280b1225479549ee3f673b33aae5e2c2002225e4ad9a006e73042fb84e7",
+        "pixels_changed": 354877,
+        "rows": [
+          {
+            "from": "#100D35",
+            "to": "#0B0C28",
+            "pkg": [
+              "atm.sombra_contato"
+            ],
+            "pixels": 101810
+          },
+          {
+            "from": "#3E1735",
+            "to": "#0E1434",
+            "pkg": [
+              "chao.mix_escuro"
+            ],
+            "pixels": 0
+          },
+          {
+            "from": "#4F2045",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1",
+              "rocha.c1"
+            ],
+            "pixels": 18592
+          },
+          {
+            "from": "#65163F",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite",
+              "chao.c1"
+            ],
+            "pixels": 1711
+          },
+          {
+            "from": "#6A3643",
+            "to": "#213A5C",
+            "pkg": [
+              "chao.c2",
+              "marca.orbita"
+            ],
+            "pixels": 20392
+          },
+          {
+            "from": "#4A3388",
+            "to": "#263A66",
+            "pkg": [
+              "rocha.c2"
+            ],
+            "pixels": 85531
+          },
+          {
+            "from": "#845082",
+            "to": "#4A4E6E",
+            "pkg": [
+              "chao.c3"
+            ],
+            "pixels": 64251
+          },
+          {
+            "from": "#95647E",
+            "to": "#6C70AC",
+            "pkg": [
+              "rocha_v3.c3"
+            ],
+            "pixels": 4881
+          },
+          {
+            "from": "#D78CA0",
+            "to": "#B6A47C",
+            "pkg": [
+              "rim.arco"
+            ],
+            "pixels": 30282
+          },
+          {
+            "from": "#CE93D7",
+            "to": "#C9A24A",
+            "pkg": [
+              "rocha.c3",
+              "rim.preset"
+            ],
+            "pixels": 26795
+          },
+          {
+            "from": "#45283C",
+            "to": "#16163A",
+            "pkg": [
+              "marca.noite"
+            ],
+            "pixels": 632
+          }
+        ],
+        "unmapped_colours_kept_identical": 36,
+        "mapped_rows_absent_from_this_atlas": [
+          "#3E1735"
+        ],
+        "tones_merged_into_one_target": {
+          "#16163A": 3
+        }
+      }
+    },
+    "veg_V0": {
+      "assets/world/bluevegetation2.png": {
+        "output": "tools/m2_chromatic/out/veg_V0/bluevegetation2.png",
+        "output_sha256": "100bd9533c8d53bd62e9b5bde07a81e14fbe995e37d9354a7ca44bde01a3eee4",
+        "pixels_changed": 0,
+        "pkg": [],
+        "why": ""
+      },
+      "assets/world/bluegrass.png": {
+        "output": "tools/m2_chromatic/out/veg_V0/bluegrass.png",
+        "output_sha256": "6d77735ad3920834bd9a0f02338de6b5a564844ab94164a4a3952c03fefb6822",
+        "pixels_changed": 0,
+        "pkg": [],
+        "why": ""
+      }
+    },
+    "veg_V1": {
+      "assets/world/bluevegetation2.png": {
+        "output": "tools/m2_chromatic/out/veg_V1/bluevegetation2.png",
+        "output_sha256": "b0aea38f3f0a1d102dfe1524250732cecc4a59efa2692dfa9ffd96de2c84a600",
+        "pixels_changed": 1349,
+        "pkg": [
+          "marca.nevoa",
+          "prof.baixa"
+        ],
+        "why": "luminous tips in Névoa, body in depth blue: reads as part of the atmosphere"
+      },
+      "assets/world/bluegrass.png": {
+        "output": "tools/m2_chromatic/out/veg_V1/bluegrass.png",
+        "output_sha256": "30d4a5201bdced3df3af5edbefd745224e595aa09330134208a364000f44d5ba",
+        "pixels_changed": 714,
+        "pkg": [
+          "marca.nevoa",
+          "prof.baixa"
+        ],
+        "why": "luminous tips in Névoa, body in depth blue: reads as part of the atmosphere"
+      }
+    },
+    "veg_V2": {
+      "assets/world/bluevegetation2.png": {
+        "output": "tools/m2_chromatic/out/veg_V2/bluevegetation2.png",
+        "output_sha256": "12cfd605f7082f0d192acc5e8f95e983c8018369a226610c610afb2d36593b65",
+        "pixels_changed": 1513,
+        "pkg": [
+          "rocha_v3.c3",
+          "rocha_v3.c2",
+          "rocha.c2"
+        ],
+        "why": "fully blue-violet, quieter than today"
+      },
+      "assets/world/bluegrass.png": {
+        "output": "tools/m2_chromatic/out/veg_V2/bluegrass.png",
+        "output_sha256": "a0ba28fcbbff6dab28eb5ef50302fb14da7afee2e1428e4d6db77ccf4da2a74e",
+        "pixels_changed": 1000,
+        "pkg": [
+          "rocha_v3.c3",
+          "rocha_v3.c2",
+          "rocha.c2"
+        ],
+        "why": "fully blue-violet, quieter than today"
+      }
+    },
+    "veg_V3": {
+      "assets/world/bluevegetation2.png": {
+        "output": "tools/m2_chromatic/out/veg_V3/bluevegetation2.png",
+        "output_sha256": "d39fcbddcfe4406fc3ff872cfbcf855386e487a4dc7ee974b632486379d32602",
+        "pixels_changed": 1349,
+        "pkg": [
+          "chao.hl",
+          "chao.c3"
+        ],
+        "why": "golden tips, the punctual gold of the terrain (risk: reads like pickups/candles)"
+      },
+      "assets/world/bluegrass.png": {
+        "output": "tools/m2_chromatic/out/veg_V3/bluegrass.png",
+        "output_sha256": "4009d3fb8afce0e3c9bb7599d814c0fa038b233e719dd880f6d6aad088201761",
+        "pixels_changed": 714,
+        "pkg": [
+          "chao.hl",
+          "chao.c3"
+        ],
+        "why": "golden tips, the punctual gold of the terrain (risk: reads like pickups/candles)"
+      }
+    }
+  },
+  "originals": {
+    "assets/world/Tilesets.png": "86c869825b5ac72d12edbc8595e1c2cdc6d7a8d2efb5520c7e1be5f53ad3c367",
+    "assets/world/vegetation.png": "fc45f50c8b5874dfa14418a2106ab99a77ddf67cc56d5d61db43297986e0f076",
+    "assets/world/propsandbuildings.png": "f0c947f6a22d11744cb96371b48431749c73657004e7511f4698e14cd6fd22af",
+    "assets/world/bluevegetation2.png": "6c20969120e0c23743a513e2711e2504609351f18bd6afd687ec619e32072168",
+    "assets/world/bluegrass.png": "273aad4c56bb428af80ba2a84ea02a8aa287f3e1c9ec124daa386c28f9b72504"
+  }
+}
