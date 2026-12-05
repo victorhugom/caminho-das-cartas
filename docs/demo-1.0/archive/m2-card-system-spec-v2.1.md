@@ -1,3 +1,5 @@
+> **ARQUIVADO — SUBSTITUÍDO PELO M3 DO ROADMAP V2.2 ([`../m3-cards-mana-inventory/spec.md`](../m3-cards-mana-inventory/spec.md)).** Os fatos da §1 (como o código funciona) continuam verdadeiros e foram reaproveitados lá. **Contradições com a V2.2 (não implementar):** cartas como "pente" de N usos e descarte ao esgotar (§3, §4.5–4.6, §4.10), compra manual sem tiragem (§4.4), capacidade 12 com upgrade +2 (§4.2), devolução só se intacta (§4.7), Transformação como carta (§1/§4.5). Foi mantido o que ainda inspira o M3: invariante de não duplicação, loot com capacidade, persistência entre salas, `save_version` e migração.
+
 # Marco 2 — Card System 2.0: estado atual e proposta de regras
 
 Status: **proposta — nada implementado**. Valores (12 / 3) são hipóteses de playtest. Decisões: D-07 a D-14 em [../decisions.md](../decisions.md).

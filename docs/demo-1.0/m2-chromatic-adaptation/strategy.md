@@ -1,0 +1,31 @@
+# M2 — Adequação cromática: estratégia preliminar (V2.2)
+
+Status: **PROPOSTA de estratégia — nada executado, nenhum asset tocado.** Começa **só depois** da aprovação do M1 **e** de receber a paleta oficial (X-1). Decisões: D-42 em [../decisions.md](../decisions.md).
+
+## 1. Princípio [V2.2]
+A paleta oficial da animação já está definida. **Preservar integralmente** estilo, desenhos, silhuetas, proporções, sprites e animações. Recolorir preferencialmente por **palette swapping automatizado**. **Não inventar paleta substituta**: se a paleta oficial não estiver disponível, o marco **para** e registra a dependência (X-1 do roadmap: **hoje indisponível no repositório**).
+
+## 2. O que já se sabe (leitura, amostra pequena)
+* ~2.325 PNGs sob `assets/`; a maior parte são pacotes externos de baralho/tileset (`external_resources`) e folhas grandes. Uma amostra de 60 arquivos pequenos (inimigos, jogador, cartas, GUI, props, NPC; folhas > 1 MP excluídas) mostrou **pixel art de poucas cores** (mediana de 3–14 cores por arquivo) e **só 7 de 60 com alfa parcial** (anti-aliasing), com 34 em modo indexado (`P`).
+* Leitura: o swap por mapeamento exato de cores deve cobrir a maioria; arquivos com gradiente, anti-aliasing ou muitas cores (ex.: um NPC com 632 cores; folhas grandes) exigirão mapeamento por **faixa/luminância** e revisão visual. **Isso é amostra, não inventário**: o inventário completo é a primeira entrega do M2.
+
+## 3. Etapas e entregas
+| # | Entrega | Detalhe |
+|---|---|---|
+| 1 | **Inventário cromático** (B-40) | script somente-leitura: por arquivo, cores únicas e frequência, modo, alfa parcial, dimensões e grade; classificado por uso (somente o que **aparece na demo**: Vazio, jogador, inimigos, chefe, cartas, HUD, projéteis); saída em CSV/Markdown fora de `assets/` |
+| 2 | **Tabela de correspondência** | cor de origem → cor da paleta oficial, **por função** (fundo, silhueta, destaque, luz, UI); proposta automática por proximidade perceptual (CIELAB/ΔE) **para sua revisão**, nunca aplicada sem aprovação; casos ambíguos listados |
+| 3 | **Script de recoloração em lote** (B-41) | lê a tabela; escreve em **diretório novo** (nunca sobrescreve); determinístico e idempotente; preserva alfa, dimensões, ordem de quadros, nomes; falha se encontrar cor sem mapeamento |
+| 4 | **Preservação dos originais** | hashes SHA-256 de todos os originais antes e depois; verificação automática de que nenhum original mudou; saída versionada à parte (decidir Git LFS antes) |
+| 5 | **Comparativos antes/depois** (B-42) | pranchas lado a lado por categoria + diferença; **um mapa de verificação de forma**: máscara de alfa idêntica (silhueta intacta) e mesma grade de quadros |
+| 6 | **Validação no Godot** | capturas dos cenários visuais existentes com os assets recoloridos (mesmas seeds); contraste inimigo × fundo e projétil × fundo por razão de luminância; versão em escala de cinza; ordem de leitura de gameplay (cartas, crosshair, vida) |
+| 7 | Troca controlada | só depois de aprovado: apontar os recursos para os arquivos novos via MCP (`.tscn`/`.tres` nunca como texto); baselines novos só com sua aprovação |
+
+## 4. Critérios objetivos (testáveis)
+* originais: 0 bytes alterados (hash) · mesmas dimensões, mesmo canal alfa **binário idêntico** (silhueta), mesmos quadros · toda cor de saída ∈ paleta oficial (+ transparente) · script idempotente (2ª execução gera arquivos idênticos) · razão de contraste entre inimigos/projéteis e fundo ≥ limite acordado com você (não invento o número agora) · G5/G6 revisados por você.
+
+## 5. Riscos e decisões a tomar com você
+* Cores da paleta **insuficientes** para sombras/gradientes existentes ⇒ achatamento visível (R-T7). Mitigação: tabela por faixa de luminância, amostra em 3 arquivos antes do lote.
+* Efeitos em shader (`utils/`) e partículas coloridas por código (`CombatFx`, `AimCrosshair`) **não** são PNG: entram num inventário à parte (cores definidas em código).
+* O amarelo do Maguinho (V2.1) é preservado **a menos que a paleta oficial o defina**; decisão sua.
+* Decidir: qual conjunto entra primeiro (recomendo uma sala do Vazio + jogador + um inimigo como amostra, depois o lote).
+* Pergunta objetiva que bloqueia tudo: **onde está a paleta oficial** (arquivo/valores)? (X-1)

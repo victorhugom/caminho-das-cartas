@@ -1,148 +1,176 @@
-# Roadmap executável — Demo 1.0: Mundo do Vazio
+# Roadmap executável — Demo 1.0: Mundo do Vazio · **V2.2**
 
-Criado em 2026-12-04 a partir da leitura do projeto. Estimativas **relativas** (P = pequeno, M = médio, G = grande, GG = muito grande; ~1 : 3 : 8 : 20).
-Prioridade: **P0** essencial para a demo · **P1** polimento importante · **P2** adiável.
+V2.2 oficializada pelo usuário em 2026-12-04. Substitui o roadmap anterior (arquivado em [archive/roadmap-v2.1.md](archive/roadmap-v2.1.md), numeração antiga).
+Legenda de status em todo o diretório: **FEITO/VALIDADO** (provado por teste, cenário ou gate) · **IMPLEMENTADO** (código existe, falta validação humana) · **PROPOSTA** (ainda não decidida) ·
+**HIPÓTESE** (valor experimental de balanceamento) · **DECISÃO** (do usuário, em [decisions.md](decisions.md)).
+Estimativas **relativas** (P = pequeno, M = médio, G = grande, GG = muito grande). Não há prazos: marcos terminam quando seus critérios de aceite forem atendidos e **você** aprovar.
+Prioridade: **P0** essencial para a demo · **P1** importante · **P2** adiável.
 
-## 0. Estado real confirmado (2026-12-04)
+## 0. Marcos V2.2 e correspondência com a numeração anterior
+
+| V2.2 | Marco | Estado | Era (V2.1) | Documento |
+|---|---|---|---|---|
+| **M1** | Refinamento do combate | IMPLEMENTADO; validação técnica concluída, **aguarda aprovação manual e dos baselines** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
+| **M2** | Adequação cromática (palette swap) | PROPOSTA de estratégia; **bloqueado pela paleta oficial** (ver §4) | parte do M3 (identidade visual) — **reformulação de arte descartada** | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) |
+| **M3** | Cartas, mana e inventário | PROPOSTA | M2 Card System (**substituído**: sem munição limitada) + parte do M4 (UI de cartas) | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) |
+| **M4** | Balanceamento e progressão | HIPÓTESES | parte do M2/M5 (loot, upgrades) | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) |
+| **M5** | Transformação do Monstro (ultimate) | PROPOSTA | carta de Transformação (**removida do sistema de cartas**) | [m5-monster-transformation/spec.md](m5-monster-transformation/spec.md) |
+| **M6** | Level design e narrativa | PROPOSTA (auditoria existente) | M5 Mundo do Vazio | [m6-level-design-narrative/](m6-level-design-narrative/) |
+| **M7** | Pontuação e ranking global online | PROPOSTA | — (novo) | [m7-score-ranking/spec.md](m7-score-ranking/spec.md) |
+| **M8** | Polimento e publicação (itch.io) | PROPOSTA | M4 UI/UX (polimento) + M6 Demo | [m8-polish-release/scope.md](m8-polish-release/scope.md) |
+
+Marco anterior **M0** (base consolidada): FEITO localmente (branches `chore/godot-4.7-migration`, `production/demo-1.0`, tag `demo-base` existem; nada foi enviado ao remoto).
+
+## 1. Estado real confirmado (2026-12-04)
 
 | Item | Achado |
 |---|---|
-| Repositório | `O Mistério das Cartas (GIT)/aprendendoGodot`, branch `main`, `HEAD f71389d` (2026-11-28), igual a `origin/main`; `origin` = `victorhugom/caminho-das-cartas` (outro dono) |
-| Consolidação anterior | **não commitada**: 24 arquivos modificados + ~120 caminhos novos (docs, tests, tools, gdUnit4, `.uid`, `CLAUDE.md`) só na árvore de trabalho. Ponto de recuperação: `refs/backup/pre-fase0` (`13e9f4b`) + 1 stash antigo do GitHub Desktop |
-| Baselines visuais | 7 cenários aguardando sua aprovação ⇒ G5/G6 vermelhos de propósito |
-| Branch remota `card_system` | existe (`22c5be0 Card System projectiles`); não analisada nesta sessão — verificar antes do M2 para não duplicar trabalho |
-| MCP | postura documentada em `docs/ai-dev-environment/godot-mcp-local.md`; **não reverificada nesta sessão** (não foi necessário abrir o editor) — rodar `tools\mcp\verify-auth.ps1` no início do M1 |
-| Skills | Superpowers **não está disponível** neste perfil do Claude Code; UI UX Pro Max está **desabilitada** no projeto (`.claude/settings.local.json`) e seu marketplace não aparece instalado neste perfil. O planejamento foi feito manualmente seguindo o mesmo método (brainstorm → spec → plano → TDD). Nada instalado |
-| Prancha v003 / v003r1 | **não anexada e inexistente no disco**. Existe `concept/1.png` (prancha conceitual anterior dos 5 mundos) |
-
-## 1. Diagnóstico das mecânicas (resumo; detalhes nos documentos dos marcos)
-
-* **Combate**: mira em 4 direções pela última direção de movimento; o movimento trava durante a animação de ataque; o tiro sai no keyframe
-  (0,3–0,4 s de latência); a origem vem de 4 marcadores fixos; os projéteis não verificam paredes ao nascer; `Shooter` é compartilhado com o `EnemyEye`.
-  O elemento do projétil **não altera o dano**. Detalhes: [m1-combat-2.0/plan.md](m1-combat-2.0/plan.md).
-* **Cartas**: definições já estão separadas do estado (`CardConfig`/`CardData*`). Cada carta é um "pente" de N usos. A mão tem 3 slots com
-  compra aleatória (`Q`, que custa 1 de vida). O ataque básico infinito já existe como carta-base. O baralho é restaurado inteiro a cada troca de
-  sala, então não há escassez. O loot nunca é recusado. Há dois saves sem versão. Detalhes: [m2-card-system-2.0/spec.md](m2-card-system-2.0/spec.md).
-* **Mundo**: o fluxo completo existe do lobby até o chefe. Faltam ritmo (106 inimigos), tutorial, fases do chefe, barra do chefe, reset na
-  derrota, tela de conclusão e configurações. Detalhes: [m5-void-world/content-audit.md](m5-void-world/content-audit.md).
+| Repositório | `O Mistério das Cartas (GIT)/aprendendoGodot`; `origin` = `victorhugom/caminho-das-cartas` (outro dono) — **sem push** |
+| Branch de trabalho | `demo/m1-combat-aim` (local). Sem merge em `production/demo-1.0` até você aprovar o M1 |
+| Branch remota `card_system` | existe (`22c5be0 Card System projectiles`); **comparar antes do M3** para não duplicar trabalho |
+| Baselines visuais | 9 cenários com baseline de 2026-12-02; 5 reprovam no G5 por mudanças do M1 (aprovação pendente: [m1-combat-2.0/closure.md](m1-combat-2.0/closure.md)) |
+| Combate (M1) | mira 360° pelo mouse, carta orbital em pé com profundidade, crosshair próprio, origem do projétil na carta, projéteis comuns não colidem, impactos por tipo, som de tiro restaurado. Detalhes: `m1-combat-2.0/final-polish.md` |
+| Cartas hoje (pré-M3) | cada carta é um "pente" de N usos; compra aleatória com `Q` (1 HP); saves sem versão. **Será substituído pelo M3.** Estado do código lido: [archive/m2-card-system-spec-v2.1.md §1](archive/m2-card-system-spec-v2.1.md) |
+| Mundo | fluxo completo do lobby ao chefe; faltam ritmo, tutorial, fases do chefe, reset na derrota, tela de conclusão. [m6-level-design-narrative/content-audit.md](m6-level-design-narrative/content-audit.md) |
+| Vida do jogador hoje | 9 HP nos cenários atuais. **A hipótese V2.2 é 6 HP (M4)**; não alterada |
+| Paleta oficial da animação | **não está no repositório** (ver §4) |
 
 ## 2. Dependências entre marcos
 
 ```mermaid
 flowchart LR
-  M0[M0 Base consolidada<br/>commits + baselines] --> M1[M1 Combat 2.0]
-  M1 --> M2[M2 Card System 2.0]
-  M2 --> M4[M4 UI/UX 2.0<br/>inventário, mão, HUD]
-  M3a[M3a Guia visual 5 mundos<br/>+ amostra Vazio] --> M3b[M3b Reformulação<br/>assets do Vazio]
-  M3a --> M4
-  M1 --> M5[M5 Mundo do Vazio<br/>jornada, chefe, narrativa]
-  M2 --> M5
-  M3b --> M6[M6 Demo 1.0<br/>polimento, playtests, build]
+  M1[M1 Combate<br/>aprovação manual + baselines] --> M2[M2 Adequação cromática]
+  M1 --> M3[M3 Cartas, mana, inventário]
+  PAL[Paleta oficial] -.bloqueia.-> M2
+  M3 --> M4[M4 Balanceamento e progressão]
+  M3 --> M5[M5 Transformação do Monstro]
+  M4 --> M5
+  M3 --> M6[M6 Level design e narrativa]
   M4 --> M6
   M5 --> M6
+  M6 --> M7[M7 Pontuação e ranking]
+  M4 --> M7
+  M2 --> M8[M8 Polimento e publicação]
+  M6 --> M8
+  M7 --> M8
 ```
 
-* M3a (paleta e guia) **não depende** de código: pode correr em paralelo com M1/M2, assim que você entregar as referências (D-20).
-* M4 depende das regras do M2 (o inventário só pode ser desenhado depois que as regras existem) e dos tokens do M3a.
-* O redesenho de nível do M5 (ritmo, posicionamento) depende do M1 (a mira 360 muda a dificuldade dos inimigos) e do M2 (frequência de loot).
-* Narrativa do M5 (texto, cenas) depende só das suas respostas (D-30) e pode ser escrita a qualquer momento.
+* **Não há avanço automático entre marcos.** Cada marco só começa com a sua aprovação explícita do marco anterior.
+* M2 só depende do M1 aprovado e da paleta oficial; é independente de M3 em código e pode, **só se você decidir**, ser feito antes ou depois dele.
+* M7 depende da definição de pontuação do M4/M6 (balanceamento fixa a "versão" do ranking).
+* Cutscenes (animação) são produzidas fora deste repositório (motor de animação do projeto paralelo): o M6 prepara só pontos de integração.
 
-## 3. Backlog por prioridade
+## 3. Backlog (IDs antigos preservados; novos a partir de B-40)
 
-| ID | Tarefa | Marco | Prior. | Tam. |
-|---|---|---|---|---|
-| B-00 | Executar commits locais 1–5 da consolidação + aprovar baselines (sem push) | M0 | **P0** | P |
-| B-01 | Testes de caracterização: Shooter/EnemyEye, consumo de uso, carta básica | M1 | **P0** | P |
-| B-02 | Driver de cenário: ops `aim` e `mouse_move` | M1 | **P0** | P |
-| B-03 | API vetorial em `Projectile`/`Shooter` (string mantida) | M1 | **P0** | P |
-| B-04 | Componente `CardAim` (pivô, carta orbitando, muzzle, fontes de mira) | M1 | **P0** | M |
-| B-05 | Disparo no clique, sem bloqueio de movimento, corpo vira para a mira, `_unhandled_input` | M1 | **P0** | M |
-| B-06 | Origem segura junto a paredes | M1 | **P0** | P |
-| B-07 | Cadência explícita (derivada) + segurar para atirar; separar binds duplicados de esquiva/bloqueio | M1 | **P0** | P |
-| B-08 | Feedback: recuo, flash, partículas, impacto, retícula placeholder | M1 | P1 | M |
-| B-09 | `RunCardInventory` (regras puras) + testes completos | M2 | **P0** | M |
-| B-10 | Mão por seleção manual (fim da compra aleatória); básico fora dos slots | M2 | **P0** | M |
-| B-11 | Loot com capacidade (fica no chão quando cheio) + aviso | M2 | **P0** | P |
-| B-12 | Persistência entre salas + restauração da sala na derrota; versão de save + migração | M2 | **P0** | M |
-| B-13 | Upgrade de capacidade (item) | M2 | P1 | P |
-| B-14 | Auditoria de assets usados × não usados (por mundo, função, compartilhamento) | M3 | **P0** | M |
-| B-15 | Paletas dos 5 mundos + hierarquias (guia conciso) | M3 | **P0** | M |
-| B-16 | Amostra de reformulação do Vazio (1 sala real) com antes/depois | M3 | **P0** | G |
-| B-17 | Reformulação completa do Vazio (tiles, props, inimigos, chefe, projéteis, VFX) em arquivos novos | M3 | **P0** | GG |
-| B-18 | Resolução-base / escala inteira / filtro de textura (D-21, D-22) | M3 | P1 | P |
-| B-19 | Wireframes + alternativas + proposta visual (menu, HUD, inventário, mão, carta detalhada, preparação, loot, pausa, derrota, conclusão) | M4 | **P0** | M |
-| B-20 | Design system em `Theme` do Godot + componentes reutilizáveis (painel, botão, carta, tooltip) | M4 | **P0** | G |
-| B-21 | Telas: HUD de combate, inventário/mão, notificações de loot, pausa+configurações, derrota, conclusão | M4 | **P0** | G |
-| B-22 | Menu inicial e preparação da partida | M4 | P1 | M |
-| B-23 | Arraste e solte no inventário (clique + atalhos são P0) | M4 | P2 | M |
-| B-24 | Corrigir bugs de fluxo: porta da d4, chaves acumulando, saves sem reset, recompensas interagíveis antes do chefe | M5 | **P0** | P |
-| B-25 | Redesenho do ritmo do overworld (≈30–40 inimigos, 2 santuários) | M5 | **P0** | G |
-| B-26 | Tutorial integrado ao nível | M5 | **P0** | M |
-| B-27 | Chefe: 2 fases, barra de vida, telegrafia, cadência corrigida | M5 | **P0** | G |
-| B-28 | Introdução e conclusão narrativas (após D-30) + tela de conclusão | M5 | **P0** | M |
-| B-29 | Dano elemental (fraquezas) | M5 | P2 | M |
-| B-30 | Música de chefe, mixagem, volume nas configurações | M5/M6 | P1 | M |
-| B-31 | Revisão de textos (ortografia dos diálogos) | M5 | P1 | P |
-| B-32 | Mira por joystick direito (mobile/gamepad) | — | P2 | M |
-| B-33 | Plano e rodadas de playtest externo (≥5 pessoas novas) | M6 | **P0** | M |
-| B-34 | Build Windows: preset, `check_export -Boot`, teste em máquina limpa, desempenho | M6 | **P0** | M |
-| B-35 | Balanceamento final (cartas, loot, inimigos, chefe) a partir dos dados de playtest | M6 | **P0** | M |
-| B-36 | Limpeza de conteúdo não usado da build (pacotes externos, cenas de teste, `.tmp`) | M6 | P1 | P |
+| ID | Tarefa | Marco V2.2 | Prior. | Tam. | Estado |
+|---|---|---|---|---|---|
+| B-00 | Consolidação em commits locais + baselines | M0 | P0 | P | consolidação FEITA; baselines: ver M1 |
+| B-01..B-08 | Testes de caracterização, `aim`/`mouse_move`, API vetorial, `CardAim`, disparo no clique, origem junto a paredes (revisada: D-39), cadência 0,5 s, feedback | M1 | P0 | — | IMPLEMENTADO (101 testes gdUnit4 verdes) |
+| B-09 | `RunCardInventory` (regras puras) | M3 | P0 | M | **redefinido**: inventário 12 + 3 equipadas + tiragem (sem usos por carta) |
+| B-10 | Mão por seleção manual | M3 | P0 | M | **substituído** por equipar 3 cartas + tiragem de tarô |
+| B-11 | Loot com capacidade (fica no chão quando cheio) | M3 | P0 | P | mantido, adaptado (aquisição por tiragem) |
+| B-12 | Persistência entre salas, estado separado dos dados, `save_version` + migração | M3 | P0 | M | mantido |
+| B-13 | Upgrade de capacidade | M3/M4 | P1 | P | **+3 cartas** por upgrade (HIPÓTESE) |
+| B-14 | Auditoria de assets | M2 | P0 | M | **redefinido**: inventário cromático |
+| B-15 | Paletas dos 5 mundos | M2 | — | — | **descartado**: usa a paleta oficial (dependência) |
+| B-16 | Amostra de reformulação do Vazio | M2 | P0 | M | **redefinido**: comparativos antes/depois do palette swap |
+| B-17 | Reformulação completa de arte do Vazio | — | — | — | **descartado** (preservar desenhos, silhuetas, proporções, sprites, animações) |
+| B-18 | Resolução-base / escala inteira / filtro de textura (D-21, D-22) | M8 | P1 | P | PENDENTE |
+| B-19..B-23 | Wireframes, `Theme`, telas, menu, arrastar e soltar | M3 (tiragem/inventário) e M8 (demais) | P0/P2 | G | PROPOSTA |
+| B-24 | Bugs de fluxo: porta da d4, chaves acumulando, saves sem reset, recompensas interagíveis antes do chefe | M6 | P0 | P | PENDENTE |
+| B-25 | Ritmo do overworld (≈30–40 inimigos) | M6 | P0 | G | PROPOSTA (revisar contra "4 dungeons") |
+| B-26 | Tutorial integrado ao nível | M6 | P0 | M | PROPOSTA |
+| B-27 | Chefe: fases, barra de vida, telegrafia | M6 | P0 | G | PROPOSTA |
+| B-28 | Introdução/conclusão narrativas + tela de conclusão | M6 | P0 | M | depende de D-30 |
+| B-29 | Dano elemental (fraquezas) | M4 | P1 | M | PROPOSTA; identidades: fogo/água/vento/cura |
+| B-30 | Música de chefe, mixagem, volume nas configurações | M8 | P1 | M | PROPOSTA |
+| B-31 | Revisão de textos | M6/M8 | P1 | P | PENDENTE |
+| B-32 | Mira por joystick direito (mobile/gamepad) | futuro | P2 | M | — |
+| B-33..B-36 | Playtests externos, build Windows, balanceamento final, limpeza da build | M8 | P0/P1 | — | PROPOSTA |
+| B-40 | Inventário cromático dos assets + tabela de correspondência | M2 | P0 | M | bloqueado pela paleta |
+| B-41 | Script de recoloração em lote (originais preservados) | M2 | P0 | M | bloqueado pela paleta |
+| B-42 | Comparativos antes/depois + validação de contraste e legibilidade no Godot | M2 | P0 | M | — |
+| B-43 | Recursos: vida, mana regenerável, energia de transformação | M3 | P0 | M | PROPOSTA |
+| B-44 | Habilidades reutilizáveis: custo de mana + cooldown individual por carta | M3 | P0 | M | PROPOSTA |
+| B-45 | Ataque básico independente (infinito, gratuito, dano menor) | M3 | P0 | P | PROPOSTA (conflito de cadência: D-43) |
+| B-46 | Tiragem de tarô (3 opções, 1ª grátis, troca grátis, shuffle 1 HP) + proteção contra percorrer o deck | M3 | P0 | G | PROPOSTA |
+| B-47 | Interface de tiragem (300/350/150 ms, juice) | M3 | P0 | G | PROPOSTA |
+| B-48 | Separar dados estáticos de estado da partida (`CardConfig` × estado) | M3 | P0 | M | PROPOSTA |
+| B-49 | Planilha de balanceamento versionada + simulador de economia | M4 | P0 | M | PROPOSTA |
+| B-50 | Efeitos: queimadura, desaceleração, repulsão | M4 | P0 | M | PROPOSTA |
+| B-51 | Ultimate de transformação (energia, duração, sem custo de mana, anti-ciclo) | M5 | P0 | G | PROPOSTA |
+| B-52 | Pontos de integração de cutscene (sem bloquear) | M6 | P1 | P | PROPOSTA |
+| B-53 | Pontuação e rastreamento de run | M7 | P0 | M | PROPOSTA |
+| B-54 | Cliente do ranking (offline-first) + backend de baixo custo + validação servidor | M7 | P0 | G | PROPOSTA |
+| B-55 | Acessibilidade e otimização | M8 | P1 | M | PROPOSTA |
 
-Soma aproximada: P0 ≈ 140 unidades relativas; o M3 (arte) é o maior bloco e o maior risco de prazo.
+## 4. Dependências externas (registradas, **não inventadas**)
 
-## 4. Riscos
+| # | Dependência | Bloqueia | Estado |
+|---|---|---|---|
+| X-1 | **Paleta oficial da animação** (valores exatos) | M2 inteiro | Você informou que está definida; **não encontrei o arquivo no repositório**. Existe `paleta de cor 1.aseprite` numa cópia antiga do projeto (`aprendendoGodot-main/assets/`) que **não** foi lida nem assumida como a oficial. Preciso do arquivo/valores |
+| X-2 | Respostas narrativas (D-30) | M5 (desbloqueio), M6 | PENDENTE |
+| X-3 | Cutscenes definitivas | integração final (M6/M8) | fora do repositório; não bloqueia |
+| X-4 | Escolha do backend e conta no provedor | M7 | PROPOSTA (§ spec M7) |
+| X-5 | Som de impacto (decisão de asset) | M1 (opcional) | PENDENTE (D-40) |
+
+## 5. Riscos
 
 | # | Risco | Tipo | Mitigação |
 |---|---|---|---|
-| R-T1 | Produzir em cima de mudanças não commitadas (sem ponto de recuperação por marco) | técnico | B-00 antes de tudo |
-| R-T2 | Movimento de mouse injetado pode não atualizar `get_global_mouse_position()` nos cenários | técnico | `aim_override` + teste gdUnit da conversão; documentar como limitação |
-| R-T3 | Remover o bloqueio de movimento muda a dificuldade de todos os encontros | design | medir no playtest do M1; ajustes no M5 |
-| R-T4 | Migração 4.7 de mão única, remoto de outro dono | processo | combinar com o dono antes de qualquer push (fora do escopo desta etapa) |
-| R-T5 | Branch remota `card_system` com trabalho paralelo | processo | comparar antes do M2 |
-| R-T6 | `main.tscn` grande (~720 KB) editado só via MCP; risco de conflito | técnico | editar em sessões curtas; commits pequenos por área |
-| R-C1 | Prancha v003 ausente; o conceito existente (Vazio carmim/roxo) diverge da direção do documento (índigo/azul/dourado) | criativo | D-20: entregar as referências; amostra antes de expandir |
-| R-C2 | Reformular sprites por paleta sem perder leitura (inimigos × fundo) | criativo | regra de contraste por função; teste em escala de cinza; amostra numa sala real |
-| R-C3 | Narrativa do chefe/guardião não está documentada (só implícita) | criativo | perguntas da auditoria; nada é inventado |
-| R-C4 | Escopo de arte (GG) concorre com o polimento | prazo | cortar o Vazio para 2 santuários; arte reformulada só no que aparece na demo |
-| R-C5 | Pausar o inventário elimina a tensão da escassez | design | testar pausa × câmera lenta (D-11) |
+| R-T1 | Produzir sem ponto de recuperação por marco | técnico | merge `--no-ff` + tag local por marco aceito |
+| R-T2 | Mouse injetado pode não atualizar `get_global_mouse_position()` nos cenários | técnico | `aim_override`; documentado (M1) |
+| R-T3 | Cooldown/mana mudam a dificuldade de todos os encontros | design | simulador de economia (B-49) + playtest |
+| R-T4 | Migração 4.7 de mão única, remoto de outro dono | processo | combinar com o dono antes de qualquer push |
+| R-T5 | Branch remota `card_system` com trabalho paralelo | processo | comparar antes do M3 |
+| R-T6 | `main.tscn` grande, editado só via MCP | técnico | sessões curtas, commits pequenos |
+| R-T7 | Palette swap automático degrada anti-aliasing/gradientes | técnico | inventário cromático mede cores por arquivo; mapeamento por faixa de luminância; revisão visual |
+| R-T8 | Ranking online exposto a fraude/farming | técnico/segurança | validação no servidor, limite máximo por versão, idempotência (M7) |
+| R-D1 | Economia infinita: mana regenerável + cura + shuffle | design | análise em M4; testes de invariantes |
+| R-D2 | Trocas grátis percorrendo o deck sem pagar o shuffle | design | limite de cartas visíveis por tiragem; teste de propriedade (M3) |
+| R-D3 | Transformação em ciclo infinito | design | energia só por abates, recarga mínima, sem energia durante a transformação (M5) |
+| R-D4 | Câmera lenta na tiragem permite abusar de mana/cooldown/invulnerabilidade/pontuação | design | relógios de jogo congelados ou reescalados juntos; testes (M3) |
+| R-C1 | Paleta oficial indisponível | criativo/prazo | X-1; M2 não inicia sem ela |
+| R-C2 | Perder leitura inimigos × fundo após recoloração | criativo | validação de contraste e escala de cinza (M2) |
+| R-C3 | Narrativa do Monstro/chefe não documentada | criativo | só fatos fornecidos (D-30) |
 
-## 5. Critérios de aceite
+## 6. Critérios de aceite por marco
 
-* **M0** — commits locais 1–5 feitos e revisados por você; baselines aprovados; `gate.ps1` verde na base; tag local `demo-base`.
-* **M1** — ver os 10 critérios em [m1-combat-2.0/plan.md §4](m1-combat-2.0/plan.md).
-* **M2** — todas as regras da spec §4 cobertas por testes gdUnit (lista da §6) com 0 falhas; invariante de não duplicação verificada em todas as
-  operações; saves antigos reais carregam e migram sem perda; cenários de loot cheio, troca de sala e derrota passam; o fluxo jogável sem compra
-  aleatória funciona com as entradas atuais, ainda antes da UI final.
-* **M3** — guia com paleta-base, hierarquia e cores por função dos 5 mundos aprovado; amostra do Vazio com antes/depois em cena real **aprovada
-  por você**; depois disso, todos os assets do Vazio usados na demo reformulados **em arquivos novos** (originais intactos), mesma resolução,
-  transparência e grade de spritesheet (verificação automática de dimensões/alfa) e o amarelo do Maguinho preservado; leitura de gameplay
-  validada (inimigos e projéteis distinguíveis do fundo em captura em escala de cinza).
-* **M4** — wireframes e proposta visual aprovados; `Theme` único aplicado a todas as telas prioritárias; inventário mostra capacidade
-  (usada/máx.), duplicatas, mão, efeitos e restrições; todos os fluxos jogáveis só com teclado+mouse; legível a 1280×720 e a 1920×1080;
-  cenários de fluxo (abrir inventário, mover carta, fechar, usar) passando.
-* **M5** — jornada de 8 etapas jogável do início ao fim, sem erros no log; tempo da primeira partida entre 20 e 30 min (medido com
-  ≥3 jogadores); chefe com fases e barra de vida; conclusão narrativa aprovada por você; bugs B-24 corrigidos com testes.
-* **M6** — ≥2 rodadas de playtest externo (≥5 pessoas novas no total) registradas e com os ajustes aplicados; build Windows testada numa
-  máquina sem o Godot instalado; 60 FPS estáveis na máquina-alvo mínima (a definir); derrota e reinício sem perda indevida; nenhum bloqueador
-  aberto.
+* **M0** — FEITO.
+* **M1** — gates G1–G4, G7, G8 em PASS (G6 não aplicável: nenhum asset gráfico mudou); 101/101 testes; cenários determinísticos; **baselines dos 5 cenários reprovados revisados e aprovados por você** (ou ajuste pedido); decisão sobre baselines dos cenários novos; playtest manual do [roteiro final](m1-combat-2.0/playtest-final.md) com OK em cada item; pendências decididas (som de impacto, órbita 14×10, tamanho da cruz, tiro paralelo encostado); commit isolado dos `.uid`; sua autorização para o merge.
+* **M2** — paleta oficial recebida; inventário cromático de todos os assets usados na demo; tabela de correspondência aprovada por você; script em lote reprodutível e idempotente; **originais intactos** (verificação de hash); dimensões, transparência e grade de spritesheet idênticas (verificação automática); comparativos antes/depois aprovados por você; contraste e legibilidade validados no Godot (capturas em cena e escala de cinza); nenhum desenho, silhueta, proporção, sprite ou animação alterado.
+* **M3** — todas as regras da spec cobertas por testes gdUnit (lista no documento) com 0 falhas; invariantes (não duplicação, bound de cartas visíveis por tiragem, shuffle bloqueado em 1 HP, cooldown preservado na troca); dados estáticos separados do estado; saves antigos migram; interface de tiragem com os tempos 300/350/150 ms medidos em cenário; decisão sobre câmera lenta com testes anti-abuso.
+* **M4** — planilha de balanceamento versionada; simulador de economia mostra ausência de ciclo de recursos infinito sob os valores adotados; efeitos elementais implementados e testados; valores finais decididos por você após playtest (todos os valores atuais são HIPÓTESE).
+* **M5** — ultimate independente do sistema de cartas; desbloqueio narrativo; sem ciclo infinito (teste de propriedade); jogador consegue experimentá-la durante a demo (verificado por jornada de playtest).
+* **M6** — jornada jogável de início ao fim (referência: 4 dungeons + chefe, 20–30 min, medido com ≥ 3 jogadores); orientação intuitiva; picos e descanso mapeados; pontos de integração de cutscene com placeholder; bugs B-24 corrigidos com testes.
+* **M7** — ranking com pontuação experimental; validação no servidor; duplicatas rejeitadas; modo offline; nenhum segredo privilegiado no cliente (auditoria); ranking por versão de balanceamento.
+* **M8** — ≥ 2 rodadas de playtest externo (≥ 5 pessoas novas no total); build Windows testada em máquina sem Godot; desempenho estável na máquina-alvo mínima (a definir); auditoria técnica; pacote para o itch.io. A demo será lançada junto com os quatro episódios da animação; **marketing fica fora deste escopo**.
 
-## 6. Organização das branches (tudo local; push só com sua autorização)
+## 7. Governança
+
+* Trabalho por marcos; testes automatizados e gates (G1–G8) a cada marco; **não avançar automaticamente**.
+* Assets nunca modificados de forma destrutiva (originais preservados); baselines **nunca** aprovados sem revisão humana.
+* Sem push e sem merge sem autorização explícita. Sem prazos artificiais.
+* Propostas, implementações e resultados validados são sempre distinguidos (legenda acima).
+* Prioridade: qualidade, sustentabilidade técnica e consistência artística.
+
+## 8. Organização das branches (tudo local; push só com sua autorização)
 
 ```
-main (f71389d, = origin/main)          ← não recebe trabalho direto
- └─ chore/godot-4.7-migration          ← commits 1–5 da consolidação (M0)   → tag local demo-base
-     └─ production/demo-1.0            ← integração da demo (merge --no-ff de cada marco aceito)
-         ├─ demo/m1-combat-aim
-         ├─ demo/m2-card-system
-         ├─ demo/m3-void-art           (assets novos; originais intocados)
-         ├─ demo/m4-ui-design-system
-         ├─ demo/m5-void-world
-         └─ demo/m6-polish
+main (= origin/main)                   ← não recebe trabalho direto
+ └─ chore/godot-4.7-migration          ← consolidação (M0)   → tag local demo-base
+     └─ production/demo-1.0            ← integração (merge --no-ff de cada marco aceito)
+         ├─ demo/m1-combat-aim           (atual; aguarda aprovação)
+         ├─ demo/m2-chromatic
+         ├─ demo/m3-cards-mana-inventory
+         ├─ demo/m4-balance-progression
+         ├─ demo/m5-monster-transformation
+         ├─ demo/m6-level-narrative
+         ├─ demo/m7-score-ranking
+         └─ demo/m8-polish-release
 ```
 
-* Uma branch por marco, saindo de `production/demo-1.0` atualizada; commits pequenos (um por etapa do plano), mensagens em inglês no padrão
-  já proposto (`feat:`, `fix:`, `test:`, `docs:`, `art:`).
-* Ao aceitar um marco: merge `--no-ff` em `production/demo-1.0` + tag local `demo-mN-accepted` (ponto de recuperação).
-* Assets: decidir sobre Git LFS **antes** do M3 (baselines e arte nova somam dezenas de MB).
+* Uma branch por marco, saindo de `production/demo-1.0` atualizada; commits pequenos e organizados (`feat:`, `fix:`, `test:`, `docs:`, `art:`).
+* Ao aceitar um marco: merge `--no-ff` + tag local `demo-mN-accepted`.
+* O branch de recoloração (M2) trabalha **em arquivos novos**; originais intactos. Decidir sobre Git LFS **antes** do M2 (baselines e imagens recoloridas somam dezenas de MB).
 * `refs/backup/pre-fase0` permanece intocado.

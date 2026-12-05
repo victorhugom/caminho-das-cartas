@@ -1,5 +1,7 @@
 # Mundo do Vazio — auditoria de conteúdo orientada à produção (2026-12-04)
 
+> Nota V2.2 (2026-12-04): auditoria escrita na numeração V2.1. Correspondência atual em [../roadmap.md](../roadmap.md) §0 (este diretório é o **M6**). Os fatos descritos continuam válidos; a "reformulação de arte" foi substituída pela adequação cromática (M2).
+
 Fonte: leitura de cenas/scripts/recursos (não jogado nesta sessão). Contagens por `grep` nas `.tscn`.
 
 ## Fluxo real hoje
@@ -26,9 +28,9 @@ Morte → tela de morte → lobby (**nada é resetado**).
 | Final do mundo | mensagem dos devs | **Produzir** | sem tela de conclusão |
 | Diálogos | 5 usados + 2 sem uso (`lilia_message2/3`) + inline nas dungeons | **Polimento** (texto/revisão) | erros: "Aguá", "A vazio", "sózinho", linha vazia em d3 |
 | Áudio | 34 arquivos; música + ambiência globais; SFX de todos os atores | **Polimento** | sem música de chefe; 3 arquivos sem uso |
-| Arte | tileset 32 px do Vazio, inimigos, chefe, props, cartas | **Reformulação de paleta (M3)** | barra do chefe sem uso; pacotes externos de baralho parecem não usados |
+| Arte | tileset 32 px do Vazio, inimigos, chefe, props, cartas | **Adequação cromática por palette swap (M2 V2.2; sem redesenho)** | barra do chefe sem uso; pacotes externos de baralho parecem não usados |
 | Tutorial | inexistente (só lista de comandos no HUD) | **Produzir** | |
-| Inputs duplicados | `Q` = comprar + especial; RMB/Shift = esquiva + bloqueio | **Corrigir** (M1/M2) | |
+| Inputs duplicados | `Q` = comprar + especial; RMB/Shift = esquiva + bloqueio | **Corrigir** (M1/M3 V2.2) | |
 
 ## Diálogo canônico existente (texto literal)
 

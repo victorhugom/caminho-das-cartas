@@ -1,6 +1,8 @@
 # Registro de decisões — Demo 1.0
 
 Autoridade: game design, narrativa e direção artística são **suas**. Cada item: opções, recomendação, status.
+
+> **Numeração de marcos (V2.2, 2026-12-04):** os títulos de seção e menções a "M2…M6" abaixo, escritos na V2.1, seguem o roadmap antigo (arquivado). Correspondência: V2.1 M2 (cartas) → **M3**; V2.1 M3 (arte) → **M2 (adequação cromática)**; V2.1 M4 (UI/UX) → **M3/M8**; V2.1 M5 (Vazio) → **M6**; V2.1 M6 (demo) → **M8**. Decisões antigas **não são apagadas**: as superadas recebem a marca `SUPERADA pela V2.2` com o ID que as substitui. Decisões novas: D-41 em diante (seção final).
 Status: `PENDENTE` · `APROVADA (data)` · `REJEITADA` · `PLAYTEST` (provisória até medir).
 
 ## Bloqueadoras do protótipo de combate (M1)
@@ -9,34 +11,34 @@ Status: `PENDENTE` · `APROVADA (data)` · `REJEITADA` · `PLAYTEST` (provisóri
 |---|---|---|---|---|
 | D-00 | Consolidar a base no Git antes da produção | (a) executar localmente os commits 1–5 de `docs/ai-dev-environment/git-consolidation.md` numa branch, sem push; (b) produzir em cima do estado não commitado | (a) — hoje **nada** da etapa anterior está commitado; sem isso não há ponto de recuperação por marco | PENDENTE |
 | D-00b | Baselines visuais pendentes (7 cenários) | aprovar após revisão / manter pendentes | revisar e aprovar antes do M1; senão G5/G6 ficam vermelhos de propósito e mascaram regressões novas | PENDENTE |
-| D-01 | Ataque básico × cartas especiais | **A** botão único: carta selecionada é a "munição"; básico infinito é sempre o slot 0 e é o retorno automático quando a especial acaba · **B** dois botões: esquerdo = básico sempre, direito = especial selecionada (esquiva vai para Shift/Espaço) · **C** básico com superaquecimento/mana · **D** sem básico (só cartas) + cartas comuns abundantes | **A** — é o que o código já faz parcialmente (`base_card`), mantém 1 botão no celular, deixa a escolha da carta significativa. **B** é a alternativa a testar se o jogo pedir mais combinação. C e D adicionam sistema/risco de travar o jogador | APROVADA (A) · implementada no M1 |
+| D-01 | Ataque básico × cartas especiais | **A** botão único: carta selecionada é a "munição"; básico infinito é sempre o slot 0 e é o retorno automático quando a especial acaba · **B** dois botões: esquerdo = básico sempre, direito = especial selecionada (esquiva vai para Shift/Espaço) · **C** básico com superaquecimento/mana · **D** sem básico (só cartas) + cartas comuns abundantes | **A** — é o que o código já faz parcialmente (`base_card`), mantém 1 botão no celular, deixa a escolha da carta significativa. **B** é a alternativa a testar se o jogo pedir mais combinação. C e D adicionam sistema/risco de travar o jogador | APROVADA (A) · implementada no M1 · **REVISADA pela V2.2**: o básico fica independente das cartas (D-44) |
 | D-02 | Mira no PC | mouse 360° (proposta) | aprovar | PENDENTE |
 | D-03 | Animação ao atirar | A corpo vira para o quadrante da mira, sem pose de ataque · B pose curta sem bloqueio · C arte nova (braço/andar conjurando) | A no protótipo; C entra no backlog de arte se o playtest pedir | APROVADA (A, corpo segue a mira na horizontal) · implementada no M1 |
 | D-04 | Segurar para atirar | sim (cadência automática) / não (1 clique = 1 disparo, como hoje) | sim | APROVADA (sim) · implementada no M1 |
 | D-05 | Mobile no M1 | manter `AttackButton`; mira = direção contínua do movimento; joystick direito só preparado | aprovar | PENDENTE |
 | D-06 | Disparo com o muzzle atrás da parede | impacto imediato (consome) / bloquear sem consumir | **REVISADA pelo usuário e implementada:** 3 raios paralelos medem a parede; parede perto → o projétil nasce recuado, na frente dela (o tiro sai e não desperdiça carta); só encostado (< 6 px) o tiro é bloqueado SEM consumir carta. Medido nos mapas reais (ver `m1-combat-2.0/evidence.md`) | APROVADA (revisada) · implementada no M1, aguarda validação manual |
 
-## Card System 2.0 (M2) — podem ser decididas depois do protótipo de combate
+## Sistema de cartas (V2.1 "M2" → V2.2 **M3**) — marcas V2.2 em cada linha
 
 | ID | Decisão | Recomendação | Status |
 |---|---|---|---|
-| D-07 | Capacidade 12 / mão 3 | manter como hipótese; medir no playtest | PLAYTEST |
-| D-08 | Fim da compra aleatória e do custo de 1 vida no `Q` | remover ambos (a seleção manual substitui) | PENDENTE |
-| D-09 | Básico fora da capacidade e fora dos slots | sim (consequência de D-01 A) | PENDENTE |
-| D-10 | Devolver carta da mão para a reserva | só se intacta | PENDENTE |
-| D-11 | Gerenciar inventário pausa o jogo | pausa (hipótese) × câmera lenta | PLAYTEST |
+| D-07 | Capacidade 12 / mão 3 | manter como hipótese; medir no playtest | PLAYTEST · **reafirmada pela V2.2** (12 no inventário, 3 equipadas, upgrade +3) |
+| D-08 | Fim da compra aleatória e do custo de 1 vida no `Q` | remover ambos (a seleção manual substitui) | **SUPERADA pela V2.2**: a compra é substituída pela tiragem de tarô; o custo de 1 HP passa a ser do *shuffle* (D-41/M3) |
+| D-09 | Básico fora da capacidade e fora dos slots | sim (consequência de D-01 A) | **CONFIRMADA pela V2.2** (básico infinito, gratuito, independente) |
+| D-10 | Devolver carta da mão para a reserva | só se intacta | **SUPERADA pela V2.2**: cartas não esgotam nem têm usos; a troca é gratuita (M3) |
+| D-11 | Gerenciar inventário pausa o jogo | pausa (hipótese) × câmera lenta | PLAYTEST · para a tiragem ver D-52 |
 | D-12 | Consequência da derrota | recomeçar a sala com o inventário da entrada / recomeçar o mundo com a carga inicial / perder o loot da partida | sala + inventário da entrada | PENDENTE |
-| D-13 | Progressão permanente na demo | só coleção + 1–2 upgrades de capacidade dentro do Vazio; sem árvore de upgrades | PENDENTE |
-| D-14 | Preparação inicial | reaproveitar a escolha de cartas com a Lilia no lobby (já existe o `DeckBuilder`) como "preparação da partida" | PENDENTE |
+| D-13 | Progressão permanente na demo | só coleção + 1–2 upgrades de capacidade dentro do Vazio; sem árvore de upgrades | PENDENTE · desenvolvida no M4 (loot, upgrades, sinergias, builds) |
+| D-14 | Preparação inicial | reaproveitar a escolha de cartas com a Lilia no lobby (já existe o `DeckBuilder`) como "preparação da partida" | PENDENTE · compatível com a V2.2 ("configuração inicial escolhida pelo jogador") |
 
-## Arte (M3) e narrativa (M5)
+## Arte (V2.1 "M3" → V2.2 **M2**) e narrativa (V2.2 **M6**)
 
 | ID | Decisão | Status |
 |---|---|---|
-| D-20 | Entregar a prancha dos 5 mundos (v003 / v003r1) e as referências reais da animação — **não estão no repositório nem anexadas** | PENDENTE (bloqueia M3) |
-| D-21 | Filtro de textura do projeto é `Nearest Mipmap` (`default_texture_filter=3`): nítido, mas mipmaps podem tremular com zoom < 1 | verificar visualmente no M3; provavelmente trocar para `Nearest` | PENDENTE |
-| D-22 | Resolução-base e stretch (hoje `canvas_items` sem tamanho-base definido) | propor 640×360 ou 480×270 + escala inteira no M3/M4 | PENDENTE |
-| D-30 | Conclusão narrativa do Vazio, transformações dos personagens e o que acontece após o chefe | ver perguntas em `m5-void-world/` (só fatos que você fornecer) | PENDENTE |
+| D-20 | Entregar a prancha dos 5 mundos (v003 / v003r1) e as referências reais da animação — **não estão no repositório nem anexadas** | **SUPERADA pela V2.2 (D-42)**: a paleta oficial da animação já existe; o que falta entregar é **ela** (X-1). A reformulação de arte foi descartada |
+| D-21 | Filtro de textura do projeto é `Nearest Mipmap` (`default_texture_filter=3`): nítido, mas mipmaps podem tremular com zoom < 1 | verificar visualmente (agora no M8); provavelmente trocar para `Nearest` | PENDENTE |
+| D-22 | Resolução-base e stretch (hoje `canvas_items` sem tamanho-base definido) | propor 640×360 ou 480×270 + escala inteira (agora no M8) | PENDENTE |
+| D-30 | Conclusão narrativa do Vazio, transformações dos personagens e o que acontece após o chefe | ver perguntas em `m6-level-design-narrative/` e `m5-monster-transformation/` (só fatos que você fornecer) | PENDENTE |
 
 ## Achados do M1 que pedem decisão do usuário
 
@@ -60,3 +62,25 @@ O usuário aprovou o núcleo mecânico (disparo, cadência 0,5 s, projéteis, mo
 | D-38 | Som de tiro restaurado com o asset original (`assets/sounds/magicshoot.mp3`), tocado pelo tiro que realmente sai (não mais por animação). Mesmo bus/volume do `AudioStreamPlayer2D` do personagem. Nenhum asset foi trocado | FEITO · audibilidade depende do usuário |
 | D-39 | Nascimento do projétil junto a paredes: o teste agora usa o casco real do projétil e o caminho (não 3 raios). Tiro que ficaria sobreposto a parede passa a ser recuado ou bloqueado (sem consumir carta) | FEITO · aguarda playtest |
 | D-40 | Impactos: faíscas diferentes para inimigo (cor do elemento + brancas) e parede (poeira cinza menor); sem faíscas ao expirar; flash branco curto no Eye/TriEye. **Sem som de impacto novo**: nenhum asset existente pode ser julgado adequado sem audição (candidatos em `final-polish.md`) | FEITO · decisão de som PENDENTE |
+
+
+## Roadmap V2.2 (2026-12-04) — decisões e hipóteses oficializadas pelo usuário
+
+Status: `APROVADA` = diretriz sua · `HIPÓTESE` = valor experimental · `PENDENTE` = falta decisão sua · `PLAYTEST`.
+
+| ID | Decisão | Status |
+|---|---|---|
+| D-41 | Roadmap V2.2 oficial: M1 combate · M2 adequação cromática · M3 cartas/mana/inventário · M4 balanceamento/progressão · M5 transformação do Monstro · M6 level design/narrativa · M7 pontuação/ranking · M8 polimento/publicação. Cartas = habilidades reutilizáveis com mana + cooldown individual; fim da munição limitada como mecânica central | APROVADA (usuário, 2026-12-04) |
+| D-42 | M2 = **palette swap automatizado** com a paleta oficial da animação; preservar desenhos, silhuetas, proporções, sprites e animações; originais preservados; **não inventar paleta**. Reformulação de arte (V2.1 M3) **descartada**. Bloqueado até a paleta oficial estar disponível (X-1) | APROVADA · aguarda a paleta |
+| D-43 | Cooldown do ataque básico: **0,5 s aprovado e em vigor (D-31)** × **0,40 s** da tabela V2.2. O M1 mantém 0,5 s; 0,40 s fica como hipótese do M4 | PENDENTE (decide no M4) |
+| D-44 | Como disparar as 3 habilidades equipadas, já que o básico é independente (hoje 1/2/3 só seleciona e o clique atira a selecionada; botão direito = esquiva). Opções: teclas 1/2/3 lançam na direção do mouse · botão direito/Q/E para a selecionada · outro esquema. Recomendação: teclas 1/2/3 lançam (clique fica só para o básico); a confirmar | PENDENTE |
+| D-45 | Valores experimentais de balanceamento (6 HP, 100 MP, 8 MP/s, 5 MP/abate, +3 de capacidade; tabela Básico/Fogo/Água/Vento/Cura). Hoje o jogador tem 9 HP e nada disso existe | HIPÓTESE (não implementada) |
+| D-46 | Proteção contra economia infinita (mana regenerável + cura + shuffle): shuffle só em evento de tiragem, teto de shuffles por evento, sem cura no menu, cooldown preservado na troca [V2.2], simulador de invariantes. Ciclo cura→shuffle: +2 HP/30 s paga 2 shuffles/30 s | PROPOSTA (ver `m4-balance-progression/spec.md`) |
+| D-47 | Transformação **removida das cartas** e transformada em **ultimate independente**, desbloqueada após derrotar o Monstro; parâmetros 100 / +10 / +25 / 8 s / sem custo de mana; sem ciclo infinito; experimentável na demo. Quem é "o Monstro" e o que a transformação faz: não definido | APROVADA (diretriz) · detalhes PENDENTES (D-30) |
+| D-48 | Pontuação e ranking global online (100 / 250 / 500 / 2000 / 200 por HP; concluída > interrompida; tempo desempata; por versão de balanceamento; antifraude; validação no backend; idempotência; offline; sem credenciais privilegiadas no cliente). Backend: avaliar alternativas de baixo custo | APROVADA (diretriz) · pontuação HIPÓTESE · backend PENDENTE |
+| D-49 | Inventário (12) cheio ao adquirir uma carta: recusar / trocar por uma existente / descartar | PENDENTE |
+| D-50 | Estrutura da jornada: 4 dungeons + 1 chefe final, partida de ≈ 20–30 min (referência inicial) | HIPÓTESE (a medir no M6) |
+| D-51 | "Primeira tiragem gratuita": por evento de tiragem (recomendado) ou só a primeira da partida | PENDENTE |
+| D-52 | Câmera lenta na tiragem: pausa × lenta global × só visual; se houver lenta, todos os relógios (mana, cooldown, invulnerabilidade, pontuação/tempo) escalam juntos e a tiragem não dá invulnerabilidade | PLAYTEST (avaliar) |
+| D-53 | G6 **não aplicável** ao M1 (sem alteração de arquivos gráficos); critério do gate inalterado; a revisão humana vem pelo G5 + aprovação dos baselines. Detalhe: `m1-combat-2.0/closure.md` §2 | REGISTRADA |
+

@@ -37,3 +37,7 @@ Ver `refinement.md` (resultados, vídeos `m1r_*.mp4`, hunk de `project.godot`) e
 ## Polimento final
 
 Ver `final-polish.md` (relatório) e `playtest-final.md` (roteiro curto). Vídeos e pranchas `m1f_*` em `_tools\omdc-evidence\`.
+
+## Encerramento técnico (V2.2)
+
+Ver `closure.md` (G5 em detalhe, G6 não aplicável, proposta de baselines, `.uid`) e as pranchas `m1g5_sheet_pixel_only.png` / `m1g5_sheet_combat_attack.png` em `_tools\omdc-evidence\`.
