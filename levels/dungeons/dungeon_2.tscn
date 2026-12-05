@@ -214,42 +214,6 @@ position = Vector2(993, 1193)
 [node name="EnemyEye6" parent="EnemyContainer" instance=ExtResource("4_qeiig")]
 position = Vector2(1129, 1242)
 
-[node name="EnemyTriEye" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1001, 1229)
-
-[node name="EnemyTriEye2" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(993, 924)
-
-[node name="EnemyTriEye3" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(682, 910)
-
-[node name="EnemyTriEye4" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1400, 798)
-
-[node name="EnemyTriEye6" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1458, 661)
-
-[node name="EnemyTriEye7" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1520, 544)
-
-[node name="EnemyTriEye8" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1303, 1050)
-
-[node name="EnemyTriEye9" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(962, 1415)
-
-[node name="EnemyTriEye10" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(680, 1416)
-
-[node name="EnemyTriEye11" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(620, 1052)
-
-[node name="EnemyTriEye12" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(738, 853)
-
-[node name="EnemyTriEye5" parent="EnemyContainer" instance=ExtResource("5_f7uj7")]
-position = Vector2(1400, 798)
-
 [node name="FurnitureContainer" type="Node2D" parent="."]
 y_sort_enabled = true
 position = Vector2(-3, 2)
