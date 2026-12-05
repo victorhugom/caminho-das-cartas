@@ -2,6 +2,16 @@
 
 Status: **PROPOSTA de estratégia — nada executado, nenhum asset tocado.** Começa **só depois** da aprovação do M1 **e** de receber a paleta oficial (X-1). Decisões: D-42 em [../decisions.md](../decisions.md).
 
+## 0. Finalidade funcional da paleta (D-61, registrada em 2026-12-04, por observação de playtest)
+A troca de paleta **não é só estética**; ela serve ao design de combate. Hoje os tons **avermelhados do chão** competem visualmente com os **inimigos vermelhos** do Mundo do Vazio. A nova paleta oficial da animação, com **predominância de azuis profundos**, deve favorecer:
+* **contraste** entre inimigos e cenário;
+* **destaque do Maguinho**, com o casaco amarelo;
+* **legibilidade dos projéteis**;
+* **identificação imediata das ameaças**;
+* **hierarquia visual** durante o combate.
+
+Consequência para os critérios (§4, a detalhar quando a paleta chegar): além das verificações de forma, medir **razão de luminância/ΔE** inimigo × fundo, projétil × fundo e jogador × fundo, antes e depois, nos mesmos cenários visuais. **Preservar** desenhos, sprites e estilo; **nada é recolorido nesta etapa** e o M2 não foi iniciado.
+
 ## 1. Princípio [V2.2]
 A paleta oficial da animação já está definida. **Preservar integralmente** estilo, desenhos, silhuetas, proporções, sprites e animações. Recolorir preferencialmente por **palette swapping automatizado**. **Não inventar paleta substituta**: se a paleta oficial não estiver disponível, o marco **para** e registra a dependência (X-1 do roadmap: **hoje indisponível no repositório**).
 

@@ -49,3 +49,11 @@ Identidades elementais (B-29/B-50): queimadura (dano ao longo do tempo), desacel
 
 ## 5. Como validar
 Planilha versionada com `balance_version` (usada também pelo ranking, M7) · simulador de economia · cenários de combate com expectativas · playtest comparando 0,40 × 0,5 s, 6 × 9 HP · valores finais **só com sua decisão**.
+
+## 6. Backlog do M4 (itens já identificados)
+| ID | Item | Origem |
+|---|---|---|
+| M4-1 | **Revisão de balanceamento do TriEye** (`enemies/enemyTriEye.tscn` / `enemy_tri_eye.gd`). Configuração encontrada: `speed = 64` (o Eye tem 32; o jogador anda a 160) **e dois `move_and_slide()` por quadro de física** (`enemy_tri_eye.gd`, ramo "longe do jogador"), o que na prática dobra o deslocamento, ≈ 128 px/s (**leitura do código, não medida em jogo**). Foi **removido da dungeon 2** (12 instâncias; 6 Eyes ficam) por tornar a experiência ruim; **continua nas dungeons 1, 3 e 4 e em `main`, sem alteração**. Cena, script, sprites e recursos preservados. Decidir: velocidade-alvo (ex.: 40–60 px/s efetivos), se o segundo `move_and_slide()` é bug ou intenção, vida (3), alcance de rastreio (250 px) e se volta à dungeon 2 (e com quantos). Registrar o achado do `move_and_slide()` duplicado **antes** de "corrigir": mexer nele muda todas as outras dungeons | usuário, 2026-12-04 (D-63) |
+
+Nota: o ajuste de gameplay do M1 foi **só** a remoção na dungeon 2; **não** há rebalanceamento geral dos inimigos (fica para o M4).
+

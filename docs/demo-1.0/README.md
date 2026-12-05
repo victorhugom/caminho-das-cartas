@@ -7,7 +7,7 @@ ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos t
 |---|---|---|---|
 | [roadmap.md](roadmap.md) | todos | marcos, correspondência com a V2.1, dependências, backlog, riscos, critérios de aceite, governança, branches | **vigente (V2.2)** |
 | [decisions.md](decisions.md) | todos | decisões e hipóteses (D-00..D-53); as superadas ficam marcadas, não apagadas | vivo |
-| [m1-combat-2.0/](m1-combat-2.0/) | M1 | plano, refinamento, polimento final, **closure.md** (G5/G6, baselines, `.uid`), roteiros de playtest, evidências | implementado; aguarda aprovação |
+| [m1-combat-2.0/](m1-combat-2.0/) | M1 | plano, refinamento, polimento final, **closure.md** (G5/G6, baselines, `.uid`), roteiros de playtest, evidências | combate aprovado; aguarda baselines, merge e tag (closure.md §13) |
 | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) | M2 | estratégia de palette swap | proposta; bloqueada pela paleta |
 | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) | M3 | cartas-habilidade, mana, cooldown, inventário, tiragem de tarô | proposta |
 | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) | M4 | valores experimentais e análise da economia | hipóteses |
