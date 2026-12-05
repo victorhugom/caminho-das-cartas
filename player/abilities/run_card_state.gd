@@ -1,0 +1,212 @@
+class_name RunCardState
+extends RefCounted
+## Cards of the current run (M3.3): pure rules, no scene. The UI only displays and asks.
+##
+## Model: `owned` holds one entry per card UNIT (duplicates allowed, capacity includes the equipped ones).
+## `equipped` are 3 unit indexes (-1 = empty hand position). The reserve is every unit that is not equipped.
+## Static card data (AbilityTuning) never lives here; cooldowns are keyed by ability id in AbilityCooldowns, so
+## moving a card to the reserve or back neither resets nor duplicates its cooldown.
+##
+## THE SWAP RULE (documented in docs/demo-1.0/m3-cards-mana-inventory/deck-rules.md):
+##  * a draw puts up to 3 reserve units on the table (`options`); the first draw of the run is free, any new one is a
+##    paid shuffle (1 HP, refused at 1 HP, nothing changes when refused);
+##  * a free swap exchanges an option with a hand position: the hand card takes the option's place on the table.
+##    It is a permutation of the same 6 units, so however many swaps and menu reopenings happen, the player can never
+##    see a card that was not already equipped or on the table: only a paid shuffle reveals new cards;
+##  * cards acquired during exploration go straight to the reserve (not to the table).
+
+signal changed
+
+enum Result {
+	OK,
+	FULL,
+	BAD_UNIT,
+	BAD_SLOT,
+	BAD_OPTION,
+	NO_DRAW,
+	LOW_HP,
+	NEEDS_PAYMENT,
+	BAD_CARD,
+}
+
+const HAND_SIZE := AbilityTuning.EQUIPPED_SLOTS
+const OPTIONS := 3
+const SHUFFLE_HP_COST := 1
+
+var capacity := AbilityTuning.INVENTORY_CAPACITY
+var owned: Array[StringName] = []
+var equipped: Array[int] = []
+var draw := DrawState.new()
+
+
+func _init() -> void:
+	for i in HAND_SIZE:
+		equipped.append(-1)
+
+
+## A new run: the 3 chosen abilities are equipped, the starting reserve fills the rest (AbilityTuning values).
+static func new_run(
+	chosen: Array[StringName] = AbilityTuning.DEFAULT_LOADOUT,
+	reserve: Array[StringName] = AbilityTuning.STARTING_RESERVE,
+	seed_value := 0
+) -> RunCardState:
+	var state := RunCardState.new()
+	for i in HAND_SIZE:
+		if i < chosen.size() and AbilityTuning.is_card(chosen[i]):
+			state.equipped[i] = state.owned.size()
+			state.owned.append(chosen[i])
+	for id in reserve:
+		if AbilityTuning.is_card(id) and state.owned.size() < state.capacity:
+			state.owned.append(id)
+	state.draw.seed = seed_value if seed_value != 0 else int(Time.get_ticks_usec()) ^ randi()
+	return state
+
+
+func equipped_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for unit in equipped:
+		out.append(owned[unit] if unit >= 0 and unit < owned.size() else &"")
+	return out
+
+
+func reserve_units() -> Array[int]:
+	var out: Array[int] = []
+	for unit in owned.size():
+		if not equipped.has(unit):
+			out.append(unit)
+	return out
+
+
+func option_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for unit in draw.options:
+		out.append(owned[unit])
+	return out
+
+
+func is_full() -> bool:
+	return owned.size() >= capacity
+
+
+func free_spaces() -> int:
+	return capacity - owned.size()
+
+
+## Units the player can currently see (hand + table): the bound of what swaps can reveal.
+func visible_units() -> Array[int]:
+	var out: Array[int] = []
+	for unit in equipped:
+		if unit >= 0:
+			out.append(unit)
+	for unit in draw.options:
+		out.append(unit)
+	return out
+
+
+## Cards found while exploring. Goes to the reserve; FULL = the caller must offer replace-or-refuse.
+func acquire(id: StringName) -> Result:
+	if not AbilityTuning.is_card(id):
+		return Result.BAD_CARD
+	if is_full():
+		return Result.FULL
+	owned.append(id)
+	changed.emit()
+	return Result.OK
+
+
+## Full inventory: the player chose to REPLACE `unit` by the new card (the replaced one is lost).
+## The new card takes the exact role of the old one (hand position / table option / reserve).
+func replace_unit(unit: int, id: StringName) -> Result:
+	if not AbilityTuning.is_card(id):
+		return Result.BAD_CARD
+	if unit < 0 or unit >= owned.size():
+		return Result.BAD_UNIT
+	owned[unit] = id
+	changed.emit()
+	return Result.OK
+
+
+## Opens the draw. The first one of the run is free; afterwards the SAME options are shown again (closing and
+## reopening the menu never renews them). Returns the result plus whether options were just created.
+func open_draw() -> Dictionary:
+	if draw.drawn:
+		return {"result": Result.OK, "created": false, "cost": 0}
+	if draw.free_used:
+		return {"result": Result.NEEDS_PAYMENT, "created": false, "cost": SHUFFLE_HP_COST}
+	draw.free_used = true
+	_roll_options()
+	changed.emit()
+	return {"result": Result.OK, "created": true, "cost": 0}
+
+
+## Paid shuffle: new options for SHUFFLE_HP_COST. Refused (no cost, no change) when hp <= 1 or before the free draw.
+## The caller subtracts the returned "cost" from the player's health.
+func shuffle(hp: int) -> Dictionary:
+	if not draw.drawn:
+		return {"result": Result.NO_DRAW, "cost": 0}
+	if hp <= SHUFFLE_HP_COST:
+		return {"result": Result.LOW_HP, "cost": 0}
+	draw.shuffles += 1
+	_roll_options()
+	changed.emit()
+	return {"result": Result.OK, "cost": SHUFFLE_HP_COST}
+
+
+## Free swap: option `option_index` <-> hand position `slot`. The hand card takes the option's place on the table
+## (an empty hand position just consumes the option). A permutation: it never reveals anything new.
+func swap(option_index: int, slot: int) -> Result:
+	if not draw.drawn:
+		return Result.NO_DRAW
+	if slot < 0 or slot >= HAND_SIZE:
+		return Result.BAD_SLOT
+	if option_index < 0 or option_index >= draw.options.size():
+		return Result.BAD_OPTION
+	var incoming := draw.options[option_index]
+	var outgoing := equipped[slot]
+	equipped[slot] = incoming
+	if outgoing >= 0:
+		draw.options[option_index] = outgoing
+	else:
+		draw.options.remove_at(option_index)
+	changed.emit()
+	return Result.OK
+
+
+## Next options: a pure function of the persisted seed, drawn from the reserve (never the hand).
+func _roll_options() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = draw.seed
+	var pool := reserve_units()
+	var picked: Array[int] = []
+	while picked.size() < OPTIONS and not pool.is_empty():
+		picked.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	draw.options = picked
+	draw.drawn = true
+	draw.draw_id += 1
+	draw.seed = int(rng.randi())  # advance: the next shuffle differs, a reload cannot re-roll this one
+
+
+func to_dict() -> Dictionary:
+	var ids: Array = []
+	for id in owned:
+		ids.append(String(id))
+	return {"version": 1, "capacity": capacity, "owned": ids, "equipped": equipped.duplicate(), "draw": draw.to_dict()}
+
+
+static func from_dict(data: Dictionary) -> RunCardState:
+	var state := RunCardState.new()
+	state.capacity = int(data.get("capacity", AbilityTuning.INVENTORY_CAPACITY))
+	for id: Variant in data.get("owned", []):
+		if AbilityTuning.is_card(StringName(id)) and state.owned.size() < state.capacity:
+			state.owned.append(StringName(id))
+	var saved: Array = data.get("equipped", [])
+	for i in HAND_SIZE:
+		var unit := int(saved[i]) if i < saved.size() else -1
+		state.equipped[i] = unit if unit < state.owned.size() else -1
+	state.draw = DrawState.from_dict(data.get("draw", {}))
+	var valid: Array[int] = []
+	for unit in state.draw.options:
+		if unit >= 0 and unit < state.owned.size() and not state.equipped.has(unit):
+			valid.append(unit)
+	state.draw.options = valid
+	return state

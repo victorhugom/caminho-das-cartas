@@ -19,3 +19,5 @@ ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos t
 
 Regras deste diretório: um documento por assunto; decisão só em `decisions.md` (os demais apontam para o ID); resultado comprovado ≠ proposta ≠ hipótese
 (marcar `PROPOSTA`/`HIPÓTESE`/`IMPLEMENTADO`/`VALIDADO`); nada em `archive/` é especificação ativa; imagens pesadas fora do Git até decidirmos LFS.
+
+- M3 (em andamento): [primeira entrega](m3-cards-mana-inventory/first-delivery.md) · [regras de deck](m3-cards-mana-inventory/deck-rules.md) · [fechamento técnico](m3-cards-mana-inventory/closure-first-delivery.md)

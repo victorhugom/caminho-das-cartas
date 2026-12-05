@@ -17,11 +17,11 @@ func _on_area_entered(area: Area2D) -> void:
 	
 	if area is Projectile:
 		var projectile = area as Projectile
-		var damage = projectile.projectile_config.damage
+		var damage = projectile.effective_damage()
 		var damage_type = projectile.projectile_config.element
 		
 		print_debug("HurtBox: Projectile: Take Damage %s, %s" %[damage, damage_type] )
-		health.decrease_health(damage)
+		health.apply_damage(damage, projectile.source)
 		damaged.emit()
 			
 	if area is MeleeCollisionBox:

@@ -92,6 +92,47 @@ var last_spawn_direction: Vector2:
 		return shooter.last_spawn_direction
 #endregion
 
+#region Abilities (M3: mana + individual cooldowns instead of consumable cards)
+var mana := ManaPool.new()
+var cooldowns := AbilityCooldowns.new()
+var loadout := AbilityLoadout.new()
+## cards of the run (shared through Globals), and the draw ritual UI
+var run_cards: RunCardState
+var ritual: TarotRitual
+## a card picked up with a full inventory, waiting for replace-or-refuse (empty = none)
+var pending_card: StringName = &""
+var ability_hud: AbilityHud
+## state probes: abilities cast, casts refused for lack of mana, mana gained from kills
+var abilities_cast := 0
+var mana_denied := 0
+var last_ability: StringName = &""
+## the ability whose cast was refused for lack of mana (the HUD flashes its slot); `denied_serial` counts refusals
+var last_denied_id: StringName = &""
+var denied_serial := 0
+## total damage of the last cast (the multiplier x BASE_DAMAGE), for probes
+var last_cast_damage := 0.0
+## state probes (scenarios read plain properties): mana, and the seconds left on each equipped ability
+var mana_now: float:
+	get:
+		return snappedf(mana.current, 0.01)
+## "1" per equipped slot whose ability is cooling down, e.g. "100" = only slot 1
+var cooling_slots: String:
+	get:
+		var out := ""
+		for i in AbilityTuning.EQUIPPED_SLOTS:
+			out += "0" if cooldowns.is_ready(loadout.ability_at(i)) else "1"
+		return out
+var cooldown_slot_1: float:
+	get:
+		return snappedf(cooldowns.remaining(loadout.ability_at(0)), 0.01)
+var cooldown_slot_2: float:
+	get:
+		return snappedf(cooldowns.remaining(loadout.ability_at(1)), 0.01)
+var cooldown_slot_3: float:
+	get:
+		return snappedf(cooldowns.remaining(loadout.ability_at(2)), 0.01)
+#endregion
+
 var last_anim_direction = "down"
 var move_direction_vector = Vector2(0,0)
 
@@ -104,6 +145,7 @@ func _ready() -> void:
 	
 	shooter.projectile_config = PROJECTILE_BASIC_CONFIG
 	shooter.spawn_impact_fx = true
+	shooter.source = self
 
 	#aim setup: the orbiting card sits at chest height (the old side markers were at y = -16)
 	card_aim = CardAim.new()
@@ -156,11 +198,25 @@ func _ready() -> void:
 	#deck builder setup
 	
 	deck_cards = user_data.deck_cards
-	if deck_cards.size() == 0 && not get_tree().current_scene.scene_file_path.contains("lobby"):
-		build_deck()
-	else:
-		create_deck_hand()
+	# M3: the legacy deck builder (consumable cards) no longer opens by itself: it paused the game on the first run.
+	# The initial choice of the 3 abilities and the deck arrive with M3.3. build_deck() stays for that rework.
+	create_deck_hand()
 	
+	if get_tree().current_scene.scene_file_path.contains("lobby"):
+		Globals.start_new_run()  # the lobby is where a run begins (also after death)
+	run_cards = Globals.current_run_cards()
+	run_cards.changed.connect(sync_loadout)
+	sync_loadout()
+
+	ability_hud = AbilityHud.new()
+	ability_hud.name = "AbilityHud"
+	ability_hud.player = self
+	add_child(ability_hud)
+	ritual = TarotRitual.new()
+	ritual.name = "TarotRitual"
+	ritual.player = self
+	add_child(ritual)
+
 	Globals.player = self
 	get_tree().call_group("enemies", "update_target")
 
@@ -176,9 +232,12 @@ func _physics_process(_delta: float) -> void:
 	if dash_cooldown_timer > 0:
 		dash_cooldown_timer -= _delta
 	
-	#hide card hand in lobby
-	card_hand.visible = not get_tree().current_scene.scene_file_path.contains("lobby")
+	# the legacy consumable-card hand is retired (M3): abilities have their own HUD, see AbilityHud
+	card_hand.visible = false
+	ability_hud.visible = abilities_enabled()
 	
+	mana.tick(_delta)
+	cooldowns.tick(_delta)
 	_update_firing(_delta)
 
 	if is_dying || is_being_hit: return
@@ -216,18 +275,17 @@ func _input(event):
 
 	if is_dying: return
 
-	if event.is_action_pressed("ui_dash"):
+	if event.is_action_pressed("ui_dash") and not is_menu_open():
 		dash()
-	if event.is_action_pressed("ui_draw_cards"):
-		if card_hand.draw_cards():
-			health.decrease_health(1)
-			_on_hit()
+	if event.is_action_pressed("ui_draw_cards") and abilities_enabled() and not get_tree().paused:
+		ritual.toggle()
 	if event.is_action_pressed("ui_test"):
 		inventory.drop_item(0, global_position)
-	
-	for i in range(KEY_0, KEY_9):  # Loop from KEY_0 to KEY_9
-		if event is InputEventKey && event.keycode == i && event.is_released():
-			select_card(OS.get_keycode_string(i).to_int())
+	# keys 1/2/3 cast the equipped abilities (the draw ritual on Q arrives with M3.3)
+	if event is InputEventKey and event.pressed and not event.echo:
+		var slot := int(event.keycode) - int(KEY_1)
+		if slot >= 0 and slot < AbilityTuning.EQUIPPED_SLOTS:
+			cast_slot(slot)
 
 func handle_movement_input():
 	move_direction_vector = Input.get_vector( "ui_left", "ui_right", "ui_up","ui_down")
@@ -287,39 +345,96 @@ func _facing_vector() -> Vector2:
 		"up": return Vector2.UP
 		_: return Vector2.DOWN
 
-## Fires the selected projectile card toward the aim, from the card's muzzle. Returns true if a volley was fired.
-## Nothing is consumed unless a volley really leaves: no projectile card, cooldown, pause, or a point-blank wall all
-## return false without touching the card.
+## Basic attack (left button / Space): infinite, free, independent of any card. Returns true if a volley was fired.
+## Nothing is spent unless a volley really leaves: cooldown, pause, or a point-blank wall return false untouched.
 func try_fire() -> bool:
-	if is_dying or is_transforming or get_tree().paused or fire_cooldown_timer > 0.0:
+	return _cast(AbilityTuning.BASIC)
+
+
+## Keys 1/2/3: the ability equipped in `slot` (0-based) toward the aim. Costs mana, starts ITS OWN cooldown.
+func cast_slot(slot: int) -> bool:
+	var id := loadout.ability_at(slot)
+	if id == &"" or not abilities_enabled():
 		return false
-	var card: Card = card_hand.card_selected
-	if card == null or card.card_config.CardType != Enums.CARD_TYPE.Projectile:
+	return _cast(id)
+
+
+## Cards and abilities are not used in the lobby (the old hand was hidden there too).
+func abilities_enabled() -> bool:
+	return not get_tree().current_scene.scene_file_path.contains("lobby")
+
+
+## the equipped slots always mirror the run's hand
+func sync_loadout() -> void:
+	var ids := run_cards.equipped_ids()
+	for i in AbilityTuning.EQUIPPED_SLOTS:
+		loadout.slots[i] = ids[i]
+
+
+## true while the draw menu is open: no attack, ability or dash may leave through it
+func is_menu_open() -> bool:
+	return ritual != null and ritual.is_open
+
+
+func _cast(id: StringName) -> bool:
+	var def := AbilityTuning.get_def(id)
+	if def == null or is_dying or is_transforming or get_tree().paused or is_menu_open():
 		return false
-	var card_data := card.card_config.CardData as CardDataProjectile
+	var is_basic := id == AbilityTuning.BASIC
+	if is_basic and fire_cooldown_timer > 0.0:
+		return false
+	if not is_basic and not cooldowns.is_ready(id):
+		return false
+	if not mana.can_spend(def.mana_cost):
+		mana_denied += 1
+		denied_serial += 1
+		last_denied_id = id
+		return false
 	var shot := card_aim.solve_shot()
 	if not shot.ok:
 		shots_blocked += 1
-		fire_cooldown_timer = BLOCKED_RETRY
+		if is_basic:
+			fire_cooldown_timer = BLOCKED_RETRY
 		card_aim.play_fizzle()
 		return false
-	shooter.shoot_interval = card_data.shoot_interval
-	shooter.projectile_speed = card_data.projectile_speed
-	shooter.projectile_scale = card_data.projectile_scale
-	shooter.shoot_vector(shot.origin, shot.direction, card_data.DPS, _follow_up_origin)
-	card_aim.element = card_data.projectile_config.element
-	card_aim.play_recoil(CombatFx.element_color(card_data.projectile_config.element))
-	card_hand.use_selected_card()
+	shooter.projectile_config = def.projectile_config
+	shooter.shoot_interval = def.shoot_interval
+	shooter.projectile_speed = def.projectile_speed
+	shooter.projectile_scale = def.projectile_scale
+	shooter.damage_override = def.damage_per_projectile()
+	shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)
+	card_aim.element = def.element
+	card_aim.play_recoil(CombatFx.element_color(def.element))
+	mana.spend(def.mana_cost)
 	shot_player.play()
 	shot_sounds_played += 1
-	fire_cooldown_timer = fire_cooldown_for(card_data, shot.direction)
-	last_fire_cooldown = fire_cooldown_timer
+	if is_basic:
+		fire_cooldown_timer = def.cooldown
+		last_fire_cooldown = fire_cooldown_timer
+	else:
+		cooldowns.start(id, def.cooldown)
+		abilities_cast += 1
+		last_ability = id
+	last_cast_damage = def.damage_mult * AbilityTuning.BASE_DAMAGE
 	_aim_face_timer = aim_face_duration
 	shots_fired += 1
 	last_shot_origin = shot.origin
 	last_shot_direction = shot.direction
 	last_shot_card_error_deg = snappedf(rad_to_deg(absf(shot.direction.angle_to(card_aim.aim_direction))), 0.001)
 	return true
+
+
+## Test hook (scenarios/tests): puts the mana at a known value.
+func debug_set_mana(value: float) -> void:
+	mana.current = clampf(value, 0.0, mana.maximum)
+
+
+## Called by Health when a projectile of this player empties an enemy. Common enemies pay mana; the boss does not.
+func on_enemy_killed(enemy: Node) -> void:
+	if enemy is VoidBoss or not is_instance_valid(enemy) or not enemy.is_in_group("enemies"):
+		return
+	mana.add(AbilityTuning.MANA_PER_COMMON_KILL)
+
 
 ## Origin of the 2nd..nth projectile of a volley: the muzzle follows the moving character, the direction stays.
 func _follow_up_origin(direction: Vector2) -> Variant:
@@ -374,6 +489,8 @@ func _on_hit():
 	
 func _on_health_empty():
 	is_dying = true
+	if ritual:
+		ritual.close()
 	animation_player.play("death")
 		
 func recover_life(value: int) -> void:
@@ -447,11 +564,21 @@ func _on_card_selected_changed(card_selected: Card):
 			
 		card_hand.select_previous_card()
 
+## A card found while exploring (M3.3): to the reserve; with a full inventory the player must replace one or refuse.
+func acquire_card(id: StringName) -> void:
+	if id == &"" or not AbilityTuning.is_card(id):
+		return  # unmapped legacy card (e.g. earth): no ability for it in the M3 table
+	if run_cards.acquire(id) == RunCardState.Result.FULL:
+		pending_card = id
+		ritual.open_replace()
+
+
 func _on_inventory_item_added(item: InventoryItem):
 	
 	var current_save_game = load_game()
 	
 	if item.item_type == Enums.ITEM_TYPE.Card:
+		acquire_card(AbilityTuning.LEGACY_CARD_TO_ABILITY.get(item.resouce.resource_path, &""))
 		
 		var deck_card_item: DeckCardItem = null
 	

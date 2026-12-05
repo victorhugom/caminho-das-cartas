@@ -1,0 +1,242 @@
+{
+  "name": "ability_mana_cooldown",
+  "description": "M3: mana and individual cooldowns. Mana set to 20. Fire (12) casts; pressing fire again inside its 0.55 s cooldown does nothing; water (8) casts right after (another ability, own cooldown); wind (15) is refused for lack of mana and starts nothing; later, with mana regenerated at 8 MP/s, wind casts; the basic attack works with almost no mana and spends none. Cooldowns drain and the HUD shows cost, cooldown and unavailable state.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4344,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 120,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        20
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 3,
+      "angle_deg": 90
+    },
+    {
+      "op": "key",
+      "frame": 5,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 6,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 7,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 8,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 9,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 12,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 70,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 71,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 80,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 81,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 6,
+      "name": "fire_cooling"
+    },
+    {
+      "frame": 12,
+      "name": "wind_refused_low_mana"
+    },
+    {
+      "frame": 50,
+      "name": "recovering"
+    },
+    {
+      "frame": 100,
+      "name": "wind_cast_basic_free"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "denied",
+      "node": "Player",
+      "prop": "mana_denied"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "cd2",
+      "node": "Player",
+      "prop": "cooldown_slot_2"
+    },
+    {
+      "name": "cd3",
+      "node": "Player",
+      "prop": "cooldown_slot_3"
+    },
+    {
+      "name": "last",
+      "node": "Player",
+      "prop": "last_ability"
+    },
+    {
+      "name": "cooling",
+      "node": "Player",
+      "prop": "cooling_slots"
+    }
+  ],
+  "expect": [
+    {
+      "name": "fire cast: only its own cooldown started",
+      "probe": "cooling",
+      "eventually": "100",
+      "from": 5,
+      "to": 7
+    },
+    {
+      "name": "a second press inside the cooldown does not cast again",
+      "probe": "casts",
+      "always": "1",
+      "from": 7,
+      "to": 8
+    },
+    {
+      "name": "water casts right after fire (independent cooldowns)",
+      "probe": "casts",
+      "eventually": "2",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "fire and water cooling together, wind untouched (independent cooldowns)",
+      "probe": "cooling",
+      "eventually": "110",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "wind refused: not enough mana, counted",
+      "probe": "denied",
+      "eventually": "1",
+      "from": 11,
+      "to": 14
+    },
+    {
+      "name": "a refused cast starts no cooldown",
+      "probe": "cd3",
+      "always": "0.0",
+      "from": 11,
+      "to": 60
+    },
+    {
+      "name": "cooldowns drain back to zero",
+      "probe": "cooling",
+      "eventually": "000",
+      "from": 30,
+      "to": 60
+    },
+    {
+      "name": "wind casts once mana regenerated",
+      "probe": "casts",
+      "final": "3"
+    },
+    {
+      "name": "3 abilities + 1 basic = 4 volleys",
+      "probe": "shots",
+      "final": "4"
+    },
+    {
+      "name": "only one refusal in the whole run",
+      "probe": "denied",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

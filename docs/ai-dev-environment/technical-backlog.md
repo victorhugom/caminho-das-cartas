@@ -62,3 +62,9 @@ Passar um `.gd` já rastreado em `-Files` o submetia à regra estrita de "novo" 
 14 arquivos `*.tmp` versionados (resíduos do Godot) · lint legado (18 avisos) e 48/58 scripts fora do `gdformat` · tipagem ~1/3 ·
 aviso de navegação (572 arestas sobrepostas) · `origin` de outro dono e pastas irmãs antigas · captura de janela do SO (método complementar)
 não implementada · comparação visual presa a esta GPU (fora dela: SSIM + estado) · sem teste em Godot 4.3.
+
+## M3 — cobertura herdada do cenário `card_use_and_draw` (removido; implementar no M3.3)
+O cenário antigo cobria: compra de carta (Q custa 1 HP), uso repetido de uma carta consumível e liberação de slot. As mecânicas foram substituídas
+(M3: habilidades reutilizáveis). A cobertura equivalente a recriar com a tiragem: **aquisição** (carta achada → reserva; cheio → substituir/recusar),
+**troca** (opção ↔ mão, cooldown preservado) e **shuffle** (−1 HP, bloqueado em 1 HP). Os testes de lógica já existem
+(`tests/test_run_card_state.gd`, `tests/test_tarot_ritual.gd`); falta um **cenário visual** do ritual (ver `docs/demo-1.0/m3-cards-mana-inventory/`).

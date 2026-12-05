@@ -1,6 +1,6 @@
 {
   "name": "combat_walls_corners",
-  "description": "M1 FINAL POLISH: shots next to a wall and a corner, finite card (Tiro de Terra, 10 uses). Wall on the right (face 6 px from the pivot): toward it (0 deg, 315 deg) = BLOCKED, nothing spawns, no use consumed; away (180), along it (270 up, 90 down) = leave. Box on the upper left whose corner is 20 px left / 16 px up: shots at 219, 200, 238 deg pass its corner. Every shot that leaves must be born clear of the obstacles (no projectile dies at birth) and costs exactly 1 use.",
+  "description": "M1 FINAL POLISH: shots next to a wall and a corner, basic attack (free, infinite). Wall on the right (face 6 px from the pivot): toward it (0 deg, 315 deg) = BLOCKED, nothing spawns (the mana stays full: the basic attack is free); away (180), along it (270 up, 90 down) = leave. Box on the upper left whose corner is 20 px left / 16 px up: shots at 219, 200, 238 deg pass its corner. Every shot that leaves must be born clear of the obstacles (no projectile dies at birth).",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4242,
   "window": [
@@ -10,13 +10,7 @@
   "fps": 30,
   "frames": 140,
   "user_data": {
-    "max_health": 9,
-    "deck": [
-      {
-        "card": "res://cards/configs/card_config_earth_shoot.tres",
-        "quantity": 5
-      }
-    ]
+    "max_health": 9
   },
   "probes": [
     {
@@ -28,11 +22,6 @@
       "name": "blocked",
       "node": "Player",
       "prop": "shots_blocked"
-    },
-    {
-      "name": "uses",
-      "node": "Player",
-      "prop": "selected_card_usage"
     },
     {
       "name": "spawn_dist",
@@ -48,6 +37,11 @@
       "name": "hit_kind",
       "node": "Player/Shooter",
       "prop": "last_hit_kind"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
     }
   ],
   "snapshots": [
@@ -69,18 +63,6 @@
     }
   ],
   "inputs": [
-    {
-      "op": "key",
-      "frame": 3,
-      "keycode": 50,
-      "pressed": true
-    },
-    {
-      "op": "key",
-      "frame": 4,
-      "keycode": 50,
-      "pressed": false
-    },
     {
       "op": "spawn_wall",
       "frame": 1,
@@ -244,9 +226,9 @@
       "final": "2"
     },
     {
-      "name": "blocked shots cost no use: 10 - 6 shots = 4 uses left",
-      "probe": "uses",
-      "final": "4"
+      "name": "the basic attack never spends mana (blocked or not)",
+      "probe": "mana",
+      "final": "100.0"
     },
     {
       "no_errors": true

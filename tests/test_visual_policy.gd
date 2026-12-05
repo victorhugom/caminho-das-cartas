@@ -59,8 +59,12 @@ func test_deferred_baselines_name_the_milestone_that_owes_them() -> void:
 	for scenario: String in _policy():
 		var entry: Dictionary = _policy()[scenario]
 		if entry["category"] == "baseline_deferred":
-			assert_str(String(entry.get("until", ""))).override_failure_message("%s needs until" % scenario).contains(
-				"M2"
+			var until := String(entry.get("until", ""))
+			var names_a_milestone := RegEx.create_from_string("M[0-9]+").search(until) != null
+			(
+				assert_bool(names_a_milestone)
+				. override_failure_message("%s: until must name a milestone (M<n>)" % scenario)
+				. is_true()
 			)
 
 

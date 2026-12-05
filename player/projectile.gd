@@ -7,6 +7,15 @@ var direction: Vector2
 var speed = 36 * 5
 var projectile_config: ProjectileConfig
 var hit: bool
+## Damage override (M3 abilities): negative = use the config's damage. `source` = who fired it (kill reward).
+var damage_override := -1.0
+var source: Node
+
+
+func effective_damage() -> float:
+	return damage_override if damage_override >= 0.0 else float(projectile_config.damage)
+
+
 ## What ended this projectile: "enemy" (a hurt box), "wall" (a body: wall/furniture), "expired" (lifetime) or "other".
 ## State probe, and what picks the impact feedback.
 var hit_kind := ""

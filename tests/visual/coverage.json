@@ -8,7 +8,8 @@
         "health_save_max_high",
         "combat_attack",
         "damage_taken",
-        "card_use_and_draw"
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall"
       ]
     },
     {
@@ -17,7 +18,8 @@
         "lobby_walk",
         "combat_attack",
         "damage_taken",
-        "card_use_and_draw",
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall",
         "health_save_max_low",
         "health_save_max_high",
         "touch_attack_inputs",
@@ -44,7 +46,8 @@
     {
       "glob": "cards/**",
       "scenarios": [
-        "card_use_and_draw",
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall",
         "combat_attack",
         "combat_aim_360",
         "combat_move_and_shoot",
@@ -152,7 +155,8 @@
       "glob": "inventory/**",
       "scenarios": [
         "lobby_idle",
-        "card_use_and_draw"
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall"
       ]
     },
     {
@@ -290,6 +294,21 @@
     "touch_attack_inputs": {
       "category": "expectations_only",
       "reason": "Simulated touch vs mouse attack input routing proven by state expectations (not a physical-device test)."
+    },
+    "ability_blocked_by_wall": {
+      "category": "expectations_only",
+      "reason": "Blocked-cast rules are proven by exact probe state (blocked count, mana, cooldowns, volleys); pixels add nothing."
+    },
+    "ability_mana_cooldown": {
+      "category": "baseline_deferred",
+      "reason": "Shows the first-delivery M3 HUD, which the user must evaluate in a playtest before it is frozen; a baseline now would be approved twice. Functional expectations stay active and mandatory.",
+      "until": "M3 (after the HUD playtest): review and approve this baseline together with combat_attack, combat_impacts, combat_orbit_depth and damage_taken; MANDATORY M3 pending item",
+      "known_log": [
+        {
+          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
+          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
+        }
+      ]
     }
   }
 }
