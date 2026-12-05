@@ -54,3 +54,16 @@ Candidatos encontrados — **todos antigos, NENHUM tratado como oficial**:
 | `…/Desenhos - Pinturas/0 - Arquivo/2020/11 - Novembro/paleta.psd` | paleta de 2020 | 2020 | provavelmente sem relação; não aberto |
 
 Outros arquivos de paleta achados em `E:\Trabalho\…` pertencem a trabalhos de identidade visual de clientes e **foram ignorados** (fora do escopo). Pergunta objetiva: **qual é o caminho do projeto da animação** (ou o arquivo/valores da paleta oficial)? Sem isso o M2 não começa.
+
+### 6b. Segunda busca (2026-12-05, só leitura): o projeto da animação continua NÃO encontrado
+Pedido do usuário: localizar o projeto paralelo da animação e documentos de direção de arte/paleta oficiais do Mundo do Vazio. Varridos: raízes de `D:`, `E:`, `C:\Users\mateo` (Documents, Downloads, OneDrive, Desktop), `D:\Dev\Gamedev` inteiro, `D:\Projetos`, e em `E:\Trabalho e Arte\Desenhos - Pinturas` as pastas `Projetos`, `0 - Arquivo\2025`, `2026`, `O Mistério das Cartas`, `4 - Site souopres.art.br`. Critérios: nomes `*palet*`, `*palette*`, `*.gpl`, `*.aseprite`, `*.ase`, `*.hex`, `*.kra`, nomes com mistério/cartas/maguinho/anima/vazio. (Uma varredura ampla com `dir /s` não produziu saída útil e foi descartada; vale a de nomes acima.)
+
+| Achado | Origem/evidência | Status |
+|---|---|---|
+| `E:\Trabalho e Arte\Desenhos - Pinturas\O Mistério das Cartas\{concept,media}` (modificada 2026-11-25) | **cópia reorganizada** do mesmo `media/` e `concept/` de `D:\Dev\Gamedev\O Mistério das Cartas` (mesmos arquivos: `Anim 1\*.kra`, trailer, `Exploração de ID visual.ai`, `itch io cover.psd`), 2024/2025 | antigo, **não oficial** |
+| `...\4 - Site souopres.art.br\site\img\o-misterio-das-cartas\` (31 `.webp` de 2026-11-25: `01..10-1800/900`, `11..15-pixel`, `capa`, `topo-*`) | imagens de vitrine do site do portfólio; **referência visual**, não arquivo de paleta | **só com a sua confirmação** de que vêm da animação |
+| `...\Projetos\Exposição do Costelão\Digital\O Maguinho e o Monstro.png` e `Video 2 - Jogo O Mistério das Cartas.mp4` (2025) | arte promocional | antigo, não oficial |
+| `assets\paleta de cor 1.aseprite` (e cópias) | 28 cores, 2024-10 | antigo, não oficial (D-58) |
+| nenhum `.gpl/.pal/.hex/.ase` nem documento de direção de arte do Mundo do Vazio | — | **não existe localmente** |
+
+Conclusão: **nenhum arquivo local pode ser tratado como a paleta oficial.** Para continuar o M2 preciso do caminho do projeto da animação (ou do arquivo da paleta/guia de cor, ou das imagens oficiais de onde extraí-la, com a sua confirmação). Não invento paleta.
