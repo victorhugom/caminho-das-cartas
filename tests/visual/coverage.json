@@ -214,5 +214,105 @@
     ".jpg",
     ".ttf",
     ".import"
-  ]
+  ],
+  "scenario_policy_comment": "Scenarios judged WITHOUT an approved baseline. Default (not listed) = baseline REQUIRED. expectations_only = explicit expectations + clean engine log; baseline_deferred = same, plus a tracked pending baseline (until). An existing baseline is always compared; stale entries fail tools/visual/policy.mjs check. Every entry needs a reason.",
+  "scenario_policy": {
+      "combat_aim_360": {
+          "category": "expectations_only",
+          "reason": "Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline."
+      },
+      "combat_aim_wall": {
+          "category": "expectations_only",
+          "reason": "Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline."
+      },
+      "combat_aim_eye": {
+          "category": "expectations_only",
+          "reason": "Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline."
+      },
+      "combat_aim_cursor_while_moving": {
+          "category": "expectations_only",
+          "reason": "Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline."
+      },
+      "combat_aim_camera_540": {
+          "category": "expectations_only",
+          "reason": "Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS)."
+      },
+      "combat_aim_camera_720": {
+          "category": "expectations_only",
+          "reason": "Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS)."
+      },
+      "combat_aim_camera_1080": {
+          "category": "expectations_only",
+          "reason": "Same aim proof at another window size: the claim is that coordinates stay correct (probe state); three more full-frame baselines would only bloat the repository (D-57, no LFS)."
+      },
+      "combat_crosshair_1080p": {
+          "category": "expectations_only",
+          "reason": "Crosshair size/position at 1080p and zoom 3.5 is proven by state (centre pixel, symmetry); heavy baselines (4.5 and 2.4 MB) were declined in closure.md section 13."
+      },
+      "combat_crosshair_zoom": {
+          "category": "expectations_only",
+          "reason": "Crosshair size/position at 1080p and zoom 3.5 is proven by state (centre pixel, symmetry); heavy baselines (4.5 and 2.4 MB) were declined in closure.md section 13."
+      },
+      "combat_click_over_ui": {
+          "category": "expectations_only",
+          "reason": "Behaviour scenario: a click over a UI control must not shoot; proven by explicit expectations (shots and ammo), not by pixels."
+      },
+      "combat_move_and_shoot": {
+          "category": "expectations_only",
+          "reason": "Movement plus simultaneous shots: proven by state expectations (positions, shot count, ammo); frames are in motion and the orbit baseline covers the visuals."
+      },
+      "combat_orbit_full": {
+          "category": "expectations_only",
+          "reason": "Full 360 degree orbit sweep: expectations prove depth switches (only two per turn, at the extremes); combat_orbit_depth holds the approved key-angle baseline."
+      },
+      "combat_shot_audio": {
+          "category": "expectations_only",
+          "reason": "Audio balance (one sound per shot fired, zero per rejection) is a counter, not an image; the mixer is not reproducible frame by frame."
+      },
+      "health_save_max_low": {
+          "category": "expectations_only",
+          "reason": "Health bar / save-state behaviour proven by explicit expectations; scenario never had a baseline (pre-M1)."
+      },
+      "health_save_max_high": {
+          "category": "expectations_only",
+          "reason": "Health bar / save-state behaviour proven by explicit expectations; scenario never had a baseline (pre-M1)."
+      },
+      "touch_attack_inputs": {
+          "category": "expectations_only",
+          "reason": "Simulated touch vs mouse attack input routing proven by state expectations (not a physical-device test)."
+      },
+      "combat_crosshair": {
+          "category": "baseline_deferred",
+          "reason": "Runs in the lobby (crosshair, pause and resume over the lobby floor), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
+          "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item",
+          "known_log": [
+              {
+                  "pattern": "Navigation map synchronization had \\d+ edge error",
+                  "reason": "known pre-existing navmesh warning of the lobby (572 edges; technical-backlog); baselined scenarios carry it in log_baseline"
+              }
+          ]
+      },
+      "combat_shot_in_deck_area": {
+          "category": "baseline_deferred",
+          "reason": "Runs in the lobby (shots near the portal/deck trigger (D-62)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
+          "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item",
+          "known_log": [
+              {
+                  "pattern": "Navigation map synchronization had \\d+ edge error",
+                  "reason": "known pre-existing navmesh warning of the lobby (572 edges; technical-backlog); baselined scenarios carry it in log_baseline"
+              }
+          ]
+      },
+      "combat_click_over_prompt": {
+          "category": "baseline_deferred",
+          "reason": "Runs in the lobby (clicks over the 'E - Enter' prompt (D-60)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
+          "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item",
+          "known_log": [
+              {
+                  "pattern": "Navigation map synchronization had \\d+ edge error",
+                  "reason": "known pre-existing navmesh warning of the lobby (572 edges; technical-backlog); baselined scenarios carry it in log_baseline"
+              }
+          ]
+      }
+  }
 }

@@ -4,6 +4,7 @@
 //   node compare.mjs compare     <runDir> <baselineDir> [--out <dir>] [--ssim 0.995] [--strict-hash]
 //   node compare.mjs determinism <runDir1> <runDir2> [<runDir3> ...]
 //   node compare.mjs approve     <runDir> <baselineDir>          (explicit: records the run as the new baseline)
+//   node compare.mjs nobaseline  <runDir> <scenario>             (scenario without baseline: policy.mjs verdict)
 //   node compare.mjs scan        <runDir>                        (prints engine errors/warnings found in the logs)
 //
 // Verdict of `compare`: PASS only if (a) the run completed, (b) every snapshot is identical (hash) or has
@@ -13,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { categoryOf, judgeWithoutBaseline } from './policy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ALLOWLIST_FILE = path.resolve(HERE, '../../tests/visual/log_allowlist.json');
@@ -131,6 +133,18 @@ if (cmd === 'assert') {
   for (const x of res) console.log(`${x.ok ? 'PASS' : 'FAIL'}  ${x.name}  - ${x.detail}`);
   console.log(res.length ? (res.every((x) => x.ok) ? 'ALL EXPECTATIONS MET' : 'EXPECTATIONS FAILED') : 'no expectations declared');
   process.exit(res.every((x) => x.ok) ? 0 : 1);
+}
+
+if (cmd === 'nobaseline') {
+  // Verdict for a scenario that has NO approved baseline (see policy.mjs): expectations + engine log + category.
+  const [run, scenario] = positional; if (!run || !scenario) die('usage: nobaseline <runDir> <scenario>');
+  const cov = readJson(path.resolve(HERE, '../../tests/visual/coverage.json'));
+  const category = categoryOf(cov.scenario_policy, scenario);
+  const r = readJson(path.join(run, 'report.json'));
+  const v = judgeWithoutBaseline({ category, entry: (cov.scenario_policy || {})[scenario], run: r, expectResults: evaluateExpect(r), logEntries: scanRun(run) });
+  console.log(`${v.status}  ${scenario}  category=${category}`);
+  for (const f of v.failures) console.log('  - ' + f);
+  process.exit(v.status === 'FAIL' ? 1 : 0);
 }
 
 if (cmd === 'scan') {
@@ -280,4 +294,4 @@ ${newLogs.length ? '<h3>New log entries</h3><ul>' + newLogs.map((e) => `<li clas
   for (const f of failures) console.log('  - ' + f);
   process.exit(verdict === 'PASS' ? 0 : 1);
 }
-die('usage: compare.mjs <compare|determinism|approve|scan> ...');
+die('usage: compare.mjs <compare|determinism|approve|nobaseline|scan> ...');
