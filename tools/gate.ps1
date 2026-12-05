@@ -128,7 +128,7 @@ else { Add-Result "G3 infra" "FAIL" "node --test tools/visual/test_policy.mjs fa
 $py = Get-Command python -ErrorAction SilentlyContinue
 if (-not $py) { Add-Result "G3 recolor" "SKIP" "python not found" }
 else {
-    $o = & python -I -m unittest discover -s "$here\m2_chromatic" -p "test_*.py" 2>&1 | ForEach-Object { "$_" }
+    $o = & python -B -I -m unittest discover -s "$here\m2_chromatic" -p "test_*.py" 2>&1 | ForEach-Object { "$_" }
     $okLine = ($o | Select-String "^OK" | Select-Object -Last 1); $ran = ($o | Select-String "^Ran (\d+) tests" | Select-Object -Last 1)
     if ($LASTEXITCODE -eq 0 -and $okLine -and ($o | Select-String "skipped") ) { Add-Result "G3 recolor" "SKIP" "palette package not available on this machine: $($ran.Line)" }
     elseif ($LASTEXITCODE -eq 0 -and $okLine) { Add-Result "G3 recolor" "PASS" "$($ran.Line) (recolor tool: deterministic, originals untouched, alpha/size kept, no invented colours)" }
