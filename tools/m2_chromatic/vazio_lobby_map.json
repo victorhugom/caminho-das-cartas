@@ -1,0 +1,45 @@
+{
+  "_comment": "M2 chromatic adaptation, Mundo do Vazio, lobby proof of concept. Explicit colour-to-colour correspondences per CATEGORY (never a global swap). Targets come ONLY from the official package EP01_Vazio_Palette_Package_v1.0 (ids in paleta_vazio_ep01.json). Colours not listed stay identical. Every row says why.",
+  "world": "vazio",
+  "package": "EP01_Vazio_Palette_Package_v1.0",
+  "categories": {
+    "terreno_estrutura": {
+      "function": "ground, cliffs, walls, statues and buildings: the large surfaces that make the atmosphere red/magenta",
+      "rows": [
+        { "from": "#100D35", "to": "#0B0C28", "pkg": ["atm.sombra_contato"], "why": "darkest outline/void tone -> animation contact shadow (almost the same value, slightly deeper)" },
+        { "from": "#3E1735", "to": "#0E1434", "pkg": ["chao.mix_escuro"], "why": "dark plum speckle on the floor -> deepest terrain mix" },
+        { "from": "#4F2045", "to": "#16163A", "pkg": ["marca.noite", "chao.c1", "rocha.c1"], "why": "floor shadow tone -> Noite / terrain C1" },
+        { "from": "#65163F", "to": "#16163A", "pkg": ["marca.noite", "chao.c1"], "why": "rare deep magenta accent (0.2% of the atlas) -> C1" },
+        { "from": "#6A3643", "to": "#213A5C", "pkg": ["chao.c2", "marca.orbita"], "why": "MAIN floor tone (red-brown) -> terrain C2 deep blue: dark large surface so red enemies stand out" },
+        { "from": "#4A3388", "to": "#263A66", "pkg": ["rocha.c2"], "why": "violet structure/cliff mid-dark -> rock C2 (Lookdev C2)" },
+        { "from": "#845082", "to": "#4A4E6E", "pkg": ["chao.c3"], "why": "mauve structure mid -> terrain C3 (cool light of the ground)" },
+        { "from": "#95647E", "to": "#6C70AC", "pkg": ["rocha_v3.c3"], "why": "dusty pink mid-light on props -> cold light of the Sandbox v003r2 rock (NOT in the C2 set: flagged, to validate)" },
+        { "from": "#D78CA0", "to": "#B6A47C", "pkg": ["rim.arco"], "why": "pink highlight on statues/buildings -> warm stone light (rim of the arches)" },
+        { "from": "#CE93D7", "to": "#C9A24A", "pkg": ["rocha.c3", "rim.preset"], "why": "lilac highlight -> rock C2 golden light (gold kept for punctual detail)" },
+        { "from": "#45283C", "to": "#16163A", "pkg": ["marca.noite"], "why": "dark mauve shade on props -> C1" }
+      ]
+    }
+  },
+  "atlases": {
+    "assets/world/Tilesets.png": { "category": "terreno_estrutura", "out": "Tilesets.png" },
+    "assets/world/vegetation.png": { "category": "terreno_estrutura", "out": "vegetation.png", "note": "only the red/violet ground-family tones change; its blue #3D5C95 and aqua #7ECFAF vegetation colours are NOT in the map and stay identical" },
+    "assets/world/propsandbuildings.png": { "category": "terreno_estrutura", "out": "propsandbuildings.png", "note": "bright reds (#F23535 portal, #ED5059, #B0263E...), woods, candle yellows and greens are NOT in the map and stay identical" }
+  },
+  "preserved_untouched": [
+    "assets/world/bluevegetation2.png", "assets/world/bluegrass.png",
+    "assets/npc/*", "assets/props/*", "assets/lights/*", "all character/enemy/projectile/UI textures"
+  ],
+  "canvas_modulate": {
+    "original": [0.974651, 0.859708, 0.807518],
+    "B_modulate_only": { "color": "#ABAACB", "pkg": ["marca.nevoa"], "why": "package cool light applied to the ORIGINAL red assets" },
+    "D_assets_plus_modulate": { "color": [0.86, 0.87, 0.97], "why": "mild cool tint toward the hue/saturation of Névoa #ABAACB at value ~0.97 (a light value, not a swatch); assets already carry the blue, so the multiply must not dim or green-shift Maguinho" }
+  },
+  "vegetation_alternatives": {
+    "_comment": "Presented separately, NOT part of the main recolor. The package has no official Void vegetation palette; none of the PrES brand greens is used.",
+    "targets": ["bluevegetation2.png", "bluegrass.png"],
+    "V0_current": {},
+    "V1_nevoa_tips": { "#7ECFAF": "#ABAACB", "#3D5C95": "#5A66AC", "pkg": ["marca.nevoa", "prof.baixa"], "why": "luminous tips in Névoa, body in depth blue: reads as part of the atmosphere" },
+    "V2_dusk_blue": { "#7ECFAF": "#6C70AC", "#3D5C95": "#33406F", "#4A3388": "#263A66", "pkg": ["rocha_v3.c3", "rocha_v3.c2", "rocha.c2"], "why": "fully blue-violet, quieter than today" },
+    "V3_gold_tips": { "#7ECFAF": "#E0B43A", "#3D5C95": "#4A4E6E", "pkg": ["chao.hl", "chao.c3"], "why": "golden tips, the punctual gold of the terrain (risk: reads like pickups/candles)" }
+  }
+}

@@ -124,6 +124,16 @@ $o = node --test --test-reporter=tap "$here\visual\test_policy.mjs" *>&1 | ForEa
 $npass = ($o | Select-String "^# pass (\d+)" | Select-Object -Last 1); $nfail = ($o | Select-String "^# fail (\d+)" | Select-Object -Last 1)
 if ($LASTEXITCODE -eq 0 -and $npass -and $nfail -and $nfail.Matches[0].Groups[1].Value -eq "0") { Add-Result "G3 infra" "PASS" "$($npass.Matches[0].Groups[1].Value) node tests of the validation infrastructure, 0 failures" }
 else { Add-Result "G3 infra" "FAIL" "node --test tools/visual/test_policy.mjs failed :: $(($o | Select-String 'not ok|# fail' | Select-Object -First 3) -join ' | ')" }
+# M2 recolor tool (deterministic, non-destructive): its own tests; SKIP (never silently pass) without python/Pillow/package
+$py = Get-Command python -ErrorAction SilentlyContinue
+if (-not $py) { Add-Result "G3 recolor" "SKIP" "python not found" }
+else {
+    $o = & python -B -I -m unittest discover -s "$here\m2_chromatic" -p "test_*.py" 2>&1 | ForEach-Object { "$_" }
+    $okLine = ($o | Select-String "^OK" | Select-Object -Last 1); $ran = ($o | Select-String "^Ran (\d+) tests" | Select-Object -Last 1)
+    if ($LASTEXITCODE -eq 0 -and $okLine -and ($o | Select-String "skipped") ) { Add-Result "G3 recolor" "SKIP" "palette package not available on this machine: $($ran.Line)" }
+    elseif ($LASTEXITCODE -eq 0 -and $okLine) { Add-Result "G3 recolor" "PASS" "$($ran.Line) (recolor tool: deterministic, originals untouched, alpha/size kept, no invented colours)" }
+    else { Add-Result "G3 recolor" "FAIL" "recolor tests failed :: $(($o | Select-Object -Last 4) -join ' | ')" }
+}
 $tb = $OMDC.Testbed
 $parse = Get-Content "$tb\import.log.err", "$tb\last-run.log.err", "$tb\import.log", "$tb\last-run.log" -ErrorAction SilentlyContinue | Select-String "SCRIPT ERROR|Parse Error|Compile Error|Failed to load script"
 if ($parse) { Add-Result "G4 parse" "FAIL" ("$($parse.Count) parse/compile error line(s), e.g. " + ($parse | Select-Object -First 2 | ForEach-Object { $_.Line.Trim() }) -join " | ") }

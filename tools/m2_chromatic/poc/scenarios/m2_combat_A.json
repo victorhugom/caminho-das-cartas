@@ -1,0 +1,132 @@
+{
+ "name": "m2_combat_A",
+ "description": "M2 PoC combat in the lobby (Maguinho, red Eye, projectiles), version A",
+ "scene": "res://levels/lobby.tscn",
+ "seed": 4242,
+ "window": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "frames": 90,
+ "user_data": {
+  "max_health": 9,
+  "deck": [
+   {
+    "card": "res://cards/configs/card_config_basic_shoot.tres",
+    "quantity": 20
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "op": "set",
+   "frame": 1,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(840, 930)"
+  },
+  {
+   "op": "spawn",
+   "frame": 1,
+   "scene": "res://enemies/enemyEye.tscn",
+   "parent": ".",
+   "name": "TestEye",
+   "pos": "Vector2(990, 930)"
+  },
+  {
+   "op": "set",
+   "frame": 1,
+   "node": "TestEye",
+   "prop": "speed",
+   "value": 0
+  },
+  {
+   "op": "call",
+   "frame": 1,
+   "node": "ChromaticPoc",
+   "method": "apply_version",
+   "args": [
+    "A"
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 1,
+   "node": "ChromaticPoc",
+   "method": "set_label_visible",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "aim",
+   "frame": 9,
+   "angle_deg": 0
+  },
+  {
+   "op": "action",
+   "frame": 10,
+   "action": "ui_attack",
+   "pressed": true
+  },
+  {
+   "op": "action",
+   "frame": 11,
+   "action": "ui_attack",
+   "pressed": false
+  },
+  {
+   "op": "aim",
+   "frame": 24,
+   "angle_deg": 0
+  },
+  {
+   "op": "action",
+   "frame": 25,
+   "action": "ui_attack",
+   "pressed": true
+  },
+  {
+   "op": "action",
+   "frame": 26,
+   "action": "ui_attack",
+   "pressed": false
+  },
+  {
+   "op": "call",
+   "frame": 70,
+   "node": "ChromaticPoc",
+   "method": "set_grayscale",
+   "args": [
+    true
+   ]
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 16,
+   "name": "shot_in_flight"
+  },
+  {
+   "frame": 30,
+   "name": "fight"
+  },
+  {
+   "frame": 80,
+   "name": "gray"
+  }
+ ],
+ "probes": [
+  {
+   "name": "player_pos",
+   "node": "Player",
+   "prop": "global_position"
+  },
+  {
+   "name": "shots",
+   "node": "Player",
+   "prop": "shots_fired"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "m2v_overview_lobby",
+ "description": "overview lobby",
+ "scene": "res://levels/lobby.tscn",
+ "seed": 4242,
+ "window": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "frames": 40,
+ "user_data": {
+  "max_health": 9,
+  "deck": [
+   {
+    "card": "res://cards/configs/card_config_basic_shoot.tres",
+    "quantity": 20
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "op": "set",
+   "frame": 2,
+   "node": "/root/Globals",
+   "prop": "camera_zoom",
+   "value": "0.5"
+  },
+  {
+   "op": "set",
+   "frame": 2,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(974, 650)"
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 30,
+   "name": "overview"
+  }
+ ],
+ "probes": [
+  {
+   "name": "player_pos",
+   "node": "Player",
+   "prop": "global_position"
+  }
+ ]
+}

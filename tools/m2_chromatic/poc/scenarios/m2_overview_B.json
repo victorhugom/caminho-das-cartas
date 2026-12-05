@@ -1,0 +1,72 @@
+{
+ "name": "m2_overview_B",
+ "description": "M2 PoC lobby overview, version B",
+ "scene": "res://levels/lobby.tscn",
+ "seed": 4242,
+ "window": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "frames": 70,
+ "user_data": {
+  "max_health": 9,
+  "deck": [
+   {
+    "card": "res://cards/configs/card_config_basic_shoot.tres",
+    "quantity": 20
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "op": "call",
+   "frame": 1,
+   "node": "ChromaticPoc",
+   "method": "apply_version",
+   "args": [
+    "B"
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 1,
+   "node": "ChromaticPoc",
+   "method": "set_label_visible",
+   "args": [
+    false
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 40,
+   "node": "ChromaticPoc",
+   "method": "set_grayscale",
+   "args": [
+    true
+   ]
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 30,
+   "name": "color"
+  },
+  {
+   "frame": 60,
+   "name": "gray"
+  }
+ ],
+ "probes": [
+  {
+   "name": "player_pos",
+   "node": "Player",
+   "prop": "global_position"
+  },
+  {
+   "name": "shots",
+   "node": "Player",
+   "prop": "shots_fired"
+  }
+ ]
+}

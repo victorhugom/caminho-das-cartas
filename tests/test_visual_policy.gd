@@ -64,6 +64,16 @@ func test_deferred_baselines_name_the_milestone_that_owes_them() -> void:
 			)
 
 
-func test_the_three_lobby_baselines_are_registered_as_m2_pending_items() -> void:
+func test_the_three_lobby_baselines_owed_by_m2_now_exist_and_are_no_longer_deferred() -> void:
 	for scenario in LOBBY_DEFERRED:
-		assert_str(String(_policy()[scenario]["category"])).is_equal("baseline_deferred")
+		(
+			assert_bool(_policy().has(scenario))
+			. override_failure_message("%s must not stay in the policy" % scenario)
+			. is_false()
+		)
+		var baseline := "res://tests/visual/baselines/%s/baseline.json" % scenario
+		(
+			assert_bool(FileAccess.file_exists(baseline))
+			. override_failure_message("%s: approved baseline missing" % scenario)
+			. is_true()
+		)

@@ -1,0 +1,55 @@
+{
+  "scenario": "combat_shot_in_deck_area",
+  "approved_at": "2026-12-05T16:40:09.284Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "seed": 4242,
+  "trail_digest": "d382a6270d22b6c9fc31a9c702a2acafc6d24e5009a381ec42dc81305e56af3c",
+  "probe_digest": "e8735e33bedf0fd3e2bf3a8096b20daea9f4cf2bf5033941eabac118783e9d29",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "first_shot",
+      "frame": 14,
+      "sha256": "1dc2085e325ae978b4d27dcf2e7c99339c2d609c66e7a7be49b7355c3235b45b",
+      "state": {
+        "blocked": "0",
+        "kind": "\"\"",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "third_shot",
+      "frame": 55,
+      "sha256": "932ac7b93d96a6aad6d16e91c79b1ce494990cbc7d5b30cfbdb967aaa68b1cd1",
+      "state": {
+        "blocked": "0",
+        "kind": "\"\"",
+        "shots": "3"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    },
+    {
+      "level": "warning",
+      "key": "warning|WARNING: Navigation map synchronization had N edge error(s)."
+    },
+    {
+      "level": "warning",
+      "key": "warning|Navigation map synchronization had N edge error(s). More than N edges tried to occupy the same map rasterization space. This causes a logical error in the navigation mesh geometry and is commonly caused by overlap or too"
+    }
+  ]
+}

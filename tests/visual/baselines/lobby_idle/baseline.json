@@ -1,6 +1,6 @@
 {
   "scenario": "lobby_idle",
-  "approved_at": "2026-12-05T04:43:01.267Z",
+  "approved_at": "2026-12-05T16:40:39.817Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 90,
   "seed": 1234,
-  "trail_digest": "7d7e4095e6c3a434e063d66b1f7677423257dc4c0dc56c42f4ec00b37740e320",
+  "trail_digest": "36d2ff48d5b6ff266ed28f0dced1c28c4578345621f651a3c98ef1bd5eb18281",
   "probe_digest": "77ab5a5625ebb792985748c77b8f51f139b6af68b8439aaa1c3deafc9e58c871",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "start",
       "frame": 20,
-      "sha256": "fc39228bcadbb81f3ebadd22d2cc64b1a13ec6c6c7274f0a644215b89b901786",
+      "sha256": "6840d84303d6d2817db6a78a913a9d84a4ef91000939854a2850843c1804c530",
       "state": {
         "player_hp": "9",
         "player_pos": "Vector2(974, 650)"
@@ -29,7 +29,7 @@
     {
       "name": "later",
       "frame": 80,
-      "sha256": "672f581ff4abe231c6fc7695c9afa7479072debb6604da04039b7f9626b108ae",
+      "sha256": "be95caf8f69e95aa6909423eb8ab5c9f7219f921fbf6d7e2a4914f2e08c1db5d",
       "state": {
         "player_hp": "9",
         "player_pos": "Vector2(974, 650)"

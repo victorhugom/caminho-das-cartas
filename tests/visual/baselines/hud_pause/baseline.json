@@ -1,6 +1,6 @@
 {
   "scenario": "hud_pause",
-  "approved_at": "2026-12-05T04:42:54.428Z",
+  "approved_at": "2026-12-05T16:40:16.525Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 80,
   "seed": 1234,
-  "trail_digest": "41b2725103fc5d8a737750950999d4bdf6083de14874cc81de1bc247cb4cc1aa",
+  "trail_digest": "7926bcc1217b578ad99979b26a0de586f56638781c9c5db204fc18120f3aa3f2",
   "probe_digest": "c602cf21342c3218ac8bbef3e75e5aa37c6549748e9d75ce3d024a40d62523fc",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "hud",
       "frame": 15,
-      "sha256": "07da2568bb3cb30622fdcf78cb6b44935d5fa0514b790947a385b73c60db5646",
+      "sha256": "76ca06d2acfcea8b61eea8ff4e1d3ed08162fa72c7c90d67e74ad35d03f4a48f",
       "state": {
         "hud_keys": "0",
         "tree_paused": "false"
@@ -29,7 +29,7 @@
     {
       "name": "pause_menu",
       "frame": 60,
-      "sha256": "f766866ce0c8e753111cecb7dbea47112bb0fdde718ff16b6dadc236eeb11a77",
+      "sha256": "384d30f22743959aa717db71739f481b861c03f6447ae4d68704ec46cf403b97",
       "state": {
         "hud_keys": "0",
         "tree_paused": "true"

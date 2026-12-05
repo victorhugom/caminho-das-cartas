@@ -7,6 +7,7 @@ const PAUSE_SCREEN = preload("res://gui/pauseScreen.tscn")
 var pause_screen: PauseScreen
 func _ready() -> void:
 		Globals.camera_zoom = camera_zoom
+		VoidChromatic.attach(self)
 
 func _input(event):
 	if event is InputEventKey && event.keycode == KEY_M:

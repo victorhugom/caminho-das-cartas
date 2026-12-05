@@ -290,21 +290,6 @@
     "touch_attack_inputs": {
       "category": "expectations_only",
       "reason": "Simulated touch vs mouse attack input routing proven by state expectations (not a physical-device test)."
-    },
-    "combat_crosshair": {
-      "category": "baseline_deferred",
-      "reason": "Runs in the lobby (crosshair, pause and resume over the lobby floor), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
-      "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item"
-    },
-    "combat_shot_in_deck_area": {
-      "category": "baseline_deferred",
-      "reason": "Runs in the lobby (shots near the portal/deck trigger (D-62)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
-      "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item"
-    },
-    "combat_click_over_prompt": {
-      "category": "baseline_deferred",
-      "reason": "Runs in the lobby (clicks over the 'E - Enter' prompt (D-60)), whose colours change in the M2 chromatic adaptation: a baseline now would be approved twice. Functional expectations stay active and mandatory.",
-      "until": "M2 (after the approved lobby recolor): create and approve this baseline; MANDATORY M2 pending item"
     }
   }
 }
