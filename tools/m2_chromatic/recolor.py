@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """Deterministic, non-destructive palette swap for ONE world (M2 chromatic adaptation).
 
-  python tools/m2_chromatic/recolor.py [--map vazio_lobby_map.json] [--package <dir of EP01_Vazio_Palette_Package>] [--out <dir>]
+  python -I tools/m2_chromatic/recolor.py [--map vazio_lobby_map.json] [--package <dir of EP01_Vazio_Palette_Package>] [--out <dir>]
+                                          [--install] [--with-poc-alternatives]
+
+  --install               also copies the verified output into assets/world/void_c2/ (the production atlases Godot imports; the
+                          copy is byte-identical to <out>/vazio_poc/, and the original atlases are never written)
+  --with-poc-alternatives also writes the vegetation alternatives V0-V3 (comparison only, NOT used by the game)
 
 Rules: per-atlas colour LUT from an explicit map (never a global/hue shift); alpha, size and every unlisted colour stay
 byte-identical; no resampling (pixel-by-pixel lookup); originals are only READ (sha256 checked before and after);
 every target colour must exist in the official package under the declared id(s). Writes <out>/<set>/*.png and manifest.json.
 Needs Pillow. Run with python -I.
 """
-import argparse, hashlib, json, os, sys
+import argparse, hashlib, json, os, shutil, sys
 from collections import Counter
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+INSTALL_DIR = "assets/world/void_c2/"
 DEFAULT_PKG = r"D:\Dev\Gamedev\_tools\omdc-palette-package\EP01_Vazio_Palette_Package_v1.0"
 
 
@@ -78,6 +84,8 @@ def main():
     ap.add_argument("--map", default=os.path.join(HERE, "vazio_lobby_map.json"))
     ap.add_argument("--package", default=os.environ.get("OMDC_PALETTE_PACKAGE", DEFAULT_PKG))
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
+    ap.add_argument("--install", action="store_true")
+    ap.add_argument("--with-poc-alternatives", action="store_true")
     a = ap.parse_args()
     cfg = json.load(open(a.map, encoding="utf-8"))
     by_id, pkg_sha = load_package(a.package)
@@ -106,7 +114,7 @@ def main():
         }
     # vegetation alternatives (separate, never part of the main set) ---------------------------------
     va = cfg["vegetation_alternatives"]
-    for name in [k for k in va if k.startswith("V")]:
+    for name in [k for k in va if k.startswith("V") and a.with_poc_alternatives]:
         spec = va[name]
         lut = {rgb(k): rgb(v) for k, v in spec.items() if k.startswith("#")}
         for pid_hex in lut.values():
@@ -126,6 +134,15 @@ def main():
         assert sha(os.path.join(ROOT, rel)) == h, f"ORIGINAL CHANGED: {rel}"
         manifest["originals"][rel] = h
     open(os.path.join(a.out, ".gdignore"), "w").close()
+    if a.install:
+        dst_dir = os.path.join(ROOT, INSTALL_DIR)
+        os.makedirs(dst_dir, exist_ok=True)
+        for rel, st in sets["vazio_poc"].items():
+            src = os.path.join(a.out, "vazio_poc", cfg["atlases"][rel]["out"])
+            dst = os.path.join(dst_dir, cfg["atlases"][rel]["out"])
+            shutil.copyfile(src, dst)
+            assert sha(dst) == st["output_sha256"], f"install copy differs: {dst}"
+            st["installed_as"] = INSTALL_DIR + cfg["atlases"][rel]["out"]
     with open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
         f.write("\n")

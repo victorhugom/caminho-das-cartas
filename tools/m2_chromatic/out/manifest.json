@@ -114,7 +114,8 @@
         ],
         "tones_merged_into_one_target": {
           "#16163A": 3
-        }
+        },
+        "installed_as": "assets/world/void_c2/Tilesets.png"
       },
       "assets/world/vegetation.png": {
         "category": "terreno_estrutura",
@@ -226,7 +227,8 @@
         ],
         "tones_merged_into_one_target": {
           "#16163A": 3
-        }
+        },
+        "installed_as": "assets/world/void_c2/vegetation.png"
       },
       "assets/world/propsandbuildings.png": {
         "category": "terreno_estrutura",
@@ -334,99 +336,14 @@
         ],
         "tones_merged_into_one_target": {
           "#16163A": 3
-        }
-      }
-    },
-    "veg_V0": {
-      "assets/world/bluevegetation2.png": {
-        "output": "tools/m2_chromatic/out/veg_V0/bluevegetation2.png",
-        "output_sha256": "100bd9533c8d53bd62e9b5bde07a81e14fbe995e37d9354a7ca44bde01a3eee4",
-        "pixels_changed": 0,
-        "pkg": [],
-        "why": ""
-      },
-      "assets/world/bluegrass.png": {
-        "output": "tools/m2_chromatic/out/veg_V0/bluegrass.png",
-        "output_sha256": "6d77735ad3920834bd9a0f02338de6b5a564844ab94164a4a3952c03fefb6822",
-        "pixels_changed": 0,
-        "pkg": [],
-        "why": ""
-      }
-    },
-    "veg_V1": {
-      "assets/world/bluevegetation2.png": {
-        "output": "tools/m2_chromatic/out/veg_V1/bluevegetation2.png",
-        "output_sha256": "b0aea38f3f0a1d102dfe1524250732cecc4a59efa2692dfa9ffd96de2c84a600",
-        "pixels_changed": 1349,
-        "pkg": [
-          "marca.nevoa",
-          "prof.baixa"
-        ],
-        "why": "luminous tips in Névoa, body in depth blue: reads as part of the atmosphere"
-      },
-      "assets/world/bluegrass.png": {
-        "output": "tools/m2_chromatic/out/veg_V1/bluegrass.png",
-        "output_sha256": "30d4a5201bdced3df3af5edbefd745224e595aa09330134208a364000f44d5ba",
-        "pixels_changed": 714,
-        "pkg": [
-          "marca.nevoa",
-          "prof.baixa"
-        ],
-        "why": "luminous tips in Névoa, body in depth blue: reads as part of the atmosphere"
-      }
-    },
-    "veg_V2": {
-      "assets/world/bluevegetation2.png": {
-        "output": "tools/m2_chromatic/out/veg_V2/bluevegetation2.png",
-        "output_sha256": "12cfd605f7082f0d192acc5e8f95e983c8018369a226610c610afb2d36593b65",
-        "pixels_changed": 1513,
-        "pkg": [
-          "rocha_v3.c3",
-          "rocha_v3.c2",
-          "rocha.c2"
-        ],
-        "why": "fully blue-violet, quieter than today"
-      },
-      "assets/world/bluegrass.png": {
-        "output": "tools/m2_chromatic/out/veg_V2/bluegrass.png",
-        "output_sha256": "a0ba28fcbbff6dab28eb5ef50302fb14da7afee2e1428e4d6db77ccf4da2a74e",
-        "pixels_changed": 1000,
-        "pkg": [
-          "rocha_v3.c3",
-          "rocha_v3.c2",
-          "rocha.c2"
-        ],
-        "why": "fully blue-violet, quieter than today"
-      }
-    },
-    "veg_V3": {
-      "assets/world/bluevegetation2.png": {
-        "output": "tools/m2_chromatic/out/veg_V3/bluevegetation2.png",
-        "output_sha256": "d39fcbddcfe4406fc3ff872cfbcf855386e487a4dc7ee974b632486379d32602",
-        "pixels_changed": 1349,
-        "pkg": [
-          "chao.hl",
-          "chao.c3"
-        ],
-        "why": "golden tips, the punctual gold of the terrain (risk: reads like pickups/candles)"
-      },
-      "assets/world/bluegrass.png": {
-        "output": "tools/m2_chromatic/out/veg_V3/bluegrass.png",
-        "output_sha256": "4009d3fb8afce0e3c9bb7599d814c0fa038b233e719dd880f6d6aad088201761",
-        "pixels_changed": 714,
-        "pkg": [
-          "chao.hl",
-          "chao.c3"
-        ],
-        "why": "golden tips, the punctual gold of the terrain (risk: reads like pickups/candles)"
+        },
+        "installed_as": "assets/world/void_c2/propsandbuildings.png"
       }
     }
   },
   "originals": {
     "assets/world/Tilesets.png": "86c869825b5ac72d12edbc8595e1c2cdc6d7a8d2efb5520c7e1be5f53ad3c367",
     "assets/world/vegetation.png": "fc45f50c8b5874dfa14418a2106ab99a77ddf67cc56d5d61db43297986e0f076",
-    "assets/world/propsandbuildings.png": "f0c947f6a22d11744cb96371b48431749c73657004e7511f4698e14cd6fd22af",
-    "assets/world/bluevegetation2.png": "6c20969120e0c23743a513e2711e2504609351f18bd6afd687ec619e32072168",
-    "assets/world/bluegrass.png": "273aad4c56bb428af80ba2a84ea02a8aa287f3e1c9ec124daa386c28f9b72504"
+    "assets/world/propsandbuildings.png": "f0c947f6a22d11744cb96371b48431749c73657004e7511f4698e14cd6fd22af"
   }
 }

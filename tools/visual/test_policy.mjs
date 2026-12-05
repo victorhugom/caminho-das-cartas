@@ -65,10 +65,11 @@ test('every scenario is either baselined or explicitly classified (nothing slips
   const loose = scenarios.filter((s) => !baselines.includes(s) && !pol[s]);
   assert.deepEqual(loose, [], 'scenarios without baseline and without a documented exception');
 });
-test('the M2 lobby baselines stay registered as deferred (mandatory M2 pending items)', () => {
+test('the three lobby baselines owed by M2 exist and are no longer deferred', () => {
   const pol = loadCoverage().scenario_policy;
   for (const s of ['combat_crosshair', 'combat_shot_in_deck_area', 'combat_click_over_prompt']) {
-    assert.equal(pol[s].category, 'baseline_deferred'); assert.match(pol[s].until, /M2/);
+    assert.equal(pol[s], undefined, `${s} must not stay in the policy`);
+    assert.ok(fs.existsSync(path.join(HERE, '..', '..', 'tests', 'visual', 'baselines', s, 'baseline.json')), `${s}: approved baseline missing`);
   }
 });
 test('CLI: policy.mjs check exits 0 on the repository state', () => {

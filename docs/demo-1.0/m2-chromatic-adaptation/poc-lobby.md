@@ -1,6 +1,6 @@
 # M2 — Prova de conceito cromática do lobby (Mundo do Vazio)
 
-Branch `demo/m2-chromatic-adaptation` (a partir da tag `demo-m1-accepted`). **Só o lobby.** Dungeons, outros mundos, personagens, inimigos, projéteis e UI **não foram tocados**. Fonte das cores: exclusivamente o pacote oficial `EP01_Vazio_Palette_Package_v1.0` (Lookdev C2 v1.0.0). Nada aqui está aprovado: **o próximo ponto de decisão é a sua avaliação visual** (D-67).
+Branch `demo/m2-chromatic-adaptation` (a partir da tag `demo-m1-accepted`). **Só o lobby.** Dungeons, outros mundos, personagens, inimigos, projéteis e UI **não foram tocados**. Fonte das cores: exclusivamente o pacote oficial `EP01_Vazio_Palette_Package_v1.0` (Lookdev C2 v1.0.0). **Atualização (2026-12-05): a versão D foi aprovada pelo usuário (D-69)**; produção e expansão em [void-world.md](void-world.md). O PoC (nó com teclas, cenários, alternativas de vegetação) está arquivado em `tools/m2_chromatic/poc/` e o gancho em `lobby.gd` foi removido; os caminhos abaixo refletem o estado original do PoC.
 
 ## 1. As quatro versões e como alternar no Godot
 

@@ -1,6 +1,6 @@
 {
   "scenario": "landing_to_lobby",
-  "approved_at": "2026-12-02T14:28:50.896Z",
+  "approved_at": "2026-12-05T16:40:32.519Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 400,
   "seed": 1234,
-  "trail_digest": "446793a42febf9b47402b170d8a23cac130f31e1357dbc4ddea84adda0afc4da",
+  "trail_digest": "533ad921c4f4712c2c85c24270f3458b61849fef11c582de4642e1e1c46c25a2",
   "probe_digest": "6c0dc6c6d91b7ad208141d397521c6fd27b58b653cb98c8378c625dbe8f77550",
   "image_determinism": false,
   "image_determinism_reason": "Frames after the anchor still differ in pixels because the anchor frame (when threaded loading finishes) varies by 1-3 frames and four shaders (crt, shine, stars, wind) animate with the global TIME uniform. Game STATE is identical; images are compared by SSIM.",
@@ -37,8 +37,8 @@
     },
     {
       "name": "lobby_loaded",
-      "frame": 77,
-      "sha256": "8517df2eefd956b22e51fc8675132c1ae4df66275a2da7020094f3f2e098b4d1",
+      "frame": 119,
+      "sha256": "9992d70881ebe073adea2206848b074b1a0c981bec1dab5ffb2f23d26dc7ea4e",
       "state": {
         "player_pos": "<CharacterBody2D>",
         "scene": "\"res://levels/lobby.tscn\""

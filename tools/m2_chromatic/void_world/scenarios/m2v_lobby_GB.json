@@ -1,0 +1,177 @@
+{
+ "name": "m2v_lobby_GB",
+ "description": "void world comparison",
+ "scene": "res://levels/lobby.tscn",
+ "seed": 4242,
+ "window": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "frames": 89,
+ "user_data": {
+  "max_health": 9,
+  "deck": [
+   {
+    "card": "res://cards/configs/card_config_basic_shoot.tres",
+    "quantity": 20
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "op": "call",
+   "frame": 2,
+   "node": "VoidChromatic",
+   "method": "_tint_background",
+   "args": [
+    "Color(0.16, 0.12, 0.80, 1)"
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 2,
+   "node": "VoidChromatic",
+   "method": "_refresh_tilemaps",
+   "args": []
+  },
+  {
+   "op": "set",
+   "frame": 3,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(713, 1012)"
+  },
+  {
+   "op": "spawn",
+   "frame": 3,
+   "scene": "res://enemies/enemyEye.tscn",
+   "parent": ".",
+   "name": "Eye0",
+   "pos": "Vector2(863, 1012)"
+  },
+  {
+   "op": "set",
+   "frame": 3,
+   "node": "Eye0",
+   "prop": "speed",
+   "value": "0"
+  },
+  {
+   "op": "aim",
+   "frame": 11,
+   "angle_deg": 0
+  },
+  {
+   "op": "action",
+   "frame": 12,
+   "action": "ui_attack",
+   "pressed": true
+  },
+  {
+   "op": "action",
+   "frame": 13,
+   "action": "ui_attack",
+   "pressed": false
+  },
+  {
+   "op": "set",
+   "frame": 31,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(770, 970)"
+  },
+  {
+   "op": "spawn",
+   "frame": 31,
+   "scene": "res://enemies/enemyEye.tscn",
+   "parent": ".",
+   "name": "Eye1",
+   "pos": "Vector2(920, 970)"
+  },
+  {
+   "op": "set",
+   "frame": 31,
+   "node": "Eye1",
+   "prop": "speed",
+   "value": "0"
+  },
+  {
+   "op": "aim",
+   "frame": 39,
+   "angle_deg": 0
+  },
+  {
+   "op": "action",
+   "frame": 40,
+   "action": "ui_attack",
+   "pressed": true
+  },
+  {
+   "op": "action",
+   "frame": 41,
+   "action": "ui_attack",
+   "pressed": false
+  },
+  {
+   "op": "set",
+   "frame": 59,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(904, 690)"
+  },
+  {
+   "op": "spawn",
+   "frame": 59,
+   "scene": "res://enemies/enemyEye.tscn",
+   "parent": ".",
+   "name": "Eye2",
+   "pos": "Vector2(1054, 690)"
+  },
+  {
+   "op": "set",
+   "frame": 59,
+   "node": "Eye2",
+   "prop": "speed",
+   "value": "0"
+  },
+  {
+   "op": "aim",
+   "frame": 67,
+   "angle_deg": 0
+  },
+  {
+   "op": "action",
+   "frame": 68,
+   "action": "ui_attack",
+   "pressed": true
+  },
+  {
+   "op": "action",
+   "frame": 69,
+   "action": "ui_attack",
+   "pressed": false
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 21,
+   "name": "door"
+  },
+  {
+   "frame": 49,
+   "name": "combat"
+  },
+  {
+   "frame": 77,
+   "name": "center"
+  }
+ ],
+ "probes": [
+  {
+   "name": "player_pos",
+   "node": "Player",
+   "prop": "global_position"
+  }
+ ]
+}

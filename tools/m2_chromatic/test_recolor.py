@@ -54,6 +54,21 @@ class RecolorTests(unittest.TestCase):
             out = {p[:3] for p in dst.getdata() if p[3] > 0}
             self.assertLessEqual(out, (orig - frm) | to, "output contains a colour that is neither original-unmapped nor a declared target")
 
+    def test_installed_production_atlases_are_the_verified_output(self):
+        """assets/world/void_c2/ (what Godot imports) must be byte-identical to a fresh run: nobody edited them by hand."""
+        for rel, spec in CFG["atlases"].items():
+            installed = os.path.join(ROOT, "assets", "world", "void_c2", spec["out"])
+            self.assertTrue(os.path.isfile(installed), installed)
+            self.assertEqual(sha(installed), self.m1["sets"]["vazio_poc"][rel]["output_sha256"], f"stale installed atlas: {spec['out']}")
+
+    def test_original_atlases_are_never_the_install_target(self):
+        for rel in CFG["atlases"]:
+            self.assertFalse(rel.startswith("assets/world/void_c2/"))
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, rel)))
+
+    def test_poc_alternatives_are_opt_in(self):
+        self.assertEqual({s for s in self.m1["sets"]}, {"vazio_poc"})
+
     def test_only_declared_files_are_written(self):
         written = {f for _, _, fs in os.walk(os.path.join(self.t1.name, "vazio_poc")) for f in fs}
         self.assertEqual(written, {s["out"] for s in CFG["atlases"].values()})

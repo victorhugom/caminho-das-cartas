@@ -1,6 +1,6 @@
 {
   "scenario": "lobby_walk",
-  "approved_at": "2026-12-05T04:43:08.508Z",
+  "approved_at": "2026-12-05T16:40:47.664Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 120,
   "seed": 1234,
-  "trail_digest": "d9bcb02f633e55afcd508a55264c1a3a75a1076829b8c0c1c47d1b9241c061aa",
+  "trail_digest": "621e014aad953d420d09b65c49864919c377b87f3f20cfe579d8cfca4915d7fa",
   "probe_digest": "990fa3f5c59299593bbee4b51941349dd7804fe3dfbba69458ecc26704ffbaa6",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "before",
       "frame": 8,
-      "sha256": "8da61fe136c69ba7cb3be082b0f5d56045648576928e9927d21605feaf0659f2",
+      "sha256": "7ee1878e91cddb67c986f527e479247d8ac46d2ee25ef70742449809b951b226",
       "state": {
         "player_dir": "\"down\"",
         "player_pos": "Vector2(974, 650)",
@@ -30,7 +30,7 @@
     {
       "name": "after_right",
       "frame": 52,
-      "sha256": "a1f448442541517e14f7d33b9a6e99af638b6defe0d66fdf3ddd4fed222db430",
+      "sha256": "fb000a86bf69709b37247d9cf10b1ce2e179de4bb1221b5027e786e0c0a71830",
       "state": {
         "player_dir": "\"right\"",
         "player_pos": "Vector2(1147.694, 650)",
@@ -40,7 +40,7 @@
     {
       "name": "after_down",
       "frame": 110,
-      "sha256": "e3e201fc969ecd72a3d1037b425da0af21fefb1a64627a262bd53c1f8d438477",
+      "sha256": "7f4dee5e84df8a04e045003a8891b1913445993910d41ac897b3da987fedd372",
       "state": {
         "player_dir": "\"down\"",
         "player_pos": "Vector2(1147.694, 810.00275)",
