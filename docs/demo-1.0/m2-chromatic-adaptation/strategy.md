@@ -29,3 +29,18 @@ A paleta oficial da animação já está definida. **Preservar integralmente** e
 * O amarelo do Maguinho (V2.1) é preservado **a menos que a paleta oficial o defina**; decisão sua.
 * Decidir: qual conjunto entra primeiro (recomendo uma sala do Vazio + jogador + um inimigo como amostra, depois o lote).
 * Pergunta objetiva que bloqueia tudo: **onde está a paleta oficial** (arquivo/valores)? (X-1)
+
+## 6. Investigação de leitura da paleta oficial (2026-12-04) — D-58
+Você informou que a paleta oficial existe no **projeto paralelo da animação**. Busquei **somente leitura** em `D:` e `E:` (nomes de pasta e arquivos de paleta; nada foi aberto além de metadados e de um arquivo de 358 bytes). **O projeto da animação (motor de animação) não foi encontrado no ambiente local.** Nenhuma referência a "paleta oficial" existe na documentação do projeto além das minhas próprias menções.
+Candidatos encontrados — **todos antigos, NENHUM tratado como oficial**:
+
+| Local | O que é | Data | Observação |
+|---|---|---|---|
+| `aprendendoGodot (GIT)/assets/player/palleta de cor 1.aseprite` (**rastreado neste repositório**) | indexado 16×2 px, 28 cores | 2024-10-26 | paleta do próprio jogo (início do projeto) |
+| `…/O Mistério das Cartas/aprendendoGodot-main/assets/paleta de cor 1.aseprite` e `…/assets/old/pres/palleta de cor 1.aseprite` | cópias antigas do mesmo arquivo | 2024-10 | idem |
+| `…/O Mistério das Cartas/media/Exploração de ID visual.ai` e `.jpg` (e uma cópia em `Caipirinha Interactive/`) | exploração de identidade visual | 2024-11-16 | referência visual, não é arquivo de paleta |
+| `…/media/Anim 1/` (`maguinho pegando a carta.kra`, trailer `.mp4`) | animação/trailer de 2024 | 2024-11-25 | **não** é o projeto da animação dos 4 episódios; um `.kra` guarda cores, mas não foi aberto |
+| `E:\Trabalho e Arte\Desenhos - Pinturas\O Mistério das Cartas\{concept,media}` | cópia dos mesmos `concept/` e `media/` | 2024-11 | idem |
+| `…/Desenhos - Pinturas/0 - Arquivo/2020/11 - Novembro/paleta.psd` | paleta de 2020 | 2020 | provavelmente sem relação; não aberto |
+
+Outros arquivos de paleta achados em `E:\Trabalho\…` pertencem a trabalhos de identidade visual de clientes e **foram ignorados** (fora do escopo). Pergunta objetiva: **qual é o caminho do projeto da animação** (ou o arquivo/valores da paleta oficial)? Sem isso o M2 não começa.

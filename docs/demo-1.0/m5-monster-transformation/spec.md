@@ -23,7 +23,10 @@ A transformação **sai do sistema de cartas** (hoje existe `CardDataTransformat
 ## 4. Garantir que o jogador experimente na demo [V2.2]
 A ultimate só existe depois do Monstro. Para a demo isso exige que **o Monstro seja derrotado antes do fim da jornada** e que haja inimigos suficientes depois dele (10 comuns ≈ cheia). Verificação: na jornada de playtest (M6), o jogador deve conseguir **acumular 100 de energia e ativar ao menos uma vez** após o desbloqueio; se não, ajustar a posição do Monstro ou a energia (decisão de level design, M6).
 
-## 5. Perguntas em aberto
+## 5. Avaliação pedida: momento narrativo do desbloqueio (D-55)
+Você pediu para **avaliar o momento narrativo mais adequado** para desbloquear a transformação. Critérios que posso medir (não decido a narrativa): (a) deixar tempo de jogo depois do desbloqueio para acumular 100 de energia e usar ao menos uma vez (§4); (b) não depender de o jogador derrotar o chefe final; (c) coerência com a cena que você definir (D-30). Opções a discutir quando você fornecer os fatos narrativos: logo após o Monstro (meio da jornada) · ao fim da 2ª ou 3ª dungeon · como recompensa de cena. Não decidido.
+
+## 5b. Perguntas em aberto
 * Qual inimigo/encontro é "o Monstro" na jornada atual (o Monstro-Salsicha? outro)? Fica antes do chefe final?
 * O que a transformação faz (stats, ataque, visual) e quem é o personagem transformado (D-30)?
 * Botão de ativação (PC/mobile).

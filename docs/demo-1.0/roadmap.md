@@ -10,7 +10,7 @@ Prioridade: **P0** essencial para a demo · **P1** importante · **P2** adiável
 
 | V2.2 | Marco | Estado | Era (V2.1) | Documento |
 |---|---|---|---|---|
-| **M1** | Refinamento do combate | IMPLEMENTADO; validação técnica concluída, **aguarda aprovação manual e dos baselines** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
+| **M1** | Refinamento do combate | IMPLEMENTADO; validação técnica concluída; `.uid` commitados (`fb7a530`); **aguarda playtest manual e aprovação dos baselines** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
 | **M2** | Adequação cromática (palette swap) | PROPOSTA de estratégia; **bloqueado pela paleta oficial** (ver §4) | parte do M3 (identidade visual) — **reformulação de arte descartada** | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) |
 | **M3** | Cartas, mana e inventário | PROPOSTA | M2 Card System (**substituído**: sem munição limitada) + parte do M4 (UI de cartas) | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) |
 | **M4** | Balanceamento e progressão | HIPÓTESES | parte do M2/M5 (loot, upgrades) | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) |
@@ -33,7 +33,7 @@ Marco anterior **M0** (base consolidada): FEITO localmente (branches `chore/godo
 | Cartas hoje (pré-M3) | cada carta é um "pente" de N usos; compra aleatória com `Q` (1 HP); saves sem versão. **Será substituído pelo M3.** Estado do código lido: [archive/m2-card-system-spec-v2.1.md §1](archive/m2-card-system-spec-v2.1.md) |
 | Mundo | fluxo completo do lobby ao chefe; faltam ritmo, tutorial, fases do chefe, reset na derrota, tela de conclusão. [m6-level-design-narrative/content-audit.md](m6-level-design-narrative/content-audit.md) |
 | Vida do jogador hoje | 9 HP nos cenários atuais. **A hipótese V2.2 é 6 HP (M4)**; não alterada |
-| Paleta oficial da animação | **não está no repositório** (ver §4) |
+| Paleta oficial da animação | existe no projeto paralelo da animação (D-58); **esse projeto não foi encontrado localmente**; candidatos antigos **não** são oficiais (ver §4 e [m2 strategy §6](m2-chromatic-adaptation/strategy.md)) |
 
 ## 2. Dependências entre marcos
 
@@ -108,7 +108,7 @@ flowchart LR
 
 | # | Dependência | Bloqueia | Estado |
 |---|---|---|---|
-| X-1 | **Paleta oficial da animação** (valores exatos) | M2 inteiro | Você informou que está definida; **não encontrei o arquivo no repositório**. Existe `paleta de cor 1.aseprite` numa cópia antiga do projeto (`aprendendoGodot-main/assets/`) que **não** foi lida nem assumida como a oficial. Preciso do arquivo/valores |
+| X-1 | **Paleta oficial da animação** (valores exatos) | M2 inteiro | Existe no projeto paralelo da animação. **Busca de leitura em D:/E: não achou esse projeto.** Só há arquivos antigos de 2024 (incl. `assets/player/palleta de cor 1.aseprite`, 16×2 px, 28 cores, rastreado no repositório) **não confirmados como oficiais**; lista em [m2 strategy §6](m2-chromatic-adaptation/strategy.md). Preciso do caminho do projeto ou do arquivo/valores |
 | X-2 | Respostas narrativas (D-30) | M5 (desbloqueio), M6 | PENDENTE |
 | X-3 | Cutscenes definitivas | integração final (M6/M8) | fora do repositório; não bloqueia |
 | X-4 | Escolha do backend e conta no provedor | M7 | PROPOSTA (§ spec M7) |

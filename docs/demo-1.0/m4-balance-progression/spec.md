@@ -19,7 +19,7 @@ Status: **HIPÓTESES — nada implementado.** Todos os valores abaixo são **hip
 | Vento | 2× | 15 | 0,85 s | repulsão e controle de espaço |
 | Cura | +2 HP | 40 | 30 s | recuperação de vida |
 
-**Conflito a reconciliar (D-43):** o cooldown **0,40 s do Básico** difere dos **0,5 s aprovados por você no M1 (D-31)**. O M1 permanece em 0,5 s; 0,40 s é só a hipótese do M4 e será decidida no playtest do balanceamento.
+**Conflito reconciliado (D-43, decidida em 2026-12-04):** o cooldown **0,40 s do Básico** difere dos **0,5 s aprovados no M1 (D-31)**. **Preservar 0,5 s e os 9 HP atuais; ambos serão reconsiderados durante o M4** (junto dos 6 HP da hipótese).
 
 ## 2. Leitura numérica das hipóteses (cálculo meu, a confirmar em simulação)
 Taxa de gasto contínuo (lançando sempre que o cooldown permite) e quanto dura 100 MP com a regeneração de 8 MP/s:
@@ -39,6 +39,7 @@ Achados (hipóteses a verificar, nada alterado):
 ## 3. Economia de recursos — a cura (atenção especial) [V2.2]
 * Cura custa 40 MP, ou **1,33 MP/s** na cadência de 30 s: a mana quase nunca limita; **só o cooldown** limita (**+4 HP/min** no máximo; com 6 HP máx., é 67 % da vida por minuto).
 * **Ciclo cura → shuffle:** shuffle custa 1 HP; uma cura (+2 HP/30 s) paga **2 shuffles por 30 s** a custo líquido de vida zero e só mana regenerável. Se o menu de tiragem puder ser aberto à vontade, isso é uma **economia infinita de tiragens**.
+* **Em avaliação (D-54, proposta do usuário):** a Cura com **número limitado de ativações por partida**, como exceção às habilidades reutilizáveis. É a proteção mais direta contra o ciclo cura → shuffle; medir contra as demais abaixo.
 * Proteções propostas (a decidir, D-46): (a) o shuffle só existe dentro de um **evento de tiragem** da exploração, nunca por abertura livre; (b) teto de shuffles por evento (HIPÓTESE: 3); (c) shuffle bloqueado em 1 HP [V2.2] e **sem cura durante o menu**; (d) cooldown **não** reinicia na troca [V2.2] — impede "trocar para curar de novo"; (e) mana por abate sem acumular acima do máximo e sem recompensa por inimigos que não reaparecem (farm).
 * Teste de invariante planejado: simulador determinístico (B-49) executa estratégias gananciosas (cura + shuffle contínuos) e verifica **HP + mana + tiragens** limitados por abates reais.
 
