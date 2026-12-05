@@ -26,8 +26,12 @@ export function categoryOf(policy, scenario) {
 }
 
 /** Structural validation of the policy block. scenarios/baselines: arrays of names found on disk. Returns [problem]. */
-export function validatePolicy(policy, scenarios, baselines) {
+export function validatePolicy(policy, scenarios, baselines, sharedKnownLog = []) {
   const bad = [];
+  for (const p of sharedKnownLog) {
+    try { new RegExp(p.pattern); } catch { bad.push(`scenario_policy_known_log: invalid pattern ${p.pattern}`); }
+    if (!p.reason || !String(p.reason).trim()) bad.push('scenario_policy_known_log: entry without reason');
+  }
   for (const [name, e] of Object.entries(policy || {})) {
     if (!scenarios.includes(name)) bad.push(`${name}: policy entry for a scenario that does not exist`);
     if (!e || !CATEGORIES.includes(e.category)) { bad.push(`${name}: category must be one of ${CATEGORIES.join(', ')}`); continue; }
@@ -75,7 +79,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (cmd === 'category') { console.log(categoryOf(cov.scenario_policy, arg)); process.exit(0); }
   if (cmd === 'check') {
     const { scenarios, baselines } = diskState();
-    const problems = validatePolicy(cov.scenario_policy, scenarios, baselines);
+    const problems = validatePolicy(cov.scenario_policy, scenarios, baselines, cov.scenario_policy_known_log);
     const n = (c) => Object.values(cov.scenario_policy || {}).filter((e) => e.category === c).length;
     for (const p of problems) console.log('FAIL  ' + p);
     console.log(`${problems.length ? 'POLICY INVALID' : 'POLICY OK'}: ${scenarios.length} scenarios, ${baselines.length} baselines, ${n('expectations_only')} expectations_only, ${n('baseline_deferred')} baseline_deferred`);

@@ -135,13 +135,14 @@ if (cmd === 'assert') {
   process.exit(res.every((x) => x.ok) ? 0 : 1);
 }
 
+const policyEntry = (cov, name) => { const e = (cov.scenario_policy || {})[name]; return e && { ...e, known_log: [...(cov.scenario_policy_known_log || []), ...(e.known_log || [])] }; };
 if (cmd === 'nobaseline') {
   // Verdict for a scenario that has NO approved baseline (see policy.mjs): expectations + engine log + category.
   const [run, scenario] = positional; if (!run || !scenario) die('usage: nobaseline <runDir> <scenario>');
   const cov = readJson(path.resolve(HERE, '../../tests/visual/coverage.json'));
   const category = categoryOf(cov.scenario_policy, scenario);
   const r = readJson(path.join(run, 'report.json'));
-  const v = judgeWithoutBaseline({ category, entry: (cov.scenario_policy || {})[scenario], run: r, expectResults: evaluateExpect(r), logEntries: scanRun(run) });
+  const v = judgeWithoutBaseline({ category, entry: policyEntry(cov, scenario), run: r, expectResults: evaluateExpect(r), logEntries: scanRun(run) });
   console.log(`${v.status}  ${scenario}  category=${category}`);
   for (const f of v.failures) console.log('  - ' + f);
   process.exit(v.status === 'FAIL' ? 1 : 0);

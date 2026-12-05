@@ -120,7 +120,7 @@ $bad = if ($sum -and $sum.Line -match "(\d+) errors \| (\d+) failures") { [int]$
 if ($code -eq 0 -and $cases -gt 0 -and $bad -eq 0) { Add-Result "G3 tests" "PASS" "$cases gdUnit4 test cases, 0 errors/failures" }
 else { Add-Result "G3 tests" "FAIL" "exit=$code cases=$cases :: $(($o | Select-String 'FAILED|Statistics' | Select-Object -First 3) -join ' | ')" }
 # infrastructure tests: the scenario policy (tools/visual/policy.mjs) is part of the gates, so it is tested too
-$o = node --test "$here\visual\test_policy.mjs" *>&1 | ForEach-Object { "$_" }
+$o = node --test --test-reporter=tap "$here\visual\test_policy.mjs" *>&1 | ForEach-Object { "$_" }
 $npass = ($o | Select-String "^# pass (\d+)" | Select-Object -Last 1); $nfail = ($o | Select-String "^# fail (\d+)" | Select-Object -Last 1)
 if ($LASTEXITCODE -eq 0 -and $npass -and $nfail -and $nfail.Matches[0].Groups[1].Value -eq "0") { Add-Result "G3 infra" "PASS" "$($npass.Matches[0].Groups[1].Value) node tests of the validation infrastructure, 0 failures" }
 else { Add-Result "G3 infra" "FAIL" "node --test tools/visual/test_policy.mjs failed :: $(($o | Select-String 'not ok|# fail' | Select-Object -First 3) -join ' | ')" }

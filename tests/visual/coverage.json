@@ -216,6 +216,9 @@
     ".import"
   ],
   "scenario_policy_comment": "Scenarios judged WITHOUT an approved baseline. Default (not listed) = baseline REQUIRED. expectations_only = explicit expectations + clean engine log; baseline_deferred = same, plus a tracked pending baseline (until). An existing baseline is always compared; stale entries fail tools/visual/policy.mjs check. Every entry needs a reason.",
+  "scenario_policy_known_log": [
+    { "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False", "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters); every baselined scenario already carries this warning in its log_baseline" }
+  ],
   "scenario_policy": {
       "combat_aim_360": {
           "category": "expectations_only",

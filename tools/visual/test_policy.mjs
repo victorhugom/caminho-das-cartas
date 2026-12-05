@@ -87,5 +87,9 @@ test('compare.mjs nobaseline: end-to-end verdicts on a synthetic run', () => {
   assert.equal(exec('health_save_max_low').status, 1, 'unmet expectation => fail');
   write({ ...good, errors: [{ type: 'error', text: 'SCRIPT ERROR: unexpected', frame: 3 }] });
   assert.equal(exec('health_save_max_low').status, 1, 'unexpected log error => fail');
+  write({ ...good, errors: [{ type: 'warning', text: "The Project Setting 'emulate_mouse_from_touch' should be set to False", frame: 1 }] });
+  assert.equal(exec('health_save_max_low').status, 0, 'the shared known warning is tolerated');
+  write({ ...good, errors: [{ type: 'warning', text: 'A brand new warning', frame: 1 }] });
+  assert.equal(exec('health_save_max_low').status, 1, 'any other warning fails');
   fs.rmSync(dir, { recursive: true, force: true });
 });

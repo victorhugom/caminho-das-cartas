@@ -15,6 +15,7 @@ if (-not $OutRoot) { $OutRoot = $OMDC.Runs }
 
 $project = Split-Path -Parent (Split-Path -Parent $here)
 $scenarios = Get-ChildItem (Join-Path $project "tests\visual\scenarios") -Filter *.json | ForEach-Object { $_.BaseName } | Sort-Object
+$allCount = @($scenarios).Count
 if ($Only.Count) { $scenarios = $scenarios | Where-Object { $Only -contains $_ } }
 if (-not $scenarios) { Write-Host "no scenarios selected"; exit 2 }
 
@@ -56,7 +57,7 @@ $pending = $results | Where-Object { $_.Compare -eq "DEFERRED" }
 foreach ($d in $pending) { Write-Host ("  ~ {0}: baseline DEFERRED (pending, see coverage.json scenario_policy)" -f $d.Scenario) }
 foreach ($b in $bad) { Write-Host ("  ! {0}: {1} {2}" -f $b.Scenario, $b.Compare, $b.Detail) }
 $summary = [ordered]@{
-    full = (-not $Only.Count); total = $results.Count
+    full = (@($scenarios).Count -eq $allCount); total = $results.Count
     baseline_pass = @($results | Where-Object { $_.Compare -eq "PASS" }).Count
     baseline_fail = @($results | Where-Object { $_.Compare -eq "FAIL" }).Count
     expectations_only = @($results | Where-Object { $_.Compare -eq "EXPECT-ONLY" }).Count
