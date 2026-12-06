@@ -56,3 +56,7 @@ O ambiente está pronto: siga o fluxo do `CLAUDE.md`. Ao entregar uma mecânica 
 ## M4.3 (coleção permanente)
 
 Limitações conhecidas: baselines de `deck_fan_screen`/`drag_real_mouse` divergem só pelo botão de debug "Modo:" e 2 cenários novos aguardam baseline (G5/G6 vermelhos de propósito até a aprovação); `landing_to_lobby` pode oscilar sob carga (carregamento assíncrono); `user_data.tres` ainda é gravado pelo caminho legado (`card_hand` invisível); só 6 cartas de coleção existem, o limite de 12 é validado por testes. Ver `docs/demo-1.0/m4-balance-progression/m4-3-collection.md`.
+
+## M4.3b (consolidação)
+
+Atualização: `landing_to_lobby` agora captura a tela de carregamento por evento de cena (`when_scene`), não por quadro fixo; baselines de `collection_panel`, `ritual_send_to_collection`, `deck_fan_screen` e `drag_real_mouse` seguem aguardando aprovação visual (painel em `_tools\omdc-review\m4-3b\index.html`; G5/G6 vermelhos de propósito até lá). Cartas comuns e chaves voltam a cada run (D-106); só cartas de uso único têm ponto único. `user_data.tres` ainda é gravado até o lote de aposentadoria do legado (`docs/demo-1.0/m4-balance-progression/legacy-retirement-plan.md`). O G8 só verifica que há um arquivo em `docs/**` na mudança: o conteúdo é responsabilidade de quem entrega.
