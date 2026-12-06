@@ -52,3 +52,7 @@ o runner e o gate agora leem o resumo do gdUnit.
 
 O ambiente está pronto: siga o fluxo do `CLAUDE.md`. Ao entregar uma mecânica nova, inclua o cenário (com `expect`) e a regra em
 `coverage.json`; antes de novas mecânicas de combate, vale cobrir o chefe e o `TriEye` com cenários.
+
+## M4.3 (coleção permanente)
+
+Limitações conhecidas: baselines de `deck_fan_screen`/`drag_real_mouse` divergem só pelo botão de debug "Modo:" e 2 cenários novos aguardam baseline (G5/G6 vermelhos de propósito até a aprovação); `landing_to_lobby` pode oscilar sob carga (carregamento assíncrono); `user_data.tres` ainda é gravado pelo caminho legado (`card_hand` invisível); só 6 cartas de coleção existem, o limite de 12 é validado por testes. Ver `docs/demo-1.0/m4-balance-progression/m4-3-collection.md`.
