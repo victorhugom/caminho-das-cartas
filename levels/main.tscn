@@ -1314,7 +1314,7 @@ item_id = "maindoubleshoot2"
 [node name="PickableCard9" parent="." unique_id=1545813844 instance=ExtResource("16_rt7d5")]
 position = Vector2(1066, 2345)
 card_config = ExtResource("23_nxwpp")
-item_id = "maindoubleshoot2"
+item_id = "maindoubleshoot3"
 
 [node name="PickableCard6" parent="." unique_id=1375961992 instance=ExtResource("16_rt7d5")]
 position = Vector2(427, 4032)
@@ -1328,6 +1328,7 @@ item_id = "mainhealth3"
 
 [node name="PickableGoldKey" parent="." unique_id=1044532111 instance=ExtResource("14_1mwr4")]
 position = Vector2(941, 434)
+item_id = "maingoldkey1"
 
 [node name="PickableCard" parent="." unique_id=54457274 instance=ExtResource("16_rt7d5")]
 position = Vector2(882, 438)

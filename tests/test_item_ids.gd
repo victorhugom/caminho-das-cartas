@@ -1,9 +1,9 @@
 ## M4.1 validation of the world pickups' `item_id` (a place's stable identity): every pickup in every scene must have
 ## a non-empty, well-formed id that is unique (within its scene and across the game). Reads the .tscn text only.
 ##
-## KNOWN_VIOLATIONS lists defects that exist in the scenes TODAY and need a one-line fix each through the Godot MCP
-## (scenes are never edited as text, CLAUDE.md rule 3). The test fails on any violation not listed AND on any listed
-## one that no longer exists, so fixing a scene forces removing its line here: the list can only shrink.
+## KNOWN_VIOLATIONS lists scene defects still waiting for a fix through the Godot MCP (scenes are never edited as text,
+## CLAUDE.md rule 3). It is EMPTY since M4.2: the 6 listed cases (4 nodes) were fixed in the scenes. The test fails
+## on any violation not listed AND on any listed one that no longer exists, so the list can only shrink.
 extends GdUnitTestSuite
 
 const PICKUP_SCENES: Array[String] = [
@@ -12,14 +12,7 @@ const PICKUP_SCENES: Array[String] = [
 ]
 const ID_FORMAT := "^[A-Za-z0-9_]+$"
 ## "<scene>|<node>|<problem>" -> why it is still there
-const KNOWN_VIOLATIONS := {
-	"res://levels/dungeons/dungeon_2.tscn|PickableCard|duplicate_in_scene": "same item_id as PickableCard2",
-	"res://levels/dungeons/dungeon_2.tscn|PickableCard2|duplicate_in_scene": "same item_id as PickableCard",
-	"res://levels/main.tscn|PickableCard5|duplicate_in_scene": "same item_id as PickableCard9",
-	"res://levels/main.tscn|PickableCard9|duplicate_in_scene": "same item_id as PickableCard5",
-	"res://levels/main.tscn|PickableGoldKey|missing_id": "the hub key has no item_id",
-	"res://levels/_test/playgroundMapVictor.tscn|PickableGoldKey|missing_id": "test playground key without item_id",
-}
+const KNOWN_VIOLATIONS := {}
 
 
 func _scene_files(dir: String, out: Array[String]) -> void:
