@@ -8,22 +8,31 @@
   Read-only on the source files.
 .PARAMETER Last     How many runs (newest first). Default 5.
 .PARAMETER Out      Output file. Default .\telemetry-report.json
-.PARAMETER Since   Ignore runs written before this time (e.g. -Since '2026-12-07'): older folders may hold test leftovers.
+.PARAMETER Since   Ignore runs written before this local date/time, ISO format: -Since '2026-12-06' or -Since '2026-12-06 14:30'.
+.PARAMETER Today   Only runs written today (local date); same as -Since <today 00:00>.
+.PARAMETER MinDuration  Ignore runs shorter than this many seconds (default 10): automated-test leftovers last ~0 s.
 .PARAMETER Dir      Telemetry folder (default: the game's user folder).
 #>
 param(
     [int]$Last = 5,
     [string]$Out = ".\telemetry-report.json",
     [string]$Dir = "",
-    [datetime]$Since = [datetime]::MinValue
+    [datetime]$Since = [datetime]::MinValue,
+    [switch]$Today,
+    [double]$MinDuration = 10
 )
 $ErrorActionPreference = "Stop"
+if ($Today) { $Since = (Get-Date).Date }
 if (-not $Dir) { $Dir = Join-Path $env:APPDATA "Godot\app_userdata\O Misterio das Cartas\telemetry" }
 if (-not (Test-Path $Dir)) { Write-Host "No telemetry folder yet: $Dir`nPlay one instrumented run from the editor (debug build) first."; exit 1 }
 $files = Get-ChildItem $Dir -Filter "run_*.json" | Where-Object { $_.LastWriteTime -ge $Since } | Sort-Object LastWriteTime -Descending | Select-Object -First $Last
 if (-not $files) { Write-Host "No run_*.json in $Dir (a run is written when you die or start a new run)."; exit 1 }
 $runs = @()
-foreach ($f in $files) { $runs += (Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json) }
+foreach ($f in $files) {
+    $r = Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ([double]$r.duration_s -ge $MinDuration) { $runs += $r }
+}
+if (-not $runs) { Write-Host "No run lasted at least $MinDuration s since $Since (lower -MinDuration to include shorter ones)."; exit 1 }
 $runs | ForEach-Object {
     [pscustomobject]@{
         run = $_.run_id; result = $_.cause; death_by = $_.death_cause; secs = $_.duration_s; combat = $_.combat_s
