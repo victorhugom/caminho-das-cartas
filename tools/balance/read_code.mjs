@@ -63,7 +63,7 @@ export function readCode() {
 		equipped_slots: constNum(tuning, "EQUIPPED_SLOTS"),
 		shuffle_hp_cost: constNum(runCards, "SHUFFLE_HP_COST"),
 		player: {
-			max_health_default: Number(read("default_user_data.tres").match(/max_health = (\d+)/)[1]),
+			max_health_default: Number(read("player/player_base_stats.gd").match(/const MAX_HEALTH := (\d+)/)[1]),
 			walk_speed: exportNum(player, "walk_speed"),
 			dash_speed: exportNum(player, "dash_speed"),
 			dash_duration: exportNum(player, "dash_duration"),
