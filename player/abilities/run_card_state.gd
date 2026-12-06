@@ -14,6 +14,11 @@ extends RefCounted
 ##    It is a permutation of the same 6 units, so however many swaps and menu reopenings happen, the player can never
 ##    see a card that was not already equipped or on the table: only a paid shuffle reveals new cards;
 ##  * cards acquired during exploration go straight to the reserve (not to the table).
+##
+## THE BASIC CARD (D-84 revised by D-88) is an ordinary deck unit: the first card received, free and infinite,
+## but it may be moved, returned to the reserve, replaced or swapped away like any other. What can never happen is a
+## dead end (D-88): while the journey runs, no swap may leave the hand WITHOUT a shot card (`Result.NO_SHOT`), and the
+## deck screen refuses to start a journey with no shot card in hand. Any shot card satisfies it; none is mandatory.
 
 signal changed
 
@@ -27,6 +32,7 @@ enum Result {
 	LOW_HP,
 	NEEDS_PAYMENT,
 	BAD_CARD,
+	NO_SHOT,
 }
 
 const HAND_SIZE := AbilityTuning.EQUIPPED_SLOTS
@@ -60,6 +66,68 @@ static func new_run(
 			state.owned.append(id)
 	state.draw.seed = seed_value if seed_value != 0 else int(Time.get_ticks_usec()) ^ randi()
 	return state
+
+
+## Initial build (before the journey): the chosen cards are equipped, `reserve` fills the rest, the draw starts clean.
+## In place (same object): whoever listens to `changed` keeps listening.
+func reset_build(chosen: Array[StringName], reserve: Array[StringName], seed_value := 0) -> void:
+	var fresh := RunCardState.new_run(chosen, reserve, seed_value)
+	owned = fresh.owned
+	equipped = fresh.equipped
+	draw = fresh.draw
+	changed.emit()
+
+
+## true when at least one of the equipped cards is a SHOT card (the player can always attack): the no-dead-end rule.
+func hand_has_shot() -> bool:
+	for unit in equipped:
+		if unit >= 0 and unit < owned.size():
+			var def := AbilityTuning.get_def(owned[unit])
+			if def != null and def.is_shot():
+				return true
+	return false
+
+
+## First shot card of the hand (hand order), or &"" when there is none.
+func first_shot_id() -> StringName:
+	for id in equipped_ids():
+		var def := AbilityTuning.get_def(id) if id != &"" else null
+		if def != null and def.is_shot():
+			return id
+	return &""
+
+
+## Deck management (before the journey): puts `unit` (reserve or already equipped) into hand position `slot`.
+## From the reserve it REPLACES the occupant (which goes back to the reserve); from another position the two swap.
+func equip(unit: int, slot: int) -> Result:
+	if unit < 0 or unit >= owned.size():
+		return Result.BAD_UNIT
+	if slot < 0 or slot >= HAND_SIZE:
+		return Result.BAD_SLOT
+	var occupant := equipped[slot]
+	if occupant == unit:
+		return Result.OK
+	var from_slot := equipped.find(unit)
+	if from_slot >= 0:
+		equipped[from_slot] = occupant
+		equipped[slot] = unit
+	else:
+		equipped[slot] = unit
+		draw.options.erase(unit)
+	changed.emit()
+	return Result.OK
+
+
+## Deck management: takes the card out of hand position `slot` back to the reserve (refused for the basic card).
+func unequip(slot: int) -> Result:
+	if slot < 0 or slot >= HAND_SIZE:
+		return Result.BAD_SLOT
+	var unit := equipped[slot]
+	if unit < 0:
+		return Result.BAD_UNIT
+	equipped[slot] = -1
+	changed.emit()
+	return Result.OK
 
 
 func equipped_ids() -> Array[StringName]:
@@ -121,7 +189,11 @@ func replace_unit(unit: int, id: StringName) -> Result:
 		return Result.BAD_CARD
 	if unit < 0 or unit >= owned.size():
 		return Result.BAD_UNIT
+	var previous := owned[unit]
 	owned[unit] = id
+	if equipped.has(unit) and not hand_has_shot():
+		owned[unit] = previous  # no dead end: refused, nothing changes
+		return Result.NO_SHOT
 	changed.emit()
 	return Result.OK
 
@@ -164,6 +236,9 @@ func swap(option_index: int, slot: int) -> Result:
 	var incoming := draw.options[option_index]
 	var outgoing := equipped[slot]
 	equipped[slot] = incoming
+	if not hand_has_shot():
+		equipped[slot] = outgoing  # no dead end: refused, nothing changes
+		return Result.NO_SHOT
 	if outgoing >= 0:
 		draw.options[option_index] = outgoing
 	else:

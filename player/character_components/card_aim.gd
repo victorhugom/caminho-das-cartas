@@ -85,6 +85,14 @@ var _sparks_anchor: Node2D
 var _sort_shift := 0.0
 var _sort_applied_y := 0.0
 var _recoil_tween: Tween
+var _swap_tween: Tween
+var _preview: Node2D
+## the card shown on the orbit (an AbilityDef id)
+var card_id: StringName = &""
+var preview_active := false
+var preview_range := 0.0
+var preview_radius := 0.0
+var preview_valid := true
 var _recoil_amount := 0.0
 var _behind := false
 ## true while the card is drawn behind the body (aiming away from the camera)
@@ -412,22 +420,119 @@ func _update_depth(direction: Vector2) -> void:
 		parent.move_child(self, 0 if behind else parent.get_child_count() - 1)
 
 
-## PLACEHOLDER art for the orbiting card (drawn in code, no asset): a small gold-rimmed card tinted by element,
-## always upright
-## (never rotates with the aim; it orbits the head and may overlap the body). Replaced in Visual Identity 2.0.
+## The orbiting card: draws the ORIGINAL art of the active card (AbilityDef.card_art + icon), always upright (never
+## rotates with the aim; it orbits the head and may overlap the body). Without art (never in the game) it falls back
+## to a plain element-tinted card so a missing texture is visible, not invisible.
 class _CardGlyph:
 	extends Node2D
+	## on-screen size of the card: the approved orbit card was 8x12; the original art keeps its 83:126 proportion
+	const CARD_SIZE := Vector2(12, 18)
+	const ICON_SIZE := Vector2(6, 6)
 	var color := Color.WHITE
 	var flash := 0.0
+	var art: Texture2D
+	var icon: Texture2D
+
+	func _init() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 	func _draw() -> void:
-		var gold := Color(0.96, 0.78, 0.25)
-		draw_circle(Vector2.ZERO, 8.0, Color(color.r, color.g, color.b, 0.16))
-		draw_rect(Rect2(-4, -6, 8, 12), Color(0.12, 0.08, 0.2))
-		draw_rect(Rect2(-4, -6, 8, 12), gold, false, 1.0)
-		draw_rect(Rect2(-3, -5, 6, 10), color.lerp(Color.WHITE, flash))
-		draw_rect(Rect2(-1, -1, 2, 2), Color.WHITE)
+		var tint := Color.WHITE.lerp(Color(2, 2, 2), flash * 0.5)
+		draw_circle(Vector2.ZERO, 9.0, Color(color.r, color.g, color.b, 0.16 + 0.2 * flash))
+		if art == null:
+			draw_rect(Rect2(-5, -8, 10, 16), color.lerp(Color.WHITE, flash))
+			return
+		draw_texture_rect(art, Rect2(-CARD_SIZE / 2.0, CARD_SIZE), false, tint)
+		if icon:
+			var at := Vector2(-ICON_SIZE.x / 2.0, CARD_SIZE.y / 2.0 - ICON_SIZE.y - 1.0)
+			draw_texture_rect(icon, Rect2(at, ICON_SIZE), false, tint)
 
 	func _process(_delta: float) -> void:
 		if flash > 0.0:
 			queue_redraw()
+
+
+## Shows the card of `def` (its original art) on the orbit. A different card plays a quick swap: the card turns
+## edge-on, the art changes, it pops back with a small overshoot (~0.18 s real time, even in slow motion).
+func set_card(def: AbilityDef, animate := true) -> void:
+	if _glyph == null or def == null:
+		return
+	var changed := _glyph.art != def.card_art
+	card_id = def.id
+	element = def.element
+	if not changed:
+		return
+	if _swap_tween:
+		_swap_tween.kill()
+	if not animate or not is_inside_tree():
+		_glyph.art = def.card_art
+		_glyph.icon = def.card_icon
+		_glyph.scale = Vector2.ONE
+		_glyph.queue_redraw()
+		return
+	_swap_tween = create_tween().set_speed_scale(1.0 / maxf(Engine.time_scale, 0.05))
+	_swap_tween.tween_property(_glyph, "scale:x", 0.0, 0.05)
+	_swap_tween.tween_callback(
+		func() -> void:
+			_glyph.art = def.card_art
+			_glyph.icon = def.card_icon
+			_glyph.queue_redraw()
+	)
+	_swap_tween.tween_property(_glyph, "scale", Vector2(1.25, 1.25), 0.08).set_trans(Tween.TRANS_BACK)
+	_swap_tween.tween_property(_glyph, "scale", Vector2.ONE, 0.05)
+	if is_inside_tree():
+		var tint := CombatFx.element_color(def.element)
+		CombatFx.burst(_fx_parent(), _glyph.global_position, tint, Vector2.UP, 4, 40.0, 0.2, 180.0)
+
+
+## Texture currently on the orbit card (probe: the art must follow the active card).
+func orbit_art() -> Texture2D:
+	return _glyph.art if _glyph else null
+
+
+## Preparation preview of a targeted ability: a line along the aim and a circle where it would land.
+## `valid` tints it (red = cannot be confirmed). Cleared with clear_preview().
+func show_preview(range_px: float, radius_px: float, valid := true) -> void:
+	preview_active = true
+	preview_range = range_px
+	preview_radius = radius_px
+	preview_valid = valid
+	if _preview == null:
+		_preview = _AimPreview.new()
+		_preview.name = "Preview"
+		_preview.z_index = 1
+		add_child(_preview)
+	_preview.owner_aim = self
+	_preview.queue_redraw()
+
+
+func clear_preview() -> void:
+	preview_active = false
+	if _preview:
+		_preview.queue_free()
+		_preview = null
+
+
+## World point a targeted ability would hit: along the aim, at the cursor distance clamped to the preview range.
+func target_point() -> Vector2:
+	var center := orbit_center()
+	var cursor_distance := (mouse_world_position() - center).length() if mouse_active else preview_range
+	return center + aim_direction * clampf(cursor_distance, min_aim_distance, preview_range)
+
+
+class _AimPreview:
+	extends Node2D
+	var owner_aim: CardAim
+
+	func _process(_delta: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		if owner_aim == null:
+			return
+		var origin := owner_aim.orbit_center() - global_position
+		var target := owner_aim.target_point() - global_position
+		var col := Color(0.55, 1.0, 0.8, 0.9) if owner_aim.preview_valid else Color(1.0, 0.3, 0.35, 0.9)
+		draw_dashed_line(origin, target, col, 1.0, 3.0)
+		draw_circle(target, owner_aim.preview_radius, Color(col.r, col.g, col.b, 0.18))
+		draw_arc(target, owner_aim.preview_radius, 0.0, TAU, 32, col, 1.0)

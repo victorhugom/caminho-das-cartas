@@ -37,6 +37,8 @@ var busy := false
 var plays := 0
 var swaps_done := 0
 var last_message := ""
+## probe: true when the last opening showed the SAME options the menu was closed with (reopening never renews them)
+var reopened_same_options := false
 
 var _root: Control
 var _dim: ColorRect
@@ -51,8 +53,19 @@ var _option_nodes: Array[Control] = []
 var _slot_frames: Array[Control] = []
 var _hand_nodes: Array[Control] = []
 var _grid_nodes: Array[Control] = []
+var _options_at_close := ""
 var _previous_time_scale := 1.0
+var _applied_scale := -1.0  # the scale this menu set (-1 = none)
 var _sounds := {}
+## drag and drop of a revealed card (same interaction as the deck screen; click-click stays as the alternative)
+var drag_option := -1
+var drags_done := 0
+var cancels_done := 0
+var _press_option := -1
+var _press_slot := -1
+var _press_pos := Vector2.ZERO
+var _drag_offset := Vector2.ZERO
+var _hand_by_slot: Dictionary = {}  # hand position -> card node (empty positions have none)
 
 
 func _ready() -> void:
@@ -63,6 +76,7 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP  # the whole screen belongs to the menu: nothing leaks to combat
 	add_child(_root)
+	_root.gui_input.connect(_on_root_input)
 	_dim = ColorRect.new()
 	_dim.color = Color(0.0, 0.0, 0.06, 0.62)
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -113,7 +127,10 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	_restore_time()  # a scene change with the menu open must never leave the game slowed down
+	# a scene change (or freeing the Player) with the menu open must never leave the game slowed down, and the
+	# persisted Player must not come back "open"
+	close()
+	_restore_time()
 
 
 # ---- open / close --------------------------------------------------------------------------------------------
@@ -132,6 +149,7 @@ func open() -> void:
 	mode = Mode.DRAW
 	_enter()
 	var created: bool = player.run_cards.open_draw()["created"]
+	reopened_same_options = not created and _options_at_close != "" and _options_at_close == _options_key()
 	if created:
 		_play_ritual(false)
 	else:
@@ -154,11 +172,19 @@ func close() -> void:
 	if mode == Mode.REPLACE and player.pending_card != &"":
 		last_message = "carta recusada"
 		player.pending_card = &""  # closing the replace menu refuses the card
+	_options_at_close = _options_key()
 	is_open = false
 	busy = false
 	visible = false
 	_restore_time()
 	closed.emit()
+
+
+func _options_key() -> String:
+	var parts: Array[String] = []
+	for id in player.run_cards.option_ids():
+		parts.append(String(id))
+	return "-".join(parts)
 
 
 func _enter() -> void:
@@ -172,14 +198,18 @@ func _enter() -> void:
 
 
 func _slow_time() -> void:
-	if slow_motion < 1.0:
-		_previous_time_scale = Engine.time_scale if Engine.time_scale >= 1.0 else _previous_time_scale
-		Engine.time_scale = clampf(slow_motion, 0.05, 1.0)
+	if slow_motion < 1.0 and _applied_scale < 0.0:
+		_previous_time_scale = Engine.time_scale
+		_applied_scale = clampf(slow_motion, 0.05, 1.0)
+		Engine.time_scale = _applied_scale
 
 
+## Gives back exactly the scale found at opening, and only if nobody else changed it meanwhile.
 func _restore_time() -> void:
-	if Engine.time_scale < 1.0:
-		Engine.time_scale = maxf(_previous_time_scale, 1.0)
+	if _applied_scale >= 0.0:
+		if is_equal_approx(Engine.time_scale, _applied_scale):
+			Engine.time_scale = _previous_time_scale
+		_applied_scale = -1.0
 
 
 ## A tween that runs in UI real time even while the world is slowed.
@@ -193,7 +223,7 @@ func _ui_tween() -> Tween:
 
 
 func _center() -> Vector2:
-	return get_viewport().get_visible_rect().size / 2.0
+	return get_viewport().get_visible_rect().size / 2.0 + Vector2(0, -30)  # clear of the bottom HUD
 
 
 func option_position(i: int) -> Vector2:
@@ -270,58 +300,20 @@ func _make_back() -> Control:
 	return card
 
 
-## A face-up card. `click` = what a click on it does (empty Callable = not clickable).
 func _make_card(id: StringName, click := Callable()) -> Control:
-	var def := AbilityTuning.get_def(id)
-	var card := Control.new()
-	card.size = CARD_SIZE
-	card.pivot_offset = CARD_SIZE / 2.0
-	card.mouse_filter = Control.MOUSE_FILTER_STOP if click.is_valid() else Control.MOUSE_FILTER_IGNORE
-	var panel := Panel.new()
-	panel.name = "Face"
-	panel.size = CARD_SIZE
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", _box(PANEL, BORDER, 2))
-	card.add_child(panel)
-	var gem := ColorRect.new()
-	gem.color = CombatFx.element_color(def.element)
-	gem.position = Vector2(CARD_SIZE.x / 2.0 - 14, 12)
-	gem.size = Vector2(28, 22)
-	gem.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(gem)
-	var lines := [
-		[def.display_name, 13, 44],
-		["dano ×%s" % str(def.damage_mult), 11, 64],
-		["%d MP" % roundi(def.mana_cost), 12, 82],
-		["%.2f s" % def.cooldown, 11, 98],
-	]
-	for line: Array in lines:
-		var label := _label(line[0], line[1])
-		label.position = Vector2(0, line[2])
-		label.size = Vector2(CARD_SIZE.x, 18)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card.add_child(label)
-	if click.is_valid():
-		card.gui_input.connect(
-			func(event: InputEvent) -> void:
-				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-					click.call()
-		)
-	return card
+	return CardView.build(id, click)
 
 
 func _clear(nodes: Array[Control]) -> void:
 	for n in nodes:
 		if is_instance_valid(n):
+			n.name = "Discarded"  # frees the name now: the rebuilt cards keep their own (Option0, ...)
 			n.queue_free()
 	nodes.clear()
 
 
 func _set_glow(card: Control, on: bool) -> void:
-	var face := card.get_node_or_null("Face") as Panel
-	if face:
-		face.add_theme_stylebox_override("panel", _box(PANEL, GOLD if on else BORDER, 3 if on else 2))
-	card.scale = Vector2.ONE * (1.1 if on else 1.0)
+	CardView.set_glow(card, on)
 
 
 # ---- the table (options + hand) ----------------------------------------------------------------------------
@@ -340,14 +332,16 @@ func _draw_mode_ui() -> void:
 
 func _refresh_hand() -> void:
 	_clear(_hand_nodes)
+	_hand_by_slot.clear()
 	var ids := player.run_cards.equipped_ids()
 	for i in AbilityTuning.EQUIPPED_SLOTS:
 		if ids[i] == &"":
 			continue
-		var card := _make_card(ids[i], _on_slot_clicked.bind(i))
+		var card := _make_card(ids[i])  # pointer input is routed by the table (_on_root_input)
 		card.position = hand_position(i)
 		_root.add_child(card)
 		_hand_nodes.append(card)
+		_hand_by_slot[i] = card
 	_update_state_text()
 
 
@@ -355,7 +349,8 @@ func _refresh_options(face_up: bool) -> void:
 	_clear(_option_nodes)
 	var ids := player.run_cards.option_ids()
 	for i in ids.size():
-		var card := _make_card(ids[i], _on_option_clicked.bind(i)) if face_up else _make_back()
+		var card := _make_card(ids[i]) if face_up else _make_back()
+		card.name = "Option%d" % i
 		card.position = option_position(i)
 		_root.add_child(card)
 		_option_nodes.append(card)
@@ -399,12 +394,23 @@ func _on_option_clicked(i: int) -> void:
 func _on_slot_clicked(slot: int) -> void:
 	if busy or mode != Mode.DRAW or selected_option < 0:
 		return
-	var option := selected_option
+	_swap_into(selected_option, slot)
+
+
+## The one place where a revealed card enters the hand (click-click and drag and drop share it). false = refused,
+## nothing changed. The rule itself is RunCardState.swap: a permutation of the same visible cards.
+func _swap_into(option: int, slot: int) -> bool:
 	var moving := _option_nodes[option]
 	var target := hand_position(slot)
-	var old_hand := _hand_nodes[slot] if slot < _hand_nodes.size() else null
-	if player.run_cards.swap(option, slot) != RunCardState.Result.OK:
-		return
+	var old_hand: Control = _hand_by_slot.get(slot)
+	var swap_result := player.run_cards.swap(option, slot)
+	if swap_result == RunCardState.Result.NO_SHOT:
+		last_message = "a mão precisa de uma carta de tiro"
+		_play("sacrifice")
+		_message.text = last_message
+		return false
+	if swap_result != RunCardState.Result.OK:
+		return false
 	swaps_done += 1
 	selected_option = -1
 	busy = true
@@ -426,6 +432,111 @@ func _on_slot_clicked(slot: int) -> void:
 			_refresh_hand()
 			_refresh_options(true)
 	)
+	return true
+
+
+# ---- drag and drop -------------------------------------------------------------------------------------------
+
+
+func _on_root_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		on_pointer_moved(event.position)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			on_pointer_pressed(event.position)
+		else:
+			on_pointer_released(event.position)
+
+
+## Index of the revealed card under `point` (-1 = none).
+func option_at(point: Vector2) -> int:
+	for i in _option_nodes.size():
+		if Rect2(_option_nodes[i].position, CARD_SIZE).has_point(point):
+			return i
+	return -1
+
+
+## Hand position (0-based) under `point`: its frame, empty or not (-1 = none).
+func slot_at(point: Vector2) -> int:
+	for i in AbilityTuning.EQUIPPED_SLOTS:
+		if Rect2(hand_position(i) - Vector2(4, 4), CARD_SIZE + Vector2(8, 8)).grow(6.0).has_point(point):
+			return i
+	return -1
+
+
+func on_pointer_pressed(point: Vector2) -> void:
+	_press_option = -1
+	_press_slot = -1
+	if busy or mode != Mode.DRAW:
+		return
+	_press_pos = point
+	_press_option = option_at(point)
+	if _press_option >= 0:
+		_drag_offset = _option_nodes[_press_option].position + CARD_SIZE / 2.0 - point
+	else:
+		_press_slot = slot_at(point)
+
+
+func on_pointer_moved(point: Vector2) -> void:
+	if drag_option >= 0:
+		_option_nodes[drag_option].position = point + _drag_offset - CARD_SIZE / 2.0
+		_highlight_slot(slot_at(point))
+	elif _press_option >= 0 and point.distance_to(_press_pos) > 6.0:
+		drag_option = _press_option
+		var card := _option_nodes[drag_option]
+		card.z_index = 60
+		_play("deal")
+		var tween := _ui_tween()  # anticipation: a short squash, then the card lifts
+		tween.tween_property(card, "scale", Vector2.ONE * 0.94, 0.05)
+		tween.tween_property(card, "scale", Vector2.ONE * 1.18, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func on_pointer_released(point: Vector2) -> void:
+	if drag_option >= 0:
+		var option := drag_option
+		drag_option = -1
+		_highlight_slot(-1)
+		var slot := slot_at(point)
+		var ok := slot >= 0 and _swap_into(option, slot)
+		if ok:
+			drags_done += 1
+		else:
+			_return_option(option, slot >= 0)
+	elif _press_option >= 0:
+		_on_option_clicked(_press_option)
+	elif _press_slot >= 0:
+		_on_slot_clicked(_press_slot)
+	_press_option = -1
+	_press_slot = -1
+
+
+## A cancelled / refused transfer: the card glides back to its place on the table with a little overshoot.
+func _return_option(option: int, refused: bool) -> void:
+	cancels_done += 1
+	if not refused:
+		last_message = "transferência cancelada"
+		_message.text = "Transferência cancelada"
+	var card := _option_nodes[option]
+	card.z_index = 0
+	var tween := _ui_tween().set_parallel(true)
+	tween.tween_property(card, "position", option_position(option), 0.22).set_trans(Tween.TRANS_BACK)
+	tween.tween_property(card, "scale", Vector2.ONE, 0.15)
+	if selected_option >= 0 and selected_option < _option_nodes.size():
+		_set_glow(_option_nodes[selected_option], false)
+	selected_option = -1
+
+
+func _highlight_slot(hot: int) -> void:
+	for i in _slot_frames.size():
+		var on := i == hot
+		(_slot_frames[i] as Panel).add_theme_stylebox_override(
+			"panel",
+			_box(
+				Color(0.2, 0.17, 0.05, 0.85) if on else Color(0.03, 0.03, 0.1, 0.8),
+				GOLD if on else BORDER.darkened(0.2),
+				3 if on else 2
+			)
+		)
 
 
 # ---- shuffle / the ritual -----------------------------------------------------------------------------------
@@ -529,7 +640,7 @@ func _flip(i: int, half: float) -> void:
 		func() -> void:
 			if not is_instance_valid(back) or i >= ids.size():
 				return
-			var face := _make_card(ids[i], _on_option_clicked.bind(i))
+			var face := _make_card(ids[i])
 			face.position = back.position
 			face.scale.x = 0.0
 			_root.add_child(face)

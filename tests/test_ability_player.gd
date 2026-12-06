@@ -10,6 +10,7 @@ var _player: Player
 
 
 func before_test() -> void:
+	Globals.run = RunState.new_run()  # the legacy test hand: fire, water, wind  # every test starts a fresh run
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -23,6 +24,7 @@ func before_test() -> void:
 
 
 func after_test() -> void:
+	Globals.run = null
 	get_tree().paused = false
 	get_tree().current_scene = _previous_scene
 	_holder.free()
@@ -35,7 +37,7 @@ func _tick(seconds: float) -> void:
 
 
 func test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown() -> void:
-	var cases := {0: [&"fire", 12.0, 0.55], 1: [&"water", 8.0, 0.40], 2: [&"wind", 15.0, 0.85]}
+	var cases := {0: [&"fire", 12.0, 0.50], 1: [&"water", 8.0, 0.35], 2: [&"wind", 15.0, 0.75]}
 	for slot: int in cases:
 		var before := _player.mana.current
 		assert_bool(_player.cast_slot(slot)).is_true()
@@ -71,20 +73,22 @@ func test_exactly_enough_mana_casts_and_leaves_zero() -> void:
 	assert_float(_player.mana.current).is_equal(0.0)
 
 
-func test_the_basic_attack_works_with_zero_mana_and_costs_nothing() -> void:
+func test_the_basic_card_works_with_zero_mana_and_costs_nothing() -> void:
+	_player.debug_deck([&"basic", &"fire", &"water"], [])
 	_player.mana.current = 0.0
-	assert_bool(_player.try_fire()).is_true()
+	assert_bool(_player.cast_slot(0)).is_true()  # the basic card is a deck card in slot 1
 	assert_float(_player.mana.current).is_equal(0.0)
-	assert_float(_player.fire_cooldown_timer).is_equal(0.5)
-	assert_float(_player.last_fire_cooldown).is_equal(0.5)
+	assert_float(_player.fire_cooldown_timer).is_equal(0.45)
+	assert_float(_player.last_fire_cooldown).is_equal(0.45)
 
 
-func test_the_basic_attack_is_independent_of_ability_cooldowns() -> void:
-	assert_bool(_player.cast_slot(2)).is_true()  # wind, 0.85 s
-	assert_bool(_player.try_fire()).is_true()  # the basic attack is not blocked by it
-	assert_bool(_player.try_fire()).is_false()  # but it has its own 0.5 s cadence
+func test_the_basic_card_is_independent_of_other_cards_cooldowns() -> void:
+	_player.debug_deck([&"basic", &"fire", &"water"], [])
+	assert_bool(_player.cast_slot(1)).is_true()  # fire, 0.5 s
+	assert_bool(_player.cast_slot(0)).is_true()  # the basic card is not blocked by it
+	assert_bool(_player.cast_slot(0)).is_false()  # but it has its own 0.45 s cadence
 	_tick(0.5)
-	assert_bool(_player.try_fire()).is_true()
+	assert_bool(_player.cast_slot(0)).is_true()
 
 
 func test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_cooldown() -> void:
@@ -93,7 +97,7 @@ func test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_coo
 	assert_bool(_player.cast_slot(2)).is_true()
 	assert_bool(_player.cast_slot(0)).is_false()
 	assert_bool(_player.cast_slot(1)).is_false()
-	_tick(0.41)  # water (0.40) is back, fire (0.55) is not
+	_tick(0.41)  # water (0.35) is back, fire (0.50) is not
 	assert_bool(_player.cast_slot(1)).is_true()
 	assert_bool(_player.cast_slot(0)).is_false()
 	_tick(0.2)
@@ -127,7 +131,8 @@ func test_fire_projectile_carries_the_ability_damage() -> void:
 	assert_bool(_player.cast_slot(0)).is_true()
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal_approx(2.5, 1e-6)
 	assert_object(_player.shooter.last_projectile.source).is_same(_player)
-	assert_bool(_player.try_fire()).is_true()
+	_player.debug_deck([&"basic", &"fire", &"water"], [])
+	assert_bool(_player.cast_slot(0)).is_true()
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal(1.0)
 
 

@@ -9,7 +9,8 @@ var _player: Player
 
 
 func before_test() -> void:
-	Globals.run_cards = RunCardState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.STARTING_RESERVE, 4242)
+	Globals.run = RunState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.PLAYTEST_RESERVE, 4242)
+	Globals.run.build_confirmed = true
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -27,7 +28,7 @@ func after_test() -> void:
 	get_tree().paused = false
 	get_tree().current_scene = _previous_scene
 	_holder.free()
-	Globals.run_cards = null
+	Globals.run = null
 
 
 func test_the_ritual_timings_are_the_specified_ones() -> void:
@@ -42,7 +43,7 @@ func test_the_ritual_timings_are_the_specified_ones() -> void:
 
 
 func test_the_player_shares_the_run_state_and_mirrors_the_hand() -> void:
-	assert_object(_player.run_cards).is_same(Globals.run_cards)
+	assert_object(_player.run_cards).is_same(Globals.run.cards)
 	assert_array(_player.loadout.slots).is_equal([&"fire", &"water", &"wind"])
 
 
@@ -195,5 +196,5 @@ func test_a_card_found_with_room_goes_to_the_reserve_silently() -> void:
 
 func test_unmapped_legacy_cards_are_ignored() -> void:
 	_player.acquire_card(&"")
-	_player.acquire_card(&"earth")
+	_player.acquire_card(&"transform")  # the Transform card belongs to M5: still unmapped
 	assert_int(_player.run_cards.owned.size()).is_equal(6)

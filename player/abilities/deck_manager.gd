@@ -1,0 +1,644 @@
+class_name DeckManager
+extends CanvasLayer
+## Deck management before the journey (M3 final refinement, D-84): ONE screen, replacing the old three rows of repeated
+## cards. The available cards (every deck card that is not equipped) lie in a fan at the top; the three equipment
+## slots (keys 1, 2, 3) are at the bottom. Each widget is one REAL card unit of `RunCardState` (nothing is duplicated
+## for display): the rules (equip / swap / return / pinned basic card) live in RunCardState, this class only shows
+## them and asks. Works from 1 to 12 cards and with empty slots.
+##
+## Asked once per run, when the player first tries to leave the lobby. During the exploration the deck is NOT open to
+## free changes: the in-run changes stay the 3 options of the tarot draw (the ritual), so the shuffle keeps its value.
+##
+## Interactions (all through the same logic, so mouse, click-to-equip and tests behave alike):
+##  * drag a card from the fan to a slot (equip / replace), between slots (swap), or from a slot back to the fan;
+##  * click a card to select it, then click a slot (equip / swap) or the fan area (return it to the reserve);
+##  * dropping anywhere else cancels the transfer: the card glides back;
+##  * Esc closes WITHOUT starting the journey.
+
+signal confirmed(chosen: Array[StringName])
+
+const TARGET_RESERVE := -1
+const TARGET_NONE := -2
+const SLOT_GAP := 28.0
+const DRAG_START_PIXELS := 6.0
+const HOVER_LIFT := 30.0
+const HOVER_SCALE := 1.14
+const HOVER_TILT_KEEP := 0.2
+const TEXT := Color(0.92, 0.9, 1.0)
+const GOLD := Color(1.0, 0.85, 0.45)
+const RED := Color(1.0, 0.3, 0.35)
+const SOUND_PICK := preload("res://assets/sounds/pulling-a-lever.mp3")
+const SOUND_SNAP := preload("res://assets/sounds/powerupupgrade.mp3")
+const SOUND_RETURN := preload("res://assets/sounds/vanishing.mp3")
+const SOUND_DENY := preload("res://assets/sounds/hit.mp3")
+
+var player: Player
+var is_open := false
+var selected_unit := -1
+var dragging_unit := -1
+var hover_unit := -1
+var last_message := ""
+var last_result := RunCardState.Result.OK
+## probes (tests, scenarios): what the screen has done
+var equips_done := 0
+var returns_done := 0
+var cancels_done := 0
+var denials_done := 0
+var tooltip: PanelContainer
+var capacity_label: Label
+
+var _root: Control
+var _title: Label
+var _reserve_hint: Label
+var _confirm: Button
+var _tooltip_label: Label
+var _slot_panels: Array[Panel] = []
+var _widgets: Dictionary = {}  # unit -> Control
+var _tweens: Dictionary = {}  # unit -> Tween
+var _press_unit := -1
+var _press_pos := Vector2.ZERO
+var _drag_offset := Vector2.ZERO
+var _on_done := Callable()
+var _was_paused := false
+var _sounds: Dictionary = {}
+
+
+func _ready() -> void:
+	layer = 12
+	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_root = Control.new()
+	_root.name = "Root"
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	_root.gui_input.connect(_on_root_input)
+	add_child(_root)
+	var dim := ColorRect.new()
+	dim.color = Color(0.0, 0.0, 0.06, 0.82)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(dim)
+	_title = _label("Seu baralho", 18)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_root.add_child(_title)
+	capacity_label = _label("", 14)
+	capacity_label.name = "Capacity"
+	_root.add_child(capacity_label)
+	_reserve_hint = _label("Cartas disponíveis", 12)
+	_reserve_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_root.add_child(_reserve_hint)
+	for slot in AbilityTuning.EQUIPPED_SLOTS:
+		var panel := Panel.new()
+		panel.name = "Slot%d" % slot
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.size = CardView.SIZE + Vector2(10, 10)
+		_root.add_child(panel)
+		var number := _label(str(slot + 1), 16)
+		number.position = Vector2(4, panel.size.y + 2.0)
+		number.size = Vector2(panel.size.x - 8.0, 20)
+		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		panel.add_child(number)
+		_slot_panels.append(panel)
+	_confirm = Button.new()
+	_confirm.name = "Confirm"
+	_confirm.text = "Começar a jornada"
+	_confirm.custom_minimum_size = Vector2(180, 32)
+	_confirm.pressed.connect(_on_confirm_pressed)
+	_root.add_child(_confirm)
+	_build_tooltip()
+	for key: String in ["pick", "snap", "return", "deny"]:
+		var sound := AudioStreamPlayer.new()
+		sound.stream = {"pick": SOUND_PICK, "snap": SOUND_SNAP, "return": SOUND_RETURN, "deny": SOUND_DENY}[key]
+		sound.volume_db = -9.0
+		add_child(sound)
+		_sounds[key] = sound
+	get_viewport().size_changed.connect(_on_resized)
+
+
+func _exit_tree() -> void:
+	if is_open:
+		close(false)
+
+
+# ---- open / close ------------------------------------------------------------------------------------------------
+
+
+func open(on_done := Callable()) -> void:
+	if is_open or player == null:
+		return
+	_on_done = on_done
+	is_open = true
+	visible = true
+	selected_unit = -1
+	dragging_unit = -1
+	hover_unit = -1
+	last_message = ""
+	_was_paused = get_tree().paused
+	get_tree().paused = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if not player.run_cards.changed.is_connected(_on_cards_changed):
+		player.run_cards.changed.connect(_on_cards_changed)
+	_sync_widgets()
+	_layout_static()
+	_refresh()
+	_place_all(false)
+	_intro()
+
+
+## `finish` = the journey starts (confirm); false = the screen is only dismissed (Esc), nothing is confirmed.
+func close(finish: bool) -> void:
+	if not is_open:
+		return
+	is_open = false
+	visible = false
+	get_tree().paused = _was_paused
+	if player != null and player.run_cards.changed.is_connected(_on_cards_changed):
+		player.run_cards.changed.disconnect(_on_cards_changed)
+	if finish and _on_done.is_valid():
+		_on_done.call()
+
+
+func _on_confirm_pressed() -> void:
+	if not is_open:
+		return
+	if not player.run_cards.hand_has_shot():  # no dead end (D-88): any shot card will do, none is mandatory
+		denials_done += 1
+		_say("Equipe ao menos uma carta de tiro")
+		_play("deny", 0.7)
+		_refresh()
+		return
+	player.run.confirm_build()  # once per run; an already confirmed run (a test hook) just closes the screen
+	var picked := player.run_cards.equipped_ids()
+	close(true)
+	confirmed.emit(picked)
+
+
+# ---- the transfer rules (shared by mouse, click and tests) -------------------------------------------------------
+
+
+## Moves `unit` to `target`: a slot index (equip / replace / swap), TARGET_RESERVE (back to the fan) or TARGET_NONE
+## (a cancelled transfer: nothing changes, the card glides back). Returns the rule's result.
+## Before the journey the hand is free to edit (any card, any slot, empty slots allowed); only "Começar a jornada"
+## requires a shot card in hand (D-88).
+func drop(unit: int, target: int) -> RunCardState.Result:
+	var cards := player.run_cards
+	var result := RunCardState.Result.OK
+	if target >= 0:
+		result = cards.equip(unit, target)
+		if result == RunCardState.Result.OK:
+			equips_done += 1
+			_say("")
+			_play("snap", 1.0 + 0.08 * target)
+			_snap_feedback(target)
+	elif target == TARGET_RESERVE:
+		var slot := cards.equipped.find(unit)
+		if slot >= 0:
+			result = cards.unequip(slot)
+			if result == RunCardState.Result.OK:
+				returns_done += 1
+				_say("")
+				_play("return", 1.5)
+	else:
+		cancels_done += 1
+		_say("Transferência cancelada")
+	last_result = result
+	selected_unit = -1
+	_refresh()
+	_place_all(true)
+	return result
+
+
+## Click alternative, step 1: select a card (clicking the selected one again deselects it).
+func click_unit(unit: int) -> void:
+	selected_unit = -1 if selected_unit == unit else unit
+	if selected_unit >= 0:
+		_play("pick", 1.3)
+	_refresh()
+	_place_all(true)
+
+
+## Click alternative, step 2: the selected card goes to this slot; with nothing selected, an occupied slot
+## selects its card.
+func click_slot(slot: int) -> void:
+	if selected_unit >= 0:
+		drop(selected_unit, slot)
+	elif player.run_cards.equipped[slot] >= 0:
+		click_unit(player.run_cards.equipped[slot])
+
+
+## Click alternative, step 2 (return): the selected card goes back to the reserve.
+func click_reserve() -> void:
+	if selected_unit >= 0:
+		drop(selected_unit, TARGET_RESERVE)
+
+
+## What a pointer at `point` would do on release: a slot, the reserve area or nothing.
+func target_at(point: Vector2) -> int:
+	for slot in _slot_panels.size():
+		if _slot_panels[slot].get_rect().grow(8.0).has_point(point):
+			return slot
+	var area_bottom := _slot_panels[0].position.y - 40.0
+	if point.y < area_bottom:
+		return TARGET_RESERVE
+	return TARGET_NONE
+
+
+## The card under `point` (front-most first), or -1.
+func card_at(point: Vector2) -> int:
+	var best := -1
+	var best_z := -99999
+	for unit: int in _widgets:
+		var widget := _widgets[unit] as Control
+		var local := widget.get_transform().affine_inverse() * point
+		if Rect2(Vector2.ZERO, widget.size).has_point(local) and widget.z_index > best_z:
+			best = unit
+			best_z = widget.z_index
+	return best
+
+
+## Test hook (scenarios): hovers this card as if the pointer were over it (no unit = pointer left every card).
+func debug_hover(unit: int) -> void:
+	hover_unit = unit
+	_place_all(true)
+	_update_tooltip()
+
+
+## number of card widgets on screen (state probe: must equal the deck size, never more)
+var widget_count: int:
+	get:
+		return _widgets.size()
+
+
+## The Control that shows `unit` (state probe for tests and scenarios).
+func widget_of(unit: int) -> Control:
+	return _widgets.get(unit)
+
+
+func slot_panel(slot: int) -> Panel:
+	return _slot_panels[slot]
+
+
+# ---- pointer handling -----------------------------------------------------------------------------------------
+
+
+func _on_root_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		on_pointer_moved(event.position)
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				on_pointer_pressed(event.position)
+			else:
+				on_pointer_released(event.position)
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			_cancel_selection()
+
+
+func on_pointer_pressed(point: Vector2) -> void:
+	_press_unit = card_at(point)
+	_press_pos = point
+	if _press_unit >= 0:
+		var widget := _widgets[_press_unit] as Control
+		_drag_offset = widget.position + widget.size / 2.0 - point
+
+
+func on_pointer_moved(point: Vector2) -> void:
+	if dragging_unit >= 0:
+		(_widgets[dragging_unit] as Control).position = point + _drag_offset - CardView.SIZE / 2.0
+		_highlight_slots(target_at(point))
+		return
+	if _press_unit >= 0:
+		if point.distance_to(_press_pos) > DRAG_START_PIXELS:
+			_begin_drag(_press_unit)
+		return
+	var over := card_at(point)
+	if over != hover_unit:
+		hover_unit = over
+		_place_all(true)
+		_update_tooltip()
+
+
+func on_pointer_released(point: Vector2) -> void:
+	if dragging_unit >= 0:
+		var unit := dragging_unit
+		dragging_unit = -1
+		_highlight_slots(TARGET_NONE)
+		var target := target_at(point)
+		# dropping a card where it already is = a cancelled transfer
+		if target == TARGET_RESERVE and player.run_cards.equipped.find(unit) < 0:
+			target = TARGET_NONE
+		drop(unit, target)
+	elif _press_unit >= 0:
+		_click_card(_press_unit)
+	else:
+		var target := target_at(point)
+		if target >= 0:
+			click_slot(target)
+		elif target == TARGET_RESERVE:
+			click_reserve()
+	_press_unit = -1
+
+
+func _click_card(unit: int) -> void:
+	var slot := player.run_cards.equipped.find(unit)
+	if selected_unit >= 0 and selected_unit != unit and slot >= 0:
+		click_slot(slot)  # a selected card + a click on an equipped one = put it there (replace / swap)
+	else:
+		click_unit(unit)
+
+
+func _begin_drag(unit: int) -> void:
+	dragging_unit = unit
+	hover_unit = -1
+	_update_tooltip()
+	_play("pick", 1.2)
+	var widget := _widgets[unit] as Control
+	_kill_tween(unit)
+	widget.z_index = 500
+	# anticipation: a short squash before the card lifts and follows the pointer
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(widget, "scale", Vector2(0.94, 0.94), 0.05)
+	tween.tween_property(widget, "scale", Vector2(1.18, 1.18), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(widget, "rotation", 0.0, 0.1)
+	_tweens[unit] = tween
+
+
+func _cancel_selection() -> void:
+	if selected_unit >= 0:
+		selected_unit = -1
+		_refresh()
+		_place_all(true)
+
+
+# ---- widgets, layout and feedback ----------------------------------------------------------------------------
+
+
+func _on_cards_changed() -> void:
+	if not is_open:
+		return
+	_sync_widgets()
+	_refresh()
+	_place_all(true)
+
+
+## One widget per card unit of the deck: created for new units, freed for the ones that left.
+func _sync_widgets() -> void:
+	var owned := player.run_cards.owned
+	for unit: int in _widgets.keys():
+		if unit >= owned.size() or (_widgets[unit] as Control).get_meta("id") != owned[unit]:
+			_kill_tween(unit)
+			(_widgets[unit] as Control).queue_free()
+			_widgets.erase(unit)
+	for unit in owned.size():
+		if not _widgets.has(unit):
+			var card := CardView.build(owned[unit])
+			card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.name = "Card%d" % unit
+			card.set_meta("id", owned[unit])
+			_root.add_child(card)
+			_widgets[unit] = card
+
+
+func _on_resized() -> void:
+	if is_open:
+		_layout_static()
+		_place_all(false)
+
+
+func _layout_static() -> void:
+	var size := get_viewport().get_visible_rect().size
+	_title.position = Vector2(size.x / 2.0 - 200.0, 14.0)
+	_title.size = Vector2(400, 26)
+	capacity_label.position = Vector2(size.x - 190.0, 18.0)
+	capacity_label.size = Vector2(170, 22)
+	capacity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_reserve_hint.position = Vector2(size.x / 2.0 - 150.0, 44.0)
+	_reserve_hint.size = Vector2(300, 18)
+	var slots_y := size.y - CardView.SIZE.y - 96.0
+	var total := _slot_panels.size() * _slot_panels[0].size.x + (_slot_panels.size() - 1) * SLOT_GAP
+	for slot in _slot_panels.size():
+		_slot_panels[slot].position = Vector2(
+			size.x / 2.0 - total / 2.0 + slot * (_slot_panels[0].size.x + SLOT_GAP), slots_y
+		)
+	_confirm.position = Vector2(size.x / 2.0 - 90.0, size.y - 46.0)
+
+
+func _fan_center() -> Vector2:
+	var size := get_viewport().get_visible_rect().size
+	var area_top := 70.0
+	var area_bottom := _slot_panels[0].position.y - 50.0
+	return Vector2(size.x / 2.0, (area_top + area_bottom) / 2.0 + CardView.SIZE.y * 0.05)
+
+
+func _fan_width() -> float:
+	return get_viewport().get_visible_rect().size.x - 80.0
+
+
+## Where a unit rests: {pos (top-left), rot, scale, z}
+func home_of(unit: int) -> Dictionary:
+	var cards := player.run_cards
+	var slot := cards.equipped.find(unit)
+	var pos := Vector2.ZERO
+	var rot := 0.0
+	var z := 0
+	if slot >= 0:
+		pos = _slot_panels[slot].position + (_slot_panels[slot].size - CardView.SIZE) / 2.0
+		z = 20 + slot
+	else:
+		var reserve := cards.reserve_units()
+		var index := reserve.find(unit)
+		var fan := FanLayout.compute(reserve.size(), _fan_width(), CardView.SIZE.x)
+		var spot: Dictionary = fan[index] if index >= 0 and index < fan.size() else {"x": 0.0, "y": 0.0, "rot": 0.0}
+		pos = _fan_center() + Vector2(spot["x"], spot["y"]) - CardView.SIZE / 2.0
+		rot = spot["rot"]
+		z = index
+	var scale := 1.0
+	if unit == hover_unit and unit != dragging_unit:
+		z = 300
+		scale = HOVER_SCALE
+		rot *= HOVER_TILT_KEEP
+		if slot < 0:
+			pos.y -= HOVER_LIFT
+	if unit == selected_unit:
+		z = maxi(z, 250)
+		scale = maxf(scale, 1.1)
+		if slot < 0:
+			pos.y -= HOVER_LIFT * 0.6
+	return {"pos": pos, "rot": rot, "scale": scale, "z": z}
+
+
+func _place_all(animate: bool) -> void:
+	for unit: int in _widgets:
+		if unit == dragging_unit:
+			continue
+		var widget := _widgets[unit] as Control
+		var home := home_of(unit)
+		widget.z_index = home["z"]
+		_kill_tween(unit)
+		if not animate:
+			widget.position = home["pos"]
+			widget.rotation = home["rot"]
+			widget.scale = Vector2.ONE * float(home["scale"])
+			continue
+		var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)  # a little overshoot on every settle
+		tween.tween_property(widget, "position", home["pos"], 0.2)
+		tween.tween_property(widget, "rotation", home["rot"], 0.2)
+		tween.tween_property(widget, "scale", Vector2.ONE * float(home["scale"]), 0.16)
+		_tweens[unit] = tween
+
+
+## The opening: the cards leave from the bottom centre, one after the other, and settle with overshoot.
+func _intro() -> void:
+	var size := get_viewport().get_visible_rect().size
+	var order := 0
+	for unit: int in _widgets:
+		var widget := _widgets[unit] as Control
+		var home := home_of(unit)
+		widget.position = Vector2(size.x / 2.0, size.y + 40.0) - CardView.SIZE / 2.0
+		widget.rotation = 0.0
+		widget.scale = Vector2.ONE * 0.6
+		_kill_tween(unit)
+		var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(widget, "position", home["pos"], 0.32).set_delay(order * 0.03)
+		tween.tween_property(widget, "rotation", home["rot"], 0.32).set_delay(order * 0.03)
+		tween.tween_property(widget, "scale", Vector2.ONE, 0.32).set_delay(order * 0.03)
+		_tweens[unit] = tween
+		order += 1
+
+
+func _refresh() -> void:
+	var cards := player.run_cards
+	capacity_label.text = "Deck %d/%d" % [cards.owned.size(), cards.capacity]
+	capacity_label.add_theme_color_override("font_color", RED if cards.is_full() else TEXT)
+	_confirm.disabled = not cards.hand_has_shot()
+	_reserve_hint.text = (
+		last_message
+		if last_message != ""
+		else (
+			"Cartas disponíveis"
+			if not cards.reserve_units().is_empty()
+			else "Nenhuma carta disponível: ganhe cartas explorando"
+		)
+	)
+	for slot in _slot_panels.size():
+		_slot_panels[slot].add_theme_stylebox_override(
+			"panel", CardView.box(Color(0.03, 0.03, 0.1, 0.55), Color(0.45, 0.38, 0.85, 0.7), 2)
+		)
+	for unit: int in _widgets:
+		CardView.set_glow(_widgets[unit], unit == selected_unit)
+		(_widgets[unit] as Control).scale = Vector2.ONE
+
+
+func _highlight_slots(hot: int) -> void:
+	for slot in _slot_panels.size():
+		var on := slot == hot
+		_slot_panels[slot].add_theme_stylebox_override(
+			"panel",
+			CardView.box(
+				Color(0.2, 0.17, 0.05, 0.6) if on else Color(0.03, 0.03, 0.1, 0.55),
+				GOLD if on else Color(0.45, 0.38, 0.85, 0.7),
+				3 if on else 2
+			)
+		)
+
+
+## Fit feedback: the slot flashes gold and the card pops (the overshoot of the settle tween does the rest).
+func _snap_feedback(slot: int) -> void:
+	_slot_flash(slot, GOLD)
+	var unit := player.run_cards.equipped[slot]
+	if _widgets.has(unit):
+		var widget := _widgets[unit] as Control
+		widget.scale = Vector2.ONE * 1.3
+
+
+func _slot_flash(slot: int, color: Color) -> void:
+	if slot < 0 or slot >= _slot_panels.size():
+		return
+	var flash := ColorRect.new()
+	flash.color = Color(color, 0.55)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash.size = _slot_panels[slot].size
+	flash.position = _slot_panels[slot].position
+	_root.add_child(flash)
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(flash, "modulate:a", 0.0, 0.3)
+	tween.tween_callback(flash.queue_free)
+
+
+func _kill_tween(unit: int) -> void:
+	var tween := _tweens.get(unit) as Tween
+	if tween != null and tween.is_valid():
+		tween.kill()
+	_tweens.erase(unit)
+
+
+func _say(text: String) -> void:
+	last_message = text
+
+
+func _play(key: String, pitch := 1.0) -> void:
+	var sound := _sounds.get(key) as AudioStreamPlayer
+	if sound != null and is_inside_tree():
+		sound.pitch_scale = pitch
+		sound.play()
+
+
+# ---- tooltip ------------------------------------------------------------------------------------------------
+
+
+func _build_tooltip() -> void:
+	tooltip = PanelContainer.new()
+	tooltip.name = "Tooltip"
+	tooltip.visible = false
+	tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tooltip.z_index = 900
+	tooltip.add_theme_stylebox_override("panel", CardView.box(Color(0.05, 0.05, 0.13, 0.96), GOLD, 2))
+	_tooltip_label = _label("", 12)
+	_tooltip_label.custom_minimum_size = Vector2(210, 0)
+	_tooltip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tooltip.add_child(_tooltip_label)
+	_root.add_child(tooltip)
+
+
+## Tooltip text of a card: name, rules, damage or effect, mana cost and cooldown.
+static func tooltip_text(id: StringName) -> String:
+	var def := AbilityTuning.get_def(id)
+	var cooldown := ("%.2f" % def.cooldown).trim_suffix("0").trim_suffix(".0") if def.cooldown > 0.0 else "0"
+	return (
+		"%s\n%s\n%s\nMana %d · Recarga %s s"
+		% [def.display_name, def.description, def.effect_text(), roundi(def.mana_cost), cooldown]
+	)
+
+
+func _update_tooltip() -> void:
+	var unit := hover_unit
+	if unit < 0 or dragging_unit >= 0 or not _widgets.has(unit):
+		tooltip.visible = false
+		return
+	_tooltip_label.text = tooltip_text(player.run_cards.owned[unit])
+	tooltip.visible = true
+	tooltip.reset_size()
+	var home := home_of(unit)
+	var size := get_viewport().get_visible_rect().size
+	var at: Vector2 = home["pos"] + Vector2(CardView.SIZE.x + 14.0, 0.0)
+	if at.x + tooltip.size.x > size.x - 8.0:
+		at.x = home["pos"].x - tooltip.size.x - 14.0
+	var max_at := size - tooltip.size - Vector2(8, 8)
+	tooltip.position = Vector2(clampf(at.x, 8.0, max_at.x), clampf(at.y, 8.0, max_at.y))
+
+
+func _label(text: String, font_size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", TEXT)
+	return label
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if is_open and event.is_action_pressed("ui_cancel"):
+		close(false)
+		get_viewport().set_input_as_handled()

@@ -12,10 +12,10 @@ class KillWatcher:
 
 func test_tuning_table_matches_the_spec() -> void:
 	var table := {
-		&"basic": [1.0, 0.0, 0.5],
-		&"fire": [2.5, 12.0, 0.55],
-		&"water": [1.5, 8.0, 0.40],
-		&"wind": [2.0, 15.0, 0.85],
+		&"basic": [1.0, 0.0, 0.45],
+		&"fire": [2.5, 12.0, 0.50],
+		&"water": [1.5, 8.0, 0.35],
+		&"wind": [2.0, 15.0, 0.75],
 	}
 	for id: StringName in table:
 		var def := AbilityTuning.get_def(id)
@@ -33,7 +33,7 @@ func test_tuning_table_matches_the_spec() -> void:
 func test_the_basic_attack_is_free_and_keeps_the_m1_numbers() -> void:
 	var basic := AbilityTuning.get_def(AbilityTuning.BASIC)
 	assert_float(basic.mana_cost).is_equal(0.0)
-	assert_float(basic.cooldown).is_equal(0.5)
+	assert_float(basic.cooldown).is_equal(0.45)
 	assert_float(basic.damage_per_projectile()).is_equal(1.0)
 	assert_int(basic.projectiles).is_equal(1)
 	assert_int(basic.projectile_config.damage).is_equal(1)

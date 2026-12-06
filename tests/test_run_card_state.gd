@@ -6,7 +6,7 @@ const R := RunCardState.Result
 
 
 func _state(seed_value := 1234) -> RunCardState:
-	return RunCardState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.STARTING_RESERVE, seed_value)
+	return RunCardState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.PLAYTEST_RESERVE, seed_value)
 
 
 func _fill(state: RunCardState) -> void:
@@ -40,12 +40,11 @@ func test_replace_when_full_loses_the_old_card_and_the_new_one_takes_its_role() 
 	assert_str(String(s.equipped_ids()[0])).is_equal("wind")
 	assert_int(s.owned.size()).is_equal(12)
 	assert_int(s.replace_unit(99, &"wind")).is_equal(R.BAD_UNIT)
-	assert_int(s.replace_unit(0, &"earth")).is_equal(R.BAD_CARD)
+	assert_int(s.replace_unit(0, &"transform")).is_equal(R.BAD_CARD)
 
 
 func test_unknown_cards_are_rejected() -> void:
 	var s := _state()
-	assert_int(s.acquire(&"basic")).is_equal(R.BAD_CARD)  # the basic attack is not a card
 	assert_int(s.acquire(&"nope")).is_equal(R.BAD_CARD)
 
 
@@ -165,7 +164,7 @@ func test_property_between_shuffles_at_most_six_cards_are_ever_seen() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
 	for trial in 40:
-		var s := RunCardState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.STARTING_RESERVE, trial + 1)
+		var s := RunCardState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.PLAYTEST_RESERVE, trial + 1)
 		for i in 6:
 			s.acquire(AbilityTuning.CARD_IDS[rng.randi_range(0, 2)])
 		s.open_draw()

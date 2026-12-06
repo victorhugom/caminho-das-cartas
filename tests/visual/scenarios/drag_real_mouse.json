@@ -1,0 +1,481 @@
+{
+  "name": "drag_real_mouse",
+  "description": "M3 close-out (D-90): REAL mouse events (press / motion / release, device 0) in a window. Deck screen: drag from the fan to a slot, to another slot, a card back to the fan, a drop on nothing (cancelled), a real click on 'Começar a jornada'. Then the draw ritual: drag a revealed card onto an empty slot, a drop on nothing (cancelled) and a drag onto an equipped card (swap). The unit tests drive the handlers; this scenario proves the whole input path.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4351,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 165,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_set_build_confirmed",
+      "args": [
+        false
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_reset_run",
+      "args": [
+        321
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "",
+          ""
+        ],
+        [
+          "fire",
+          "water",
+          "wind",
+          "earth",
+          "life"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player/DeckManager",
+      "method": "open"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 8,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card1"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 9,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card1"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 11,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Slot1"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 13,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Slot1"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 20,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card4"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 21,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card4"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 23,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Slot2"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 25,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Slot2"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 32,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card0"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 33,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card0"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 35,
+      "pos": "Vector2(480, 150)"
+    },
+    {
+      "op": "mouse",
+      "frame": 37,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(480, 150)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 44,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card2"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 45,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Card2"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 47,
+      "pos": "Vector2(20, 520)"
+    },
+    {
+      "op": "mouse",
+      "frame": 49,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(20, 520)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 56,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Confirm"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 57,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Confirm"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 58,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "Player/DeckManager/Root/Confirm"
+      }
+    },
+    {
+      "op": "call",
+      "frame": 70,
+      "node": "Player/TarotRitual",
+      "method": "open"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 100,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option0"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 101,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option0"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 103,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Slot1"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 105,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Slot1"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 120,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option0"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 121,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option0"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 123,
+      "pos": "Vector2(20, 20)"
+    },
+    {
+      "op": "mouse",
+      "frame": 125,
+      "button": 1,
+      "pressed": false,
+      "pos": "Vector2(20, 20)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 135,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option1"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 136,
+      "button": 1,
+      "pressed": true,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Option1"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 138,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Slot3"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 140,
+      "button": 1,
+      "pressed": false,
+      "pos": {
+        "node_center": "Player/TarotRitual/Root/Slot3"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 16,
+      "name": "deck_drag_equip"
+    },
+    {
+      "frame": 40,
+      "name": "deck_drag_return"
+    },
+    {
+      "frame": 53,
+      "name": "deck_drag_cancelled"
+    },
+    {
+      "frame": 98,
+      "name": "ritual_revealed"
+    },
+    {
+      "frame": 118,
+      "name": "ritual_drag_to_empty_slot"
+    },
+    {
+      "frame": 131,
+      "name": "ritual_drag_cancelled"
+    },
+    {
+      "frame": 158,
+      "name": "ritual_drag_swap"
+    }
+  ],
+  "probes": [
+    {
+      "name": "hand",
+      "node": "Player",
+      "prop": "equipped_text"
+    },
+    {
+      "name": "open",
+      "node": "Player/DeckManager",
+      "prop": "is_open"
+    },
+    {
+      "name": "equips",
+      "node": "Player/DeckManager",
+      "prop": "equips_done"
+    },
+    {
+      "name": "returns",
+      "node": "Player/DeckManager",
+      "prop": "returns_done"
+    },
+    {
+      "name": "dcancels",
+      "node": "Player/DeckManager",
+      "prop": "cancels_done"
+    },
+    {
+      "name": "started",
+      "node": "Player",
+      "prop": "journey_started"
+    },
+    {
+      "name": "rdrags",
+      "node": "Player/TarotRitual",
+      "prop": "drags_done"
+    },
+    {
+      "name": "rswaps",
+      "node": "Player/TarotRitual",
+      "prop": "swaps_done"
+    },
+    {
+      "name": "rcancels",
+      "node": "Player/TarotRitual",
+      "prop": "cancels_done"
+    },
+    {
+      "name": "empty",
+      "node": "Player",
+      "prop": "empty_slots"
+    },
+    {
+      "name": "ropen",
+      "node": "Player",
+      "prop": "ritual_open"
+    }
+  ],
+  "expect": [
+    {
+      "name": "REAL mouse drag: fire from the fan to slot 2",
+      "probe": "hand",
+      "eventually": "basic,fire,-",
+      "from": 14,
+      "to": 19
+    },
+    {
+      "name": "REAL mouse drag: earth to slot 3",
+      "probe": "hand",
+      "eventually": "basic,fire,earth",
+      "from": 26,
+      "to": 31
+    },
+    {
+      "name": "REAL mouse drag: the basic card back to the fan (any card may leave the hand)",
+      "probe": "hand",
+      "eventually": "-,fire,earth",
+      "from": 38,
+      "to": 43
+    },
+    {
+      "name": "REAL mouse drop on nothing cancels the transfer",
+      "probe": "dcancels",
+      "eventually": "1",
+      "from": 50,
+      "to": 55
+    },
+    {
+      "name": "the cancelled transfer changed nothing",
+      "probe": "hand",
+      "always": "-,fire,earth",
+      "from": 50,
+      "to": 55
+    },
+    {
+      "name": "REAL click on Começar a jornada closes the screen and starts the journey",
+      "probe": "started",
+      "eventually": "true",
+      "from": 59,
+      "to": 69
+    },
+    {
+      "name": "the deck screen is closed after the real click",
+      "probe": "open",
+      "final": "false"
+    },
+    {
+      "name": "the ritual opened",
+      "probe": "ropen",
+      "eventually": "true",
+      "from": 72,
+      "to": 99
+    },
+    {
+      "name": "REAL mouse drag in the ritual: a revealed card onto the EMPTY slot",
+      "probe": "rswaps",
+      "eventually": "1",
+      "from": 106,
+      "to": 119
+    },
+    {
+      "name": "no empty slot is left after that drag",
+      "probe": "empty",
+      "eventually": "0",
+      "from": 106,
+      "to": 119
+    },
+    {
+      "name": "REAL mouse drop on nothing in the ritual is cancelled",
+      "probe": "rcancels",
+      "eventually": "1",
+      "from": 126,
+      "to": 134
+    },
+    {
+      "name": "REAL mouse drag in the ritual onto an EQUIPPED card swaps them",
+      "probe": "rswaps",
+      "final": "2"
+    },
+    {
+      "name": "both ritual drags counted",
+      "probe": "rdrags",
+      "final": "2"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

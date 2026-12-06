@@ -1,0 +1,362 @@
+{
+  "name": "ritual_draw_flow",
+  "description": "M3.3/M3.4 deterministic: draw seed 777, mana 50, fire cast just before the menu. Q-less: the ritual is opened by call. Free draw ritual (shuffle 300 ms / deal 350 ms / reveal 150 ms in UI time while the world runs at 20 %), free swap (option 1 -> hand 2), paid shuffle (-1 HP), shuffle blocked at 1 HP, close restores the clock, reopening keeps the options. Mana and the fire cooldown must advance with the SLOWED game clock (fire's 0.55 s would be over by frame ~21 at 100 %; at 20 % it takes ~2.75 s). (M3 revision: key 1 selects fire, the click fires it.)",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 777,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_reset_run",
+      "args": [
+        777
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        50
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 3,
+      "angle_deg": 90
+    },
+    {
+      "op": "key",
+      "frame": 4,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 4,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 5,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 5,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 6,
+      "node": "Player/TarotRitual",
+      "method": "open"
+    },
+    {
+      "op": "call",
+      "frame": 45,
+      "node": "Player/TarotRitual",
+      "method": "_on_option_clicked",
+      "args": [
+        0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 47,
+      "node": "Player/TarotRitual",
+      "method": "_on_slot_clicked",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 62,
+      "node": "Player/TarotRitual",
+      "method": "_on_shuffle_pressed"
+    },
+    {
+      "op": "call",
+      "frame": 96,
+      "node": "Player/Health",
+      "method": "decrease_health",
+      "args": [
+        7
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 100,
+      "node": "Player/TarotRitual",
+      "method": "_on_shuffle_pressed"
+    },
+    {
+      "op": "call",
+      "frame": 110,
+      "node": "Player/TarotRitual",
+      "method": "close"
+    },
+    {
+      "op": "call",
+      "frame": 120,
+      "node": "Player/TarotRitual",
+      "method": "open"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 11,
+      "name": "shuffling"
+    },
+    {
+      "frame": 20,
+      "name": "dealing"
+    },
+    {
+      "frame": 40,
+      "name": "revealed"
+    },
+    {
+      "frame": 60,
+      "name": "after_free_swap"
+    },
+    {
+      "frame": 72,
+      "name": "paid_shuffle_midway"
+    },
+    {
+      "frame": 95,
+      "name": "after_paid_shuffle"
+    },
+    {
+      "frame": 105,
+      "name": "shuffle_blocked_at_1hp"
+    },
+    {
+      "frame": 115,
+      "name": "closed_clock_restored"
+    },
+    {
+      "frame": 130,
+      "name": "reopened_same_options"
+    }
+  ],
+  "probes": [
+    {
+      "name": "busy",
+      "node": "Player/TarotRitual",
+      "prop": "busy"
+    },
+    {
+      "name": "plays",
+      "node": "Player/TarotRitual",
+      "prop": "plays"
+    },
+    {
+      "name": "swaps",
+      "node": "Player/TarotRitual",
+      "prop": "swaps_done"
+    },
+    {
+      "name": "msg",
+      "node": "Player/TarotRitual",
+      "prop": "last_message"
+    },
+    {
+      "name": "same",
+      "node": "Player/TarotRitual",
+      "prop": "reopened_same_options"
+    },
+    {
+      "name": "open",
+      "node": "Player",
+      "prop": "ritual_open"
+    },
+    {
+      "name": "ts",
+      "node": "Player",
+      "prop": "time_scale_now"
+    },
+    {
+      "name": "hp",
+      "node": "Player",
+      "prop": "hp_now"
+    },
+    {
+      "name": "draw",
+      "node": "Player",
+      "prop": "draw_id_now"
+    },
+    {
+      "name": "options",
+      "node": "Player",
+      "prop": "options_key"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cooling",
+      "node": "Player",
+      "prop": "cooling_slots"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the first opening is the free draw: one ritual played, no HP paid",
+      "probe": "plays",
+      "eventually": "1",
+      "from": 7,
+      "to": 40
+    },
+    {
+      "name": "the ritual animation is running at frame 12 (busy) and finished by frame 40",
+      "probe": "busy",
+      "eventually": "true",
+      "from": 8,
+      "to": 14
+    },
+    {
+      "name": "ritual finished",
+      "probe": "busy",
+      "eventually": "false",
+      "from": 38,
+      "to": 44
+    },
+    {
+      "name": "the world runs at 20 % while the menu is open",
+      "probe": "ts",
+      "always": "0.2",
+      "from": 8,
+      "to": 108
+    },
+    {
+      "name": "free draw costs no HP",
+      "probe": "hp",
+      "always": "9",
+      "from": 6,
+      "to": 61
+    },
+    {
+      "name": "free swap done once",
+      "probe": "swaps",
+      "eventually": "1",
+      "from": 48,
+      "to": 60
+    },
+    {
+      "name": "paid shuffle: -1 HP and the ritual plays again",
+      "probe": "hp",
+      "eventually": "8",
+      "from": 63,
+      "to": 70
+    },
+    {
+      "name": "paid shuffle played the ritual a second time",
+      "probe": "plays",
+      "eventually": "2",
+      "from": 63,
+      "to": 70
+    },
+    {
+      "name": "a paid shuffle makes a new set of options (draw id 2)",
+      "probe": "draw",
+      "eventually": "2",
+      "from": 63,
+      "to": 70
+    },
+    {
+      "name": "at 1 HP the shuffle is blocked: HP unchanged",
+      "probe": "hp",
+      "always": "1",
+      "from": 100,
+      "to": 140
+    },
+    {
+      "name": "blocked shuffle changed nothing: still 2 rituals, draw id 2",
+      "probe": "plays",
+      "final": "2"
+    },
+    {
+      "name": "blocked message",
+      "probe": "msg",
+      "eventually": "blocked",
+      "from": 101,
+      "to": 109
+    },
+    {
+      "name": "closing restores the clock",
+      "probe": "ts",
+      "always": "1.0",
+      "from": 112,
+      "to": 119
+    },
+    {
+      "name": "menu closed after close",
+      "probe": "open",
+      "always": "false",
+      "from": 112,
+      "to": 119
+    },
+    {
+      "name": "reopening shows the same options (no renewal)",
+      "probe": "same",
+      "eventually": "true",
+      "from": 121,
+      "to": 135
+    },
+    {
+      "name": "reopening does not change the draw",
+      "probe": "draw",
+      "always": "2",
+      "from": 121,
+      "to": 139
+    },
+    {
+      "name": "the fire cooldown follows the slowed clock: still cooling long after 0.55 real seconds",
+      "probe": "cooling",
+      "always": "100",
+      "from": 8,
+      "to": 60
+    },
+    {
+      "name": "mana follows the slowed clock: +4.75 in 89 frames (89/30 s x 0.2 x 8 MP/s); at 100 % it would be +23.7",
+      "probe": "mana",
+      "eventually": "43.550000000000004",
+      "from": 95,
+      "to": 95
+    },
+    {
+      "name": "the fire cooldown (0.55 s of game time) is still running after 2 real seconds and is over around frame 88",
+      "probe": "cooling",
+      "eventually": "000",
+      "from": 84,
+      "to": 100
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

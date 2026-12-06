@@ -20,6 +20,10 @@ var player: Player
 ## nodes other code (tests, scenarios) can read
 var mana_fill: ColorRect
 var mana_label: Label
+## "cards owned / capacity" (e.g. 8/12)
+var capacity_label: Label
+## "Tiro: <card>": the shot card the left button fires (red when the hand has none)
+var basic_label: Label
 ## the empty, reserved area for the future transformation bar
 var transformation_slot: Control
 var _slots: Array[Dictionary] = []
@@ -73,6 +77,16 @@ func _build_resource_row() -> Control:
 	mana_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(mana_label)
 	row.add_child(bar)
+	capacity_label = _label("", 12)
+	capacity_label.name = "Capacity"
+	capacity_label.custom_minimum_size = Vector2(64, BAR_SIZE.y)
+	capacity_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(capacity_label)
+	basic_label = _label("", 12)
+	basic_label.name = "Basic"
+	basic_label.custom_minimum_size = Vector2(112, BAR_SIZE.y)
+	basic_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(basic_label)
 	# reserved: the transformation bar of a later milestone
 	transformation_slot = Control.new()
 	transformation_slot.name = "TransformationSlot"
@@ -96,14 +110,31 @@ func _build_slot_row() -> Control:
 		panel.add_theme_stylebox_override("panel", _box(COL_PANEL, COL_BORDER))
 		var key := _label(str(i + 1), 12)
 		key.position = Vector2(6, 3)
-		var title := _label("", 12)
-		title.position = Vector2(0, 26)
+		var title := _label("", 11)
+		title.position = Vector2(0, 38)
 		title.size = Vector2(SLOT_SIZE.x, 18)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var gem := ColorRect.new()
-		gem.position = Vector2(SLOT_SIZE.x / 2.0 - 9.0, 8)
-		gem.size = Vector2(18, 14)
-		gem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var art := TextureRect.new()  # the original card art of the equipped card
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_SCALE
+		art.position = Vector2(1, 1)
+		art.size = SLOT_SIZE - Vector2(2, 2)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var icon := TextureRect.new()
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.size = Vector2(30, 30)
+		icon.position = Vector2(SLOT_SIZE.x / 2.0 - 15.0, 14)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mode := _label("", 9)  # SELECIONADA / PREPARANDO / ATIVA
+		mode.position = Vector2(0, 52)
+		mode.size = Vector2(SLOT_SIZE.x, 14)
+		mode.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var ring := Panel.new()  # highlights the selected shot / the card in preparation
+		ring.position = Vector2.ZERO
+		ring.size = SLOT_SIZE
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.add_theme_stylebox_override("panel", _ring_box(false))
 		var cost := _label("", 12)
 		cost.position = Vector2(0, 68)
 		cost.size = Vector2(SLOT_SIZE.x, 18)
@@ -124,11 +155,25 @@ func _build_slot_row() -> Control:
 		sweep.position = Vector2(1, 1)
 		sweep.size = Vector2(SLOT_SIZE.x - 2.0, 0.0)
 		sweep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		for n: Control in [gem, key, title, cost, dim, sweep, flash]:
+		for n: Control in [art, icon, key, title, mode, cost, dim, sweep, flash, ring]:
 			panel.add_child(n)
 		row.add_child(panel)
-		_slots.append(
-			{"panel": panel, "title": title, "gem": gem, "cost": cost, "dim": dim, "sweep": sweep, "flash": flash}
+		(
+			_slots
+			. append(
+				{
+					"panel": panel,
+					"title": title,
+					"art": art,
+					"icon": icon,
+					"mode": mode,
+					"ring": ring,
+					"cost": cost,
+					"dim": dim,
+					"sweep": sweep,
+					"flash": flash,
+				}
+			)
 		)
 		_was_ready.append(true)
 	return row
@@ -139,6 +184,15 @@ func _box(fill: Color, border: Color) -> StyleBoxFlat:
 	box.bg_color = fill
 	box.border_color = border
 	box.set_border_width_all(2)
+	box.set_corner_radius_all(4)
+	return box
+
+
+func _ring_box(on: bool, preparing := false) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0, 0, 0, 0)
+	box.border_color = (COL_DENIED.lightened(0.3) if preparing else Color(1.0, 0.85, 0.45)) if on else Color(0, 0, 0, 0)
+	box.set_border_width_all(3)
 	box.set_corner_radius_all(4)
 	return box
 
@@ -163,13 +217,28 @@ func _refresh() -> void:
 	var mana := player.mana
 	mana_fill.size.x = (BAR_SIZE.x - 4.0) * mana.fraction()
 	mana_label.text = "%d / %d" % [floori(mana.current), roundi(mana.maximum)]
+	capacity_label.text = "Cartas %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
+	var shot_def := AbilityTuning.get_def(player.selected_shot)
+	basic_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45) if shot_def else COL_DENIED)
+	basic_label.text = "Tiro: %s" % shot_def.display_name if shot_def else "Sem carta de tiro"
 	for i in _slots.size():
 		var id := player.loadout.ability_at(i)
 		var s := _slots[i]
 		var def := AbilityTuning.get_def(id) if id != &"" else null
 		(s["title"] as Label).text = def.display_name if def else "—"
 		(s["cost"] as Label).text = "%d MP" % roundi(def.mana_cost) if def else ""
-		(s["gem"] as ColorRect).color = CombatFx.element_color(def.element) if def else Color(0, 0, 0, 0)
+		(s["art"] as TextureRect).texture = def.card_art if def else null
+		(s["icon"] as TextureRect).texture = def.card_icon if def else null
+		var mode_text := ""
+		if def:
+			mode_text = "ativa" if def.kind == AbilityDef.Kind.INSTANT else "tiro"
+			if id == player.preparing:
+				mode_text = "PREPARANDO"
+			elif id == player.selected_shot:
+				mode_text = "SELECIONADA"
+		(s["mode"] as Label).text = mode_text
+		var highlighted := def != null and (id == player.preparing or id == player.selected_shot)
+		(s["ring"] as Panel).add_theme_stylebox_override("panel", _ring_box(highlighted, id == player.preparing))
 		var cd_fraction := player.cooldowns.fraction(id) if def else 0.0
 		(s["sweep"] as ColorRect).size.y = (SLOT_SIZE.y - 2.0) * cd_fraction
 		var usable := def != null and player.cooldowns.is_ready(id) and mana.can_spend(def.mana_cost)

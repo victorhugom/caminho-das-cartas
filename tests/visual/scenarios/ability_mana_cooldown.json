@@ -1,6 +1,6 @@
 {
   "name": "ability_mana_cooldown",
-  "description": "M3: mana and individual cooldowns. Mana set to 20. Fire (12) casts; pressing fire again inside its 0.55 s cooldown does nothing; water (8) casts right after (another ability, own cooldown); wind (15) is refused for lack of mana and starts nothing; later, with mana regenerated at 8 MP/s, wind casts; the basic attack works with almost no mana and spends none. Cooldowns drain and the HUD shows cost, cooldown and unavailable state.",
+  "description": "M3: mana and individual cooldowns. Mana set to 20. Fire (12) casts; pressing fire again inside its 0.55 s cooldown does nothing; water (8) casts right after (another ability, own cooldown); wind (15) is refused for lack of mana and starts nothing; later, with mana regenerated at 8 MP/s, wind casts; the basic attack works with almost no mana and spends none. Cooldowns drain and the HUD shows cost, cooldown and unavailable state. (M3 revision: the keys SELECT the card and the left button fires it, so every cast is key + click; key 0 returns to the basic attack.) (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: the basic attack is a deck card now; at frame 77 the hand becomes basic, water, wind and key 1 selects it. There is no key 0.)",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4344,
   "window": [
@@ -13,6 +13,19 @@
     "max_health": 9
   },
   "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
     {
       "op": "call",
       "frame": 2,
@@ -34,9 +47,21 @@
       "pressed": true
     },
     {
+      "op": "action",
+      "frame": 5,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
       "op": "key",
       "frame": 6,
       "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 6,
+      "action": "ui_attack",
       "pressed": false
     },
     {
@@ -46,9 +71,21 @@
       "pressed": true
     },
     {
+      "op": "action",
+      "frame": 7,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
       "op": "key",
       "frame": 8,
       "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 8,
+      "action": "ui_attack",
       "pressed": false
     },
     {
@@ -58,9 +95,21 @@
       "pressed": true
     },
     {
+      "op": "action",
+      "frame": 9,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
       "op": "key",
       "frame": 10,
       "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
       "pressed": false
     },
     {
@@ -70,9 +119,21 @@
       "pressed": true
     },
     {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
       "op": "key",
       "frame": 12,
       "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 12,
+      "action": "ui_attack",
       "pressed": false
     },
     {
@@ -82,9 +143,33 @@
       "pressed": true
     },
     {
+      "op": "action",
+      "frame": 70,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
       "op": "key",
       "frame": 71,
       "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 71,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 78,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 78,
+      "keycode": 49,
       "pressed": false
     },
     {
@@ -98,6 +183,20 @@
       "frame": 81,
       "action": "ui_attack",
       "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 77,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "water",
+          "wind"
+        ],
+        []
+      ]
     }
   ],
   "snapshots": [

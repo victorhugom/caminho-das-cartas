@@ -64,7 +64,7 @@
     {
       "op": "hold",
       "frame": 6,
-      "until": 62,
+      "until": 58,
       "action": "ui_attack"
     },
     {

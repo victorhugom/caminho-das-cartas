@@ -21,37 +21,85 @@ const BASIC := &"basic"
 const FIRE := &"fire"
 const WATER := &"water"
 const WIND := &"wind"
+const EARTH := &"earth"
+const LIFE := &"life"
 
 const _CARD_FOR := {
 	&"basic": "res://cards/configs/card_config_basic_shoot.tres",
 	&"fire": "res://cards/configs/card_config_fire_shoot.tres",
 	&"water": "res://cards/configs/card_config_water_shoot.tres",
 	&"wind": "res://cards/configs/card_config_air_shoot.tres",
+	&"earth": "res://cards/configs/card_config_earth_shoot.tres",
+	&"life": "res://cards/configs/card_config_health_potion.tres",
 }
-## id -> [name, damage_mult, mana_cost, cooldown_seconds]
+## id -> [card background, icon]: the ORIGINAL textures of the legacy Card (cards/card.gd), never new art.
+const _ART := {
+	&"basic": ["neutral/neutralcardbg", "neutral/neutralshooticon"],
+	&"fire": ["fire/firecardbg", "fire/fireshooticon"],
+	&"water": ["water/watercardbg", "water/watershooticon"],
+	&"wind": ["air/aircardbg", "air/airshooticon"],
+	&"earth": ["earth/earthcardbg", "earth/earthshooticon"],
+	&"life": ["neutral/neutralcardbg", "neutral/hpicon"],
+}
+## id -> [name, damage_mult, mana_cost, cooldown_seconds]. Experimental (M3 final refinement, D-84); balance = M4.
+## For the INSTANT card (Vidinha) the damage column is unused: its effect is HEAL_AMOUNT.
 const _TABLE := {
-	&"basic": ["Ataque Básico", 1.0, 0.0, 0.5],
-	&"fire": ["Fogo", 2.5, 12.0, 0.55],
-	&"water": ["Água", 1.5, 8.0, 0.40],
-	&"wind": ["Vento", 2.0, 15.0, 0.85],
+	&"basic": ["Ataque Básico", 1.0, 0.0, 0.45],
+	&"fire": ["Fogo", 2.5, 12.0, 0.50],
+	&"water": ["Água", 1.5, 8.0, 0.35],
+	&"wind": ["Vento", 2.0, 15.0, 0.75],
+	&"earth": ["Terra", 3.0, 10.0, 1.10],
+	&"life": ["Vidinha", 0.0, 25.0, 8.0],
 }
+## id -> rules text of the deck tooltip
+const _TEXT := {
+	&"basic": "Tiro mágico gratuito e infinito. Fica sempre na mão.",
+	&"fire": "Tiro de fogo: dano alto, cadência média.",
+	&"water": "Tiro de água: dano baixo, cadência rápida.",
+	&"wind": "Tiro de vento: veloz, cadência lenta.",
+	&"earth": "Tiro de terra: projétil lento e pesado, derruba um Eye com um golpe.",
+	&"life": "Recupera vida na hora. Não age com a vida cheia.",
+}
+## Flight speed of the projectiles of the player's shot cards: +15% over the legacy card speeds (experimental).
+## The cadence is the cooldown column above: speed and cadence are independent. Earth keeps its own, lower base
+## speed (150 against 180-300), so it stays the slowest, heaviest shot.
+const PROJECTILE_SPEED_FACTOR := 1.15
+## Health restored by one Vidinha (never above the maximum).
+const HEAL_AMOUNT := 3
+## Card ids whose projectile is NOT the default CONVENTIONAL one (D-85). Nothing pierces or explodes yet.
+const _BEHAVIOR := {}
+## Cards whose key is not "select a shot" (everything else is a SHOT). Experimental, balance = M4.
+const _KIND := {&"life": AbilityDef.Kind.INSTANT}
 ## Abilities a run can hold (the basic attack is not a card).
-const CARD_IDS: Array[StringName] = [&"fire", &"water", &"wind"]
+const CARD_IDS: Array[StringName] = [&"fire", &"water", &"wind", &"earth", &"life"]
 ## What the first slice equips (the initial-build choice arrives with the deck, M3.3).
 const DEFAULT_LOADOUT: Array[StringName] = [&"fire", &"water", &"wind"]
-## Cards that start in the reserve (playtest value: one extra of each ability, so the first draw has something to show).
-const STARTING_RESERVE: Array[StringName] = [&"fire", &"water", &"wind"]
+## First journey of a PRODUCTION run: only the free basic card, equipped; the other two slots start empty.
+const PRODUCTION_LOADOUT: Array[StringName] = [&"basic", &"", &""]
+## Playtest builds: the basic card plus Fire and Water equipped, and the existing cards waiting in the reserve.
+const PLAYTEST_LOADOUT: Array[StringName] = [&"basic", &"fire", &"water"]
+## The playtest reserve keeps every existing card available (real, separate card units, never duplicated by the UI).
+const PLAYTEST_DECK: Array[StringName] = [&"wind", &"earth", &"life", &"fire", &"water"]
+## Cards that start in the reserve of a PRODUCTION run: none (cards come from exploration).
+const STARTING_RESERVE: Array[StringName] = []
+## Playtest builds only (Globals.playtest_reserve): one extra of each ability, so the draw has something to show.
+const PLAYTEST_RESERVE: Array[StringName] = [&"fire", &"water", &"wind"]
 ## Legacy projectile CardConfig (the pickups of the dungeons) -> ability id. Unmapped legacy cards are ignored.
 const LEGACY_CARD_TO_ABILITY := {
 	"res://cards/configs/card_config_fire_shoot.tres": &"fire",
 	"res://cards/configs/card_config_water_shoot.tres": &"water",
 	"res://cards/configs/card_config_air_shoot.tres": &"wind",
+	"res://cards/configs/card_config_earth_shoot.tres": &"earth",
+	"res://cards/configs/card_config_health_potion.tres": &"life",
 }
 
 static var _cache := {}
+static var _extra := {}  # id -> AbilityDef registered from outside (future cards, tests)
 
 
 static func get_def(id: StringName) -> AbilityDef:
+	if _extra.has(id):
+		return _extra[id]
 	if not _TABLE.has(id):
 		return null
 	if _cache.has(id):
@@ -63,19 +111,38 @@ static func get_def(id: StringName) -> AbilityDef:
 	def.damage_mult = row[1]
 	def.mana_cost = row[2]
 	def.cooldown = row[3]
+	def.kind = _KIND.get(id, AbilityDef.Kind.SHOT)
+	def.description = _TEXT.get(id, "")
+	def.behavior = _BEHAVIOR.get(id, Projectile.Behavior.CONVENTIONAL)
+	def.card_art = load("res://assets/cards/%s.png" % _ART[id][0])
+	def.card_icon = load("res://assets/cards/%s.png" % _ART[id][1])
 	var card := load(_CARD_FOR[id]) as CardConfig
-	var data := card.CardData as CardDataProjectile
-	def.projectile_config = data.projectile_config
-	def.element = data.projectile_config.element
-	def.projectile_speed = data.projectile_speed
-	def.projectile_scale = data.projectile_scale
+	if card.CardData is CardDataProjectile:
+		var data := card.CardData as CardDataProjectile
+		def.projectile_config = data.projectile_config
+		def.element = data.projectile_config.element
+		def.projectile_speed = data.projectile_speed * PROJECTILE_SPEED_FACTOR
+		def.projectile_scale = data.projectile_scale
+	elif card.CardData is CardDataHealth:
+		var heal := HealEffect.new()
+		heal.amount = HEAL_AMOUNT
+		def.effect = heal
 	_cache[id] = def
 	return def
 
 
-## true for the abilities a run can hold (the basic attack is not a card)
+## true for the cards a run can hold (the basic card is one of them: a free, infinite, pinned deck card, D-84)
 static func is_card(id: StringName) -> bool:
-	return CARD_IDS.has(id)
+	return id == BASIC or CARD_IDS.has(id) or _extra.has(id)
+
+
+## Adds a card from outside the table (a future card, or a test double). The player needs no change for it.
+static func register(def: AbilityDef) -> void:
+	_extra[def.id] = def
+
+
+static func unregister(id: StringName) -> void:
+	_extra.erase(id)
 
 
 static func clear_cache() -> void:

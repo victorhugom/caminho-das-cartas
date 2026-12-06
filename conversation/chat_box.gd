@@ -14,6 +14,7 @@ var current_message: ChatMessage
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("dialog")  # the player refuses attacks, abilities and dash while a dialog is active
 	show_message(0)
 
 func show_message(idx: int):
