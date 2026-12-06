@@ -23,7 +23,9 @@ const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 @export var dash_speed = 32 * 10
 @export var walk_speed = 32 * 5
 @export var dash_duration = 0.35
-@export var dash_cooldown = 1
+## Seconds counted AFTER the dash ends. M4.1: the timer is now decremented once per frame (it used to be twice, so
+## the typed 1.0 was really 0.5 s); 0.5 keeps the approved, measured rhythm: 0.867 s from the input to the next dash.
+@export var dash_cooldown = 0.5
 
 #region Deck Builder
 var deck_builder: DeckBuilder
@@ -294,7 +296,7 @@ func _physics_process(_delta: float) -> void:
 
 	hurt_box.can_be_hurt = can_take_damage()
 	
-	# Verificar se o cooldown do dash passou
+	# the dash cooldown: the ONLY place it is decremented (always, also while hit)
 	if dash_cooldown_timer > 0:
 		dash_cooldown_timer -= _delta
 	
@@ -312,9 +314,6 @@ func _physics_process(_delta: float) -> void:
 
 	handle_movement_input()
 	update_animation()
-	
-	if dash_cooldown_timer > 0:
-		dash_cooldown_timer -= _delta
 	
 	if is_dashing:
 		speed = dash_speed

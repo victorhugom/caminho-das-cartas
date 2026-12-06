@@ -66,3 +66,22 @@ Ver o relatório final da conversa (testes gdUnit, `check.ps1`, simulador, cená
 
 ## 8. Próximo lote recomendado
 1. Corrigir os 3 `item_id` pelo MCP e esvaziar `KNOWN_VIOLATIONS`. 2. Decidir P-DASH. 3. Rodar 2–3 playtests instrumentados e **recalibrar o simulador** com o dano real. 4. Fase 4.3: coleção + escolha de até 12 cartas por jornada (UI funcional) sobre o perfil. 5. Só depois: economia de mana (O-1..O-3) e o HUD de esferas.
+
+## 9. Consolidação (M4.1b, 2026-12-06)
+
+**Dash corrigido (aprovado):** uma única atualização da recarga por quadro (`player.gd`) e `dash_cooldown = 0,5`. Medido de novo (`tests/test_dash_cooldown.gd`, quadros de física a 60 Hz):
+
+| | antes (2 decrementos, `dash_cooldown = 1,0`) | depois (1 decremento, `dash_cooldown = 0,5`) |
+|---|---|---|
+| fim do dash | 0,367 s | 0,367 s |
+| próximo dash aceito | 0,867 s | **0,883 s** (+1 quadro, 16,7 ms) |
+
+A diferença de 1 quadro vem da ordem de comparação do contador (antes o 2º decremento zerava a recarga dentro do mesmo quadro); é imperceptível e está dentro da tolerância do teste (±20 ms). Efeito colateral documentado: com o jogador sofrendo dano (animação de *hit*) a recarga agora conta também (antes só o 1º decremento contava): a recarga termina até 0,5 s mais cedo nessa janela rara. O TriEye segue a 128 px/s (teste `test_enemy_speed.gd`).
+
+**`item_id` das cenas — BLOQUEADO nesta sessão:** o servidor MCP `godot` está registrado no perfil `~/.claude.json`, mas esta sessão usa `CLAUDE_CONFIG_DIR=~/.claude-pres`, onde ele não existe (`claude mcp list` não o mostra). O editor e o listener (`127.0.0.1:6505`, `verify-auth.ps1` passou) estão ativos. Sem as ferramentas `mcp__godot__*` não há edição legítima das `.tscn` (regra 3); as 6 exceções continuam em `KNOWN_VIOLATIONS`.
+
+**Backup do legado no início do jogo:** `Globals._ready` copia `inventory_data.tres` e `user_data.tres` para `user://legacy_backup/` uma única vez (antes só ocorria no primeiro uso do perfil). Teste: o hash dos originais não muda e as cópias são idênticas.
+
+**Telemetria:** o relatório das últimas partidas sai com `.\tools\telemetry_report.ps1 -Last 5 -Since '<data>'` (lê só leitura, escreve um JSON combinado sem usuário/máquina/caminhos). Os registros distinguem mana natural / por abates / desperdiçada, dano recebido por fonte (PV), disparos e acertos, tempo em combate e fora, cartas usadas, curas, shuffles, ordem das áreas e resultado (`cause`: `death` ou `new_run_started`). Não altera a gameplay: os 36 cenários do gate comparam estado exato com a telemetria ativa (debug + janela) e passaram, e `test_run_telemetry.gd` prova que os contadores de mana não mudam o comportamento.
+
+**Import headless — verificação:** (a) numa cópia parcial (130 arquivos de cache) o helper completou o import: 6 894 arquivos, 3 476 `.import` (≈ 2 por recurso) e cache de classes presente, em 127 s, sem parar cedo; (b) sem o marcador no prazo devolve 124 (testado com 2 s); (c) **limitação:** o log do `--import` não imprime erro de parse de script (um `class_name` quebrado não aparece); esses erros são pegos como antes por G2 (`gdparse`) e G4/G3 (descoberta de testes do gdUnit, que falha com "Script errors were detected"). O helper não mudou isso.

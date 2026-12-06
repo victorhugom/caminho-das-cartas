@@ -247,3 +247,19 @@ func test_legacy_files_are_copied_once_and_never_modified() -> void:
 	assert_array(_store.backup_legacy(list)).is_empty()
 	assert_str(_text(DIR + "/legacy/inventory_data.tres")).is_equal("legacy-v1")
 	assert_str(_text(source)).is_equal("legacy-v2")
+
+
+func test_globals_backs_up_the_real_legacy_files_at_startup_without_touching_them() -> void:
+	var before := {}
+	for source in ProfileStore.LEGACY_FILES:
+		before[source] = FileAccess.get_sha256(source) if FileAccess.file_exists(source) else ""
+	var saved_store := Globals.profile_store
+	Globals.profile_store = _store
+	Globals._ready()
+	Globals.profile_store = saved_store
+	for source in ProfileStore.LEGACY_FILES:
+		var copy: String = DIR + "/legacy/" + source.get_file()
+		assert_bool(FileAccess.file_exists(copy)).is_equal(FileAccess.file_exists(source))
+		assert_str(FileAccess.get_sha256(source) if FileAccess.file_exists(source) else "").is_equal(before[source])
+		if FileAccess.file_exists(source):
+			assert_str(FileAccess.get_sha256(copy)).is_equal(before[source])

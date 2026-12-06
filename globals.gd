@@ -59,6 +59,11 @@ func end_run(cause := "ended") -> void:
 			RunTelemetry.finish(cause, run.mana)
 		run.end()
 
+func _ready() -> void:
+	# M4.1: the legacy save files are copied ONCE to user://legacy_backup/ at startup (never read, migrated or deleted)
+	profile_store.backup_legacy()
+
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_full_screen"):
 		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
