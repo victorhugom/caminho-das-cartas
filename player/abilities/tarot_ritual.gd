@@ -48,6 +48,7 @@ var _message: Label
 var _shuffle_button: Button
 var _close_button: Button
 var _refuse_button: Button
+var _collect_button: Button
 var _deck: Control
 var _option_nodes: Array[Control] = []
 var _slot_frames: Array[Control] = []
@@ -110,6 +111,8 @@ func _ready() -> void:
 	_close_button.name = "CloseButton"
 	_refuse_button = _button("Recusar carta", _on_refuse_pressed)
 	_refuse_button.name = "RefuseButton"
+	_collect_button = _button("Enviar à coleção", _on_collect_pressed)
+	_collect_button.name = "CollectButton"
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 0.1, 0.15, 0.0)
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -245,14 +248,15 @@ func _layout() -> void:
 	var c := _center()
 	_title.position = Vector2(c.x - 200, c.y - 150)
 	_title.size = Vector2(400, 24)
-	_message.position = Vector2(c.x - 240, c.y - 124)
-	_message.size = Vector2(480, 20)
+	_message.position = Vector2(c.x - 340, c.y - 124)
+	_message.size = Vector2(680, 36)
 	_deck.position = deck_position()
 	for i in _slot_frames.size():
 		_slot_frames[i].position = hand_position(i) - Vector2(4, 4)
 	_shuffle_button.position = Vector2(c.x - 165, c.y + 170)
 	_close_button.position = Vector2(c.x + 25, c.y + 170)
-	_refuse_button.position = Vector2(c.x - 70, c.y + 170)
+	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 170)
+	_collect_button.position = Vector2(c.x - 165, c.y + 170)
 
 
 func _label(text: String, size: int) -> Label:
@@ -328,6 +332,7 @@ func _draw_mode_ui() -> void:
 	_shuffle_button.visible = true
 	_close_button.visible = true
 	_refuse_button.visible = false
+	_collect_button.visible = false
 	_title.text = "Tiragem de tarô"
 
 
@@ -674,11 +679,17 @@ func _show_replace() -> void:
 	_shuffle_button.visible = false
 	_close_button.visible = false
 	_refuse_button.visible = true
+	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())
+	_collect_button.visible = can_collect
+	_refuse_button.position.x = _center().x + (25.0 if can_collect else -70.0)
 	_title.text = "Inventário cheio"
 	var incoming := AbilityTuning.get_def(player.pending_card)
-	_message.text = (
-		"Nova carta: %s. Clique numa carta para SUBSTITUÍ-LA (ela se perde) ou recuse." % incoming.display_name
-	)
+	var choices := "Clique numa carta para SUBSTITUÍ-LA (ela sai desta jornada)"
+	if can_collect:
+		choices += ",\nenvie a nova à coleção (o baralho não muda) ou recuse."
+	else:
+		choices += " ou recuse."
+	_message.text = "Nova carta: %s. %s" % [incoming.display_name, choices]
 	var rc := player.run_cards
 	var cols := 6
 	for unit in rc.owned.size():
@@ -703,6 +714,14 @@ func _on_replace_clicked(unit: int) -> void:
 		last_message = "replaced"
 		_burst(_center(), GOLD, 14)
 		close()
+
+
+func _on_collect_pressed() -> void:
+	if mode != Mode.REPLACE or not player.send_pending_to_collection():
+		return
+	last_message = "sent to collection"
+	_burst(_center(), GOLD, 14)
+	close()
 
 
 func _on_refuse_pressed() -> void:

@@ -40,6 +40,10 @@ static func _classify_card(item: InventoryItem, spot: String, run: RunState, pro
 			return Outcome.ALREADY_UNLOCKED
 		return Outcome.RESERVED
 	if AbilityTuning.LEGACY_CARD_TO_ABILITY.has(path):
+		# a one-time reward spot already claimed by the permanent profile gives nothing again (D-105): the card is
+		# already in the collection and the player takes it on the journey from there
+		if profile != null and profile.is_spot_claimed(spot):
+			return Outcome.ALREADY_UNLOCKED
 		return Outcome.DECK_FULL if run.cards.is_full() else Outcome.GRANTED
 	if NOT_IMPLEMENTED_CARDS.has(path):
 		return Outcome.NOT_IMPLEMENTED
@@ -50,10 +54,23 @@ static func is_reserved_unlock(item: InventoryItem) -> bool:
 	return item != null and item.resouce != null and RESERVED_UNLOCKS.has(item.resouce.resource_path)
 
 
+## true for the cards whose world spot is a one-time permanent reward (the collection cards and the reserved unlocks)
+static func is_permanent_reward(item: InventoryItem) -> bool:
+	return is_reserved_unlock(item) or ability_id(item) != &""
+
+
 static func ability_id(item: InventoryItem) -> StringName:
 	if item == null or item.resouce == null:
 		return &""
 	return AbilityTuning.LEGACY_CARD_TO_ABILITY.get(item.resouce.resource_path, &"")
+
+
+## true when the "send to the collection" option makes sense: the card is NOT in the permanent collection yet
+## (a repeated card has nothing to add: max 1 copy, no duplicate)
+static func can_send_to_collection(card: StringName, profile: PlayerProfile) -> bool:
+	if card == &"" or profile == null:
+		return false
+	return ProfileCatalog.is_collection_card(String(card)) and not profile.has_card(card)
 
 
 static func reserved_card(item: InventoryItem) -> StringName:
@@ -68,7 +85,7 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 		Outcome.ALREADY_UNLOCKED:
 			return "%s já foi desbloqueada" % shown
 		Outcome.DECK_FULL:
-			return "Baralho cheio: troque uma carta ou recuse %s" % shown
+			return "Baralho cheio: escolha o que fazer com %s" % shown
 		Outcome.NOT_IMPLEMENTED:
 			return "%s (em breve)" % shown
 		Outcome.RESERVED:

@@ -44,7 +44,9 @@
         "ritual_draw_flow",
         "card_select_fire",
         "deck_fan_screen",
-        "drag_real_mouse"
+        "drag_real_mouse",
+        "collection_panel",
+        "ritual_send_to_collection"
       ]
     },
     {

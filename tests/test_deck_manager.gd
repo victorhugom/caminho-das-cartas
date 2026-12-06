@@ -12,6 +12,7 @@ var _screen: DeckManager
 
 func before_test() -> void:
 	Globals.run = null
+	Globals.profile_store = ProfileStore.new("user://_test_deck_manager/profile.json")  # a journey may be saved
 	Globals.playtest_reserve = true
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
@@ -30,6 +31,11 @@ func after_test() -> void:
 	get_tree().current_scene = _previous_scene
 	_holder.free()
 	Globals.run = null
+	Globals.profile = null
+	for file_name in DirAccess.get_files_at("user://_test_deck_manager"):
+		DirAccess.remove_absolute("user://_test_deck_manager/" + file_name)
+	DirAccess.remove_absolute("user://_test_deck_manager")
+	Globals.profile_store = ProfileStore.new()
 
 
 func _deck(equipped: Array[StringName], reserve: Array[StringName]) -> void:
@@ -51,6 +57,7 @@ func _center(unit: int) -> Vector2:
 
 
 func test_a_production_run_starts_with_only_the_basic_card_and_empty_slots() -> void:
+	Globals.profile = PlayerProfile.create_new()
 	Globals.playtest_reserve = false
 	Globals.start_new_run()
 	var cards := Globals.run.cards
@@ -219,6 +226,7 @@ func test_the_in_run_rules_are_untouched_the_tarot_swap_still_only_offers_three_
 
 
 func test_closing_with_escape_does_not_confirm_and_confirming_keeps_empty_slots() -> void:
+	Globals.profile = PlayerProfile.create_new()
 	Globals.playtest_reserve = false
 	Globals.start_new_run()
 	_player.debug_reset_run(5)

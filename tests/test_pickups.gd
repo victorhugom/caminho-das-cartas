@@ -114,7 +114,10 @@ func test_duplicate_or_missing_ids_never_hide_another_pickup() -> void:
 	_enter(DUNGEON_2)
 	var b2 := _pickup(CARD_SCENE, "PickableCard2", "SAME", EARTH)
 	var key2 := _pickup(KEY_SCENE, "PickableGoldKey", "")
-	assert_bool(b2.is_queued_for_deletion()).is_false()
+	# since M4.3 a reward spot claimed by the permanent profile stays empty in later runs: a duplicated id is a DATA
+	# defect (tests/test_item_ids.gd keeps the scenes free of them), so the later scene hides it by that id; a key
+	# (not a reward) and the missing id are still never hidden
+	assert_bool(b2.is_queued_for_deletion()).is_true()
 	assert_bool(key2.is_queued_for_deletion()).is_false()
 
 

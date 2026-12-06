@@ -15,11 +15,11 @@ func _ready() -> void:
 	_take_message = "Pegar %s" % inventory_item.display_name
 	interactable.interact_message = _take_message
 	# M4.1: "already taken" is RUN state (a new run brings the item back); one-time rewards (the Salsicha) also
-	# consult the permanent profile. Nothing here reads or writes a file.
+	# (and, since M4.3, the reward cards) consult the permanent profile: a spot already claimed stays empty.
 	if Globals.current_run().is_spot_collected(run_key()):
 		queue_free()
 		return
-	if PickupResolver.is_reserved_unlock(inventory_item) and Globals.current_profile().is_spot_claimed(spot_id()):
+	if PickupResolver.is_permanent_reward(inventory_item) and Globals.current_profile().is_spot_claimed(spot_id()):
 		queue_free()
 
 

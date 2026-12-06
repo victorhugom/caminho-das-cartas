@@ -1,0 +1,173 @@
+{
+  "name": "collection_panel",
+  "description": "M4.3: real-collection start with a fresh profile (basic + fire + water + earth unlocked). The deck screen shows the journey deck and the hand plus the Colecao button; the permanent-collection panel lets the player take cards in and out of the journey (leaving one out never removes it from the collection); tooltip on a collection card; back to the deck screen. Logic calls stand in for the clicks (the pointer path is covered by tests/test_journey_prep.gd).",
+  "seed": 4401,
+  "frames": 130,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player/DeckManager",
+      "method": "_debug_real_collection",
+      "args": [
+        [
+          "fire",
+          "water",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player/DeckManager",
+      "method": "open"
+    },
+    {
+      "op": "call",
+      "frame": 30,
+      "node": "Player/DeckManager",
+      "method": "open_collection"
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": "Player/DeckManager",
+      "method": "toggle_in_journey",
+      "args": [
+        "water"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 85,
+      "node": "Player/DeckManager",
+      "method": "_tile_tooltip",
+      "args": [
+        "fire"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 105,
+      "node": "Player/DeckManager",
+      "method": "close_collection"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "real_start_deck_screen"
+    },
+    {
+      "frame": 55,
+      "name": "collection_all_in_journey"
+    },
+    {
+      "frame": 80,
+      "name": "collection_water_left_out"
+    },
+    {
+      "frame": 100,
+      "name": "collection_tooltip"
+    },
+    {
+      "frame": 125,
+      "name": "back_to_deck_screen"
+    }
+  ],
+  "probes": [
+    {
+      "name": "open",
+      "node": "Player/DeckManager",
+      "prop": "is_open"
+    },
+    {
+      "name": "panel",
+      "node": "Player/DeckManager",
+      "prop": "collection_open"
+    },
+    {
+      "name": "collection",
+      "node": "Player/DeckManager",
+      "prop": "collection_text"
+    },
+    {
+      "name": "deck",
+      "node": "Player/DeckManager",
+      "prop": "deck_count"
+    },
+    {
+      "name": "hand",
+      "node": "Player",
+      "prop": "equipped_text"
+    },
+    {
+      "name": "adds",
+      "node": "Player/DeckManager",
+      "prop": "journey_adds"
+    },
+    {
+      "name": "removes",
+      "node": "Player/DeckManager",
+      "prop": "journey_removes"
+    }
+  ],
+  "expect": [
+    {
+      "name": "new profile run: collection has the 4 unlocked cards",
+      "probe": "collection",
+      "eventually": "basic,fire,water,earth",
+      "from": 5,
+      "to": 25
+    },
+    {
+      "name": "journey deck starts with the 4 cards",
+      "probe": "deck",
+      "eventually": "4",
+      "from": 5,
+      "to": 25
+    },
+    {
+      "name": "panel opens",
+      "probe": "panel",
+      "eventually": "true",
+      "from": 32,
+      "to": 58
+    },
+    {
+      "name": "leaving water out takes it from the deck",
+      "probe": "deck",
+      "eventually": "3",
+      "from": 62,
+      "to": 84
+    },
+    {
+      "name": "leaving a card out never removes it from the collection",
+      "probe": "collection",
+      "final": "basic,fire,water,earth"
+    },
+    {
+      "name": "panel closes",
+      "probe": "panel",
+      "final": "false"
+    },
+    {
+      "name": "one removal counted",
+      "probe": "removes",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

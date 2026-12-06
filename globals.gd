@@ -12,9 +12,20 @@ var run: RunState
 ## separate from `run`: starting or ending a run never touches it. Loaded on first use (see `current_profile`).
 var profile: PlayerProfile
 var profile_store := ProfileStore.new()
-## Playtest builds start with a reserve of cards so the draw and the inventory can be tried without exploring.
-## Production builds (release exports) start with an empty reserve: cards come from the dungeons.
-var playtest_reserve := OS.is_debug_build()
+## How a run starts (M4.3). DEV_DECK = the playtest deck (debug builds only: every ability at hand to try the draw
+## and the inventory); REAL_COLLECTION = the player's permanent collection (what release builds always do, and what the
+## instrumented balance playtests use). Debug builds default to DEV_DECK; choose explicitly with the environment
+## variable OMDC_START_MODE=real|dev, the user argument `-- --real-collection` / `-- --dev-deck`, or the toggle
+## button of the journey-preparation screen (debug builds).
+enum StartMode { DEV_DECK, REAL_COLLECTION }
+
+## true = DEV_DECK. Kept under this name because the tests and the scenarios set it; `start_mode` is the readable view.
+var playtest_reserve := _dev_deck_default()
+var start_mode: StartMode:
+	get:
+		return StartMode.DEV_DECK if playtest_reserve else StartMode.REAL_COLLECTION
+	set(value):
+		playtest_reserve = value == StartMode.DEV_DECK
 
 
 ## The run in progress; a missing or ended one is replaced by a new run (e.g. a dungeon opened directly).
@@ -27,14 +38,59 @@ func current_run() -> RunState:
 func start_new_run() -> void:
 	if run != null and run.is_active():
 		RunTelemetry.finish("new_run_started", run.mana)  # a run left without dying (e.g. after a win): its record
-	var reserve: Array[StringName] = AbilityTuning.STARTING_RESERVE
+	var build := starting_build()
+	run = RunState.new_run(build["hand"], build["reserve"])
+	RunTelemetry.begin(run, run_context() if RunTelemetry.enabled else {})
+
+
+## The hand and the reserve a run starts with in the current start mode: the playtest deck, or the profile's
+## journey (saved selection, or the collection up to 12 cards with its first 3 in hand).
+func starting_build() -> Dictionary:
 	if playtest_reserve:
-		reserve = AbilityTuning.PLAYTEST_DECK
-	var loadout: Array[StringName] = AbilityTuning.PRODUCTION_LOADOUT
-	if playtest_reserve:
-		loadout = AbilityTuning.PLAYTEST_LOADOUT
-	run = RunState.new_run(loadout, reserve)
-	RunTelemetry.begin(run)
+		return {"hand": AbilityTuning.PLAYTEST_LOADOUT, "reserve": AbilityTuning.PLAYTEST_DECK}
+	var plan := current_profile().journey_plan()
+	var hand := _ids(plan["hand"])
+	var reserve: Array[StringName] = []
+	for id in _ids(plan["deck"]):
+		if not hand.has(id):
+			reserve.append(id)
+	return {"hand": hand, "reserve": reserve}
+
+
+## Switches the start mode (debug toggle of the preparation screen) and rebuilds the not yet started run's cards.
+func switch_start_mode(mode: StartMode) -> void:
+	start_mode = mode
+	if run != null and run.is_active() and not run.build_confirmed:
+		var build := starting_build()
+		run.cards.reset_build(build["hand"], build["reserve"])
+		RunTelemetry.set_context(run_context())
+
+
+## What a run started with, for the dev telemetry: which deck mode and whether the profile had progression.
+func run_context() -> Dictionary:
+	var current := current_profile()
+	return {
+		"start_mode": "dev_deck" if playtest_reserve else "real_collection",
+		"profile_state": "with_progression" if current.has_progression() else "new",
+		"collection_at_start": current.collection_ids().size(),
+	}
+
+
+static func _ids(raw: Array) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id: Variant in raw:
+		out.append(StringName(str(id)))
+	return out
+
+
+static func _dev_deck_default() -> bool:
+	var chosen := OS.get_environment("OMDC_START_MODE").to_lower()
+	var args := OS.get_cmdline_user_args()
+	if chosen == "real" or args.has("--real-collection"):
+		return false
+	if chosen == "dev" or args.has("--dev-deck"):
+		return true
+	return OS.is_debug_build()
 
 
 ## The permanent profile, loaded from disk on first use. Legacy files are copied once to `user://legacy_backup/`

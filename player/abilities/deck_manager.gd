@@ -6,6 +6,12 @@ extends CanvasLayer
 ## for display): the rules (equip / swap / return / pinned basic card) live in RunCardState, this class only shows
 ## them and asks. Works from 1 to 12 cards and with empty slots.
 ##
+## THREE separate things (M4.3): the PERMANENT COLLECTION (every unlocked card, no limit, lives in the PlayerProfile
+## and is only ever changed by unlocking), the JOURNEY DECK (the cards taken on this run, at most 12, `RunCardState`)
+## and the EQUIPPED HAND (3 slots, a subset of the deck). This screen shows the deck fan and the hand; the "Coleção"
+## button opens the collection panel, where the player picks which unlocked cards the journey takes. Taking a card out
+## of the journey NEVER removes it from the collection. The collection is only reachable here (never in combat).
+##
 ## Asked once per run, when the player first tries to leave the lobby. During the exploration the deck is NOT open to
 ## free changes: the in-run changes stay the 3 options of the tarot draw (the ritual), so the shuffle keeps its value.
 ##
@@ -16,6 +22,8 @@ extends CanvasLayer
 ##  * Esc closes WITHOUT starting the journey.
 
 signal confirmed(chosen: Array[StringName])
+## the collection panel took a card into / out of the journey deck
+signal journey_changed
 
 const TARGET_RESERVE := -1
 const TARGET_NONE := -2
@@ -44,6 +52,13 @@ var equips_done := 0
 var returns_done := 0
 var cancels_done := 0
 var denials_done := 0
+var journey_adds := 0
+var journey_removes := 0
+var journey_denials := 0
+var collection_open := false
+var collection_button: Button
+var mode_button: Button
+var collection_label: Label
 var tooltip: PanelContainer
 var capacity_label: Label
 
@@ -51,6 +66,10 @@ var _root: Control
 var _title: Label
 var _reserve_hint: Label
 var _confirm: Button
+var _collection_panel: Control
+var _collection_tiles: Dictionary = {}  # card id -> Control
+var _collection_count: Label
+var _collection_hint: Label
 var _tooltip_label: Label
 var _slot_panels: Array[Panel] = []
 var _widgets: Dictionary = {}  # unit -> Control
@@ -105,6 +124,7 @@ func _ready() -> void:
 	_confirm.custom_minimum_size = Vector2(180, 32)
 	_confirm.pressed.connect(_on_confirm_pressed)
 	_root.add_child(_confirm)
+	_build_collection_ui()
 	_build_tooltip()
 	for key: String in ["pick", "snap", "return", "deny"]:
 		var sound := AudioStreamPlayer.new()
@@ -133,6 +153,8 @@ func open(on_done := Callable()) -> void:
 	dragging_unit = -1
 	hover_unit = -1
 	last_message = ""
+	collection_open = false
+	_collection_panel.visible = false
 	_was_paused = get_tree().paused
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -169,8 +191,237 @@ func _on_confirm_pressed() -> void:
 		return
 	player.run.confirm_build()  # once per run; an already confirmed run (a test hook) just closes the screen
 	var picked := player.run_cards.equipped_ids()
+	_remember_journey()
 	close(true)
 	confirmed.emit(picked)
+
+
+## The journey the player prepared is remembered by the profile (real-collection runs only: the dev deck is not a
+## player's choice) and told to the dev telemetry.
+func _remember_journey() -> void:
+	var deck: Array[StringName] = player.run_cards.owned.duplicate()
+	var hand := player.run_cards.equipped_ids()
+	RunTelemetry.journey(deck, hand)
+	if Globals.start_mode != Globals.StartMode.REAL_COLLECTION:
+		return
+	var deck_ids: Array[String] = []
+	for id in deck:
+		deck_ids.append(String(id))
+	var hand_ids: Array[String] = []
+	for id in hand:
+		hand_ids.append(String(id))
+	var profile := Globals.current_profile()
+	if profile.set_journey(deck_ids, hand_ids) == PlayerProfile.Result.DONE:
+		Globals.save_profile()
+
+
+# ---- the permanent collection panel (M4.3) -----------------------------------------------------------------------
+
+
+func _build_collection_ui() -> void:
+	collection_button = Button.new()
+	collection_button.name = "CollectionButton"
+	collection_button.custom_minimum_size = Vector2(170, 28)
+	collection_button.pressed.connect(open_collection)
+	_root.add_child(collection_button)
+	collection_label = _label("", 12)
+	collection_label.name = "CollectionLabel"
+	_root.add_child(collection_label)
+	mode_button = Button.new()  # debug builds only: the explicit choice between the dev deck and the real collection
+	mode_button.name = "ModeButton"
+	mode_button.custom_minimum_size = Vector2(170, 24)
+	mode_button.add_theme_font_size_override("font_size", 11)
+	mode_button.pressed.connect(toggle_start_mode)
+	mode_button.visible = OS.is_debug_build()
+	_root.add_child(mode_button)
+	_collection_panel = Control.new()
+	_collection_panel.name = "CollectionPanel"
+	_collection_panel.visible = false
+	_collection_panel.z_index = 700
+	_collection_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_collection_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_root.add_child(_collection_panel)
+	var dim := ColorRect.new()
+	dim.color = Color(0.0, 0.0, 0.06, 0.94)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_collection_panel.add_child(dim)
+	var title := _label("Coleção permanente", 18)
+	title.name = "CollectionTitle"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_collection_panel.add_child(title)
+	_collection_count = _label("", 14)
+	_collection_count.name = "JourneyCount"
+	_collection_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_collection_panel.add_child(_collection_count)
+	_collection_hint = _label("", 12)
+	_collection_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_collection_panel.add_child(_collection_hint)
+	var back := Button.new()
+	back.name = "CollectionBack"
+	back.text = "Voltar ao baralho"
+	back.custom_minimum_size = Vector2(180, 32)
+	back.pressed.connect(close_collection)
+	_collection_panel.add_child(back)
+
+
+## Ids of the permanent collection (profile order).
+func _collection_ids() -> Array[StringName]:
+	return Globals.current_profile().collection_ids()
+
+
+## true when the card is part of this journey's deck.
+func _in_journey(id: StringName) -> bool:
+	return player.run_cards.owned.has(id)
+
+
+func open_collection() -> void:
+	if not is_open or collection_open:
+		return
+	collection_open = true
+	hover_unit = -1
+	_update_tooltip()
+	_build_collection_tiles()
+	_collection_panel.visible = true
+	_layout_collection()
+	_refresh_collection()
+	_play("pick", 1.1)
+
+
+func close_collection() -> void:
+	if not collection_open:
+		return
+	collection_open = false
+	_collection_panel.visible = false
+	tooltip.visible = false
+	_refresh()
+	_place_all(true)
+
+
+## Takes a collection card into the journey deck, or leaves it out (click on its tile). Never touches the collection.
+## Returns true when the deck changed; a full journey (12) refuses the addition and says so.
+func toggle_in_journey(id: StringName) -> bool:
+	if not _collection_ids().has(id):
+		return false
+	var cards := player.run_cards
+	if _in_journey(id):
+		cards.remove_unit(cards.owned.find(id))
+		journey_removes += 1
+		_say("")
+		_play("return", 1.4)
+	else:
+		if cards.acquire(id) != RunCardState.Result.OK:
+			journey_denials += 1
+			_say("Jornada cheia: %d/%d" % [cards.owned.size(), cards.capacity])
+			_play("deny", 0.8)
+			_refresh_collection()
+			return false
+		journey_adds += 1
+		_say("")
+		_play("snap", 1.1)
+	_refresh_collection()
+	journey_changed.emit()
+	return true
+
+
+## Debug toggle (also used by the tests): dev deck <-> real collection, before the journey starts.
+func toggle_start_mode() -> void:
+	if player.run.build_confirmed:
+		return
+	var next := (
+		Globals.StartMode.REAL_COLLECTION
+		if Globals.start_mode == Globals.StartMode.DEV_DECK
+		else Globals.StartMode.DEV_DECK
+	)
+	Globals.switch_start_mode(next)
+	_refresh()
+	_place_all(true)
+
+
+func _build_collection_tiles() -> void:
+	for tile: Control in _collection_tiles.values():
+		tile.queue_free()
+	_collection_tiles.clear()
+	for id in _collection_ids():
+		var tile := CardView.build(id)
+		tile.name = "Tile_%s" % id
+		tile.mouse_filter = Control.MOUSE_FILTER_STOP
+		tile.pivot_offset = CardView.SIZE / 2.0
+		tile.gui_input.connect(_on_tile_input.bind(id))
+		tile.mouse_entered.connect(_on_tile_hover.bind(id, true))
+		tile.mouse_exited.connect(_on_tile_hover.bind(id, false))
+		_collection_panel.add_child(tile)
+		_collection_tiles[id] = tile
+
+
+func _layout_collection() -> void:
+	var size := get_viewport().get_visible_rect().size
+	var title := _collection_panel.get_node("CollectionTitle") as Label
+	title.position = Vector2(size.x / 2.0 - 200.0, 18.0)
+	title.size = Vector2(400, 26)
+	_collection_count.position = Vector2(size.x / 2.0 - 200.0, 50.0)
+	_collection_count.size = Vector2(400, 22)
+	_collection_hint.position = Vector2(size.x / 2.0 - 260.0, 76.0)
+	_collection_hint.size = Vector2(520, 18)
+	var columns := maxi(1, mini(_collection_tiles.size(), int((size.x - 80.0) / (CardView.SIZE.x + 16.0))))
+	var rows := ceili(float(_collection_tiles.size()) / columns)
+	var cell := CardView.SIZE + Vector2(16.0, 22.0)
+	var origin := Vector2(size.x / 2.0 - columns * cell.x / 2.0, 120.0)
+	var index := 0
+	for id: StringName in _collection_tiles:
+		(_collection_tiles[id] as Control).position = origin + Vector2(index % columns, index / columns) * cell
+		index += 1
+	var back := _collection_panel.get_node("CollectionBack") as Button
+	back.position = Vector2(size.x / 2.0 - 90.0, minf(size.y - 46.0, origin.y + rows * cell.y + 20.0))
+
+
+## Tiles show what the journey takes: lit and raised when in, dimmed when left in the collection.
+func _refresh_collection() -> void:
+	var cards := player.run_cards
+	_collection_count.text = (
+		"Levando %d/%d cartas · Coleção: %d" % [cards.owned.size(), cards.capacity, _collection_tiles.size()]
+	)
+	_collection_count.add_theme_color_override("font_color", RED if cards.is_full() else TEXT)
+	_collection_hint.text = (
+		last_message
+		if last_message != ""
+		else "Clique numa carta para levá-la ou deixá-la. Deixar uma carta aqui não a remove da coleção."
+	)
+	for id: StringName in _collection_tiles:
+		var tile := _collection_tiles[id] as Control
+		var taken := _in_journey(id)
+		CardView.set_glow(tile, taken)
+		tile.modulate = Color.WHITE if taken else Color(0.55, 0.55, 0.65, 0.9)
+		var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property(tile, "scale", Vector2.ONE * (1.08 if taken else 1.0), 0.12).set_trans(Tween.TRANS_BACK)
+
+
+func _on_tile_input(event: InputEvent, id: StringName) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		toggle_in_journey(id)
+		_tile_tooltip(id)
+
+
+func _on_tile_hover(id: StringName, on: bool) -> void:
+	if on:
+		_tile_tooltip(id)
+	else:
+		tooltip.visible = false
+
+
+func _tile_tooltip(id: StringName) -> void:
+	var tile := _collection_tiles.get(id) as Control
+	if tile == null:
+		return
+	_tooltip_label.text = tooltip_text(id)
+	tooltip.visible = true
+	tooltip.reset_size()
+	var size := get_viewport().get_visible_rect().size
+	var at := tile.position + Vector2(CardView.SIZE.x + 14.0, 0.0)
+	if at.x + tooltip.size.x > size.x - 8.0:
+		at.x = tile.position.x - tooltip.size.x - 14.0
+	var max_at := size - tooltip.size - Vector2(8, 8)
+	tooltip.position = Vector2(clampf(at.x, 8.0, max_at.x), clampf(at.y, 8.0, max_at.y))
 
 
 # ---- the transfer rules (shared by mouse, click and tests) -------------------------------------------------------
@@ -254,6 +505,47 @@ func card_at(point: Vector2) -> int:
 			best = unit
 			best_z = widget.z_index
 	return best
+
+
+## state probes of the M4.3 scenarios: the permanent collection as text and the journey deck size
+var collection_text: String:
+	get:
+		var parts: Array[String] = []
+		for id in Globals.current_profile().collection_ids():
+			parts.append(String(id))
+		return ",".join(parts)
+var deck_count: int:
+	get:
+		return player.run_cards.owned.size()
+
+
+## Test hook (scenarios): the REAL-collection start with a fresh in-memory profile that owns the basic card plus
+## `unlocked`; the run is built from the profile's journey plan and the journey is NOT confirmed.
+func _debug_real_collection(unlocked: Array) -> void:
+	Globals.start_mode = Globals.StartMode.REAL_COLLECTION
+	Globals.profile = PlayerProfile.create_new(4242)
+	for id in unlocked:
+		Globals.profile.unlock_card(StringName(id), "")
+	var build := Globals.starting_build()
+	Globals.run = RunState.new_run(build["hand"], build["reserve"], 7)
+	player.run = Globals.run
+	player.run_cards = player.run.cards
+	player.mana = player.run.mana
+	player.cooldowns = player.run.cooldowns
+	player.run_cards.changed.connect(player.sync_loadout)
+	player.sync_loadout()
+	player.run.bind_health(player.health, player.health.max_health)
+
+
+## Test hook (scenarios): the full-deck menu opens for a found card, as if its pickup had been interacted with.
+func _debug_offer_card(id: String) -> void:
+	player.pending_card = StringName(id)
+	player.ritual.open_replace()
+
+
+## Test hook (scenarios): presses "Enviar à coleção" in the full-deck menu.
+func _debug_press_collect() -> void:
+	player.ritual._on_collect_pressed()
 
 
 ## Test hook (scenarios): hovers this card as if the pointer were over it (no unit = pointer left every card).
@@ -403,6 +695,8 @@ func _on_resized() -> void:
 	if is_open:
 		_layout_static()
 		_place_all(false)
+		if collection_open:
+			_layout_collection()
 
 
 func _layout_static() -> void:
@@ -421,6 +715,10 @@ func _layout_static() -> void:
 			size.x / 2.0 - total / 2.0 + slot * (_slot_panels[0].size.x + SLOT_GAP), slots_y
 		)
 	_confirm.position = Vector2(size.x / 2.0 - 90.0, size.y - 46.0)
+	collection_button.position = Vector2(20.0, 14.0)
+	collection_label.position = Vector2(20.0, 46.0)
+	collection_label.size = Vector2(260, 18)
+	mode_button.position = Vector2(20.0, size.y - 38.0)
 
 
 func _fan_center() -> Vector2:
@@ -513,6 +811,12 @@ func _refresh() -> void:
 	capacity_label.text = "Deck %d/%d" % [cards.owned.size(), cards.capacity]
 	capacity_label.add_theme_color_override("font_color", RED if cards.is_full() else TEXT)
 	_confirm.disabled = not cards.hand_has_shot()
+	var real := Globals.start_mode == Globals.StartMode.REAL_COLLECTION
+	collection_button.visible = real
+	collection_button.text = "Coleção (%d)" % Globals.current_profile().collection_ids().size() if real else ""
+	collection_label.visible = real
+	collection_label.text = "Baralho da jornada · Mão equipada" if real else ""
+	mode_button.text = "Modo: coleção real" if real else "Modo: baralho de teste"
 	_reserve_hint.text = (
 		last_message
 		if last_message != ""
@@ -640,5 +944,8 @@ func _label(text: String, font_size: int) -> Label:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if is_open and event.is_action_pressed("ui_cancel"):
-		close(false)
+		if collection_open:
+			close_collection()  # Esc closes the collection panel first; a second Esc dismisses the screen
+		else:
+			close(false)
 		get_viewport().set_input_as_handled()

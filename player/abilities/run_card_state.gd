@@ -182,6 +182,26 @@ func acquire(id: StringName) -> Result:
 	return Result.OK
 
 
+## Journey preparation (M4.3): takes `unit` out of THIS journey's deck (the permanent collection is untouched).
+## The hand position it occupied becomes empty; the other units keep their cards (indexes are shifted).
+func remove_unit(unit: int) -> Result:
+	if unit < 0 or unit >= owned.size():
+		return Result.BAD_UNIT
+	owned.remove_at(unit)
+	for slot in equipped.size():
+		if equipped[slot] == unit:
+			equipped[slot] = -1
+		elif equipped[slot] > unit:
+			equipped[slot] -= 1
+	var options: Array[int] = []
+	for option in draw.options:
+		if option != unit:
+			options.append(option - 1 if option > unit else option)
+	draw.options = options
+	changed.emit()
+	return Result.OK
+
+
 ## Full inventory: the player chose to REPLACE `unit` by the new card (the replaced one is lost).
 ## The new card takes the exact role of the old one (hand position / table option / reserve).
 func replace_unit(unit: int, id: StringName) -> Result:

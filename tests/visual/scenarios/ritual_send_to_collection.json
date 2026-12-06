@@ -1,0 +1,131 @@
+{
+  "name": "ritual_send_to_collection",
+  "description": "M4.3: full 12-card journey deck, a new card (earth) is found: the menu offers REPLACE, SEND TO COLLECTION and REFUSE. Sending unlocks earth permanently and leaves the deck exactly as it was.",
+  "seed": 4402,
+  "frames": 90,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player/DeckManager",
+      "method": "_debug_real_collection",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind",
+          "life"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        [
+          "fire",
+          "water",
+          "wind",
+          "life",
+          "fire",
+          "water",
+          "wind",
+          "life",
+          "fire"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 10,
+      "node": "Player/DeckManager",
+      "method": "_debug_offer_card",
+      "args": [
+        "earth"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 50,
+      "node": "Player/DeckManager",
+      "method": "_debug_press_collect"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 40,
+      "name": "full_deck_menu_three_choices"
+    },
+    {
+      "frame": 85,
+      "name": "after_sending_to_collection"
+    }
+  ],
+  "probes": [
+    {
+      "name": "collection",
+      "node": "Player/DeckManager",
+      "prop": "collection_text"
+    },
+    {
+      "name": "deck",
+      "node": "Player/DeckManager",
+      "prop": "deck_count"
+    },
+    {
+      "name": "hand",
+      "node": "Player",
+      "prop": "equipped_text"
+    }
+  ],
+  "expect": [
+    {
+      "name": "before: earth is not in the collection",
+      "probe": "collection",
+      "eventually": "basic,fire,water,wind,life",
+      "from": 5,
+      "to": 45
+    },
+    {
+      "name": "the deck is full (12)",
+      "probe": "deck",
+      "eventually": "12",
+      "from": 5,
+      "to": 45
+    },
+    {
+      "name": "sending unlocks earth permanently",
+      "probe": "collection",
+      "final": "basic,fire,water,wind,life,earth"
+    },
+    {
+      "name": "the deck and hand are untouched",
+      "probe": "deck",
+      "final": "12"
+    },
+    {
+      "name": "hand untouched",
+      "probe": "hand",
+      "final": "basic,fire,water"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

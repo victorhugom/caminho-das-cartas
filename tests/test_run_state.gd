@@ -24,6 +24,7 @@ func after_test() -> void:
 	get_tree().current_scene = _previous_scene
 	if is_instance_valid(_holder):
 		_holder.free()
+	Globals.profile = null
 	Globals.run = null
 
 
@@ -161,6 +162,7 @@ func test_a_new_run_clears_upgrades_and_the_reserved_extensions() -> void:
 
 func test_production_runs_start_without_the_test_reserve() -> void:
 	assert_array(AbilityTuning.STARTING_RESERVE).is_empty()
+	Globals.profile = PlayerProfile.create_new()  # a new profile: only the basic card (never the machine's real one)
 	Globals.playtest_reserve = false
 	Globals.start_new_run()
 	assert_array(Globals.run.cards.owned).is_equal([&"basic"])  # only the free basic card

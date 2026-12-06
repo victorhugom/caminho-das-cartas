@@ -45,12 +45,12 @@ func _text(file_path: String) -> String:
 	return FileAccess.get_file_as_string(file_path)
 
 
-func test_new_profile_is_empty_and_not_written_yet() -> void:
+func test_new_profile_only_owns_the_basic_card_and_is_not_written_yet() -> void:
 	var profile := _store.load_profile()
 	assert_int(_store.last_status).is_equal(ProfileStore.Status.NEW)
 	assert_int(profile.version).is_equal(PlayerProfile.CURRENT_VERSION)
 	assert_str(profile.profile_id).is_not_empty()
-	assert_dict(profile.collection).is_empty()
+	assert_dict(profile.collection).is_equal({"basic": 1})
 	assert_array(profile.found).is_empty()
 	assert_array(profile.consumed).is_empty()
 	assert_bool(FileAccess.file_exists(_store.path)).is_false()
@@ -128,7 +128,7 @@ func test_corrupt_main_and_backup_quarantine_never_delete() -> void:
 	_write(_store.path + ".bak", "{also broken")
 	var loaded := _store.load_profile()
 	assert_int(_store.last_status).is_equal(ProfileStore.Status.CORRUPT_RESET)
-	assert_dict(loaded.collection).is_empty()
+	assert_dict(loaded.collection).is_equal({"basic": 1})
 	assert_str(_text(DIR + "/profile.corrupt-T.json")).is_equal("not json at all")
 	assert_str(_text(DIR + "/profile.corrupt-T-2.json")).is_equal("{also broken")
 
@@ -154,7 +154,7 @@ func test_unknown_ids_are_dropped_and_consumed_wins_over_found() -> void:
 	assert_array(profile.found).is_empty()
 	assert_array(profile.consumed).contains_exactly(["unlock_monster"])
 	assert_array(profile.claimed_spots).contains_exactly(["A"])
-	assert_array(profile.seen).contains_exactly(["fire"])
+	assert_array(profile.seen).contains_exactly(["fire", "basic"])  # the baseline card is always owned and seen
 	assert_int(profile.dropped.size()).is_equal(4)
 
 
@@ -232,7 +232,7 @@ func test_reset_keeps_a_copy() -> void:
 	profile.unlock_card(&"earth", "E")
 	_store.save(profile)
 	var fresh := _store.reset_progress()
-	assert_dict(fresh.collection).is_empty()
+	assert_dict(fresh.collection).is_equal({"basic": 1})
 	assert_bool(FileAccess.file_exists(DIR + "/profile.reset-T.json")).is_true()
 	assert_bool(ProfileStore.new(_store.path).load_profile().has_card(&"earth")).is_false()
 

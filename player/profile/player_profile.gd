@@ -11,6 +11,12 @@ const CURRENT_VERSION := 1
 
 enum Result { DONE, ALREADY, INVALID, NOT_FOUND }
 
+## the one card every profile owns from the start (D-105); everything else is unlocked by playing
+const BASELINE_CARD := &"basic"
+## cards the player can take on one journey (the permanent collection itself has no limit)
+const JOURNEY_CAPACITY := 12
+const HAND_SLOTS := 3
+
 var version := CURRENT_VERSION
 ## random id created once; only meant for the future ranking (M7)
 var profile_id := ""
@@ -26,6 +32,10 @@ var claimed_spots: Array[String] = []
 ## cards already seen (silhouettes in the future collection screen)
 var seen: Array[String] = []
 var stats := {"runs": 0, "victories": 0}
+## the last journey the player prepared (M4.3): card ids of the journey deck (<= JOURNEY_CAPACITY, subset of the
+## collection) and of the 3-slot hand ("" = empty slot, subset of the deck). Empty = nothing prepared yet.
+var journey_deck: Array[String] = []
+var journey_hand: Array[String] = []
 ## ids dropped by the last `from_dict` (unknown/invalid), for the log and the tests
 var dropped: Array[String] = []
 
@@ -38,7 +48,73 @@ static func create_new(id_seed := 0) -> PlayerProfile:
 	else:
 		rng.randomize()
 	profile.profile_id = "%08x%08x" % [rng.randi(), rng.randi()]
+	profile.ensure_baseline()
 	return profile
+
+
+## A profile always owns the baseline card (D-105): a new one starts with only it, a loaded one is repaired. Nothing
+## else is ever granted by this (legacy data unlocks nothing).
+func ensure_baseline() -> void:
+	var key := String(BASELINE_CARD)
+	if int(collection.get(key, 0)) < 1:
+		collection[key] = 1
+	_see(key)
+
+
+## Unlocked card ids in the catalog order (stable for the UI).
+func collection_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in ProfileCatalog.COLLECTION_IDS:
+		if has_card(id):
+			out.append(id)
+	for id in ProfileCatalog._extra_collection:
+		if has_card(id):
+			out.append(id)
+	return out
+
+
+## Stores the journey the player prepared. INVALID (nothing changes) when a card is not in the collection, the deck
+## has more than JOURNEY_CAPACITY cards or repeats one, the hand is not 3 slots or holds a card outside the deck.
+func set_journey(deck: Array[String], hand: Array[String]) -> Result:
+	if not journey_is_valid(deck, hand):
+		return Result.INVALID
+	if deck == journey_deck and hand == journey_hand:
+		return Result.ALREADY
+	journey_deck = deck.duplicate()
+	journey_hand = hand.duplicate()
+	return Result.DONE
+
+
+## What the next real-collection run starts with: the saved journey, or (none / no longer valid) the collection in
+## catalog order up to the capacity with its first 3 cards in hand. Always a valid pair for `journey_is_valid`.
+func journey_plan() -> Dictionary:
+	if not journey_deck.is_empty() and journey_is_valid(journey_deck, journey_hand):
+		return {"deck": journey_deck.duplicate(), "hand": journey_hand.duplicate()}
+	var deck: Array[String] = []
+	for id in collection_ids():
+		if deck.size() < JOURNEY_CAPACITY:
+			deck.append(String(id))
+	var hand: Array[String] = []
+	for i in HAND_SLOTS:
+		hand.append(deck[i] if i < deck.size() else "")
+	return {"deck": deck, "hand": hand}
+
+
+func journey_is_valid(deck: Array[String], hand: Array[String]) -> bool:
+	if deck.size() > JOURNEY_CAPACITY or hand.size() != HAND_SLOTS:
+		return false
+	for i in deck.size():
+		if not has_card(StringName(deck[i])) or deck.find(deck[i]) != i:
+			return false
+	for i in hand.size():
+		if hand[i] != "" and (not deck.has(hand[i]) or hand.find(hand[i]) != i):
+			return false
+	return true
+
+
+## true once the player owns anything beyond the starting card (an unlocked card, a found/consumed single-use one)
+func has_progression() -> bool:
+	return collection.size() > 1 or not found.is_empty() or not consumed.is_empty() or int(stats["runs"]) > 0
 
 
 func has_card(card: StringName) -> bool:
@@ -77,6 +153,9 @@ func unlock_card(card: StringName, spot := "") -> Result:
 		return Result.ALREADY
 	collection[key] = after
 	_see(key)
+	# a prepared journey with room left takes the newcomer along; with a full one it waits in the collection
+	if not journey_deck.is_empty() and journey_deck.size() < JOURNEY_CAPACITY and not journey_deck.has(key):
+		journey_deck.append(key)
 	return Result.DONE
 
 
@@ -132,6 +211,7 @@ func to_dict() -> Dictionary:
 		"claimed_spots": claimed_spots.duplicate(),
 		"seen": seen.duplicate(),
 		"stats": stats.duplicate(),
+		"journey": {"deck": journey_deck.duplicate(), "hand": journey_hand.duplicate()},
 	}
 
 
@@ -184,7 +264,30 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 		for key: String in ["runs", "victories"]:
 			var value: Variant = (raw_stats as Dictionary).get(key, 0)
 			profile.stats[key] = maxi(int(value), 0) if (value is int or value is float) else 0
+	profile._load_journey(data.get("journey", {}))
+	profile.ensure_baseline()
 	return profile
+
+
+## Optional field: a malformed or inconsistent journey is dropped (the player just prepares a new one).
+func _load_journey(raw: Variant) -> void:
+	if not raw is Dictionary:
+		return
+	var deck := _strings((raw as Dictionary).get("deck", []))
+	var hand := _strings((raw as Dictionary).get("hand", []))
+	if journey_is_valid(deck, hand):
+		journey_deck = deck
+		journey_hand = hand
+	elif not deck.is_empty() or not hand.is_empty():
+		dropped.append("journey")
+
+
+static func _strings(raw: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if raw is Array:
+		for item: Variant in raw:
+			out.append(item if item is String else "")
+	return out
 
 
 static func _is_known_card(id: String) -> bool:

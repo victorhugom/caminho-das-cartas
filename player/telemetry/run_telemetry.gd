@@ -31,9 +31,14 @@ static var _damage_by_source := {}
 static var _cards_used := {}
 static var _combat_times: Array[float] = []
 static var _last_damage_source := ""
+static var _context := {}
+static var _journey := {}
 
 
-static func begin(run: RunState) -> void:
+## `context` = how the run started (Globals.run_context: start_mode, profile_state, collection_at_start); it is only
+## copied into the record so reports can tell the dev deck from the real collection and a new profile from one with
+## progression.
+static func begin(run: RunState, context := {}) -> void:
 	if not enabled:
 		return
 	_active = true
@@ -47,6 +52,19 @@ static func begin(run: RunState) -> void:
 	_cards_used = {}
 	_combat_times = []
 	_last_damage_source = ""
+	_context = context.duplicate()
+	_journey = {}
+
+
+static func set_context(context: Dictionary) -> void:
+	if _active:
+		_context = context.duplicate()
+
+
+## The deck and hand the player took on the journey (called when the preparation screen is confirmed).
+static func journey(deck: Array[StringName], hand: Array[StringName]) -> void:
+	if _active:
+		_journey = {"deck": deck.duplicate(), "hand": hand.duplicate()}
 
 
 static func area(scene_path: String) -> void:
@@ -164,6 +182,11 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 		"heals": int(_counts.get(&"heals", 0.0)),
 		"healed_hp": snappedf(float(_counts.get(&"healed_hp", 0.0)), 0.01),
 		"shuffles": int(_counts.get(&"shuffles", 0.0)),
+		"start_mode": _context.get("start_mode", "unknown"),
+		"profile_state": _context.get("profile_state", "unknown"),
+		"collection_at_start": int(_context.get("collection_at_start", 0)),
+		"journey": _journey.duplicate(),
+		"cards_unlocked": int(_counts.get(&"cards_unlocked", 0.0)),
 	}
 	if mana_pool != null:
 		record["mana_recovered_natural_mp"] = snappedf(mana_pool.recovered_natural, 0.01)

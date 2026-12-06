@@ -876,10 +876,12 @@ func acquire_card(id: StringName) -> void:
 ## is consumed unless it was granted. Returns the outcome.
 func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 	var item := pickable.inventory_item
-	var profile := Globals.current_profile() if PickupResolver.is_reserved_unlock(item) else null
+	var profile := Globals.current_profile()
 	var outcome := PickupResolver.classify(item, pickable.spot_id(), run, profile)
 	match outcome:
 		PickupResolver.Outcome.GRANTED:
+			if item.item_type == Enums.ITEM_TYPE.Card:
+				CardReward.unlock(PickupResolver.ability_id(item), pickable.spot_id())
 			inventory.add_item(item)
 			if item.item_type == Enums.ITEM_TYPE.Key_Gold:
 				RunTelemetry.count(&"keys")
@@ -911,10 +913,25 @@ func finish_pending_pickup(accepted: bool) -> void:
 	if pickable == null or not is_instance_valid(pickable):
 		return
 	if accepted:
+		CardReward.unlock(PickupResolver.ability_id(pickable.inventory_item), pickable.spot_id())
 		inventory.add_item(pickable.inventory_item, false)
 		pickable.consume()
 	else:
 		pickable.keep_in_world("")
+
+
+## Full deck, third answer (M4.3): the card goes straight to the permanent collection and the deck stays as it is.
+## Refused (false, nothing changes) when the card is already in the collection or there is nothing pending.
+func send_pending_to_collection() -> bool:
+	var pickable := pending_pickup
+	var spot := pickable.spot_id() if is_instance_valid(pickable) else ""
+	if not CardReward.send_to_collection(pending_card, spot):
+		return false
+	pending_card = &""
+	pending_pickup = null
+	if is_instance_valid(pickable):
+		pickable.consume()  # the reward was taken: the world spot is spent, the deck was not touched
+	return true
 
 
 func _on_inventory_item_added(item: InventoryItem):
