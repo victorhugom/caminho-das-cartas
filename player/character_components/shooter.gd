@@ -26,6 +26,12 @@ const ENEMY_PROJECTILE_LAYER := 512
 @export var spawn_impact_fx := false
 
 var projectile_config: ProjectileConfig
+## damage of each projectile spawned (negative = the config's own) and who fired it (set by the Player)
+var damage_override := -1.0
+var source: Node
+## behaviour of the spawned projectiles on contact (Projectile.Behavior) and the radius of an AREA burst
+var projectile_behavior := Projectile.Behavior.CONVENTIONAL
+var area_radius := 32.0
 ## where / which way the last projectile of the vector API was really spawned (state probes for scenarios and tests)
 var last_spawn_position := Vector2.ZERO
 var last_spawn_direction := Vector2.ZERO
@@ -81,6 +87,10 @@ func _spawn_vector(origin: Vector2, dir: Vector2) -> void:
 	projectile.scale = Vector2(projectile_scale, projectile_scale)
 	projectile.speed = projectile_speed
 	projectile.impact_fx = spawn_impact_fx
+	projectile.damage_override = damage_override
+	projectile.source = source
+	projectile.behavior = projectile_behavior
+	projectile.area_radius = area_radius
 	var first_node := get_tree().current_scene.get_child(0)
 	(first_node as Node2D).add_sibling(projectile)
 	projectile.global_position = origin

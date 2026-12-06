@@ -8,7 +8,8 @@
         "health_save_max_high",
         "combat_attack",
         "damage_taken",
-        "card_use_and_draw"
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall"
       ]
     },
     {
@@ -17,7 +18,8 @@
         "lobby_walk",
         "combat_attack",
         "damage_taken",
-        "card_use_and_draw",
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall",
         "health_save_max_low",
         "health_save_max_high",
         "touch_attack_inputs",
@@ -38,13 +40,18 @@
         "combat_shot_audio",
         "combat_walls_corners",
         "combat_shot_in_deck_area",
-        "combat_impacts"
+        "combat_impacts",
+        "ritual_draw_flow",
+        "card_select_fire",
+        "deck_fan_screen",
+        "drag_real_mouse"
       ]
     },
     {
       "glob": "cards/**",
       "scenarios": [
-        "card_use_and_draw",
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall",
         "combat_attack",
         "combat_aim_360",
         "combat_move_and_shoot",
@@ -61,7 +68,10 @@
         "combat_shot_audio",
         "combat_walls_corners",
         "combat_shot_in_deck_area",
-        "combat_impacts"
+        "combat_impacts",
+        "card_select_fire",
+        "deck_fan_screen",
+        "drag_real_mouse"
       ]
     },
     {
@@ -152,7 +162,8 @@
       "glob": "inventory/**",
       "scenarios": [
         "lobby_idle",
-        "card_use_and_draw"
+        "ability_mana_cooldown",
+        "ability_blocked_by_wall"
       ]
     },
     {
@@ -290,6 +301,10 @@
     "touch_attack_inputs": {
       "category": "expectations_only",
       "reason": "Simulated touch vs mouse attack input routing proven by state expectations (not a physical-device test)."
+    },
+    "ability_blocked_by_wall": {
+      "category": "expectations_only",
+      "reason": "Blocked-cast rules are proven by exact probe state (blocked count, mana, cooldowns, volleys); pixels add nothing."
     }
   }
 }

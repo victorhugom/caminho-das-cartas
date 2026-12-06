@@ -1,6 +1,6 @@
 {
   "scenario": "combat_impacts",
-  "approved_at": "2026-12-05T04:45:36.472Z",
+  "approved_at": "2026-12-06T05:11:21.558Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,8 +11,8 @@
   "fps": 30,
   "frames": 120,
   "seed": 4242,
-  "trail_digest": "773718cc7db4efe7c91e96b981d393737d872c8b35a7132360e23788910d5db8",
-  "probe_digest": "aad71b066c4e5fcb192a037714ea0596814ee7aed7b18354d0ddbffee4d5ee66",
+  "trail_digest": "655112ff46f42cc6a838908b5db7a05b0b2433857d22f16cbb283ffd40aabd4d",
+  "probe_digest": "43357cacc0b90c8d5d07fa1b451bcc929364aa5776898dbae52e4a2dc5226d3c",
   "image_determinism": true,
   "image_determinism_reason": "",
   "ssim_min": 0.995,
@@ -20,10 +20,10 @@
     {
       "name": "enemy_hit",
       "frame": 42,
-      "sha256": "961c88ddd1e7eb48840f7f09c51ec570ba2f1a8cca87d8b9b383a9ec48b469a3",
+      "sha256": "6b8f88c5906fac3048e8a97f64d2e5f44de79a7b982df830f6aba825de5cee6a",
       "state": {
         "enemy_hp": "2",
-        "enemy_mod": "Color(1.5333333, 1.5333333, 1.5333333, 1)",
+        "enemy_mod": "Color(1, 1, 1, 1)",
         "hit_kind": "\"enemy\"",
         "player_pos": "Vector2(907.33325, 790)",
         "shots": "1"
@@ -32,7 +32,7 @@
     {
       "name": "enemy_hit_late",
       "frame": 45,
-      "sha256": "87fc681e89aa1275df5b833f4c0357b0b1cfc981639081db89d64a54a7b06824",
+      "sha256": "d932788c5d72340fbc4ed7f62d126eec4b0546441cf3715fd3bf9d7df81c00b5",
       "state": {
         "enemy_hp": "2",
         "enemy_mod": "Color(1, 1, 1, 1)",
@@ -44,7 +44,7 @@
     {
       "name": "wall_hit",
       "frame": 97,
-      "sha256": "f99e894a99ae1e8be5f742eea94d0582fe669be85ee08a98240d0811199a7e1c",
+      "sha256": "030164ce961159552a68a6221531d93b844f00c2fa8d7b371a679eece317454a",
       "state": {
         "enemy_hp": "1",
         "enemy_mod": "Color(1, 1, 1, 1)",

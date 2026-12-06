@@ -1,6 +1,6 @@
 {
   "scenario": "combat_crosshair",
-  "approved_at": "2026-12-05T16:40:01.045Z",
+  "approved_at": "2026-12-06T05:11:05.897Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 100,
   "seed": 4242,
-  "trail_digest": "4e253325fa9091e7ace831b493f30e71342fe8189cb6a7844ee9a84929dedd8d",
+  "trail_digest": "3f62c0a5f299b8a746394e7e5dc197773468d24f74858fa7d50eae0f04e6940a",
   "probe_digest": "4e47937d8bf19a30f05aae34cefb63004fd9e434c83f5f243f64e6b2d6fb663c",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "gameplay",
       "frame": 15,
-      "sha256": "52367f47f0ebfdb544b0f1e85d58c97f846336a351c4c07b2b90c6d510178624",
+      "sha256": "d54df8606d943105b8a376ff85925ae58b3a5640ebc7acbaacfbb6f5814ee71d",
       "state": {
         "cross": "true",
         "cross_pos": "Vector2(840, 181)",
@@ -31,7 +31,7 @@
     {
       "name": "moved",
       "frame": 30,
-      "sha256": "7c25824bb4705ca3a805b27c439dc37a7e941ef35e32e063b52e94b05c591b18",
+      "sha256": "baa201a867de9f17ebe366dc152a9224e4da07b4a73433098f0fb017170d1fef",
       "state": {
         "cross": "true",
         "cross_pos": "Vector2(346, 454)",
@@ -42,7 +42,7 @@
     {
       "name": "paused",
       "frame": 52,
-      "sha256": "4218f7301c19801ab46de48bb6a39739e8732ea3c10aea3ac42705962e414810",
+      "sha256": "04837ff48c4e594c8e50c818757c09953fef82b9423f044d76d371c4fcd41718",
       "state": {
         "cross": "false",
         "cross_pos": "Vector2(346, 454)",
@@ -53,7 +53,7 @@
     {
       "name": "resumed",
       "frame": 70,
-      "sha256": "ffdaaf36832858f610d337152b1e15a2a4c7a71086214491692d39b46450937f",
+      "sha256": "e4984e281137b0eee093787814c1070643726dedb36eda34987e5470108d1f69",
       "state": {
         "cross": "true",
         "cross_pos": "Vector2(576, 324)",

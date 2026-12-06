@@ -3,10 +3,77 @@ class_name Projectile extends Area2D
 @onready var animation_player: AnimationPlayer = $BasicProjectile/AnimationPlayer
 @onready var basic_projectile: Sprite2D = $BasicProjectile
 
+## What a projectile does on contact with hurtable targets (D-85). Extensible: a card sets its behaviour, no more.
+##  CONVENTIONAL - damages ONE valid target, once, then is spent (two overlapping enemies: only one is hit).
+##  PIERCING     - flies through targets; each one is damaged at most once. Only cards that say so.
+##  AREA         - the first contact bursts: EVERY valid target inside `area_radius` is damaged once.
+enum Behavior { CONVENTIONAL, PIERCING, AREA }
+
 var direction: Vector2
 var speed = 36 * 5
 var projectile_config: ProjectileConfig
 var hit: bool
+## Damage override (M3 abilities): negative = use the config's damage. `source` = who fired it (kill reward).
+var damage_override := -1.0
+var source: Node
+var behavior := Behavior.CONVENTIONAL
+var area_radius := 32.0
+## state probes: how many targets this projectile damaged in total
+var targets_damaged := 0
+var _spent := false
+var _damaged: Array[Node] = []
+
+
+## Called by a HurtBox the projectile touches BEFORE it takes damage. true = that box takes the damage now.
+## This is the single gate of "who gets hurt": several collision signals in one frame, or a second enemy
+## overlapping the first, can never add damage to a conventional projectile.
+func claim_hit(target: HurtBox) -> bool:
+	match behavior:
+		Behavior.PIERCING:
+			if _damaged.has(target):
+				return false
+			_damaged.append(target)
+			targets_damaged += 1
+			return true
+		Behavior.AREA:
+			if not _spent:
+				_spent = true
+				_burst(target)
+			return false
+	if _spent:
+		return false
+	_spent = true
+	_damaged.append(target)
+	targets_damaged += 1
+	return true
+
+
+## Area burst: damages every hurtable box inside the radius (each once), the touched one included.
+func _burst(touched: HurtBox) -> void:
+	var boxes: Array[HurtBox] = [touched]
+	var query := PhysicsShapeQueryParameters2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = area_radius
+	query.shape = circle
+	query.transform = Transform2D(0.0, global_position)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	query.collision_mask = collision_mask
+	for hit_info in get_world_2d().direct_space_state.intersect_shape(query, 32):
+		var box := hit_info["collider"] as HurtBox
+		if box != null and not boxes.has(box):
+			boxes.append(box)
+	for box in boxes:
+		if box.can_be_hurt and not _damaged.has(box):
+			_damaged.append(box)
+			targets_damaged += 1
+			box.take_projectile(self)
+
+
+func effective_damage() -> float:
+	return damage_override if damage_override >= 0.0 else float(projectile_config.damage)
+
+
 ## What ended this projectile: "enemy" (a hurt box), "wall" (a body: wall/furniture), "expired" (lifetime) or "other".
 ## State probe, and what picks the impact feedback.
 var hit_kind := ""
@@ -70,12 +137,19 @@ static func stops_projectile(area: Area2D) -> bool:
 	return area is HurtBox or area is MeleeCollisionBox or area is Projectile
 
 func _on_area_entered(area: Area2D) -> void:
-	if stops_projectile(area):
-		show_hit("enemy" if area is HurtBox else "other")
+	_touch(area)
 
 func _on_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if stops_projectile(area):
-		show_hit("enemy" if area is HurtBox else "other")
+	_touch(area)
+
+## A piercing projectile flies through hurt boxes (the damage gate is claim_hit); everything else that stops a
+## projectile ends it as before.
+func _touch(area: Area2D) -> void:
+	if not stops_projectile(area):
+		return
+	if area is HurtBox and behavior == Behavior.PIERCING:
+		return
+	show_hit("enemy" if area is HurtBox else "other")
 
 func _on_body_shape_entered(_body_rid: RID, _body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
 	show_hit("wall")

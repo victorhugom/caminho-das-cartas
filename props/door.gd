@@ -29,6 +29,14 @@ func _ready() -> void:
 			Globals.player.global_position = marker_2d.global_position
 		
 func _on_interactable_interact(_body:Node2D) -> void:
+	# M3: the journey starts only after the initial 3-card build was chosen (asked once per run, in the lobby)
+	var player := Globals.player as Player
+	if player != null and player.needs_build_selection():
+		player.deck_manager.open(_leave_scene)
+		return
+	_leave_scene()
+
+func _leave_scene() -> void:
 	Globals.next_scence_path = target_scene_path
 	Globals.previous_scence_path = get_tree().current_scene.scene_file_path
 	

@@ -1,0 +1,288 @@
+{
+  "name": "deck_fan_screen",
+  "description": "M3 final refinement: the deck screen. First journey with only the basic card and two empty slots; the playtest deck (8 real card units) in a fan with the 3 numbered slots; hover (lift, straighten, front, tooltip); equip by drop (replaces the occupant, which returns to the fan); slot swap; 12 cards; a cancelled transfer. Logic calls stand in for the drag (the pointer path is covered by tests/test_deck_manager.gd).",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4351,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 215,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_reset_run",
+      "args": [
+        1212
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "",
+          ""
+        ],
+        []
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player/DeckManager",
+      "method": "open"
+    },
+    {
+      "op": "call",
+      "frame": 20,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        [
+          "wind",
+          "earth",
+          "life",
+          "fire",
+          "water"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": "Player/DeckManager",
+      "method": "debug_hover",
+      "args": [
+        4
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 90,
+      "node": "Player/DeckManager",
+      "method": "debug_hover",
+      "args": [
+        -1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 91,
+      "node": "Player/DeckManager",
+      "method": "drop",
+      "args": [
+        3,
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 130,
+      "node": "Player/DeckManager",
+      "method": "drop",
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 150,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "",
+          ""
+        ],
+        [
+          "fire",
+          "water",
+          "wind",
+          "earth",
+          "life",
+          "fire",
+          "water",
+          "wind",
+          "earth",
+          "life",
+          "fire"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 151,
+      "node": "Player/DeckManager",
+      "method": "_sync_widgets"
+    },
+    {
+      "op": "call",
+      "frame": 152,
+      "node": "Player/DeckManager",
+      "method": "_place_all",
+      "args": [
+        true
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 190,
+      "node": "Player/DeckManager",
+      "method": "drop",
+      "args": [
+        0,
+        -2
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 18,
+      "name": "only_basic_empty_slots"
+    },
+    {
+      "frame": 55,
+      "name": "fan_8_cards"
+    },
+    {
+      "frame": 80,
+      "name": "hover_lift_tooltip"
+    },
+    {
+      "frame": 120,
+      "name": "equip_replace_slot3"
+    },
+    {
+      "frame": 145,
+      "name": "swap_slots"
+    },
+    {
+      "frame": 185,
+      "name": "fan_12_cards"
+    },
+    {
+      "frame": 210,
+      "name": "cancelled_transfer"
+    }
+  ],
+  "probes": [
+    {
+      "name": "open",
+      "node": "Player/DeckManager",
+      "prop": "is_open"
+    },
+    {
+      "name": "cards",
+      "node": "Player/DeckManager",
+      "prop": "widget_count"
+    },
+    {
+      "name": "hand",
+      "node": "Player",
+      "prop": "equipped_text"
+    },
+    {
+      "name": "equips",
+      "node": "Player/DeckManager",
+      "prop": "equips_done"
+    },
+    {
+      "name": "cancels",
+      "node": "Player/DeckManager",
+      "prop": "cancels_done"
+    },
+    {
+      "name": "hover",
+      "node": "Player/DeckManager",
+      "prop": "hover_unit"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the screen is open",
+      "probe": "open",
+      "eventually": "true",
+      "from": 5,
+      "to": 19
+    },
+    {
+      "name": "first journey: only the basic card, two empty slots",
+      "probe": "hand",
+      "eventually": "basic,-,-",
+      "from": 5,
+      "to": 19
+    },
+    {
+      "name": "first journey: one card widget",
+      "probe": "cards",
+      "eventually": "1",
+      "from": 5,
+      "to": 19
+    },
+    {
+      "name": "playtest deck: 8 widgets, one per real card unit",
+      "probe": "cards",
+      "eventually": "8",
+      "from": 30,
+      "to": 59
+    },
+    {
+      "name": "hover raises a card",
+      "probe": "hover",
+      "eventually": "4",
+      "from": 61,
+      "to": 89
+    },
+    {
+      "name": "dragging wind onto slot 3 equips it",
+      "probe": "hand",
+      "eventually": "basic,fire,wind",
+      "from": 100,
+      "to": 129
+    },
+    {
+      "name": "swapping slots 2 and 3",
+      "probe": "hand",
+      "eventually": "basic,wind,fire",
+      "from": 131,
+      "to": 149
+    },
+    {
+      "name": "12 cards fit: 12 widgets",
+      "probe": "cards",
+      "eventually": "12",
+      "from": 160,
+      "to": 189
+    },
+    {
+      "name": "a cancelled transfer changes nothing",
+      "probe": "hand",
+      "final": "basic,-,-"
+    },
+    {
+      "name": "one cancelled transfer counted",
+      "probe": "cancels",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

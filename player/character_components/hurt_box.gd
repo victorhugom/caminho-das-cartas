@@ -16,13 +16,9 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	
 	if area is Projectile:
-		var projectile = area as Projectile
-		var damage = projectile.projectile_config.damage
-		var damage_type = projectile.projectile_config.element
-		
-		print_debug("HurtBox: Projectile: Take Damage %s, %s" %[damage, damage_type] )
-		health.decrease_health(damage)
-		damaged.emit()
+		# the projectile decides whether THIS box is hit (one target per conventional shot, D-85)
+		if (area as Projectile).claim_hit(self):
+			take_projectile(area as Projectile)
 			
 	if area is MeleeCollisionBox:
 		var melee = area as MeleeCollisionBox
@@ -31,3 +27,13 @@ func _on_area_entered(area: Area2D) -> void:
 		print_debug("HurtBox: Melee: Take Damage %s" %damage )
 		health.decrease_health(damage)
 		damaged.emit()
+
+
+## Applies the damage of one projectile (called once the projectile claimed this box, or by an area burst).
+func take_projectile(projectile: Projectile) -> void:
+	if can_be_hurt == false:
+		return
+	var damage := projectile.effective_damage()
+	print_debug("HurtBox: Projectile: Take Damage %s, %s" % [damage, projectile.projectile_config.element])
+	health.apply_damage(damage, projectile.source)
+	damaged.emit()

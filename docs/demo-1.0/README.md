@@ -11,6 +11,7 @@ ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos t
 | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) | M2 | estratégia de palette swap | executada; ver `void-world.md` e `color-map.md` (aguarda aprovação final) |
 | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) | M3 | cartas-habilidade, mana, cooldown, inventário, tiragem de tarô | proposta |
 | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) | M4 | valores experimentais e análise da economia | hipóteses |
+| [m4-balance-progression/plan.md](m4-balance-progression/plan.md) | M4 | **plano de implementação** (com auditoria do conteúdo existente) | plano (aguarda aprovação) |
 | [m5-monster-transformation/spec.md](m5-monster-transformation/spec.md) | M5 | ultimate de transformação | proposta |
 | [m6-level-design-narrative/](m6-level-design-narrative/) | M6 | `scope.md` + `content-audit.md` (auditoria do Vazio) | proposta |
 | [m7-score-ranking/spec.md](m7-score-ranking/spec.md) | M7 | pontuação e ranking global | proposta |
@@ -19,3 +20,5 @@ ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos t
 
 Regras deste diretório: um documento por assunto; decisão só em `decisions.md` (os demais apontam para o ID); resultado comprovado ≠ proposta ≠ hipótese
 (marcar `PROPOSTA`/`HIPÓTESE`/`IMPLEMENTADO`/`VALIDADO`); nada em `archive/` é especificação ativa; imagens pesadas fora do Git até decidirmos LFS.
+
+- M3 (em andamento): [primeira entrega](m3-cards-mana-inventory/first-delivery.md) · [regras de deck](m3-cards-mana-inventory/deck-rules.md) · [fechamento técnico](m3-cards-mana-inventory/closure-first-delivery.md) · [estado da run](m3-cards-mana-inventory/run-state.md) · [roteiro de playtest](m3-cards-mana-inventory/playtest-m3.md) · [revisão: cartas originais](m3-cards-mana-inventory/revision-original-cards.md) · [refinamento final](m3-cards-mana-inventory/final-refinement.md) · [encerramento](m3-cards-mana-inventory/closeout.md)

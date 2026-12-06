@@ -1,0 +1,95 @@
+{
+  "scenario": "ability_mana_cooldown",
+  "approved_at": "2026-12-06T05:09:56.845Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 120,
+  "seed": 4344,
+  "trail_digest": "5b17276413a5c661e5e9fde300a04678ff86878555be2dc3b3d1752e6ec8a5da",
+  "probe_digest": "3e6e91d97fb4c29cc4754284e6aa7fa9a0d2fb093479c38948e36254ff31f6a5",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "fire_cooling",
+      "frame": 6,
+      "sha256": "a4574f06f5e0d2464d95c41b29e2c221612f84c3b3451b52734105c80f27296a",
+      "state": {
+        "blocked": "0",
+        "casts": "1",
+        "cd1": "0.47000000000000003",
+        "cd2": "0.0",
+        "cd3": "0.0",
+        "cooling": "\"100\"",
+        "denied": "0",
+        "last": "&\"fire\"",
+        "mana": "9.07",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "wind_refused_low_mana",
+      "frame": 12,
+      "sha256": "d60b8716112ac79e7e4d849ceaeb8d849f060f7560b5ac45469d8241b2d6d7f2",
+      "state": {
+        "blocked": "0",
+        "casts": "2",
+        "cd1": "0.27",
+        "cd2": "0.25",
+        "cd3": "0.0",
+        "cooling": "\"110\"",
+        "denied": "1",
+        "last": "&\"water\"",
+        "mana": "2.67",
+        "shots": "2"
+      }
+    },
+    {
+      "name": "recovering",
+      "frame": 50,
+      "sha256": "40e7be612b4088f01e3b876f79fbec1a468983b79b612e88f7d7a89077d3d244",
+      "state": {
+        "blocked": "0",
+        "casts": "2",
+        "cd1": "0.0",
+        "cd2": "0.0",
+        "cd3": "0.0",
+        "cooling": "\"000\"",
+        "denied": "1",
+        "last": "&\"water\"",
+        "mana": "12.8",
+        "shots": "2"
+      }
+    },
+    {
+      "name": "wind_cast_basic_free",
+      "frame": 100,
+      "sha256": "5c7079705c8f771bf67c72442ec2a10ca436a929dcb9f7f2e38047f5d9829a4b",
+      "state": {
+        "blocked": "0",
+        "casts": "3",
+        "cd1": "0.0",
+        "cd2": "0.0",
+        "cd3": "0.0",
+        "cooling": "\"000\"",
+        "denied": "1",
+        "last": "&\"wind\"",
+        "mana": "11.13",
+        "shots": "4"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

@@ -27,6 +27,25 @@ func decrease_health(value: int = 1) -> bool:
 		
 	return true
 
+## Fractional damage (M3 abilities: 2.5x, 1.5x ...). The remainder is carried on this Health, so two 2.5 hits
+## remove 5 whole points. Whole numbers behave exactly like decrease_health. If this blow empties the health,
+## `source.on_enemy_killed(owner)` is told (mana reward), once.
+var _damage_carry := 0.0
+
+
+func apply_damage(amount: float, source: Object = null) -> bool:
+	var was_alive := current_health > 0
+	_damage_carry += amount
+	var whole := int(floor(_damage_carry + 1e-6))
+	_damage_carry -= whole
+	if whole <= 0:
+		return true
+	var result := decrease_health(whole)
+	if was_alive and current_health <= 0 and is_instance_valid(source) and source.has_method("on_enemy_killed"):
+		source.on_enemy_killed(get_parent())
+	return result
+
+
 func increase_health(value: int = 1) -> bool:
 	
 	if current_health >= max_health: 

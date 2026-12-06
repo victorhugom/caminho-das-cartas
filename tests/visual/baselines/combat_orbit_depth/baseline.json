@@ -1,6 +1,6 @@
 {
   "scenario": "combat_orbit_depth",
-  "approved_at": "2026-12-05T04:45:44.675Z",
+  "approved_at": "2026-12-06T05:11:38.318Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 124,
   "seed": 4242,
-  "trail_digest": "5aea776fc8bf06ac74f2173ccd59c1d20554b8b2d51ae25cdaa4389fe8c0917d",
+  "trail_digest": "ba386ca4a7592f25c2dfde77f3b3b30adeee0e9d88f9c9f7f569472e8d91281e",
   "probe_digest": "25a5c4eacf59dc1f3d656093c373b6ae2cc2b908d6a1ceda9c7793a8e2093df2",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "a270",
       "frame": 16,
-      "sha256": "5252e168a1d41838512756c8e464ceadb6801e028057a260ef5427d6194843c4",
+      "sha256": "6fe6ec510a88785b17ca97c8765d1cab0804d1de934c6b2d314d137019c7dfae",
       "state": {
         "aim_deg": "-90.00000250447816",
         "behind": "true",
@@ -30,7 +30,7 @@
     {
       "name": "a315",
       "frame": 30,
-      "sha256": "e52aef751c65cccc4fce5e5dca8faf54d6a03a06ec00623f2dd272077abf82de",
+      "sha256": "b6d623e1e8a24d5a1052887cf40702883a49bc11a49ebfd71a495c34b47d5627",
       "state": {
         "aim_deg": "-45.00000808242825",
         "behind": "true",
@@ -40,7 +40,7 @@
     {
       "name": "a000",
       "frame": 44,
-      "sha256": "43070c7ec0b88d8993f436fa4153e6f6ef8a8664c6d1a4464a40a5c84b3ec2c9",
+      "sha256": "55653350365b885dade959f35e2d95799fb93a7e234913421260dc62202aefd7",
       "state": {
         "aim_deg": "0.0",
         "behind": "true",
@@ -50,7 +50,7 @@
     {
       "name": "a045",
       "frame": 58,
-      "sha256": "a8d24ad12700ff41006a26650d2e9eb673eccffa2dbbeabba09cd91791640c8a",
+      "sha256": "f6aef20fb73efb9363befd523d3647e7019b0dbd085c72f191e6b15297a5188f",
       "state": {
         "aim_deg": "45.00000125223908",
         "behind": "false",
@@ -60,7 +60,7 @@
     {
       "name": "a090",
       "frame": 72,
-      "sha256": "92b4f34c21693dd364cec21aa1f12a9974d18c55d2b78ed14e0044992ccaaf4d",
+      "sha256": "83f1d60770d2a1f21287e1c75327363043b162cfbf39a3113a7b4b11caf4c64b",
       "state": {
         "aim_deg": "90.00000250447816",
         "behind": "false",
@@ -70,7 +70,7 @@
     {
       "name": "a135",
       "frame": 86,
-      "sha256": "c44c722da2578175a0a7efe0efc64389ea4e799c151b8614736284a60f32161c",
+      "sha256": "64b133b572f65bf97d3c48caa60aa9a8e6af4725cb9947e8069b6134a96a99d2",
       "state": {
         "aim_deg": "135.00000034162267",
         "behind": "false",
@@ -80,7 +80,7 @@
     {
       "name": "a180",
       "frame": 100,
-      "sha256": "03778b36d3f3e72e08dd624087e3d78797636ba7db4956086b1030f4bb8c9f31",
+      "sha256": "da4814b2c2b29350a8b662e41bb2de88220c844b60f17cdba4e3a1fcf791a7c4",
       "state": {
         "aim_deg": "-179.999991348578",
         "behind": "false",
@@ -90,7 +90,7 @@
     {
       "name": "a225",
       "frame": 114,
-      "sha256": "cbf5fa36a2cf9031b822c6f967e9bcd8c7064c00c210c2481d24393a05b25887",
+      "sha256": "19e79e6e3c0485c015af5af5cf409a9ef821c9bb0840ebfb7f0b80cefc6f0650",
       "state": {
         "aim_deg": "-135.00000034162267",
         "behind": "true",

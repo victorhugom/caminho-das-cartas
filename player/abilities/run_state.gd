@@ -1,0 +1,92 @@
+class_name RunState
+extends RefCounted
+## Everything that belongs to ONE run (a journey from the lobby to death/victory) and must survive scene changes
+## (M3). Held by Globals.run; the Player only borrows these objects (same references), so a new Player instance
+## in the next dungeon continues exactly where the previous one stopped. In memory only (no save to disk yet).
+##
+## A new run starts when the lobby loads (landing, death screen and the pause menu's restart all go through the
+## lobby) and ends on death. Dungeon <-> dungeon / hub transitions never touch it.
+##
+## Reserved for later milestones (nothing reads or writes them yet): transformation energy (M5) and score (M6)
+## will live in `extensions` ("transformation_energy", "score") and be reset by `new_run` like the rest.
+
+enum Status { ACTIVE, ENDED }
+
+static var _serial := 0
+
+var id := 0
+var status := Status.ACTIVE
+var cards: RunCardState
+var mana: ManaPool
+var cooldowns: AbilityCooldowns
+var health_max := -1  # -1 = not bound to a Player yet
+var health_current := -1
+## true after the initial 3 cards were chosen (the journey may start)
+var build_confirmed := false
+## the shooting card the left button fires (&"" = the first shot card of the hand): kept between scenes
+var selected_shot: StringName = &""
+var starting_reserve: Array[StringName] = []
+## upgrade id -> total amount acquired. Known ids: "capacity" (+cards), "max_health" (+HP)
+var upgrades := {}
+var extensions := {}
+
+
+## `reserve` = cards that start in the reserve. Production: none (cards come from exploration); the playtest value
+## is AbilityTuning.PLAYTEST_RESERVE.
+static func new_run(
+	chosen: Array[StringName] = AbilityTuning.DEFAULT_LOADOUT,
+	reserve: Array[StringName] = AbilityTuning.STARTING_RESERVE,
+	seed_value := 0
+) -> RunState:
+	var run := RunState.new()
+	_serial += 1
+	run.id = _serial
+	run.starting_reserve = reserve.duplicate()
+	run.cards = RunCardState.new_run(chosen, reserve, seed_value)
+	run.mana = ManaPool.new()
+	run.cooldowns = AbilityCooldowns.new()
+	return run
+
+
+## Closes the deck management before the journey (D-84): the deck as it stands (any number of cards, empty slots
+## allowed) is the starting deck. Only once per run; false (nothing changes) afterwards.
+func confirm_build() -> bool:
+	if build_confirmed:
+		return false
+	build_confirmed = true
+	return true
+
+
+func is_active() -> bool:
+	return status == Status.ACTIVE
+
+
+## Death / victory: the run stops being the current one.
+func end() -> void:
+	status = Status.ENDED
+
+
+## The first Player of the run sets health from its saved game; the next ones receive what the run remembers.
+func bind_health(health: Health, base_max: int) -> void:
+	if health_max < 0:
+		health_max = base_max + int(upgrades.get("max_health", 0))
+		health_current = health_max
+	health.max_health = health_max
+	health.current_health = clampi(health_current, 0, health_max)
+	if not health.health_changed.is_connected(_on_health_changed):
+		health.health_changed.connect(_on_health_changed)
+
+
+func _on_health_changed(value: int) -> void:
+	health_current = clampi(value, 0, maxi(health_max, 0))
+
+
+## Permanent improvement for this run. Unknown ids are stored too (a future system reads them).
+func add_upgrade(upgrade: StringName, amount: int) -> void:
+	upgrades[upgrade] = int(upgrades.get(upgrade, 0)) + amount
+	if upgrade == &"capacity":
+		cards.capacity += amount
+		cards.changed.emit()
+	elif upgrade == &"max_health" and health_max >= 0:
+		health_max += amount
+		health_current += maxi(amount, 0)

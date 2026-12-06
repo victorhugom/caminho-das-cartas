@@ -1,0 +1,274 @@
+{
+  "name": "ability_blocked_by_wall",
+  "description": "M3: ABILITIES against a point-blank wall (face 12 px from the pivot). A blocked cast (fire key 1, water key 2) creates no projectile, spends NO mana and starts NO cooldown; the basic attack is blocked the same way. Then fire downwards leaves: 12 mana and ITS OWN cooldown (0.55 s) only. (M3 revision: the keys SELECT the card and the left button fires it, so every cast is key + click; key 0 returns to the basic attack.) (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.)",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4343,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 90,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "WallB",
+      "pos": "Vector2(905, 774)",
+      "size": "Vector2(2, 80)"
+    },
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 180
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 16,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 16,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 17,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 17,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 20,
+      "keycode": 48,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 20,
+      "keycode": 48,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 22,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 23,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "aim",
+      "frame": 40,
+      "angle_deg": 90
+    },
+    {
+      "op": "key",
+      "frame": 44,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 44,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 45,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 45,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "blocked_nothing_spent"
+    },
+    {
+      "frame": 50,
+      "name": "fire_cast_down"
+    }
+  ],
+  "probes": [
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "denied",
+      "node": "Player",
+      "prop": "mana_denied"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "cd2",
+      "node": "Player",
+      "prop": "cooldown_slot_2"
+    },
+    {
+      "name": "cd3",
+      "node": "Player",
+      "prop": "cooldown_slot_3"
+    },
+    {
+      "name": "last",
+      "node": "Player",
+      "prop": "last_ability"
+    },
+    {
+      "name": "cooling",
+      "node": "Player",
+      "prop": "cooling_slots"
+    }
+  ],
+  "expect": [
+    {
+      "name": "blocked casts and the blocked basic shot are counted as blocked",
+      "probe": "blocked",
+      "eventually": "3",
+      "from": 22,
+      "to": 30
+    },
+    {
+      "name": "a blocked ability spends NO mana",
+      "probe": "mana",
+      "always": "100.0",
+      "from": 5,
+      "to": 38
+    },
+    {
+      "name": "a blocked ability starts NO cooldown (fire)",
+      "probe": "cd1",
+      "always": "0.0",
+      "from": 5,
+      "to": 38
+    },
+    {
+      "name": "a blocked ability starts NO cooldown (water)",
+      "probe": "cd2",
+      "always": "0.0",
+      "from": 5,
+      "to": 38
+    },
+    {
+      "name": "no volley left through the wall",
+      "probe": "shots",
+      "always": "0",
+      "from": 5,
+      "to": 40
+    },
+    {
+      "name": "no ability was cast",
+      "probe": "casts",
+      "always": "0",
+      "from": 5,
+      "to": 40
+    },
+    {
+      "name": "fire downwards really leaves: one volley",
+      "probe": "shots",
+      "final": "1"
+    },
+    {
+      "name": "fire starts only its own cooldown",
+      "probe": "cooling",
+      "eventually": "100",
+      "to": 50,
+      "from": 46
+    },
+    {
+      "name": "water stays ready",
+      "probe": "cd2",
+      "final": "0.0"
+    },
+    {
+      "name": "one ability cast, which was fire",
+      "probe": "last",
+      "final": "fire"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

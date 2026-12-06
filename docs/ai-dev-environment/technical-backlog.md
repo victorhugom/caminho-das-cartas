@@ -62,3 +62,15 @@ Passar um `.gd` já rastreado em `-Files` o submetia à regra estrita de "novo" 
 14 arquivos `*.tmp` versionados (resíduos do Godot) · lint legado (18 avisos) e 48/58 scripts fora do `gdformat` · tipagem ~1/3 ·
 aviso de navegação (572 arestas sobrepostas) · `origin` de outro dono e pastas irmãs antigas · captura de janela do SO (método complementar)
 não implementada · comparação visual presa a esta GPU (fora dela: SSIM + estado) · sem teste em Godot 4.3.
+
+## M3 — cobertura herdada do cenário `card_use_and_draw` (removido; implementar no M3.3)
+O cenário antigo cobria: compra de carta (Q custa 1 HP), uso repetido de uma carta consumível e liberação de slot. As mecânicas foram substituídas
+(M3: habilidades reutilizáveis). A cobertura equivalente a recriar com a tiragem: **aquisição** (carta achada → reserva; cheio → substituir/recusar),
+**troca** (opção ↔ mão, cooldown preservado) e **shuffle** (−1 HP, bloqueado em 1 HP). Os testes de lógica já existem
+(`tests/test_run_card_state.gd`, `tests/test_tarot_ritual.gd`); falta um **cenário visual** do ritual (ver `docs/demo-1.0/m3-cards-mana-inventory/`).
+
+## Infra: `--import --quit` headless não encerra (achado em 2026-12-06, durante o fechamento do M3)
+**Sintoma:** `run_scenario.ps1` (passo de import, *timeout* 180 s, `exit 124`), `check_export.ps1` (*timeout* 240 s) e o import de `run_tests.ps1` (300 s) não terminam: o Godot imprime `loading_editor_layout ... DONE` e fica parado. No `gate.ps1` isso reprova a **primeira** operação depois da sincronização do testbed (G5 `ability_blocked_by_wall`, G7), enquanto os demais cenários passam. O G3 passa porque `run_tests.ps1` ignora o resultado do import e roda os testes em seguida.
+**Medido:** persiste com o testbed já importado e sincronizado (processo de import passou de 540 s); persiste **sem** o plugin `godot_mcp` habilitado (hipótese descartada). Não foi isolada a causa.
+**Contorno usado (sem alterar critério do gate):** `robocopy` do projeto para o testbed e `run_suite.ps1 -NoSync` / `check_export.ps1 -NoSync`. Matar só o processo de import iniciado por nós.
+**Proposta (não aplicada):** investigar a causa (ex.: `--import` com `--quit-after`, ou editor headless aguardando algum evento) e só então decidir se `run_scenario`/`check_export` devem tratar o import como concluído quando o log mostrar o fim do reimport. Mudança de ferramenta do gate = decisão do usuário.

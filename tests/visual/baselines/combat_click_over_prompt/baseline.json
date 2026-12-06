@@ -1,6 +1,6 @@
 {
   "scenario": "combat_click_over_prompt",
-  "approved_at": "2026-12-05T16:39:52.985Z",
+  "approved_at": "2026-12-06T05:10:50.633Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 170,
   "seed": 4242,
-  "trail_digest": "921173955a329f089b9ecf07878f56893beb10a3a044d36a31761bf8d66837fe",
+  "trail_digest": "eba8c0a383918fbfa6b3cc894a3ca0d8f3af3539eecf219f578c5935f1cfdfe1",
   "probe_digest": "a4fb161c037d7e3360360db687d599cc8d1d1373b9b4101a76f8c483aeb11345",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "before_click_on_prompt",
       "frame": 59,
-      "sha256": "3aafb003a812e299c3f76ba0df00af30f0dd692e9c315478ad08895e3ce5af3b",
+      "sha256": "e898ef6c232b883e956c3f2c43a6fd42feb9ecd04469f5e9d10343df07d5abe4",
       "state": {
         "blocked": "0",
         "prompt": "true",
@@ -30,7 +30,7 @@
     {
       "name": "after_click_on_prompt",
       "frame": 64,
-      "sha256": "caf749176c3ef8fc8000a89c33780de4d1dffacc89f91881c08159b2c2932c05",
+      "sha256": "80e381f8e949a85c417354983bd0b22bb42bd9b4e4c96e86181da1287c1709cb",
       "state": {
         "blocked": "0",
         "prompt": "true",

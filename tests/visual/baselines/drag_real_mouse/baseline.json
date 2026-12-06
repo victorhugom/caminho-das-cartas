@@ -1,0 +1,153 @@
+{
+  "scenario": "drag_real_mouse",
+  "approved_at": "2026-12-06T05:13:00.982Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 165,
+  "seed": 4351,
+  "trail_digest": "01055b0b1649f5a036cfca08036b6356728f3dd6cbb5fa5a836204c729221011",
+  "probe_digest": "474049119090a84ffd40c267239556dab648159f977a7b8929c3204a91f818ad",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "deck_drag_equip",
+      "frame": 16,
+      "sha256": "3ec5772f9ea723e265c886fe93c861c2fa509a92afee588fb59d993612868d86",
+      "state": {
+        "dcancels": "0",
+        "empty": "1",
+        "equips": "1",
+        "hand": "\"basic,fire,-\"",
+        "open": "true",
+        "rcancels": "0",
+        "rdrags": "0",
+        "returns": "0",
+        "ropen": "false",
+        "rswaps": "0",
+        "started": "false"
+      }
+    },
+    {
+      "name": "deck_drag_return",
+      "frame": 40,
+      "sha256": "8b1a7351da0f351fda64bc7e838c328c6a124ab1b3b3b88450532c2b59eeb4e3",
+      "state": {
+        "dcancels": "0",
+        "empty": "1",
+        "equips": "2",
+        "hand": "\"-,fire,earth\"",
+        "open": "true",
+        "rcancels": "0",
+        "rdrags": "0",
+        "returns": "1",
+        "ropen": "false",
+        "rswaps": "0",
+        "started": "false"
+      }
+    },
+    {
+      "name": "deck_drag_cancelled",
+      "frame": 53,
+      "sha256": "f0d8000615050abcdd527442a49b388c463bf1f5d967c7b7b16fa6485c8d5c3e",
+      "state": {
+        "dcancels": "1",
+        "empty": "1",
+        "equips": "2",
+        "hand": "\"-,fire,earth\"",
+        "open": "true",
+        "rcancels": "0",
+        "rdrags": "0",
+        "returns": "1",
+        "ropen": "false",
+        "rswaps": "0",
+        "started": "false"
+      }
+    },
+    {
+      "name": "ritual_revealed",
+      "frame": 98,
+      "sha256": "c98d893dfd1ddcdd1c4ddd4ba068d4b6fb5ab03fca3989cb685bc553c162f81b",
+      "state": {
+        "dcancels": "1",
+        "empty": "1",
+        "equips": "2",
+        "hand": "\"-,fire,earth\"",
+        "open": "false",
+        "rcancels": "0",
+        "rdrags": "0",
+        "returns": "1",
+        "ropen": "true",
+        "rswaps": "0",
+        "started": "true"
+      }
+    },
+    {
+      "name": "ritual_drag_to_empty_slot",
+      "frame": 118,
+      "sha256": "26edba31ad226b604c68a6562e8ab2f39ac27dfa8f3e1b9916fbaf811ad5f5ac",
+      "state": {
+        "dcancels": "1",
+        "empty": "0",
+        "equips": "2",
+        "hand": "\"life,fire,earth\"",
+        "open": "false",
+        "rcancels": "0",
+        "rdrags": "1",
+        "returns": "1",
+        "ropen": "true",
+        "rswaps": "1",
+        "started": "true"
+      }
+    },
+    {
+      "name": "ritual_drag_cancelled",
+      "frame": 131,
+      "sha256": "6791ca3daf900b55f307e4b44e5d076356a4a462f6b452dab0d71f2889a73396",
+      "state": {
+        "dcancels": "1",
+        "empty": "0",
+        "equips": "2",
+        "hand": "\"life,fire,earth\"",
+        "open": "false",
+        "rcancels": "1",
+        "rdrags": "1",
+        "returns": "1",
+        "ropen": "true",
+        "rswaps": "1",
+        "started": "true"
+      }
+    },
+    {
+      "name": "ritual_drag_swap",
+      "frame": 158,
+      "sha256": "7fba1881ff841cd6729af2e84ea04e9880cd319bbc607402ecc582924131fe14",
+      "state": {
+        "dcancels": "1",
+        "empty": "0",
+        "equips": "2",
+        "hand": "\"life,fire,basic\"",
+        "open": "false",
+        "rcancels": "1",
+        "rdrags": "2",
+        "returns": "1",
+        "ropen": "true",
+        "rswaps": "2",
+        "started": "true"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

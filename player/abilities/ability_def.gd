@@ -1,0 +1,64 @@
+class_name AbilityDef
+extends RefCounted
+## Static data of one ability (M3.1): what a card IS. Run state (cooldown, ownership) lives elsewhere
+## (AbilityCooldowns, RunCardState) so swapping a card never touches the numbers here.
+
+## How the key of a card behaves (the classification of the M3 revision, D-80):
+##  SHOT     - the key SELECTS it; the left button fires it (mana per shot, own cooldown as cadence).
+##  INSTANT  - the key executes it at once (no aiming): mana, cooldown and `effect.can_use` are checked.
+##  TARGETED - the key opens a preparation mode with a preview; left click confirms, Esc / the key / right click cancel.
+##  UNLOCK   - one-time unlock (D-89). RESERVED for M5, nothing is implemented yet: the first card is the original
+##             Sausage (transformation): receive it, use it ONCE, an awakening animation plays, the card is consumed
+##             after a successful unlock, the transformation ultimate becomes available and the HUD shows its energy
+##             bar (refilled by defeating enemies). The Player ignores this kind today (no card of it exists).
+enum Kind { SHOT, INSTANT, TARGETED, UNLOCK }
+
+var id: StringName
+var kind := Kind.SHOT
+var display_name := ""
+var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
+## Total damage of one cast, in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of the cast).
+var damage_mult := 1.0
+var mana_cost := 0.0
+## Seconds before THIS ability can be used again.
+var cooldown := 0.5
+## Visual / flight data (reused from the legacy projectile cards: same sprites and feel).
+var projectile_config: ProjectileConfig
+## ORIGINAL art of the card (the same textures the legacy Card widget shows): background + the shoot / hp icon.
+var card_art: Texture2D
+var card_icon: Texture2D
+## What an INSTANT / TARGETED card does (null for shots).
+var effect: AbilityEffect
+## TARGETED preview: how far the target may be from the player and the radius of the affected area (pixels).
+var target_range := 120.0
+var target_radius := 24.0
+## What the projectile of a SHOT does on contact (Projectile.Behavior). CONVENTIONAL unless the card says otherwise.
+var behavior := Projectile.Behavior.CONVENTIONAL
+## AREA behaviour: radius of the burst (pixels)
+var area_radius := 32.0
+## Short rules text of the card for the deck tooltip (what it does besides the numbers)
+var description := ""
+var projectile_speed := 36.0 * 5.0
+var projectile_scale := 1
+var projectiles := 1
+var shoot_interval := 0.1
+
+
+## Damage each projectile carries: the cast total split evenly.
+func damage_per_projectile() -> float:
+	return damage_mult * AbilityTuning.BASE_DAMAGE / float(maxi(projectiles, 1))
+
+
+func is_shot() -> bool:
+	return kind == Kind.SHOT
+
+
+func needs_aim() -> bool:
+	return kind == Kind.SHOT or kind == Kind.TARGETED
+
+
+## The effect line of the deck tooltip: damage of a shot, or what the card's effect does.
+func effect_text() -> String:
+	if effect != null:
+		return effect.describe()
+	return "Dano %s" % ("%.1f" % (damage_mult * AbilityTuning.BASE_DAMAGE)).trim_suffix(".0")

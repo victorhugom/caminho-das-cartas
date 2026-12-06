@@ -1,0 +1,402 @@
+{
+  "name": "card_select_fire",
+  "description": "M3 revision: original cards under the mana economy. Key 1/2/3 on a SHOT card only selects it (orbit card = its original art, HUD ring), the left button fires it (mana + own cooldown); key 0 returns to the free basic attack; an INSTANT card (Vidinha / life) acts on its key and leaves the selected shot alone; Earth is selectable. Snapshots show the orbit card and the HUD for each card. (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: no key 0; the basic card is a deck card: at frame 79 the hand is fire, water, basic and key 3 selects it.)",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4351,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 135,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        100
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 3,
+      "angle_deg": 0
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 20,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 21,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 40,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 41,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 60,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 61,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 70,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 71,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 80,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 81,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 100,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "life",
+          "earth",
+          "basic"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 101,
+      "node": "Player",
+      "method": "debug_set_hp",
+      "args": [
+        4
+      ]
+    },
+    {
+      "op": "key",
+      "frame": 104,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 105,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 115,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 116,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 125,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 126,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 79,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "fire",
+          "water",
+          "basic"
+        ],
+        []
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 15,
+      "name": "fire_selected"
+    },
+    {
+      "frame": 45,
+      "name": "water_selected"
+    },
+    {
+      "frame": 65,
+      "name": "wind_selected"
+    },
+    {
+      "frame": 85,
+      "name": "basic_selected"
+    },
+    {
+      "frame": 109,
+      "name": "life_used"
+    },
+    {
+      "frame": 120,
+      "name": "earth_selected"
+    }
+  ],
+  "probes": [
+    {
+      "name": "sel",
+      "node": "Player",
+      "prop": "selected_shot_name"
+    },
+    {
+      "name": "orbit",
+      "node": "Player",
+      "prop": "orbit_card_name"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "hp",
+      "node": "Player",
+      "prop": "hp_now"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "prep",
+      "node": "Player",
+      "prop": "preparing_name"
+    },
+    {
+      "name": "cool",
+      "node": "Player",
+      "prop": "cooling_slots"
+    }
+  ],
+  "expect": [
+    {
+      "name": "key 1 only selects fire: nothing fired, no mana spent",
+      "probe": "shots",
+      "always": "0",
+      "from": 10,
+      "to": 19
+    },
+    {
+      "name": "fire is the selected shot",
+      "probe": "sel",
+      "eventually": "fire",
+      "from": 11,
+      "to": 19
+    },
+    {
+      "name": "the orbit card becomes the fire card",
+      "probe": "orbit",
+      "eventually": "fire",
+      "from": 11,
+      "to": 19
+    },
+    {
+      "name": "selecting spent no mana",
+      "probe": "mana",
+      "always": "100.0",
+      "from": 10,
+      "to": 19
+    },
+    {
+      "name": "the click fires the selected card",
+      "probe": "shots",
+      "eventually": "1",
+      "from": 20,
+      "to": 24
+    },
+    {
+      "name": "water selected by key 2",
+      "probe": "sel",
+      "eventually": "water",
+      "from": 41,
+      "to": 49
+    },
+    {
+      "name": "the orbit card becomes the water card",
+      "probe": "orbit",
+      "eventually": "water",
+      "from": 41,
+      "to": 49
+    },
+    {
+      "name": "wind selected by key 3",
+      "probe": "sel",
+      "eventually": "wind",
+      "from": 61,
+      "to": 69
+    },
+    {
+      "name": "three card shots fired by now",
+      "probe": "shots",
+      "eventually": "3",
+      "from": 70,
+      "to": 75
+    },
+    {
+      "name": "key 3 selects the basic card (a card of the deck since D-88; there is no key 0)",
+      "probe": "sel",
+      "eventually": "basic",
+      "from": 81,
+      "to": 89
+    },
+    {
+      "name": "the orbit card becomes the basic (neutral) card",
+      "probe": "orbit",
+      "eventually": "basic",
+      "from": 81,
+      "to": 89
+    },
+    {
+      "name": "the basic click fires and costs nothing: 4 volleys",
+      "probe": "shots",
+      "eventually": "4",
+      "from": 90,
+      "to": 99
+    },
+    {
+      "name": "life (instant, key 1) heals 3 HP (4 -> 7) on the key alone",
+      "probe": "hp",
+      "eventually": "7",
+      "from": 104,
+      "to": 110
+    },
+    {
+      "name": "the heal was one instant cast",
+      "probe": "casts",
+      "eventually": "4",
+      "from": 104,
+      "to": 110
+    },
+    {
+      "name": "an instant ability does not change the selected shot",
+      "probe": "sel",
+      "always": "basic",
+      "from": 104,
+      "to": 114
+    },
+    {
+      "name": "earth selected by key 2",
+      "probe": "sel",
+      "eventually": "earth",
+      "from": 116,
+      "to": 124
+    },
+    {
+      "name": "the click fires earth: 5 volleys in all",
+      "probe": "shots",
+      "final": "5"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

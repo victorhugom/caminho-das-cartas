@@ -1,6 +1,6 @@
 {
   "name": "combat_aim_wall",
-  "description": "COMBAT 2.0: shots next to obstacles. Player pivot at (918,774). WallA (thin, face at x=939, 21 px from the pivot) is between the pivot and the END of the projectile: the muzzle is pulled back so the whole projectile fits in front of it (born 11.75 px from the pivot, never behind the wall) and it hits at once. WallB (face at x=906, 12 px from the pivot, clear of the body) is point blank: the shot is BLOCKED, nothing spawns and no card use is consumed. Then a free shot downwards. The deck holds a finite card (Tiro de Terra, 10 uses): the selected card is switched to it with key 2, and its uses are probed: a shot that leaves costs 1 use, a BLOCKED shot costs nothing.",
+  "description": "COMBAT 2.0 (M3: basic attack): shots next to obstacles. Player pivot at (918,774). WallA (thin, face at x=939, 21 px from the pivot) is between the pivot and the END of the projectile: the muzzle is pulled back so the whole projectile fits in front of it (born 11.75 px from the pivot, never behind the wall) and it hits at once. WallB (face at x=906, 12 px from the pivot, clear of the body) is point blank: the BASIC shot is BLOCKED and no projectile is created through the wall. Then a free shot downwards. The basic attack is free: mana stays full the whole time. Blocked ABILITY casts are covered separately by ability_blocked_by_wall.",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4242,
   "window": [
@@ -9,28 +9,7 @@
   ],
   "fps": 30,
   "frames": 100,
-  "user_data": {
-    "max_health": 9,
-    "deck": [
-      {
-        "card": "res://cards/configs/card_config_earth_shoot.tres",
-        "quantity": 5
-      }
-    ]
-  },
   "inputs": [
-    {
-      "op": "key",
-      "frame": 3,
-      "keycode": 50,
-      "pressed": true
-    },
-    {
-      "op": "key",
-      "frame": 4,
-      "keycode": 50,
-      "pressed": false
-    },
     {
       "op": "spawn_wall",
       "frame": 2,
@@ -158,9 +137,9 @@
       "prop": "current_animation"
     },
     {
-      "name": "usage",
+      "name": "mana",
       "node": "Player",
-      "prop": "selected_card_usage"
+      "prop": "mana_now"
     }
   ],
   "expect": [
@@ -179,11 +158,9 @@
       "to": 14
     },
     {
-      "name": "the shot that left cost exactly 1 use (10 -> 9)",
-      "probe": "usage",
-      "eventually": "9",
-      "from": 8,
-      "to": 20
+      "name": "the basic attack is free: mana is full the whole time (shots that left and blocked ones)",
+      "probe": "mana",
+      "always": "100.0"
     },
     {
       "name": "POINT-BLANK wall: the shot is blocked",
@@ -193,10 +170,10 @@
       "to": 40
     },
     {
-      "name": "a blocked shot consumes NOTHING (usage stays 9 until the next shot)",
-      "probe": "usage",
-      "always": "9",
-      "from": 8,
+      "name": "a blocked basic shot spawns NOTHING through the wall (still only the one volley so far)",
+      "probe": "shots",
+      "always": "1",
+      "from": 38,
       "to": 62
     },
     {
@@ -207,11 +184,6 @@
       "to": 70
     },
     {
-      "name": "free shot costs 1 use (9 -> 8)",
-      "probe": "usage",
-      "final": "8"
-    },
-    {
       "name": "only two volleys left in total",
       "probe": "shots",
       "final": "2"
@@ -219,5 +191,8 @@
     {
       "no_errors": true
     }
-  ]
+  ],
+  "user_data": {
+    "max_health": 9
+  }
 }
