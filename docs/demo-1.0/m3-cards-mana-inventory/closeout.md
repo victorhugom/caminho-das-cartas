@@ -1,6 +1,6 @@
 # M3 — Encerramento técnico e transição para o M4
 
-Status: **ENTREGA PARA APROVAÇÃO — o M3 NÃO está formalmente fechado.** Fecha só depois da sua aprovação técnica **e** visual (baselines). Nada foi enviado (`git push`), mesclado em produção nem etiquetado como aceito. O M4 não foi iniciado.
+Status: **M3 ACEITO pelo usuário em 2026-12-06** (aprovação dos 12 baselines antigos e dos 5 cenários novos, mudanças intencionais de gameplay e interface aprovadas no playtest). Fechamento formal na §8: merge local em `production/demo-1.0`, tag anotada `demo-m3-accepted`, branch `demo/m4-balance-progression`. Nada foi enviado (`git push`). A D-95 (M5) segue **só como proposta**.
 
 ## 1. Aprovação do playtest (registro — D-93)
 Você aprovou o playtest completo (do início da jornada pelas cinco chaves até a derrota do chefe): combate, mana, cooldowns, cartas, progressão atual e fluxo geral. Citação: "A gameplay fluiu satisfatoriamente. Aprovo o sistema de combate, mana, cooldowns, cartas, progressão atual e o fluxo geral da partida."
@@ -39,7 +39,7 @@ Achados da rodada do gate, tratados sem relaxar critério:
 Cenários com expectativas novas, todos atendidos: `drag_real_mouse` (eventos reais de mouse), `deck_fan_screen`, `card_select_fire`, `ability_mana_cooldown`, `ritual_draw_flow`, `combat_move_and_shoot`, `combat_aim_wall`.
 Testes novos: `test_projectile_behavior`, `test_deck_manager`, `test_ritual_drag`, `test_card_rules`.
 
-## 4. Pendências visuais consolidadas (NENHUM baseline foi aprovado)
+## 4. Pendências visuais consolidadas (HISTÓRICO: aprovadas em 2026-12-06, ver §8)
 Painel único antes/depois/diferença: `<TOOLS>\omdc-m3\m3-closeout-comparatives.png` (12 cenários; runs em `<TOOLS>\omdc-runs\*\suite-20261205-224321\compare\report.html`).
 
 **A. Baselines existentes que divergem (12 de 14; `boot_landing` e `landing_to_lobby` passam)** — causa: HUD novo (leque de cartas, barra de mana, rótulo "Tiro:"), carta orbital, cadência/velocidade de projétil.
@@ -60,3 +60,21 @@ Painel único antes/depois/diferença: `<TOOLS>\omdc-m3\m3-closeout-comparatives
 ## 7. Próximos passos (só após a sua aprovação)
 1. Você revisa o painel e os relatórios e decide a aprovação dos baselines (`run_suite.ps1 -Approve` é decisão sua).
 2. Com aprovação técnica e visual: fechamento formal do M3 (merge/tag são decisão sua) e início do M4 conforme o plano.
+
+## 8. Encerramento formal (2026-12-06)
+Autorização do usuário: consolidar os 12 baselines antigos e os 5 cenários novos; restaurar `levels/lobby.tscn` ao HEAD (cópia de segurança preservada); renomear o snapshot `cancelled_transfer_pinned_basic` para `cancelled_transfer`; preservar o hunk local do MCP em `project.godot`; depois do cumprimento dos critérios técnicos, merge local, tag anotada e branch do M4. **Sem push.**
+
+| Item | Resultado |
+|---|---|
+| `levels/lobby.tscn` | restaurado ao HEAD (a alteração local removia 4 tiles da camada `BG`; cópias em `<TOOLS>\omdc-m3\local-preserve`) |
+| `project.godot` | hunk local do MCP **preservado e não commitado** |
+| Snapshot renomeado | `deck_fan_screen`: `cancelled_transfer` |
+| Determinismo dos 5 cenários novos | 3 execuções idênticas cada (quadros, estado e hashes de snapshots) |
+| Baselines aprovados | 17: 12 antigos (`combat_attack`, `combat_click_over_prompt`, `combat_crosshair`, `combat_impacts`, `combat_orbit_depth`, `combat_shot_in_deck_area`, `combat_walls_corners`, `damage_taken`, `hud_pause`, `joystick_touch`, `lobby_idle`, `lobby_walk`) + 5 novos (`deck_fan_screen`, `drag_real_mouse`, `card_select_fire`, `ability_mana_cooldown`, `ritual_draw_flow`) |
+| Política | as 5 exceções `baseline_deferred` removidas; teste novo garante baseline e ausência de exceção |
+| Suíte visual completa (`run_suite -NoSync`) | **36 cenários, todos OK**: 19 comparações com baseline em PASS, 17 só por expectativas |
+| Exportação | `check_export -NoSync -Boot`: PASS (PCK 48,4 MB, nenhum arquivo de desenvolvimento; o jogo empacotado inicia sem erro de parse) |
+
+**Gate (`gate.ps1`) na rodada final, resultado literal:** G1 PASS · G2 PASS · G3 PASS (**269** casos, 0 falhas; 14 testes node; 9 de recolor) · G4 PASS · G8 PASS · **G5/G6/G7 reportados FAIL só pela infraestrutura**: a primeira operação depois da sincronização do testbed (`ability_blocked_by_wall` no G5 e a exportação no G7) estoura o *timeout* do `--import --quit` headless. Nessa mesma rodada **todos os outros 35 cenários passaram, com as 19 comparações de baseline em PASS**. As duas operações afetadas foram reexecutadas sem o passo de import (`-NoSync`) e passam (acima). Nenhum critério foi relaxado nem o gate alterado. O achado está registrado em `docs/ai-dev-environment/technical-backlog.md`.
+
+Limitações que permanecem: arrastar/soltar sem teste em toque físico; valores de balanceamento experimentais (M4); D-95/D-91 do M5 não implementadas; HUD com revisão artística no M8.
