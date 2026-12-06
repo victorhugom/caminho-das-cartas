@@ -1,12 +1,11 @@
 ## Combat 2.0 / M1 — characterization tests written BEFORE the change (they pass on the old 4-direction code).
 ## They pin what must NOT change while the aim becomes 360 degrees: the string API of Shooter (used by EnemyEye and
 ## SausageMonster), the numbers of every card, the attack-animation lengths (the reference for the cadence), and
-## how a card loses uses.
+## (the legacy consumable-card hand tests were retired with the hand in M4.4).
 extends GdUnitTestSuite
 
 const SHOOTER_SCENE := "res://player/character_components/shooter.tscn"
 const BASIC_PROJECTILE := "res://player/projectile/playerProjectile/basic_projectile.tres"
-const HAND_SCENE := "res://player/character_components/cardHand.tscn"
 const PLAYER_SCENE := "res://player/player.tscn"
 
 var _holder: Node2D
@@ -133,37 +132,3 @@ func test_attack_animation_lengths_are_the_cadence_reference() -> void:
 	for a in lengths:
 		assert_float(ap.get_animation(a).length).override_failure_message(a).is_equal_approx(lengths[a], 0.001)
 	player.free()
-
-
-func _hand_with(extra: CardConfig = null, qty := 1) -> CardHand:
-	var hand := (load(HAND_SCENE) as PackedScene).instantiate() as CardHand
-	var deck: Array[DeckCardItem] = []
-	if extra:
-		var item := DeckCardItem.new()
-		item.card_config = extra
-		item.quantity = qty
-		deck.append(item)
-	hand.deck_cards = deck
-	add_child(hand)
-	return hand
-
-
-func test_basic_card_is_created_selected_and_loses_one_use_per_shot() -> void:
-	var hand: CardHand = auto_free(_hand_with())
-	hand.draw_cards(1)
-	assert_object(hand.card_selected).is_not_null()
-	assert_str(hand.card_selected.card_config.Name).is_equal("Tiro Básico")
-	assert_int(hand.card_selected.current_usage).is_equal(9999999)
-	hand.use_selected_card()
-	assert_int(hand.card_selected.current_usage).is_equal(9999998)
-
-
-func test_special_card_is_consumed_and_selection_falls_back_to_the_basic_card() -> void:
-	var fire := load("res://cards/configs/card_config_fire_shoot.tres") as CardConfig
-	var hand: CardHand = auto_free(_hand_with(fire, 1))
-	hand.draw_cards(1)
-	hand.select_card(2)  # base card is slot 1, the drawn fire card slot 2
-	assert_str(hand.card_selected.card_config.Name).is_equal("Tiro de Fogo")
-	for i in 7:
-		hand.use_selected_card()
-	assert_str(hand.card_selected.card_config.Name).is_equal("Tiro Básico")

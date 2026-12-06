@@ -1,8 +1,6 @@
 class_name Player extends CharacterBody2D
 
 const PROJECTILE_BASIC_CONFIG = preload("res://player/projectile/playerProjectile/basic_projectile.tres")
-const DECK_BUILDER = preload("res://cards/deckBuilder.tscn")
-const CARD_HAND = preload("res://player/character_components/cardHand.tscn")
 const SAUSAGE_MONSTER = preload("res://player/sausage_monster.tscn")
 const DEATH_SCREEN = preload("res://gui/deathScreen.tscn")
 ## The shot sound the attack animations used to trigger (an audio track at 0.1 s of attack_*). Those animations
@@ -26,15 +24,6 @@ const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 ## Seconds counted AFTER the dash ends. M4.1: the timer is now decremented once per frame (it used to be twice, so
 ## the typed 1.0 was really 0.5 s); 0.5 keeps the approved, measured rhythm: 0.867 s from the input to the next dash.
 @export var dash_cooldown = 0.5
-
-#region Deck Builder
-var deck_builder: DeckBuilder
-var card_hand: CardHand
-var deck_cards: Array[DeckCardItem] #current deck
-#endregion
-
-const USER_DATA_PATH = "user://user_data.tres"
-var user_data = SavedGame
 
 
 var transformation: Node2D
@@ -87,10 +76,6 @@ var _aim_face_timer := 0.0
 var last_spawn_distance: float:
 	get:
 		return snappedf(shooter.last_spawn_position.distance_to(card_aim.orbit_center()), 0.01)
-## state probe: uses left on the selected card (-1 = none selected)
-var selected_card_usage: int:
-	get:
-		return card_hand.card_selected.current_usage if card_hand and card_hand.card_selected else -1
 ## state probe: the last projectile's direction as the Shooter really spawned it
 var last_spawn_direction: Vector2:
 	get:
@@ -198,8 +183,6 @@ var dash_cooldown_timer = 0.0
 
 func _ready() -> void:
 	
-	user_data = load_game()
-	
 	shooter.projectile_config = PROJECTILE_BASIC_CONFIG
 	shooter.spawn_impact_fx = true
 	shooter.source = self
@@ -260,13 +243,6 @@ func _ready() -> void:
 	Hud.inventory = inventory
 	inventory.item_added.connect(_on_inventory_item_added)
 	
-	#deck builder setup
-	
-	deck_cards = user_data.deck_cards
-	# M3: the legacy deck builder (consumable cards) no longer opens by itself: it paused the game on the first run.
-	# The initial choice of the 3 abilities and the deck arrive with M3.3. build_deck() stays for that rework.
-	create_deck_hand()
-	
 	run_cards.changed.connect(sync_loadout)
 	sync_loadout()
 	sync_loadout()
@@ -301,8 +277,6 @@ func _physics_process(_delta: float) -> void:
 	if dash_cooldown_timer > 0:
 		dash_cooldown_timer -= _delta
 	
-	# the legacy consumable-card hand is retired (M3): abilities have their own HUD, see AbilityHud
-	card_hand.visible = false
 	ability_hud.visible = abilities_enabled()
 	
 	if is_menu_open() and is_dialog_active():
@@ -796,74 +770,9 @@ func _on_health_empty():
 func recover_life(value: int) -> void:
 	health.increase_health(value)
 
-func select_card(card_number:int):
-	card_hand.select_card(card_number)
-	
 func can_take_damage():
 	return is_dying == false && health.current_health > 0 && is_dashing == false
 	
-func _on_deck_builder_opened() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	get_tree().paused = true
-
-func _on_deck_builder_closed(_deck_cards: Array[DeckCardItem], _cards_owned: Array[DeckCardItem]) -> void:
-	
-	#remove deck builder from screen
-	get_tree().paused = false
-	#Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	remove_child(deck_builder)
-	deck_builder.queue_free()
-	
-	# save deck created
-	var new_saved_game: SavedGame = SavedGame.new()
-	new_saved_game.deck_cards = _deck_cards
-	new_saved_game.cards_owned = _cards_owned
-	save_game(new_saved_game)
-		
-	deck_cards = _deck_cards
-	create_deck_hand()
-
-func build_deck():
-	
-	deck_builder = DECK_BUILDER.instantiate()
-	deck_builder.cards_owned = user_data.cards_owned
-	deck_builder.deck_cards = user_data.deck_cards
-	deck_builder.closed.connect(_on_deck_builder_closed)
-	deck_builder.opened.connect(_on_deck_builder_opened)
-	add_child(deck_builder)
-	deck_builder.update_deck()
-
-func create_deck_hand():
-	
-	var deck_in_hand: Array[DeckCardItem] = []
-	for deck_card_item in deck_cards:
-		var card_copy = DeckCardItem.new()
-		card_copy.card_config = deck_card_item.card_config
-		card_copy.quantity = deck_card_item.quantity
-		deck_in_hand.append(card_copy)
-	
-	card_hand = CARD_HAND.instantiate()
-	card_hand.deck_cards = deck_in_hand
-	card_hand.card_selected_changed.connect(_on_card_selected_changed)
-
-	add_child(card_hand)
-	card_hand.draw_cards(2)
-	
-func _on_card_selected_changed(card_selected: Card):
-	
-	if card_selected.card_config.CardType == Enums.CARD_TYPE.Projectile:
-		shooter.projectile_config = (card_selected.card_config.CardData as CardDataProjectile).projectile_config
-	if card_selected.card_config.CardType == Enums.CARD_TYPE.Transform:
-		card_hand.use_selected_card()
-		transform(card_selected.card_config)
-	if card_selected.card_config.CardType == Enums.CARD_TYPE.Life:
-		var health_card_data = card_selected.card_config.CardData as CardDataHealth
-		var result: bool = health.increase_health(health_card_data.health)
-		if result:
-			card_hand.use_selected_card()
-			
-		card_hand.select_previous_card()
-
 ## A card found while exploring (M3.3): to the reserve; with a full inventory the player must replace one or refuse.
 func acquire_card(id: StringName) -> void:
 	if id == &"" or not AbilityTuning.is_card(id):
@@ -936,30 +845,9 @@ func send_pending_to_collection() -> bool:
 
 
 func _on_inventory_item_added(item: InventoryItem):
-	
-	var current_save_game = load_game()
-	
 	if item.item_type == Enums.ITEM_TYPE.Card:
 		acquire_card(AbilityTuning.LEGACY_CARD_TO_ABILITY.get(item.resouce.resource_path, &""))
-		
-		var deck_card_item: DeckCardItem = null
-	
-		for card_owned: DeckCardItem in current_save_game.cards_owned:
-			if card_owned.card_config  == item.resouce:
-				deck_card_item = card_owned
-				break
-				
-		if deck_card_item == null:
-			deck_card_item = DeckCardItem.new()
-			deck_card_item.card_config = item.resouce
-			deck_card_item.quantity = 0
-			current_save_game.cards_owned.append(deck_card_item)
-		
-		deck_card_item.quantity += 1
-		card_hand.add_card_to_deck(deck_card_item)
-		
-	save_game(current_save_game)
-		
+
 func transform(_transformation_card = CardConfig) -> void:
 	
 	if is_transforming: 
@@ -975,16 +863,3 @@ func transform(_transformation_card = CardConfig) -> void:
 	#transform from last transformation to new
 	animation_player.play("transform")
 	last_anim_direction = "down"
-
-func load_game() -> SavedGame:
-	
-	if ResourceLoader.exists(USER_DATA_PATH):
-		user_data = SafeResourceLoader.load(USER_DATA_PATH)
-	else:
-		user_data = load("res://default_user_data.tres")
-	
-	return user_data as SavedGame
-	
-func save_game(_user_data: SavedGame) -> void:
-
-	ResourceSaver.save(_user_data, USER_DATA_PATH)

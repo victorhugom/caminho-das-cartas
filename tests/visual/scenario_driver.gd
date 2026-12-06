@@ -370,31 +370,15 @@ func _expr(v: Variant) -> Variant:
 	return v
 
 
-# ---- user data (isolated save file) ------------------------------------------------------------
+# ---- user data (the scenario's base attributes) ------------------------------------------------
 
 
-## Writes (or deletes) user://user_data.tres inside the testbed's isolated user dir.
-## Format: {"max_health":9, "deck":[{"card":"res://cards/configs/card_config_basic_shoot.tres","quantity":9}]}
+## Scenario "user_data": {"max_health": 9}. Sets the base max health of the scenario (PlayerBaseStats); nothing is
+## written to disk any more (the legacy user_data.tres is retired, M4.4).
 func _prepare_user_data(spec: Dictionary) -> void:
 	# the max health of the scenario now comes from PlayerBaseStats (the legacy save no longer owns it)
+	# (the legacy "deck" entries of old scenarios fed the retired consumable-card hand: ignored)
 	PlayerBaseStats.max_health_override = int(spec.get("max_health", -1)) if not spec.is_empty() else -1
-	var path := "user://user_data.tres"
-	if spec.is_empty():
-		if FileAccess.file_exists(path):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-		return
-	var save := SavedGame.new()
-	save.max_health = int(spec.get("max_health", 9))
-	for entry in spec.get("deck", []):
-		var item := DeckCardItem.new()
-		item.card_config = load(str(entry["card"])) as CardConfig
-		item.quantity = int(entry.get("quantity", 1))
-		save.deck_cards.append(item)
-		var owned := DeckCardItem.new()
-		owned.card_config = item.card_config
-		owned.quantity = item.quantity
-		save.cards_owned.append(owned)
-	ResourceSaver.save(save, path)
 
 
 # ---- probes / snapshots / report -----------------------------------------------------------------

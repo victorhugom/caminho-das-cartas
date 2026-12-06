@@ -2,13 +2,7 @@
   "scene": "res://levels/lobby.tscn",
   "seed": 4242,
   "user_data": {
-    "max_health": 9,
-    "deck": [
-      {
-        "card": "res://cards/configs/card_config_basic_shoot.tres",
-        "quantity": 20
-      }
-    ]
+    "max_health": 9
   },
   "name": "combat_click_over_ui",
   "description": "InteractionUI side effects (mouse_filter IGNORE): REAL left-clicks (mouse op, device 0) at the world, over the HUD card hand, and while the pause menu is open. A click in the world fires; a click while paused never fires (try_fire refuses and the tree is paused); the HUD card click is recorded as-is (the cards are PASS controls: it reaches the game like it did before Combat 2.0 through _input).",
@@ -129,11 +123,6 @@
       "name": "paused",
       "node": "@tree",
       "prop": "paused"
-    },
-    {
-      "name": "hand",
-      "node": "Player/CardHand",
-      "prop": "visible"
     }
   ],
   "snapshots": [

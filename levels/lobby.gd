@@ -4,9 +4,15 @@ class_name Lobby extends Level
 @onready var player: Player = $Player
 
 func _ready() -> void:
-	conversation_trigger.can_play = player.deck_cards.size() <= 0
+	_update_lilia_call()
 	GlobalAudio.play()
 	super._ready()
 
 func _on_cehck_deck_area_body_entered(_body: Node2D) -> void:
-	conversation_trigger.can_play = player.deck_cards.size() <= 0
+	_update_lilia_call()
+
+
+## Lilia calls the player who has not prepared this journey's deck yet (the legacy condition was "no deck cards";
+## the legacy deck is gone, M4.4: the same intent, asked of the deck preparation the door also requires).
+func _update_lilia_call() -> void:
+	conversation_trigger.can_play = player.needs_build_selection()
