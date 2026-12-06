@@ -1,6 +1,6 @@
 # M4 — Plano de implementação: balanceamento e progressão
 
-Status: **PLANO — nada implementado, o M4 não foi iniciado** (D-94). Depende do fechamento formal do M3 e da sua aprovação deste plano.
+Status: **M4 INICIADO em 2026-12-06 (após o fechamento do M3, D-96): auditoria M4.0 entregue em [audit-m4-0.md](audit-m4-0.md) e proposta inicial em [proposal-m4.md](proposal-m4.md); nada foi implementado nem rebalanceado.** Este plano permanece como estrutura geral; a ordem de fases revisada está na §9 da proposta. Próximo ponto de aprovação humana: a direção de game design do M4 (D-97).
 Base: [spec.md](spec.md) (hipóteses V2.2, backlog M4-1 do TriEye), [decisões D-84..D-94](../decisions.md) e o estado real do código após o M3.
 Princípio: **reaproveitar** cartas, sprites, efeitos e mecânicas já desenvolvidos; criar o mínimo; nenhum valor é decisão definitiva sem a sua aprovação.
 
