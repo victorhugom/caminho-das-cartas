@@ -1,0 +1,117 @@
+{
+  "scenario": "card_select_fire",
+  "approved_at": "2026-12-06T05:10:14.472Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 135,
+  "seed": 4351,
+  "trail_digest": "595c3c4c6c98d8505d5ffe43bc01fa47ee732281b44d83add4f7f896583693dc",
+  "probe_digest": "bd9c9e1ddc165f5d5faf7db01d7c0ccd4e1118d6297c294b14dfc3aec0be496a",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "fire_selected",
+      "frame": 15,
+      "sha256": "e8804136a592fad52f8521e12a9147ff3956070983ebe4ce491c9965f1502e9d",
+      "state": {
+        "casts": "0",
+        "cool": "\"000\"",
+        "hp": "9",
+        "mana": "100.0",
+        "orbit": "\"fire\"",
+        "prep": "\"\"",
+        "sel": "\"fire\"",
+        "shots": "0"
+      }
+    },
+    {
+      "name": "water_selected",
+      "frame": 45,
+      "sha256": "9a4adfb26754a116e7061a9770ff2b68b8e836447531cccc4fa943ff2534af30",
+      "state": {
+        "casts": "1",
+        "cool": "\"000\"",
+        "hp": "9",
+        "mana": "94.67",
+        "orbit": "\"water\"",
+        "prep": "\"\"",
+        "sel": "\"water\"",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "wind_selected",
+      "frame": 65,
+      "sha256": "60b85e8cb1a8bffa17f03ed43c82b902deba2395e0e07123df99034d5a23366f",
+      "state": {
+        "casts": "2",
+        "cool": "\"000\"",
+        "hp": "9",
+        "mana": "92.0",
+        "orbit": "\"wind\"",
+        "prep": "\"\"",
+        "sel": "\"wind\"",
+        "shots": "2"
+      }
+    },
+    {
+      "name": "basic_selected",
+      "frame": 85,
+      "sha256": "9826896e8a4fd1735b00324446cc92955399a4d441d2e217776ef28587aced88",
+      "state": {
+        "casts": "3",
+        "cool": "\"000\"",
+        "hp": "9",
+        "mana": "82.33",
+        "orbit": "\"basic\"",
+        "prep": "\"\"",
+        "sel": "\"basic\"",
+        "shots": "3"
+      }
+    },
+    {
+      "name": "life_used",
+      "frame": 109,
+      "sha256": "cc692af3da35621877bb7f3bb79551705ae35b3aeee8f3c8a085d17efcb1f69d",
+      "state": {
+        "casts": "4",
+        "cool": "\"100\"",
+        "hp": "7",
+        "mana": "63.730000000000004",
+        "orbit": "\"basic\"",
+        "prep": "\"\"",
+        "sel": "\"basic\"",
+        "shots": "4"
+      }
+    },
+    {
+      "name": "earth_selected",
+      "frame": 120,
+      "sha256": "08efef54528602426c60f31ebb9611af76f43581207b24b98b4cb17bcf0199da",
+      "state": {
+        "casts": "4",
+        "cool": "\"100\"",
+        "hp": "7",
+        "mana": "66.67",
+        "orbit": "\"earth\"",
+        "prep": "\"\"",
+        "sel": "\"earth\"",
+        "shots": "4"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

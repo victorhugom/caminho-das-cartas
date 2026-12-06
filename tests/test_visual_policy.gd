@@ -7,6 +7,14 @@ const COVERAGE := "res://tests/visual/coverage.json"
 const SCENARIOS := "res://tests/visual/scenarios/"
 const CATEGORIES := ["expectations_only", "baseline_deferred"]
 const LOBBY_DEFERRED := ["combat_crosshair", "combat_shot_in_deck_area", "combat_click_over_prompt"]
+## Deferred in M3 and approved by the user at the M3 close-out (2026-12-06).
+const M3_APPROVED := [
+	"deck_fan_screen",
+	"drag_real_mouse",
+	"card_select_fire",
+	"ability_mana_cooldown",
+	"ritual_draw_flow",
+]
 
 var _coverage: Dictionary
 
@@ -70,6 +78,21 @@ func test_deferred_baselines_name_the_milestone_that_owes_them() -> void:
 
 func test_the_three_lobby_baselines_owed_by_m2_now_exist_and_are_no_longer_deferred() -> void:
 	for scenario in LOBBY_DEFERRED:
+		(
+			assert_bool(_policy().has(scenario))
+			. override_failure_message("%s must not stay in the policy" % scenario)
+			. is_false()
+		)
+		var baseline := "res://tests/visual/baselines/%s/baseline.json" % scenario
+		(
+			assert_bool(FileAccess.file_exists(baseline))
+			. override_failure_message("%s: approved baseline missing" % scenario)
+			. is_true()
+		)
+
+
+func test_the_five_m3_baselines_were_approved_and_are_no_longer_deferred() -> void:
+	for scenario: String in M3_APPROVED:
 		(
 			assert_bool(_policy().has(scenario))
 			. override_failure_message("%s must not stay in the policy" % scenario)

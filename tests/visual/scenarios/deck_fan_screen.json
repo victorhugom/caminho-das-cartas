@@ -179,7 +179,7 @@
     },
     {
       "frame": 210,
-      "name": "cancelled_transfer_pinned_basic"
+      "name": "cancelled_transfer"
     }
   ],
   "probes": [

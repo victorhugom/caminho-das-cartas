@@ -305,61 +305,6 @@
     "ability_blocked_by_wall": {
       "category": "expectations_only",
       "reason": "Blocked-cast rules are proven by exact probe state (blocked count, mana, cooldowns, volleys); pixels add nothing."
-    },
-    "ability_mana_cooldown": {
-      "category": "baseline_deferred",
-      "reason": "Shows the first-delivery M3 HUD, which the user must evaluate in a playtest before it is frozen; a baseline now would be approved twice. Functional expectations stay active and mandatory.",
-      "until": "M3 (after the HUD playtest): review and approve this baseline together with combat_attack, combat_impacts, combat_orbit_depth and damage_taken; MANDATORY M3 pending item",
-      "known_log": [
-        {
-          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
-          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
-        }
-      ]
-    },
-    "ritual_draw_flow": {
-      "category": "baseline_deferred",
-      "reason": "The ritual UI is a functional structure that the user must evaluate in the M3 playtest (sounds, particles, timing) before its look is frozen; a baseline now would be approved twice. State expectations stay active and mandatory.",
-      "until": "M3 (after the integrated playtest): review and approve this baseline with the HUD ones; MANDATORY M3 pending item",
-      "known_log": [
-        {
-          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
-          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
-        }
-      ]
-    },
-    "card_select_fire": {
-      "category": "baseline_deferred",
-      "reason": "Shows the revised card flow (original art on the orbit card and HUD) which the user must evaluate in the M3 playtest before its look is frozen; a baseline now would be approved twice. State expectations stay active and mandatory.",
-      "until": "M3 (after the revision playtest): review and approve this baseline with the HUD ones; MANDATORY M3 pending item",
-      "known_log": [
-        {
-          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
-          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
-        }
-      ]
-    },
-    "deck_fan_screen": {
-      "category": "baseline_deferred",
-      "reason": "Shows the new deck screen (fan, slots, hover, tooltip) which the user must evaluate in the last M3 playtest before its look is frozen; a baseline now would be approved twice. State expectations stay active and mandatory.",
-      "until": "M3 (after the revision playtest): review and approve this baseline with the HUD ones; MANDATORY M3 pending item",
-      "known_log": [
-        {
-          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
-          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
-        }
-      ]
-    },
-    "drag_real_mouse": {
-      "category": "baseline_deferred",
-      "reason": "Shows drag and drop with REAL mouse events in the deck screen and in the draw ritual, whose look the user must evaluate in the last M3 playtest before its look is frozen; a baseline now would be approved twice. State expectations stay active and mandatory.",
-      "until": "M3 (after the revision playtest): review and approve this baseline with the HUD ones; MANDATORY M3 pending item",
-      "known_log": [
-        {
-          "pattern": "The Project Setting 'emulate_mouse_from_touch' should be set to False",
-          "reason": "touch-to-mouse emulation is kept on purpose (CLAUDE.md, input filters)"
-        }
-      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "scenario": "combat_walls_corners",
-  "approved_at": "2026-12-05T04:45:51.997Z",
+  "approved_at": "2026-12-06T05:12:10.330Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,8 +11,8 @@
   "fps": 30,
   "frames": 140,
   "seed": 4242,
-  "trail_digest": "776f0120cc51e67bac657f6ee9e9a0b649d93349f2730924da1363607d430dd0",
-  "probe_digest": "77e869d86d53716ec43ffc41c4daff8a8eb5eb201e08afdeb5fc3ab8eafd7ae7",
+  "trail_digest": "68bf9cb12e4a7c7e749949f0ba554255726be28ec4afce2cc2972c75f0283f5c",
+  "probe_digest": "65c87fd64c8fec88d259aefd5fc7ce6d4cce2c0568d9daf45ad7e2e681c5a1cc",
   "image_determinism": true,
   "image_determinism_reason": "",
   "ssim_min": 0.995,
@@ -20,53 +20,53 @@
     {
       "name": "toward_wall",
       "frame": 8,
-      "sha256": "d106f694c65266fc60d3f73b86b2024226f5dcba5893a8fcd326f91509ef1e88",
+      "sha256": "c03e034831ccba710eeaf123019470312709adecb2933881fe62b27f07ab87aa",
       "state": {
         "blocked": "1",
         "hit_kind": "\"\"",
+        "mana": "100.0",
         "shots": "0",
         "spawn_dir": "Vector2(0, 0)",
-        "spawn_dist": "1199.19",
-        "uses": "10"
+        "spawn_dist": "1199.19"
       }
     },
     {
       "name": "along_wall_up",
       "frame": 40,
-      "sha256": "042bcaac20d15892256e9c019a5d5fda91da40a5b2ce3ae7d8b68a2f90c96441",
+      "sha256": "a3ad8c55bd9c5154e9759a164f75107a5e083282cc1d01154bfecd40cf566a34",
       "state": {
         "blocked": "1",
         "hit_kind": "\"\"",
+        "mana": "100.0",
         "shots": "2",
         "spawn_dir": "Vector2(1.1924881e-08, -1)",
-        "spawn_dist": "18.0",
-        "uses": "8"
+        "spawn_dist": "18.0"
       }
     },
     {
       "name": "corner_219",
       "frame": 88,
-      "sha256": "62ea014a506146f6da0958470c845be5a03cd3a61e4b907a2ef1e3b4c5ce6856",
+      "sha256": "a4b7d69ff630d1913fdfb79dbd9a24a7d1801af31be24fb6edbbbf0d99da616c",
       "state": {
         "blocked": "2",
         "hit_kind": "\"\"",
+        "mana": "100.0",
         "shots": "4",
         "spawn_dir": "Vector2(-0.7771459, -0.62932044)",
-        "spawn_dist": "18.0",
-        "uses": "6"
+        "spawn_dist": "18.0"
       }
     },
     {
       "name": "corner_238",
       "frame": 120,
-      "sha256": "64c0c5a8be087e737ea3cfeca9c129e7adaf408e4969478ffd284bce71c125ac",
+      "sha256": "45ace8bcdd14233185889292d70e134ea77b45893f223191f6040639c9ebe3d1",
       "state": {
         "blocked": "2",
         "hit_kind": "\"wall\"",
+        "mana": "100.0",
         "shots": "6",
         "spawn_dir": "Vector2(-0.5299194, -0.84804803)",
-        "spawn_dist": "18.0",
-        "uses": "4"
+        "spawn_dist": "18.0"
       }
     }
   ],

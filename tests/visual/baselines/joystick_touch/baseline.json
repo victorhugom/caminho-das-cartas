@@ -1,6 +1,6 @@
 {
   "scenario": "joystick_touch",
-  "approved_at": "2026-12-05T16:40:24.780Z",
+  "approved_at": "2026-12-06T05:13:32.248Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,7 +11,7 @@
   "fps": 30,
   "frames": 150,
   "seed": 1234,
-  "trail_digest": "4da93bf760e2f87275f86c29e4664bae2f6036c52ec28ab68580a7bf3c97197c",
+  "trail_digest": "7b2b4e2be87fee1970fc498c3901ddad0ef8973004ecb90253274aac6c30d1f6",
   "probe_digest": "4050b6b41242e4b26afae2c349517622468b5982bab5ae5183a95c9c362d68aa",
   "image_determinism": true,
   "image_determinism_reason": "",
@@ -20,7 +20,7 @@
     {
       "name": "idle",
       "frame": 8,
-      "sha256": "a11af909d3a20edcf66999841786849454ce4ec00b2546bacbe8d98dc5d8a883",
+      "sha256": "2591df16e822ff39e4e0870013dae0cafac80c027ceedaf9299e21b7e1b508ef",
       "state": {
         "joy_output": "Vector2(0, 0)",
         "joy_pressed": "false",
@@ -33,7 +33,7 @@
     {
       "name": "pushed_right",
       "frame": 30,
-      "sha256": "5194d778b253daf75df62dfd4d60926bd0bfa36d5bbd7a4f7448440b0502a9e9",
+      "sha256": "a04282c99cc4132c492bdd322ab6a3783d5484596b0eddf4fc43885c2b70a26b",
       "state": {
         "joy_output": "Vector2(0.9230769, 4.024296e-07)",
         "joy_pressed": "true",
@@ -46,7 +46,7 @@
     {
       "name": "pushed_down",
       "frame": 60,
-      "sha256": "e2aff1567a820e02ea35bb9b1eea509e7111856f43a091ba52a553ba8a2a155e",
+      "sha256": "3cdadf393a41eae75bc3641b02ea0f796bdca42205789f067a90acefdc744640",
       "state": {
         "joy_output": "Vector2(0, 0.7692308)",
         "joy_pressed": "true",
@@ -59,7 +59,7 @@
     {
       "name": "released",
       "frame": 110,
-      "sha256": "a0a0c16719b8e1e9da2801269d2079e3cd8ef7138c9e8a005c2940ecd51b3b19",
+      "sha256": "f48b6933b673cb317525bc9b3bf091e7396573f07045658e0fb08c740d50e8c0",
       "state": {
         "joy_output": "Vector2(0, 0)",
         "joy_pressed": "false",

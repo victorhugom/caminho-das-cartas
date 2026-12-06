@@ -1,6 +1,6 @@
 {
   "scenario": "combat_attack",
-  "approved_at": "2026-12-05T04:44:01.260Z",
+  "approved_at": "2026-12-06T05:10:34.032Z",
   "godot": "4.7.2-stable (steam)",
   "gpu": "NVIDIA GeForce RTX 3060",
   "renderer": "vulkan/forward_plus",
@@ -11,8 +11,8 @@
   "fps": 30,
   "frames": 260,
   "seed": 4242,
-  "trail_digest": "27967491e5551ebfc3dbc2698fc37d06b8eb0aabee1f3916ca49423bab7fe208",
-  "probe_digest": "75d87d841eab501f3cda890b4c9dab4a24a5c85ce8ab7d7307421fefbdc9d3a1",
+  "trail_digest": "98c47bdeb4c26b97e5543f616417c73e03726a15c71604ff79c339a0a59b09af",
+  "probe_digest": "7cf130a5b96cf909cca466d3d0702e5fb62941eb80869c82b9d798fdc58b74c4",
   "image_determinism": true,
   "image_determinism_reason": "",
   "ssim_min": 0.995,
@@ -20,7 +20,7 @@
     {
       "name": "ready",
       "frame": 15,
-      "sha256": "aeb0713f18fdfab128ed5fa548ae16c79230b182d6f6ae907853bf81a2037f42",
+      "sha256": "f2436f6a297bdfede9dba5ad533956cf118f22ac9de4fde5ea6afc52ae192248",
       "state": {
         "enemy_attacking": "true",
         "enemy_dying": "false",
@@ -35,7 +35,7 @@
     {
       "name": "first_shot",
       "frame": 45,
-      "sha256": "9d0123e64902ae0aef050ba97249cc039bcf1941efa66e670b1765ecff5ac754",
+      "sha256": "87906924aae600bbaaeb223f824214403115c17d042c291dfbd663b4b8b4ac07",
       "state": {
         "enemy_attacking": "true",
         "enemy_dying": "false",
@@ -50,7 +50,7 @@
     {
       "name": "mid_fight",
       "frame": 90,
-      "sha256": "1491d7fea7a480ae22a78dd1efaaacb404981fbe4b72b175c07d2f1f2f5de43a",
+      "sha256": "2446d42d5c26300f9193c6e27b45e69c198cc1120664b5a94668b150452083eb",
       "state": {
         "enemy_attacking": "false",
         "enemy_dying": "false",
@@ -65,7 +65,7 @@
     {
       "name": "after",
       "frame": 240,
-      "sha256": "9287f032cf7dae8c4090b6e2e4c0f3f668c3b34e73d9519b611cb616c290e54c",
+      "sha256": "0346a1359fb8a8ad99a4700197ad3ea2687a6a9028b63cda8119778341df6730",
       "state": {
         "enemy_attacking": "<missing>",
         "enemy_dying": "<missing>",

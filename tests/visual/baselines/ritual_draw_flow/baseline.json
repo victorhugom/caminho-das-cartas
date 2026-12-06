@@ -1,0 +1,207 @@
+{
+  "scenario": "ritual_draw_flow",
+  "approved_at": "2026-12-06T05:14:19.324Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 140,
+  "seed": 777,
+  "trail_digest": "88b172a6d21df712699eaff57245a6f86e68390ae05fed86a5b2ce70d122482b",
+  "probe_digest": "643dc4735174757f27e03e2baea7b9ed3e295b64e9d3905cba376e70522a91f4",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "shuffling",
+      "frame": 11,
+      "sha256": "0c74f2f8158486255dcb1ed031f08a5cb02343a40663f0640b86a42b1548fc2d",
+      "state": {
+        "busy": "true",
+        "casts": "1",
+        "cooling": "\"100\"",
+        "draw": "1",
+        "hp": "9",
+        "mana": "39.07",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"wind-fire-water\"",
+        "plays": "1",
+        "same": "false",
+        "swaps": "0",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "dealing",
+      "frame": 20,
+      "sha256": "695e2488e2274ddbe2b3fbd6da9e2ce8a01c6b9df8695f5892a3d11c0d234d16",
+      "state": {
+        "busy": "true",
+        "casts": "1",
+        "cooling": "\"100\"",
+        "draw": "1",
+        "hp": "9",
+        "mana": "39.550000000000004",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"wind-fire-water\"",
+        "plays": "1",
+        "same": "false",
+        "swaps": "0",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "revealed",
+      "frame": 40,
+      "sha256": "81f6485904a6ff7451f0e5b9049eef70559182db1c35a18289d27a9fe2e56066",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"100\"",
+        "draw": "1",
+        "hp": "9",
+        "mana": "40.61",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"wind-fire-water\"",
+        "plays": "1",
+        "same": "false",
+        "swaps": "0",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "after_free_swap",
+      "frame": 60,
+      "sha256": "9cc3ac4ae6ff8e19883ac5eb011c625771bf0a9ee8ce180e06dde5a7984d7289",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"100\"",
+        "draw": "1",
+        "hp": "9",
+        "mana": "41.68",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"water-fire-water\"",
+        "plays": "1",
+        "same": "false",
+        "swaps": "1",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "paid_shuffle_midway",
+      "frame": 72,
+      "sha256": "a8c9b831d3f1c88ab60735a3dfd9dc99a92233d1dd6070a3fc17a734542742a8",
+      "state": {
+        "busy": "true",
+        "casts": "1",
+        "cooling": "\"000\"",
+        "draw": "2",
+        "hp": "8",
+        "mana": "42.32",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"water-water-fire\"",
+        "plays": "2",
+        "same": "false",
+        "swaps": "1",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "after_paid_shuffle",
+      "frame": 95,
+      "sha256": "00537e09effc6e2313521e3be75808fb4989189d9f0cfe994e385f136fcdb27b",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"000\"",
+        "draw": "2",
+        "hp": "8",
+        "mana": "43.550000000000004",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"water-water-fire\"",
+        "plays": "2",
+        "same": "false",
+        "swaps": "1",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "shuffle_blocked_at_1hp",
+      "frame": 105,
+      "sha256": "1cd821b20ace4d28bace0046cad5629e6c6af84513eb8c43b0405ffbb57cb71d",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"000\"",
+        "draw": "2",
+        "hp": "1",
+        "mana": "44.08",
+        "msg": "\"blocked\"",
+        "open": "true",
+        "options": "\"water-water-fire\"",
+        "plays": "2",
+        "same": "false",
+        "swaps": "1",
+        "ts": "0.2"
+      }
+    },
+    {
+      "name": "closed_clock_restored",
+      "frame": 115,
+      "sha256": "6d3db2ecab3ba32c0c97cda45372242189ecb7f20a2fdaca3c5bc4f265026321",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"000\"",
+        "draw": "2",
+        "hp": "1",
+        "mana": "45.68",
+        "msg": "\"blocked\"",
+        "open": "false",
+        "options": "\"water-water-fire\"",
+        "plays": "2",
+        "same": "false",
+        "swaps": "1",
+        "ts": "1.0"
+      }
+    },
+    {
+      "name": "reopened_same_options",
+      "frame": 130,
+      "sha256": "12fa574c47922746c58f317e6bbd08f515358ca956bd2e99af216f3cb359dfb5",
+      "state": {
+        "busy": "false",
+        "casts": "1",
+        "cooling": "\"000\"",
+        "draw": "2",
+        "hp": "1",
+        "mana": "47.550000000000004",
+        "msg": "\"\"",
+        "open": "true",
+        "options": "\"water-water-fire\"",
+        "plays": "2",
+        "same": "true",
+        "swaps": "1",
+        "ts": "0.2"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

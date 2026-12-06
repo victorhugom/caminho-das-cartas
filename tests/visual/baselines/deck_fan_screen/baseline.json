@@ -1,0 +1,118 @@
+{
+  "scenario": "deck_fan_screen",
+  "approved_at": "2026-12-06T05:12:44.621Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 215,
+  "seed": 4351,
+  "trail_digest": "017a396e48820c8be890b72063f2fe3bf2eff865b4d5d1459c6a4a7428cec29c",
+  "probe_digest": "6c52db648e52e8b52067cff2adea7aa46d4516e7af22b4a6723a9c053d3d2f72",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "only_basic_empty_slots",
+      "frame": 18,
+      "sha256": "4d505582abe7e79a63a748f53691a184b3232c8793be023ea630174b176c3be5",
+      "state": {
+        "cancels": "0",
+        "cards": "1",
+        "equips": "0",
+        "hand": "\"basic,-,-\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    },
+    {
+      "name": "fan_8_cards",
+      "frame": 55,
+      "sha256": "2f5f5583db2f5ccb7617b537571576411829e84750dde9a195bcf1a0ef19b12a",
+      "state": {
+        "cancels": "0",
+        "cards": "8",
+        "equips": "0",
+        "hand": "\"basic,fire,water\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    },
+    {
+      "name": "hover_lift_tooltip",
+      "frame": 80,
+      "sha256": "e3b4e8b237747ac8066e10af24344764697f077da5d5852e74f2aa79d7398fd5",
+      "state": {
+        "cancels": "0",
+        "cards": "8",
+        "equips": "0",
+        "hand": "\"basic,fire,water\"",
+        "hover": "4",
+        "open": "true"
+      }
+    },
+    {
+      "name": "equip_replace_slot3",
+      "frame": 120,
+      "sha256": "030893bc853d5f871f5afad4672dbaeb5c4821cd473deb7ec63c3a4f3226be7b",
+      "state": {
+        "cancels": "0",
+        "cards": "8",
+        "equips": "1",
+        "hand": "\"basic,fire,wind\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    },
+    {
+      "name": "swap_slots",
+      "frame": 145,
+      "sha256": "f06d02ae91a2075e56da8faff8585e87008f645cf6d8f5bfc3dea877ef759562",
+      "state": {
+        "cancels": "0",
+        "cards": "8",
+        "equips": "2",
+        "hand": "\"basic,wind,fire\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    },
+    {
+      "name": "fan_12_cards",
+      "frame": 185,
+      "sha256": "bd86dff51094d51fb1f28a0a27e89897c7d9db7ee1547d81684ff3fc037ea8ae",
+      "state": {
+        "cancels": "0",
+        "cards": "12",
+        "equips": "2",
+        "hand": "\"basic,-,-\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    },
+    {
+      "name": "cancelled_transfer",
+      "frame": 210,
+      "sha256": "318e3f8a875b01fa36317e83b9d96a19d538a4449042d20eb56d81b68478cd61",
+      "state": {
+        "cancels": "1",
+        "cards": "12",
+        "equips": "2",
+        "hand": "\"basic,-,-\"",
+        "hover": "-1",
+        "open": "true"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}
