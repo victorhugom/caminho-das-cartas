@@ -376,6 +376,8 @@ func _expr(v: Variant) -> Variant:
 ## Writes (or deletes) user://user_data.tres inside the testbed's isolated user dir.
 ## Format: {"max_health":9, "deck":[{"card":"res://cards/configs/card_config_basic_shoot.tres","quantity":9}]}
 func _prepare_user_data(spec: Dictionary) -> void:
+	# the max health of the scenario now comes from PlayerBaseStats (the legacy save no longer owns it)
+	PlayerBaseStats.max_health_override = int(spec.get("max_health", -1)) if not spec.is_empty() else -1
 	var path := "user://user_data.tres"
 	if spec.is_empty():
 		if FileAccess.file_exists(path):

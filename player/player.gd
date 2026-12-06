@@ -251,7 +251,8 @@ func _ready() -> void:
 	mana = run.mana
 	cooldowns = run.cooldowns
 	RunTelemetry.area(get_tree().current_scene.scene_file_path)
-	run.bind_health(health, user_data.max_health)  # first Player of the run: full from the saved max; later ones: as left
+	# first Player of the run: full from the base max; later ones: as the run left it
+	run.bind_health(health, PlayerBaseStats.max_health())
 	hurt_box.damaged.connect(_on_hit)
 	Hud.health_bar.health = health
 	
