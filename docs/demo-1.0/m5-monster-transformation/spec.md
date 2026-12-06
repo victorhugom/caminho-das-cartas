@@ -33,3 +33,9 @@ Você pediu para **avaliar o momento narrativo mais adequado** para desbloquear 
 
 ## 6. Testes
 Energia: ganho por tipo, teto, zero durante a transformação, duração de 8 s medida · desbloqueio só após o Monstro (persistido no save) · nenhuma dependência de `CardData*` · ataques próprios sem custo de mana.
+
+## 6. Carta de desbloqueio único e barra de energia (D-89, D-91, D-92) — arquitetura definida no M3, implementação no M5
+A transformação passa a ser **desbloqueada por uma carta** da categoria **Desbloqueio único** (`AbilityDef.Kind.UNLOCK`, já existente e ignorada pelo `Player`). A primeira carta da categoria é a **Salsicha original** (arte `assets/cards/especial/*`, `card_config_transform_sausage.tres`, preservadas; hoje fora do deck: não está em `LEGACY_CARD_TO_ABILITY`).
+Fluxo: (1) o jogador recebe a carta; (2) usa-a **uma única vez**; (3) animação especial do **despertar do Monstro**; (4) a carta é **consumida** após o desbloqueio bem-sucedido (falha = não consome); (5) a ultimate é desbloqueada; (6) o HUD passa a mostrar a **barra de energia da transformação** (implementação funcional no M5; revisão artística no M8); (7) a energia recarrega ao derrotar inimigos (valores da §2).
+Esta §6 **complementa** a §1 (que previa a ultimate "desbloqueada narrativamente"): o gatilho passa a ser a carta; o momento narrativo (§5) continua em aberto. **Decisão pendente (D-91):** o desbloqueio é persistente entre partidas ou exclusivo da run?
+

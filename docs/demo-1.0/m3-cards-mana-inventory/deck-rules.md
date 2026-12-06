@@ -44,7 +44,6 @@ o jogador **nunca vê uma carta que já não estivesse na mão ou na mesa**; só
 * Risco residual (para o M4): ciclo cura → shuffle (D-46). Não há cura no menu.
 
 ## Pendências assumidas
-* **Seleção inicial das 3 habilidades**: a lógica existe (`RunCardState.new_run(chosen, reserve)`, `AbilityTuning.DEFAULT_LOADOUT/STARTING_RESERVE`),
-  mas a tela de escolha no lobby **ainda não foi feita**: a partida começa com Fogo/Água/Vento e uma reserva de teste (1 de cada).
-* O estado da partida vive em `Globals.run_cards` (o lobby inicia uma partida nova); **não é salvo em disco** ainda (`to_dict/from_dict` prontos).
-* Mana e cooldowns são do `Player` e reiniciam ao trocar de cena (lobby → dungeon).
+* Estado da partida em `Globals.run` (ver `run-state.md`): persiste entre cenas; **não é salvo em disco** (`to_dict/from_dict` prontos).
+* Seleção inicial: `BuildSelect` (3 posições entre as habilidades existentes); o catálogo só cresce no M4.
+* Reserva de teste só em builds de depuração (`Globals.playtest_reserve`).

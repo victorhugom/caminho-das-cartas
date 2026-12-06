@@ -8,3 +8,7 @@ Status: **PROPOSTA.** Escopo [V2.2]: UI/UX · game juice · áudio · acessibili
 * Auditoria técnica: gates G1–G8, exportação (`check_export`), auditoria de segredos (M7), revisão de licenças dos assets de terceiros.
 * Preparação itch.io: página, pacote, versão — só com sua aprovação; **sem publicar nada** nesta fase de planejamento.
 * Critérios de aceite: roadmap §6.
+
+## Revisão do HUD e da interface de cartas (D-92, registrada no encerramento do M3)
+O HUD do M3 é funcional e foi **aprovado provisoriamente** (sem reformulação artística no M3). O M8 inclui uma revisão de: **direção visual**, **hierarquia de informações**, **consistência das cartas** (HUD, tela de deck em leque, tiragem, orbital), **feedbacks** (mana insuficiente, cooldown, seleção, recusa, encaixe) e **animações**. Entradas conhecidas: textos de 10 px que invadem a carta no leque; sobreposição do HUD com o painel de mana; `Tiro: <carta>` provisório; a barra de transformação nasce funcional no M5 e é refinada aqui.
+
