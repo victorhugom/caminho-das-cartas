@@ -90,6 +90,11 @@ var _anchor_frame := -1
 var _anchor_after := 0
 var _rel_ops := {}
 var _rel_snapshot_frames := {}
+# Scene-event snapshots ("when_scene": path, "frames_after": n): taken n frames after that scene FIRST became the
+# current one, whatever the absolute frame is. For transient screens (the loading screen) whose absolute frame
+# depends on the speed of threaded loading and the machine load.
+var _scene_first_frame := {}  # scene path -> first frame seen as current
+var _event_snapshots: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -119,7 +124,11 @@ func _ready() -> void:
 	_prepare_user_data(_scenario.get("user_data", {}))
 	_index_ops(_scenario.get("inputs", []))
 	for s in _scenario.get("snapshots", []):
-		if bool(s.get("rel", false)):
+		if s.has("when_scene"):
+			_event_snapshots.append(
+				{"scene": str(s["when_scene"]), "after": int(s.get("frames_after", 1)), "name": str(s["name"])}
+			)
+		elif bool(s.get("rel", false)):
 			_rel_snapshot_frames[int(s["frame"])] = str(s["name"])
 		else:
 			_snapshot_frames[int(s["frame"])] = str(s["name"])
@@ -133,6 +142,9 @@ func _process(_delta: float) -> void:
 	if _finished:
 		return
 	_logger.frame = _frame
+	var current := get_tree().current_scene
+	if current != null and not _scene_first_frame.has(current.scene_file_path):
+		_scene_first_frame[current.scene_file_path] = _frame
 	if _anchor_scene != "" and _anchor_frame < 0:
 		var cs := get_tree().current_scene
 		if cs != null and cs.scene_file_path == _anchor_scene:
@@ -161,6 +173,9 @@ func _on_frame_post_draw() -> void:
 		snap_name = _snapshot_frames[f]
 	elif _anchor_frame >= 0 and _rel_snapshot_frames.has(f - _anchor_frame):
 		snap_name = _rel_snapshot_frames[f - _anchor_frame]
+	for event in _event_snapshots:
+		if _scene_first_frame.has(event["scene"]) and f - int(_scene_first_frame[event["scene"]]) == event["after"]:
+			snap_name = event["name"]
 	var need_snapshot := snap_name != ""
 	if _hash_every_frame or need_snapshot:
 		var img := get_viewport().get_texture().get_image()

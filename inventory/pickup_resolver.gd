@@ -40,10 +40,8 @@ static func _classify_card(item: InventoryItem, spot: String, run: RunState, pro
 			return Outcome.ALREADY_UNLOCKED
 		return Outcome.RESERVED
 	if AbilityTuning.LEGACY_CARD_TO_ABILITY.has(path):
-		# a one-time reward spot already claimed by the permanent profile gives nothing again (D-105): the card is
-		# already in the collection and the player takes it on the journey from there
-		if profile != null and profile.is_spot_claimed(spot):
-			return Outcome.ALREADY_UNLOCKED
+		# a common card is a RECURRING reward (D-106): it is there in every run, also when already in the collection
+		# (then it only joins the deck; the permanent unlock never duplicates)
 		return Outcome.DECK_FULL if run.cards.is_full() else Outcome.GRANTED
 	if NOT_IMPLEMENTED_CARDS.has(path):
 		return Outcome.NOT_IMPLEMENTED
@@ -54,9 +52,10 @@ static func is_reserved_unlock(item: InventoryItem) -> bool:
 	return item != null and item.resouce != null and RESERVED_UNLOCKS.has(item.resouce.resource_path)
 
 
-## true for the cards whose world spot is a one-time permanent reward (the collection cards and the reserved unlocks)
-static func is_permanent_reward(item: InventoryItem) -> bool:
-	return is_reserved_unlock(item) or ability_id(item) != &""
+## true for the pickups whose world spot is a ONE-TIME permanent reward (single-use cards: unlocks, later upgrades).
+## Common collection cards are recurring: their spot is run-scoped like a key.
+static func is_one_time_spot(item: InventoryItem) -> bool:
+	return is_reserved_unlock(item)
 
 
 static func ability_id(item: InventoryItem) -> StringName:

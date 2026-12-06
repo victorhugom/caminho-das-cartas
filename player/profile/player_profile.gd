@@ -34,6 +34,9 @@ var seen: Array[String] = []
 var stats := {"runs": 0, "victories": 0}
 ## the last journey the player prepared (M4.3): card ids of the journey deck (<= JOURNEY_CAPACITY, subset of the
 ## collection) and of the 3-slot hand ("" = empty slot, subset of the deck). Empty = nothing prepared yet.
+## cards of the collection the player already examined (hover/click in the collection panel). A collection card that is
+## NOT in here is "new" and shows a discreet marker until it is examined (M4.3b). The baseline card starts examined.
+var examined: Array[String] = []
 var journey_deck: Array[String] = []
 var journey_hand: Array[String] = []
 ## ids dropped by the last `from_dict` (unknown/invalid), for the log and the tests
@@ -59,6 +62,32 @@ func ensure_baseline() -> void:
 	if int(collection.get(key, 0)) < 1:
 		collection[key] = 1
 	_see(key)
+	if not examined.has(key):
+		examined.append(key)
+
+
+## true for a collection card the player has not examined yet (the "new" marker)
+func is_new_card(card: StringName) -> bool:
+	return has_card(card) and not examined.has(String(card))
+
+
+func new_cards() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in collection_ids():
+		if is_new_card(id):
+			out.append(id)
+	return out
+
+
+## The player looked at the card: the marker goes away for good. ALREADY = nothing new; INVALID = not in the collection.
+func mark_examined(card: StringName) -> Result:
+	var key := String(card)
+	if not has_card(card):
+		return Result.INVALID
+	if examined.has(key):
+		return Result.ALREADY
+	examined.append(key)
+	return Result.DONE
 
 
 ## Unlocked card ids in the catalog order (stable for the UI).
@@ -144,8 +173,8 @@ func unlock_card(card: StringName, spot := "") -> Result:
 	var key := String(card)
 	if not ProfileCatalog.is_collection_card(key):
 		return Result.INVALID
-	if is_spot_claimed(spot):
-		return Result.ALREADY
+	# A common card's world spot is RECURRING (it comes back every run, D-106): the idempotency of the unlock is the
+	# collection's copy limit, never the spot. The spot is still recorded, as the place where the card was found.
 	var before := int(collection.get(key, 0))
 	var after := mini(before + 1, ProfileCatalog.max_copies(key))
 	_claim(spot)
@@ -212,6 +241,7 @@ func to_dict() -> Dictionary:
 		"seen": seen.duplicate(),
 		"stats": stats.duplicate(),
 		"journey": {"deck": journey_deck.duplicate(), "hand": journey_hand.duplicate()},
+		"examined": examined.duplicate(),
 	}
 
 
@@ -265,6 +295,14 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 			var value: Variant = (raw_stats as Dictionary).get(key, 0)
 			profile.stats[key] = maxi(int(value), 0) if (value is int or value is float) else 0
 	profile._load_journey(data.get("journey", {}))
+	if data.has("examined"):
+		for id in _strings(data["examined"]):
+			if profile.has_card(StringName(id)) and not profile.examined.has(id):
+				profile.examined.append(id)
+	else:
+		# a profile saved before the marker existed: its cards are not "new"
+		for id in profile.collection_ids():
+			profile.examined.append(String(id))
 	profile.ensure_baseline()
 	return profile
 

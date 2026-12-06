@@ -204,14 +204,20 @@ func test_a_new_run_resets_the_run_but_not_the_collection() -> void:
 	assert_bool(Globals.profile.has_card(&"earth")).is_true()
 
 
-func test_a_claimed_reward_spot_stays_empty_in_later_runs() -> void:
+func test_a_common_card_spot_is_recurring_and_never_duplicates_the_unlock() -> void:
 	var player := _enter()
 	player.collect_pickup(_pickup("Fire", "F3", FIRE))
+	assert_int(int(Globals.profile.collection["fire"])).is_equal(1)
 	Globals.end_run("death")
 	Globals.start_new_run()
-	_enter()
+	var second := _enter()
 	var again := _pickup("Fire", "F3", FIRE)
-	assert_bool(again.is_queued_for_deletion()).is_true()
+	assert_bool(again.is_queued_for_deletion()).is_false()  # D-106: the spot gives the card again in the next run
+	var deck_before := second.run_cards.owned.size()
+	assert_int(second.collect_pickup(again)).is_equal(PickupResolver.Outcome.GRANTED)
+	assert_int(second.run_cards.owned.size()).is_equal(deck_before + 1)  # it joins the run's deck...
+	assert_int(int(Globals.profile.collection["fire"])).is_equal(1)  # ...but the permanent unlock stays single
+	assert_array(Globals.profile.collection_ids()).contains_exactly([&"basic", &"fire"])
 
 
 func test_full_deck_send_to_collection_unlocks_without_touching_the_deck() -> void:

@@ -11,7 +11,12 @@ var run: RunState
 ## The PERMANENT profile (M4.1): collection, single-use cards found/consumed, claimed one-time spots. Completely
 ## separate from `run`: starting or ending a run never touches it. Loaded on first use (see `current_profile`).
 var profile: PlayerProfile
-var profile_store := ProfileStore.new()
+## Which profile file this game uses (M4.3b). Default: the player's own `user://profile.json`. A named slot
+## (environment variable OMDC_PROFILE=<name> or the user argument `-- --profile=<name>`) uses its own folder
+## `user://profiles/<name>/`, so a playtest on a fresh profile never reads, overwrites or loses the real one nor
+## its backups. Only [A-Za-z0-9_-] names are accepted; anything else falls back to the default profile.
+var profile_slot := _profile_slot_from_environment()
+var profile_store := ProfileStore.new(profile_path_for(profile_slot))
 ## How a run starts (M4.3). DEV_DECK = the playtest deck (debug builds only: every ability at hand to try the draw
 ## and the inventory); REAL_COLLECTION = the player's permanent collection (what release builds always do, and what the
 ## instrumented balance playtests use). Debug builds default to DEV_DECK; choose explicitly with the environment
@@ -73,6 +78,7 @@ func run_context() -> Dictionary:
 		"start_mode": "dev_deck" if playtest_reserve else "real_collection",
 		"profile_state": "with_progression" if current.has_progression() else "new",
 		"collection_at_start": current.collection_ids().size(),
+		"profile_slot": profile_slot if profile_slot != "" else "default",
 	}
 
 
@@ -81,6 +87,22 @@ static func _ids(raw: Array) -> Array[StringName]:
 	for id: Variant in raw:
 		out.append(StringName(str(id)))
 	return out
+
+
+static func profile_path_for(slot: String) -> String:
+	if slot == "":
+		return ProfileStore.DEFAULT_PATH
+	return "user://profiles/%s/profile.json" % slot
+
+
+static func _profile_slot_from_environment() -> String:
+	var chosen := OS.get_environment("OMDC_PROFILE")
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--profile="):
+			chosen = arg.substr("--profile=".length())
+	if chosen == "" or not RegEx.create_from_string("^[A-Za-z0-9_-]{1,40}$").search(chosen):
+		return ""
+	return chosen
 
 
 static func _dev_deck_default() -> bool:

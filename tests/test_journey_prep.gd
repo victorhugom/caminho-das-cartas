@@ -121,6 +121,21 @@ func test_the_collection_panel_takes_cards_in_and_out_of_the_journey_without_los
 	assert_bool(screen.toggle_in_journey(&"nope")).is_false()
 
 
+func test_the_collection_panel_marks_new_cards_and_examining_clears_them() -> void:
+	var screen := _prepare()
+	Globals.profile.examined.clear()
+	Globals.profile.ensure_baseline()
+	screen.open_collection()
+	assert_bool(screen._collection_tiles[&"earth"].get_node("NewBadge").visible).is_true()
+	assert_bool(screen._collection_tiles[&"basic"].get_node("NewBadge").visible).is_false()
+	assert_str(screen.collection_button.text).contains("5 nova")
+	screen._tile_tooltip(&"earth")
+	assert_bool(screen._collection_tiles[&"earth"].get_node("NewBadge").visible).is_false()
+	assert_bool(Globals.profile.is_new_card(&"earth")).is_false()
+	assert_bool(ProfileStore.new(DIR + "/profile.json").load_profile().is_new_card(&"earth")).is_false()  # saved at once
+	assert_str(screen.collection_button.text).contains("4 nova")
+
+
 func test_the_journey_deck_refuses_cards_beyond_its_capacity_and_says_so() -> void:
 	var screen := _prepare()
 	var cards := screen.player.run_cards

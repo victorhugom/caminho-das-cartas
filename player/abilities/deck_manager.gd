@@ -221,7 +221,7 @@ func _remember_journey() -> void:
 func _build_collection_ui() -> void:
 	collection_button = Button.new()
 	collection_button.name = "CollectionButton"
-	collection_button.custom_minimum_size = Vector2(170, 28)
+	collection_button.custom_minimum_size = Vector2(210, 28)
 	collection_button.pressed.connect(open_collection)
 	_root.add_child(collection_button)
 	collection_label = _label("", 12)
@@ -350,6 +350,16 @@ func _build_collection_tiles() -> void:
 		tile.gui_input.connect(_on_tile_input.bind(id))
 		tile.mouse_entered.connect(_on_tile_hover.bind(id, true))
 		tile.mouse_exited.connect(_on_tile_hover.bind(id, false))
+		var badge := _label("NOVA", 10)
+		badge.name = "NewBadge"
+		badge.position = Vector2(4, 3)
+		badge.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
+		badge.add_theme_color_override("font_outline_color", Color(0.1, 0.0, 0.2))
+		badge.add_theme_constant_override("outline_size", 4)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.visible = Globals.current_profile().is_new_card(id)
+		badge.z_index = 5
+		tile.add_child(badge)
 		_collection_panel.add_child(tile)
 		_collection_tiles[id] = tile
 
@@ -409,10 +419,23 @@ func _on_tile_hover(id: StringName, on: bool) -> void:
 		tooltip.visible = false
 
 
+## Looking at a collection card (its tooltip) is examining it: the "NOVA" marker goes away for good (saved at once).
+func _examine(id: StringName) -> void:
+	var profile := Globals.current_profile()
+	if profile.mark_examined(id) != PlayerProfile.Result.DONE:
+		return
+	Globals.save_profile()
+	var tile := _collection_tiles.get(id) as Control
+	if tile != null and tile.has_node("NewBadge"):
+		tile.get_node("NewBadge").visible = false
+	_refresh()
+
+
 func _tile_tooltip(id: StringName) -> void:
 	var tile := _collection_tiles.get(id) as Control
 	if tile == null:
 		return
+	_examine(id)
 	_tooltip_label.text = tooltip_text(id)
 	tooltip.visible = true
 	tooltip.reset_size()
@@ -813,7 +836,10 @@ func _refresh() -> void:
 	_confirm.disabled = not cards.hand_has_shot()
 	var real := Globals.start_mode == Globals.StartMode.REAL_COLLECTION
 	collection_button.visible = real
-	collection_button.text = "Coleção (%d)" % Globals.current_profile().collection_ids().size() if real else ""
+	var owned := Globals.current_profile().collection_ids().size()
+	var fresh := Globals.current_profile().new_cards().size()
+	var marker := " ● %d nova(s)" % fresh if fresh > 0 else ""
+	collection_button.text = "Coleção (%d)%s" % [owned, marker] if real else ""
 	collection_label.visible = real
 	collection_label.text = "Baralho da jornada · Mão equipada" if real else ""
 	mode_button.text = "Modo: coleção real" if real else "Modo: baralho de teste"
