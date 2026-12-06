@@ -28,7 +28,7 @@ Gate final (`gate.ps1 -BaseRef 2bcb447 -AllowedPaths "**"`):
 | G3 infra / recolor | PASS (14 testes node; 9 testes) |
 | G4 parse | PASS |
 | G5 comportamento | **FAIL** — só por comparação de baseline (ver §4) |
-| G6 visual | **FAIL** — 13 comparações de baseline; esperado, aguarda aprovação |
+| G6 visual | **FAIL** — 13 comparações reprovadas no gate, das quais 12 são baselines divergentes (o 13º era o `combat_shot_audio`, que **não tem baseline**: era a falha de expectativa já corrigida); esperado, aguarda aprovação |
 | G7 exportação | FAIL no gate por *timeout* de 240 s (cache de importação frio após scripts novos). Reexecução isolada `check_export.ps1 -NoSync`: **PASS** (PCK 48,4 MB, nenhum arquivo de desenvolvimento no pacote) |
 | G8 limitações | PASS |
 
@@ -42,10 +42,10 @@ Testes novos: `test_projectile_behavior`, `test_deck_manager`, `test_ritual_drag
 ## 4. Pendências visuais consolidadas (NENHUM baseline foi aprovado)
 Painel único antes/depois/diferença: `<TOOLS>\omdc-m3\m3-closeout-comparatives.png` (12 cenários; runs em `<TOOLS>\omdc-runs\*\suite-20261205-224321\compare\report.html`).
 
-**A. Baselines existentes que divergem (13)** — causa: HUD novo (leque de cartas, barra de mana, rótulo "Tiro:"), carta orbital, cadência/velocidade de projétil.
-`combat_attack` (também muda o estado: cadência 0,45 s), `combat_impacts`, `combat_orbit_depth`, `damage_taken`, `combat_walls_corners` (SSIM ≈ 0,94, mudança do HUD de combate) e `combat_crosshair`, `combat_click_over_prompt`, `combat_shot_in_deck_area`, `hud_pause`, `joystick_touch`, `lobby_idle`, `lobby_walk` (SSIM ≈ 0,997–0,999; diferença só na carta orbital do jogador). `boot_landing` e `landing_to_lobby` seguem PASS.
+**A. Baselines existentes que divergem (12 de 14; `boot_landing` e `landing_to_lobby` passam)** — causa: HUD novo (leque de cartas, barra de mana, rótulo "Tiro:"), carta orbital, cadência/velocidade de projétil.
+`combat_attack` (também muda o estado: cadência 0,45 s), `combat_impacts`, `combat_orbit_depth`, `damage_taken`, `combat_walls_corners` (SSIM ≈ 0,94, mudança do HUD de combate) e `combat_crosshair`, `combat_click_over_prompt`, `combat_shot_in_deck_area`, `hud_pause`, `joystick_touch`, `lobby_idle`, `lobby_walk` (SSIM ≈ 0,997–0,999; diferença só na carta orbital do jogador). `combat_shot_audio` **não** conta aqui: é só expectativas (passa).
 
-**B. Cenários novos/alterados com baseline adiado (5)**: `deck_fan_screen`, `drag_real_mouse`, `card_select_fire`, `ability_mana_cooldown`, `ritual_draw_flow` (política `baseline_deferred`, expectativas atendidas).
+**B. Cenários novos/alterados com baseline adiado (5)**: `deck_fan_screen`, `drag_real_mouse`, `card_select_fire`, `ability_mana_cooldown`, `ritual_draw_flow` (política `baseline_deferred`, expectativas atendidas; ainda não têm baseline).
 
 ## 5. Decisão pendente sua
 **D-91** — persistência do desbloqueio da transformação (entre partidas × só na partida). Não bloqueia o M3; afeta o M5.
@@ -53,7 +53,8 @@ Painel único antes/depois/diferença: `<TOOLS>\omdc-m3\m3-closeout-comparatives
 ## 6. Limitações conhecidas
 * Arrastar/soltar validado com eventos de mouse reais em janela e testes unitários; **sem teste em toque físico** (simulado).
 * Valores de balanceamento são experimentais (D-86); balanceamento é o M4.
-* `project.godot` mantém uma linha local do plugin MCP e **não** foi incluído nos commits.
+* `project.godot` mantém uma linha local do plugin MCP (hunk preservado, **não** commitado). Cópia: `<TOOLS>\omdc-m3\local-preserve\project.godot.mcp-hunk.diff`.
+* `levels/lobby.tscn` tem alteração local **não commitada** (gravada em 2026-12-05 21:08 com o editor aberto; não foi editada por mim de propósito). Análise decodificando o `tile_map_data`: **não é só reserialização** — a camada `BG` perdeu 4 tiles (células 13,25 · 13,26 · 14,25 · 14,26); o resto do arquivo é idêntico. Nenhuma das capturas mostra diferença nessa área. Cópias (local, HEAD, diff) em `<TOOLS>\omdc-m3\local-preserve`. Restauração **só proposta**, aguardando a sua decisão.
 * Instabilidade conhecida do `--import` headless após scripts novos (contorno documentado na memória do projeto; não é defeito do jogo).
 
 ## 7. Próximos passos (só após a sua aprovação)

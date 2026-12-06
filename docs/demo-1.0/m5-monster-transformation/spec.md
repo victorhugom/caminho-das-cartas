@@ -39,3 +39,39 @@ A transformação passa a ser **desbloqueada por uma carta** da categoria **Desb
 Fluxo: (1) o jogador recebe a carta; (2) usa-a **uma única vez**; (3) animação especial do **despertar do Monstro**; (4) a carta é **consumida** após o desbloqueio bem-sucedido (falha = não consome); (5) a ultimate é desbloqueada; (6) o HUD passa a mostrar a **barra de energia da transformação** (implementação funcional no M5; revisão artística no M8); (7) a energia recarrega ao derrotar inimigos (valores da §2).
 Esta §6 **complementa** a §1 (que previa a ultimate "desbloqueada narrativamente"): o gatilho passa a ser a carta; o momento narrativo (§5) continua em aberto. **Decisão pendente (D-91):** o desbloqueio é persistente entre partidas ou exclusivo da run?
 
+
+## 7. PROPOSTA para aprovação (2026-12-06): desbloqueio permanente no perfil, energia por partida (D-95)
+Status: **proposta, não implementada e não decidida.** Se aprovada, resolve a D-91 no sentido persistente. Nenhum código do M5 foi escrito.
+
+### 7.1 Fluxo proposto
+1. A carta original da Salsicha (arte `assets/cards/especial/*`, preservada) é recebida na partida e usada **uma única vez**.
+2. Uma **animação especial** representa o despertar do Monstro.
+3. Após o desbloqueio **bem-sucedido**, a carta é **consumida** (falha ou cancelamento = não consome).
+4. A ultimate fica **desbloqueada permanentemente no perfil do jogador**.
+5. A **energia da ultimate reinicia a cada partida** (começa em 0) e **recarrega ao derrotar inimigos** (valores experimentais da §2; proteção contra ciclo infinito da §3).
+6. O HUD mostra a barra de energia depois do desbloqueio (funcional no M5; revisão visual no M8, D-92).
+
+### 7.2 Avaliação de coerência narrativa e de sistema (análise, não decisão de roteiro)
+**A favor da persistência**
+* O desbloqueio é um **marco narrativo** (o Monstro desperta), não um ganho de poder numérico: persistir faz sentido porque "o Monstro continua desperto dentro de quem o acordou". Resetá-lo a cada partida repetiria o despertar como se fosse novidade e esvaziaria o momento.
+* A energia reinicia por partida: o poder permanente é **o acesso**, não a vantagem acumulada. Cada partida recomeça do zero de energia, mantendo o ritmo do M3 (partida começa só com o Básico, D-88).
+* É a **única** meta-progressão proposta, então não transforma o jogo em progressão infinita.
+
+**Tensões a resolver (pedem decisão sua)**
+1. **Ranking (M7):** o ranking é por partida e por `balance_version`. Com a ultimate no perfil, a primeira partida (sem ultimate) e as seguintes (com) deixam de ser comparáveis. Opções: (a) registrar o estado "ultimate desbloqueada" no resumo da run e **separar as categorias**; (b) só pontuam partidas com o mesmo estado; (c) a ultimate fica fora do ranking. **Recomendação:** (a), com a flag no resumo e validada no servidor.
+2. **A carta some do loot:** como é consumida de forma permanente, em partidas seguintes a coleta da Salsicha não pode reaparecer (ou vira outra recompensa). O momento da descoberta só acontece uma vez; a animação do despertar pode ser **reprisável** (galeria/diário) sem reconceder o desbloqueio.
+3. **Gatilho no meio da partida:** se o jogador morre depois de desbloquear, o desbloqueio **persiste** (gravado no ato da animação concluída, independente do resultado da partida). Sem isso a persistência seria injusta.
+4. **Primeira partida × demais:** a demo precisa garantir que o jogador encontre a carta e use a ultimate ao menos uma vez (§4); depois do desbloqueio, a ultimate está disponível desde o início das partidas seguintes (energia 0).
+5. **Perfil:** exige um **arquivo de perfil separado do `RunState`** (que hoje é só em memória), com `profile_version` e migração, e uma opção de **reiniciar o perfil** nas configurações. Hoje há `SavedGame` com `save_version`, mas não há perfil.
+6. **Segurança do dado:** o perfil é local e editável; como o ranking é validado no servidor (M7), a flag do perfil não pode ser a única fonte de verdade para pontuação.
+
+### 7.3 Regras testáveis propostas (para o M5, após aprovação)
+* Usar a carta com sucesso: `unlocked == true`, carta removida do inventário/reserva, **uma única vez** (idempotente).
+* Falha/cancelamento: carta e estado **inalterados**.
+* `profile.unlocked` persiste entre partidas (carregar/salvar com `profile_version`), a energia **sempre** inicia em 0 em `RunState.new_run()`.
+* Energia: ganho só por abates válidos, teto, zero durante a transformação (§3); sequência qualquer de eventos mantém `energia ∈ [0, 100]`.
+* A carta não reaparece no loot quando `unlocked == true`.
+* Morte após o desbloqueio **não** desfaz o desbloqueio.
+
+### 7.4 Pendências antes de implementar
+Aprovação desta proposta (D-95) · decisão sobre a categoria de ranking (7.2.1) · definição do que a transformação faz (§5b) · onde fica a carta na jornada (§4) · animação do despertar (arte nova só com sua aprovação).
