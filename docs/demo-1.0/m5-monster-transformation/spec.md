@@ -1,6 +1,6 @@
 # M5 — Transformação do Monstro (ultimate) (V2.2)
 
-Status: **PROPOSTA — nada implementado.** Valores são **experimentais**. Decisões: D-47, D-30 em [../decisions.md](../decisions.md).
+Status: **PROPOSTA — nada implementado.** Atualizado em 2026-12-06: a direção de **desbloqueio permanente no perfil** foi **confirmada pelo usuário (D-99)**; ver a §8, que prevalece sobre as seções anteriores onde houver conflito (as anteriores ficam como histórico). Valores são **experimentais**. Decisões: D-47, D-30 em [../decisions.md](../decisions.md).
 
 ## 1. Mudança [V2.2]
 A transformação **sai do sistema de cartas** (hoje existe `CardDataTransformation`; no M3 deixa de ser carta) e vira uma **ultimate independente**, **desbloqueada narrativamente após derrotar o Monstro**.
@@ -62,7 +62,7 @@ Status: **proposta, não implementada e não decidida.** Se aprovada, resolve a 
 2. **A carta some do loot:** como é consumida de forma permanente, em partidas seguintes a coleta da Salsicha não pode reaparecer (ou vira outra recompensa). O momento da descoberta só acontece uma vez; a animação do despertar pode ser **reprisável** (galeria/diário) sem reconceder o desbloqueio.
 3. **Gatilho no meio da partida:** se o jogador morre depois de desbloquear, o desbloqueio **persiste** (gravado no ato da animação concluída, independente do resultado da partida). Sem isso a persistência seria injusta.
 4. **Primeira partida × demais:** a demo precisa garantir que o jogador encontre a carta e use a ultimate ao menos uma vez (§4); depois do desbloqueio, a ultimate está disponível desde o início das partidas seguintes (energia 0).
-5. **Perfil:** exige um **arquivo de perfil separado do `RunState`** (que hoje é só em memória), com `profile_version` e migração, e uma opção de **reiniciar o perfil** nas configurações. Hoje há `SavedGame` com `save_version`, mas não há perfil.
+5. **Perfil:** exige um **arquivo de perfil separado do `RunState`** (que hoje é só em memória), com `profile_version` e migração, e uma opção de **reiniciar o perfil** nas configurações. ~~Hoje há `SavedGame` com `save_version`~~ **Correção (2026-12-06, M4.0b):** o `SavedGame` atual **não tem** campo de versão (`player/saved_game.gd`); o perfil proposto está em [m4 metaprogression.md §3](../m4-balance-progression/metaprogression.md).
 6. **Segurança do dado:** o perfil é local e editável; como o ranking é validado no servidor (M7), a flag do perfil não pode ser a única fonte de verdade para pontuação.
 
 ### 7.3 Regras testáveis propostas (para o M5, após aprovação)
@@ -75,3 +75,23 @@ Status: **proposta, não implementada e não decidida.** Se aprovada, resolve a 
 
 ### 7.4 Pendências antes de implementar
 Aprovação desta proposta (D-95) · decisão sobre a categoria de ranking (7.2.1) · definição do que a transformação faz (§5b) · onde fica a carta na jornada (§4) · animação do despertar (arte nova só com sua aprovação).
+
+## 8. DECISÃO (usuário, 2026-12-06, D-99): desbloqueio permanente, energia por run — especificação atualizada
+Confirma a D-95 e resolve a D-91 (persistente). **Nada implementado; o M5 não foi iniciado.** O M4 entrega só a infraestrutura compartilhada (perfil permanente e cartas de uso único, [metaprogression.md §3–§4.2](../m4-balance-progression/metaprogression.md)); a transformação, suas animações e a energia continuam no M5.
+
+### 8.1 Fluxo (aprovado)
+1. O jogador encontra a carta original da Salsicha (coleta `transformsausicha1` do `main`, hoje ignorada). **A coleta já grava a carta em `profile.found`**: morrer antes de usá-la não a perde.
+2. Usa a carta **uma única vez** (pela tecla da mão ou na tela de preparação do lobby).
+3. Animação especial do **despertar do Monstro** (arte nova: só com aprovação, M5).
+4. A ultimate é desbloqueada: `profile.consume("unlock_monster")` grava **antes** da animação terminar (animação interrompida não perde nem duplica).
+5. A carta é consumida e sai do deck da run, liberando o espaço.
+6. O desbloqueio fica no perfil; vale em todas as runs seguintes.
+7. A **energia** da ultimate **começa em 0 em toda run** (`RunState.new_run`) e se recupera principalmente em combate (valores da §2, a rever no M5).
+8. O HUD ganha um elemento próprio para a energia (o componente de esferas do M4, fase 4.10, foi planejado para ser reutilizado com outra cor/unidade).
+9. A carta consumida **não reaparece** como recompensa: o lugar de coleta entrega a recompensa alternativa (`claimed_spots`).
+
+### 8.2 Arquitetura compartilhada com os upgrades (M4)
+`AbilityDef.Kind.UNLOCK` + `SingleUseEffect` (uma classe para upgrades e desbloqueios; o Monstro só tem outro efeito). Testes do M4 cobrem idempotência, morte após obter, animação interrompida e corrupção do perfil; o M5 acrescenta os testes de energia (§3) e da ultimate.
+
+### 8.3 Pendências que continuam no M5
+O que a transformação faz (§5b), onde fica a carta na jornada (§4), a animação do despertar e a categoria de ranking (§7.2.1; com metaprogressão geral, ver M7 §5).

@@ -1,6 +1,29 @@
 # M4 — Plano de implementação: balanceamento e progressão
 
-Status: **M4 INICIADO em 2026-12-06 (após o fechamento do M3, D-96): auditoria M4.0 entregue em [audit-m4-0.md](audit-m4-0.md) e proposta inicial em [proposal-m4.md](proposal-m4.md); nada foi implementado nem rebalanceado.** Este plano permanece como estrutura geral; a ordem de fases revisada está na §9 da proposta. Próximo ponto de aprovação humana: a direção de game design do M4 (D-97).
+Status: **REVISADO em 2026-12-06 (D-98..D-100): metaprogressão permanente por cartas entra no M4; M4.0b (simulador) entregue.** A ordem oficial das fases agora é a **§0 abaixo**; as §1–§5 originais ficam como histórico (a §2 e a §9 da [proposta inicial](proposal-m4.md) foram **substituídas** pela §0). Nada de gameplay foi alterado.
+Histórico: M4 iniciado em 2026-12-06 após o fechamento do M3 (D-96); auditoria M4.0 em [audit-m4-0.md](audit-m4-0.md); proposta inicial em [proposal-m4.md](proposal-m4.md) (D-97).
+
+## 0. Ordem revisada (2026-12-06, metaprogressão) — OFICIAL
+Documentos desta revisão: [metaprogression.md](metaprogression.md) (perfil, coleção/deck/mão, catálogo de upgrades, distribuição, HUD, artes) · [report-m4-0b.md](report-m4-0b.md) (comparativos, recomendações, decisões abertas, 1º lote) · [simulation-m4-0b.md](simulation-m4-0b.md) (resultados gerados) · ferramenta `tools/balance/` ([README](../../../tools/balance/README.md)).
+A numeração segue o pedido, ajustada às dependências reais encontradas no código (a coluna "Depende de" explica cada troca).
+
+| Fase | Entrega | Depende de | Tipo | Estado |
+|---|---|---|---|---|
+| **4.0b** | Simulador reproduzível + comparativos + propostas (este pacote) | auditoria 4.0 | ferramenta/docs | **ENTREGUE** (aguarda sua leitura) |
+| **4.1** | **Base técnica sem mudar o balanceamento:** `item_id` únicos (3 casos), coletas e chaves por run no `RunState` (fim da persistência acidental do `inventory_data.tres`), Tiro Duplo mapeado, coleta sem mapeamento avisa, carta recusada não se perde; **telemetria de playtest** (dano recebido, cura, mana por fonte, por área; só em build de debug); **medição do TriEye** em cenário e correção A (1 `move_and_slide()`, velocidade preservada); recarga do dash decrementada 2× por quadro (registrar e medir, não corrigir sem decisão) | 4.0b | correção + instrumentação | proposta (1º lote) |
+| 4.2 | **Perfil permanente** (`PlayerProfile` + `ProfileStore`, JSON versionado, gravação atômica, backup, corrupção, reinício) | 4.1 (coletas separadas de recompensas) | sistema | proposta (1º lote) |
+| 4.3 | **Coleção permanente** e desbloqueio na coleta; deck da jornada escolhido da coleção; regra "≥ 1 disparo gratuito no deck" | 4.2 | sistema | proposta |
+| 4.4 | **Arquétipos de disparo gratuito** (Rajada = Tiro Duplo, Pesado) + **trava global de cadência** (decisão O-4) | 4.3 | dados + regra | proposta |
+| 4.5 | **Identidade elemental e habilidades:** queimadura, lentidão, Vento perfurante, Terra pesada (3 de dano preservado), Explosão direcionável | 4.4 | mecânica | proposta |
+| 4.6 | **Cartas de uso único + upgrades permanentes** (arquitetura compartilhada com o desbloqueio do Monstro, sem implementar o M5) | 4.2, 4.3 | sistema | proposta |
+| 4.7 | **Economia de mana, vida e shuffle** (30 MP, regen, mana por abate, modelo da Vidinha, chave restaura vida, valor do coração) | 4.6 (sem Expansão, 30 MP não tem saída) + telemetria 4.1 | dados + regra | decisões O-1..O-3 |
+| 4.8 | **Distribuição de recompensas e progressão** (edição de cenas via MCP) | 4.6, 4.7 | conteúdo | proposta |
+| 4.9 | **Interface da coleção e preparação da jornada** (leque e arrastar e soltar do M3 preservados) | 4.3, 4.6 | UI | proposta |
+| 4.10 | **HUD de mana em esferas + corações dinâmicos** | 4.7 (economia consolidada) | UI | proposta |
+| 4.11 | **Inimigos:** rebalanceamento por comportamento, depois da medição e da correção técnica de 4.1 | 4.1, 4.7 | conteúdo | proposta |
+| 4.12 | **Integração, playtests e validação** + solução reproduzível para o import headless (investigação começa já em 4.1, em paralelo) | tudo | validação | proposta |
+
+Regras mantidas: um sistema por vez; cada fase com teste/cenário; baselines só com sua aprovação; processos pesados em sequência; sem push; M5 não iniciado.
 Base: [spec.md](spec.md) (hipóteses V2.2, backlog M4-1 do TriEye), [decisões D-84..D-94](../decisions.md) e o estado real do código após o M3.
 Princípio: **reaproveitar** cartas, sprites, efeitos e mecânicas já desenvolvidos; criar o mínimo; nenhum valor é decisão definitiva sem a sua aprovação.
 

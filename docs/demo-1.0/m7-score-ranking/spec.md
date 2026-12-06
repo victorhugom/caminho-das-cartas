@@ -32,3 +32,6 @@ Candidatos para pesquisa na etapa do M7: função serverless + banco gerenciado 
 
 ## 4. Testes
 Cálculo de pontuação (tabela acima) · ordenação (concluída > interrompida; empate por tempo) · idempotência (mesmo `run_id` 2×) · teto por versão rejeita pontuação impossível · offline: fila local persiste e reenvia · nenhum segredo no pacote (extensão de `check_export.ps1`, auditoria) · ranking separado por `balance_version`.
+
+## 5. Metaprogressão e comparabilidade (nota de 2026-12-06, D-98/D-99; definição competitiva continua no M7)
+Com o perfil permanente (upgrades, coleção, Monstro), jogadores em estágios diferentes **não são comparáveis** diretamente: na simulação M4.0b, o mesmo jogador vence de 0 % a mais de 80 % das runs conforme o perfil ([simulation-m4-0b.md §7–§8](../m4-balance-progression/simulation-m4-0b.md)). Cada run deve registrar no resumo enviado: `balance_version`, `meta_tier` (soma dos níveis de upgrade), `monster_unlocked` e o deck escolhido. Opções a decidir no M7: categorias por patamar de metaprogressão; ranking só de runs no patamar máximo; ou modo de desafio com perfil fixo. **Nada implementado; o perfil local nunca é prova para o servidor.**

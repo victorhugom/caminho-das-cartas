@@ -13,7 +13,7 @@ Prioridade: **P0** essencial para a demo · **P1** importante · **P2** adiável
 | **M1** | Refinamento do combate | IMPLEMENTADO; **combate aprovado manualmente pelo usuário (2026-12-05, D-64)**; bugs do portal corrigidos (D-60, D-62); TriEye fora da dungeon 2 (D-63); 116 testes gdUnit4 + 14 node; baselines aprovados (12) e gates G1–G8 PASS (closure.md §14); **ENCERRADO: merge em `production/demo-1.0` e tag `demo-m1-accepted` (2026-12-05)** | M1 Combat 2.0 | [m1-combat-2.0/](m1-combat-2.0/) |
 | **M2** | Adequação cromática (palette swap) | EM ANDAMENTO: **versão D aprovada (D-69)**; Mundo do Vazio completo (lobby, mapa/arena do chefe, 4 dungeons) recolorido e **aguardando sua aprovação final** ([void-world.md](m2-chromatic-adaptation/void-world.md), [color-map.md](m2-chromatic-adaptation/color-map.md)); baselines dos 3 cenários adiados criados (D-71) | parte do M3 (identidade visual) — **reformulação de arte descartada** | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) |
 | **M3** | Cartas, mana e inventário | PROPOSTA | M2 Card System (**substituído**: sem munição limitada) + parte do M4 (UI de cartas) | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) |
-| **M4** | Balanceamento e progressão | HIPÓTESES | parte do M2/M5 (loot, upgrades) | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) |
+| **M4** | Balanceamento, progressão e **metaprogressão por cartas** (D-98) | EM ANDAMENTO (M4.0, M4.0b entregues) | parte do M2/M5 (loot, upgrades) | [m4-balance-progression/plan.md](m4-balance-progression/plan.md) |
 | **M5** | Transformação do Monstro (ultimate) | PROPOSTA | carta de Transformação (**removida do sistema de cartas**) | [m5-monster-transformation/spec.md](m5-monster-transformation/spec.md) |
 | **M6** | Level design e narrativa | PROPOSTA (auditoria existente) | M5 Mundo do Vazio | [m6-level-design-narrative/](m6-level-design-narrative/) |
 | **M7** | Pontuação e ranking global online | PROPOSTA | — (novo) | [m7-score-ranking/spec.md](m7-score-ranking/spec.md) |
@@ -32,7 +32,7 @@ Marco anterior **M0** (base consolidada): FEITO localmente (branches `chore/godo
 | Combate (M1) | mira 360° pelo mouse, carta orbital em pé com profundidade, crosshair próprio, origem do projétil na carta, projéteis comuns não colidem, impactos por tipo, som de tiro restaurado. Detalhes: `m1-combat-2.0/final-polish.md` |
 | Cartas hoje (pré-M3) | cada carta é um "pente" de N usos; compra aleatória com `Q` (1 HP); saves sem versão. **Será substituído pelo M3.** Estado do código lido: [archive/m2-card-system-spec-v2.1.md §1](archive/m2-card-system-spec-v2.1.md) |
 | Mundo | fluxo completo do lobby ao chefe; faltam ritmo, tutorial, fases do chefe, reset na derrota, tela de conclusão. [m6-level-design-narrative/content-audit.md](m6-level-design-narrative/content-audit.md) |
-| Vida do jogador hoje | 9 HP nos cenários atuais. **A hipótese V2.2 é 6 HP (M4)**; não alterada |
+| Vida do jogador hoje | 9 HP nos cenários atuais (= **3 corações** no HUD, 1 coração = 3 PV). Hipótese V2.2 era 6 HP; a D-98 define **3 corações** no início; o valor do coração em PV é a decisão aberta O-1 do [relatório M4.0b](m4-balance-progression/report-m4-0b.md); não alterada |
 | Paleta oficial da animação | existe no projeto paralelo da animação (D-58); **esse projeto não foi encontrado localmente**; candidatos antigos **não** são oficiais (ver §4 e [m2 strategy §6](m2-chromatic-adaptation/strategy.md)) |
 
 ## 2. Dependências entre marcos

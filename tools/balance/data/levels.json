@@ -1,0 +1,2163 @@
+{
+	"source": "read from the .tscn text of the repository (read-only)",
+	"group_link_px": 250,
+	"legacy_card_to_ability": {
+		"res://cards/configs/card_config_fire_shoot.tres": "fire",
+		"res://cards/configs/card_config_water_shoot.tres": "water",
+		"res://cards/configs/card_config_air_shoot.tres": "wind",
+		"res://cards/configs/card_config_earth_shoot.tres": "earth",
+		"res://cards/configs/card_config_health_potion.tres": "life"
+	},
+	"levels": [
+		{
+			"id": "dungeon_2",
+			"file": "levels/dungeons/dungeon_2.tscn",
+			"start": {
+				"node": "DungeonStart",
+				"x": 1008,
+				"y": 490
+			},
+			"counts": {
+				"eye": 6,
+				"trieye": 0,
+				"boss": 0
+			},
+			"groups": [
+				{
+					"size": 2,
+					"eye": 2,
+					"trieye": 0,
+					"distance_from_start": 393
+				},
+				{
+					"size": 2,
+					"eye": 2,
+					"trieye": 0,
+					"distance_from_start": 544
+				},
+				{
+					"size": 2,
+					"eye": 2,
+					"trieye": 0,
+					"distance_from_start": 729
+				}
+			],
+			"pickups": [
+				{
+					"node": "PickableCard",
+					"item_id": "DUENGON_02_CARD_01",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 1136,
+					"y": 1163
+				},
+				{
+					"node": "PickableCard2",
+					"item_id": "DUENGON_02_CARD_01",
+					"card_config": "res://cards/configs/card_config_earth_shoot.tres",
+					"ability": "earth",
+					"x": 1009,
+					"y": 1167
+				}
+			],
+			"keys": [
+				{
+					"node": "PickableGoldKey",
+					"item_id": "DUENGON_02_GOLD_KEY",
+					"x": 1074,
+					"y": 1232
+				}
+			],
+			"locks": [],
+			"enemies": [
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye",
+					"x": 1350,
+					"y": 854,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye2",
+					"x": 1419,
+					"y": 912,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye3",
+					"x": 1071,
+					"y": 930,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye4",
+					"x": 984,
+					"y": 836,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye5",
+					"x": 993,
+					"y": 1193,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye6",
+					"x": 1129,
+					"y": 1242,
+					"overrides": {}
+				}
+			],
+			"warnings": []
+		},
+		{
+			"id": "dungeon_4",
+			"file": "levels/dungeons/dungeon_4.tscn",
+			"start": {
+				"node": "DungeonStart",
+				"x": 1102,
+				"y": 620
+			},
+			"counts": {
+				"eye": 5,
+				"trieye": 10,
+				"boss": 0
+			},
+			"groups": [
+				{
+					"size": 15,
+					"eye": 5,
+					"trieye": 10,
+					"distance_from_start": 488
+				}
+			],
+			"pickups": [
+				{
+					"node": "PickableCard",
+					"item_id": "DUENGON_04_CARD_01",
+					"card_config": "res://cards/configs/card_config_basic_shoot_double.tres",
+					"ability": null,
+					"x": 764,
+					"y": 664
+				},
+				{
+					"node": "PickableCard2",
+					"item_id": "DUENGON_04_CARD_02",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 790,
+					"y": 664
+				},
+				{
+					"node": "PickableCard3",
+					"item_id": "DUENGON_04_CARD_03",
+					"card_config": "res://cards/configs/card_config_water_shoot.tres",
+					"ability": "water",
+					"x": 775,
+					"y": 699
+				}
+			],
+			"keys": [
+				{
+					"node": "PickableGoldKey",
+					"item_id": "DUENGON_04_GOLD_KEY",
+					"x": 790,
+					"y": 779
+				}
+			],
+			"locks": [],
+			"enemies": [
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye",
+					"x": 1309,
+					"y": 941,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye6",
+					"x": 1110,
+					"y": 1275,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye7",
+					"x": 782,
+					"y": 1253,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye8",
+					"x": 858,
+					"y": 971,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye9",
+					"x": 1060,
+					"y": 968,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye",
+					"x": 1355,
+					"y": 946,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye2",
+					"x": 1106,
+					"y": 1166,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye3",
+					"x": 1065,
+					"y": 1278,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye4",
+					"x": 791,
+					"y": 1187,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye5",
+					"x": 868,
+					"y": 1245,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye6",
+					"x": 795,
+					"y": 1298,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye7",
+					"x": 798,
+					"y": 959,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye8",
+					"x": 850,
+					"y": 1031,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye9",
+					"x": 1124,
+					"y": 1002,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye10",
+					"x": 1080,
+					"y": 929,
+					"overrides": {}
+				}
+			],
+			"warnings": [
+				"InteractionHandler2: scale/rotation ignored",
+				"InteractionHandler3: scale/rotation ignored",
+				"InteractionHandler4: scale/rotation ignored"
+			]
+		},
+		{
+			"id": "dungeon_1",
+			"file": "levels/dungeons/dungeon_1.tscn",
+			"start": {
+				"node": "DungeonStart",
+				"x": 1264,
+				"y": 457
+			},
+			"counts": {
+				"eye": 5,
+				"trieye": 14,
+				"boss": 0
+			},
+			"groups": [
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 309
+				},
+				{
+					"size": 9,
+					"eye": 2,
+					"trieye": 7,
+					"distance_from_start": 524
+				},
+				{
+					"size": 3,
+					"eye": 1,
+					"trieye": 2,
+					"distance_from_start": 654
+				},
+				{
+					"size": 4,
+					"eye": 1,
+					"trieye": 3,
+					"distance_from_start": 723
+				},
+				{
+					"size": 2,
+					"eye": 1,
+					"trieye": 1,
+					"distance_from_start": 776
+				}
+			],
+			"pickups": [
+				{
+					"node": "PickableCard",
+					"item_id": "DUENGON_01_CARD_01",
+					"card_config": "res://cards/configs/card_config_fire_shoot.tres",
+					"ability": "fire",
+					"x": 1009,
+					"y": 1021
+				}
+			],
+			"keys": [
+				{
+					"node": "PickableGoldKey",
+					"item_id": "DUENGON_01_GOLD_KEY",
+					"x": 924,
+					"y": 1105
+				}
+			],
+			"locks": [],
+			"enemies": [
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye10",
+					"x": 1088,
+					"y": 1101,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye11",
+					"x": 1420,
+					"y": 1104,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye9",
+					"x": 650,
+					"y": 424,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye12",
+					"x": 717,
+					"y": 423,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye",
+					"x": 915,
+					"y": 477,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye4",
+					"x": 849,
+					"y": 444,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye5",
+					"x": 718,
+					"y": 529,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye9",
+					"x": 651,
+					"y": 570,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye13",
+					"x": 651,
+					"y": 634,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye14",
+					"x": 784,
+					"y": 632,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye2",
+					"x": 1440,
+					"y": 990,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye6",
+					"x": 1300,
+					"y": 764,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye7",
+					"x": 1367,
+					"y": 1189,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye8",
+					"x": 1105,
+					"y": 1328,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye10",
+					"x": 754,
+					"y": 988,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye12",
+					"x": 709,
+					"y": 942,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye11",
+					"x": 777,
+					"y": 940,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye3",
+					"x": 746,
+					"y": 425,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye7",
+					"x": 673,
+					"y": 900,
+					"overrides": {
+						"tracking_distance": "200"
+					}
+				}
+			],
+			"warnings": []
+		},
+		{
+			"id": "dungeon_3",
+			"file": "levels/dungeons/dungeon_3.tscn",
+			"start": {
+				"node": "DungeonStart",
+				"x": 1143,
+				"y": 459
+			},
+			"counts": {
+				"eye": 14,
+				"trieye": 14,
+				"boss": 0
+			},
+			"groups": [
+				{
+					"size": 27,
+					"eye": 14,
+					"trieye": 13,
+					"distance_from_start": 476
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1095
+				}
+			],
+			"pickups": [
+				{
+					"node": "PickableCard",
+					"item_id": "DUENGON_03_CARD_01",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 1296,
+					"y": 922
+				},
+				{
+					"node": "PickableCard2",
+					"item_id": "DUENGON_03_CARD_02",
+					"card_config": "res://cards/configs/card_config_earth_shoot.tres",
+					"ability": "earth",
+					"x": 1284,
+					"y": 915
+				}
+			],
+			"keys": [
+				{
+					"node": "PickableGoldKey",
+					"item_id": "DUENGON_03_GOLD_KEY",
+					"x": 1096,
+					"y": 921
+				}
+			],
+			"locks": [],
+			"enemies": [
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye2",
+					"x": 1441,
+					"y": 631,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye3",
+					"x": 1585,
+					"y": 982,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye4",
+					"x": 1409,
+					"y": 941,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye5",
+					"x": 1523,
+					"y": 864,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye6",
+					"x": 1111,
+					"y": 1185,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye7",
+					"x": 1259,
+					"y": 1201,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye8",
+					"x": 1111,
+					"y": 1311,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye9",
+					"x": 1259,
+					"y": 1324,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye10",
+					"x": 816,
+					"y": 1217,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye11",
+					"x": 944,
+					"y": 689,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye12",
+					"x": 1200,
+					"y": 941,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye13",
+					"x": 1291,
+					"y": 823,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye14",
+					"x": 1291,
+					"y": 823,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye",
+					"x": 1130,
+					"y": 848,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye2",
+					"x": 1162,
+					"y": 941,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye3",
+					"x": 1511,
+					"y": 941,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye4",
+					"x": 1183,
+					"y": 1270,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye9",
+					"x": 1547,
+					"y": 636,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye10",
+					"x": 1460,
+					"y": 535,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye11",
+					"x": 1450,
+					"y": 849,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye12",
+					"x": 1001,
+					"y": 1087,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye13",
+					"x": 629,
+					"y": 1121,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye14",
+					"x": 626,
+					"y": 1424,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye5",
+					"x": 908,
+					"y": 1205,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye6",
+					"x": 816,
+					"y": 721,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye7",
+					"x": 810,
+					"y": 782,
+					"overrides": {}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemyContainer/EnemyTriEye8",
+					"x": 894,
+					"y": 790,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemyContainer/EnemyEye",
+					"x": 1568,
+					"y": 514,
+					"overrides": {}
+				}
+			],
+			"warnings": []
+		},
+		{
+			"id": "main",
+			"file": "levels/main.tscn",
+			"start": {
+				"node": "PlayerSpawn",
+				"x": 431,
+				"y": 388
+			},
+			"counts": {
+				"eye": 41,
+				"trieye": 65,
+				"boss": 1
+			},
+			"groups": [
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 639
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 897
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 985
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1023
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1075
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1242
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1247
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1282
+				},
+				{
+					"size": 2,
+					"eye": 1,
+					"trieye": 1,
+					"distance_from_start": 1487
+				},
+				{
+					"size": 3,
+					"eye": 2,
+					"trieye": 1,
+					"distance_from_start": 1526
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1688
+				},
+				{
+					"size": 4,
+					"eye": 1,
+					"trieye": 3,
+					"distance_from_start": 1823
+				},
+				{
+					"size": 3,
+					"eye": 0,
+					"trieye": 3,
+					"distance_from_start": 1831
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 1897
+				},
+				{
+					"size": 11,
+					"eye": 4,
+					"trieye": 7,
+					"distance_from_start": 2252
+				},
+				{
+					"size": 7,
+					"eye": 3,
+					"trieye": 4,
+					"distance_from_start": 2261
+				},
+				{
+					"size": 2,
+					"eye": 1,
+					"trieye": 1,
+					"distance_from_start": 2261
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2482
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2521
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2610
+				},
+				{
+					"size": 2,
+					"eye": 0,
+					"trieye": 2,
+					"distance_from_start": 2673
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2704
+				},
+				{
+					"size": 2,
+					"eye": 2,
+					"trieye": 0,
+					"distance_from_start": 2773
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2792
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 2931
+				},
+				{
+					"size": 3,
+					"eye": 3,
+					"trieye": 0,
+					"distance_from_start": 2976
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 3049
+				},
+				{
+					"size": 3,
+					"eye": 0,
+					"trieye": 3,
+					"distance_from_start": 3113
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 3134
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3141
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3142
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3320
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3320
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3385
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 3411
+				},
+				{
+					"size": 9,
+					"eye": 3,
+					"trieye": 6,
+					"distance_from_start": 3418
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3473
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3608
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3665
+				},
+				{
+					"size": 2,
+					"eye": 1,
+					"trieye": 1,
+					"distance_from_start": 3702
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 3775
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 3819
+				},
+				{
+					"size": 3,
+					"eye": 3,
+					"trieye": 0,
+					"distance_from_start": 4010
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 4029
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 4077
+				},
+				{
+					"size": 2,
+					"eye": 1,
+					"trieye": 1,
+					"distance_from_start": 4081
+				},
+				{
+					"size": 4,
+					"eye": 0,
+					"trieye": 4,
+					"distance_from_start": 4344
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 4657
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 4806
+				},
+				{
+					"size": 1,
+					"eye": 0,
+					"trieye": 1,
+					"distance_from_start": 4882
+				},
+				{
+					"size": 1,
+					"eye": 1,
+					"trieye": 0,
+					"distance_from_start": 5199
+				},
+				{
+					"size": 9,
+					"eye": 3,
+					"trieye": 6,
+					"distance_from_start": 5427
+				}
+			],
+			"pickups": [
+				{
+					"node": "PickableCard2",
+					"item_id": "transformsausicha1",
+					"card_config": "res://cards/configs/card_config_transform_sausage.tres",
+					"ability": null,
+					"x": 4758,
+					"y": 2523
+				},
+				{
+					"node": "PickableCard3",
+					"item_id": "mainhealth1",
+					"card_config": "res://cards/configs/card_config_air_shoot.tres",
+					"ability": "wind",
+					"x": 1099,
+					"y": 2529
+				},
+				{
+					"node": "PickableCard4",
+					"item_id": "mainhealth2",
+					"card_config": "res://cards/configs/card_config_earth_shoot.tres",
+					"ability": "earth",
+					"x": 1371,
+					"y": 2408
+				},
+				{
+					"node": "PickableCard5",
+					"item_id": "maindoubleshoot2",
+					"card_config": "res://cards/configs/card_config_fire_shoot.tres",
+					"ability": "fire",
+					"x": 979,
+					"y": 2457
+				},
+				{
+					"node": "PickableCard9",
+					"item_id": "maindoubleshoot2",
+					"card_config": "res://cards/configs/card_config_water_shoot.tres",
+					"ability": "water",
+					"x": 1066,
+					"y": 2345
+				},
+				{
+					"node": "PickableCard6",
+					"item_id": "mainairshot1",
+					"card_config": "res://cards/configs/card_config_air_shoot.tres",
+					"ability": "wind",
+					"x": 427,
+					"y": 4032
+				},
+				{
+					"node": "PickableCard7",
+					"item_id": "mainhealth3",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 2734,
+					"y": 428
+				},
+				{
+					"node": "PickableCard",
+					"item_id": "mainhealth4",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 882,
+					"y": 438
+				},
+				{
+					"node": "PickableCard8",
+					"item_id": "mainhealth5",
+					"card_config": "res://cards/configs/card_config_health_potion.tres",
+					"ability": "life",
+					"x": 2583,
+					"y": 3919
+				}
+			],
+			"keys": [
+				{
+					"node": "PickableGoldKey",
+					"item_id": "",
+					"x": 941,
+					"y": 434
+				}
+			],
+			"locks": [
+				{
+					"node": "InteractableSwitch",
+					"required_item_type": "1"
+				}
+			],
+			"enemies": [
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy3",
+					"x": 3441,
+					"y": 900,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy5",
+					"x": 1353,
+					"y": 1697,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy6",
+					"x": 1137,
+					"y": 1900,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy7",
+					"x": 832,
+					"y": 1715,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy8",
+					"x": 1260,
+					"y": 2290,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy9",
+					"x": 1010,
+					"y": 2335,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy10",
+					"x": 1446,
+					"y": 2475,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy11",
+					"x": 1268,
+					"y": 2643,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy12",
+					"x": 1694,
+					"y": 2743,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy13",
+					"x": 1882,
+					"y": 2869,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy14",
+					"x": 2069,
+					"y": 3068,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy15",
+					"x": 2359,
+					"y": 2666,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy16",
+					"x": 2461,
+					"y": 2440,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy17",
+					"x": 2525,
+					"y": 2620,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy18",
+					"x": 3000,
+					"y": 2491,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy19",
+					"x": 2615,
+					"y": 3656,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy20",
+					"x": 2521,
+					"y": 3825,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy21",
+					"x": 2614,
+					"y": 3832,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy22",
+					"x": 1267,
+					"y": 3668,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy30",
+					"x": 4623,
+					"y": 4119,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy31",
+					"x": 4468,
+					"y": 3800,
+					"overrides": {}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy32",
+					"x": 4122,
+					"y": 3996,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy33",
+					"x": 3954,
+					"y": 4211,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy34",
+					"x": 3913,
+					"y": 3701,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy35",
+					"x": 3549,
+					"y": 3208,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy36",
+					"x": 3670,
+					"y": 2785,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy37",
+					"x": 3462,
+					"y": 2543,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy38",
+					"x": 3058,
+					"y": 2943,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy39",
+					"x": 2477,
+					"y": 3003,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy40",
+					"x": 3859,
+					"y": 1969,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy41",
+					"x": 4478,
+					"y": 882,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy42",
+					"x": 3636,
+					"y": 595,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy44",
+					"x": 2638,
+					"y": 333,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy45",
+					"x": 2638,
+					"y": 333,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy46",
+					"x": 2632,
+					"y": 522,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy43",
+					"x": 3659,
+					"y": 859,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy23",
+					"x": 592,
+					"y": 3992,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy24",
+					"x": 355,
+					"y": 3860,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy25",
+					"x": 674,
+					"y": 3521,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy26",
+					"x": 439,
+					"y": 2541,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "eye",
+					"node": "EnemiesContainer/Enemy27",
+					"x": 368,
+					"y": 1859,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye",
+					"x": 1697,
+					"y": 1505,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye6",
+					"x": 1252,
+					"y": 2432,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye7",
+					"x": 970,
+					"y": 2407,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye8",
+					"x": 969,
+					"y": 2638,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye9",
+					"x": 1399,
+					"y": 2565,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye10",
+					"x": 1048,
+					"y": 2779,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye11",
+					"x": 1634,
+					"y": 3190,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye12",
+					"x": 653,
+					"y": 3171,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye13",
+					"x": 540,
+					"y": 2755,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye14",
+					"x": 1407,
+					"y": 3366,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye15",
+					"x": 2035,
+					"y": 3398,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye16",
+					"x": 3687,
+					"y": 4026,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye17",
+					"x": 4363,
+					"y": 4205,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye18",
+					"x": 4702,
+					"y": 3852,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye19",
+					"x": 4695,
+					"y": 3934,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye20",
+					"x": 4600,
+					"y": 3897,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye21",
+					"x": 4410,
+					"y": 4130,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye22",
+					"x": 4270,
+					"y": 4155,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye23",
+					"x": 3982,
+					"y": 3401,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye24",
+					"x": 3374,
+					"y": 3033,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye25",
+					"x": 3566,
+					"y": 2331,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye26",
+					"x": 4422,
+					"y": 2023,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye27",
+					"x": 4478,
+					"y": 2111,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye28",
+					"x": 4624,
+					"y": 1985,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye29",
+					"x": 4304,
+					"y": 1961,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye30",
+					"x": 4082,
+					"y": 1507,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye31",
+					"x": 4068,
+					"y": 837,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye32",
+					"x": 3788,
+					"y": 679,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye33",
+					"x": 3748,
+					"y": 875,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye34",
+					"x": 3874,
+					"y": 975,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye35",
+					"x": 4002,
+					"y": 911,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye36",
+					"x": 4178,
+					"y": 745,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye37",
+					"x": 2636,
+					"y": 433,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye62",
+					"x": 2768,
+					"y": 333,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye63",
+					"x": 2699,
+					"y": 554,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye64",
+					"x": 2832,
+					"y": 474,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye65",
+					"x": 2883,
+					"y": 772,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye38",
+					"x": 1072,
+					"y": 1015,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye39",
+					"x": 1295,
+					"y": 862,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye40",
+					"x": 978,
+					"y": 1253,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye43",
+					"x": 224,
+					"y": 993,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye44",
+					"x": 293,
+					"y": 1454,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye45",
+					"x": 467,
+					"y": 1890,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye46",
+					"x": 430,
+					"y": 2285,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye47",
+					"x": 1175,
+					"y": 2691,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye48",
+					"x": 1353,
+					"y": 2318,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye49",
+					"x": 1429,
+					"y": 1926,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye50",
+					"x": 1587,
+					"y": 1906,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye51",
+					"x": 2020,
+					"y": 1404,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye56",
+					"x": 2816,
+					"y": 1447,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye57",
+					"x": 2819,
+					"y": 1195,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye58",
+					"x": 3240,
+					"y": 1225,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye59",
+					"x": 3231,
+					"y": 1733,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye60",
+					"x": 3039,
+					"y": 1870,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye61",
+					"x": 3243,
+					"y": 1993,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye52",
+					"x": 1929,
+					"y": 1205,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye53",
+					"x": 3062,
+					"y": 1010,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye54",
+					"x": 3094,
+					"y": 622,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye55",
+					"x": 3094,
+					"y": 622,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye41",
+					"x": 1459,
+					"y": 1094,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye42",
+					"x": 1640,
+					"y": 813,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye2",
+					"x": 1273,
+					"y": 1301,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye3",
+					"x": 2140,
+					"y": 1231,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye4",
+					"x": 1004,
+					"y": 1809,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "trieye",
+					"node": "EnemiesContainer/EnemyTriEye5",
+					"x": 1512,
+					"y": 2016,
+					"overrides": {
+						"tracking_distance": "300"
+					}
+				},
+				{
+					"type": "boss",
+					"node": "EnemiesContainer/VoidBoss",
+					"x": 4710,
+					"y": 2626,
+					"overrides": {}
+				}
+			],
+			"warnings": [
+				"BG: scale/rotation ignored",
+				"PostlightContainer/PostLamp12: scale/rotation ignored",
+				"PostlightContainer/PostLamp13: scale/rotation ignored"
+			]
+		}
+	]
+}

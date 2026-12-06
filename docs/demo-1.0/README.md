@@ -11,9 +11,12 @@ ficam em [`../ai-dev-environment/`](../ai-dev-environment/README.md). Defeitos t
 | [m2-chromatic-adaptation/strategy.md](m2-chromatic-adaptation/strategy.md) | M2 | estratégia de palette swap | executada; ver `void-world.md` e `color-map.md` (aguarda aprovação final) |
 | [m3-cards-mana-inventory/spec.md](m3-cards-mana-inventory/spec.md) | M3 | cartas-habilidade, mana, cooldown, inventário, tiragem de tarô | proposta |
 | [m4-balance-progression/spec.md](m4-balance-progression/spec.md) | M4 | valores experimentais e análise da economia | hipóteses |
-| [m4-balance-progression/plan.md](m4-balance-progression/plan.md) | M4 | **plano de implementação** (com auditoria do conteúdo existente) | plano (M4 iniciado) |
+| [m4-balance-progression/plan.md](m4-balance-progression/plan.md) | M4 | **plano de implementação** — ordem oficial revisada na §0 (metaprogressão) | plano revisado (D-98) |
 | [m4-balance-progression/audit-m4-0.md](m4-balance-progression/audit-m4-0.md) | M4.0 | **auditoria** de cartas, inimigos, recursos e economia | entregue |
-| [m4-balance-progression/proposal-m4.md](m4-balance-progression/proposal-m4.md) | M4 | **proposta inicial** de game design (tabelas atual → proposto) | aguarda aprovação |
+| [m4-balance-progression/proposal-m4.md](m4-balance-progression/proposal-m4.md) | M4 | **proposta inicial** de game design (tabelas atual → proposto) | substituída em parte pela D-98 |
+| [m4-balance-progression/metaprogression.md](m4-balance-progression/metaprogression.md) | M4 | **perfil permanente**, coleção/deck/mão, catálogo de upgrades, distribuição, HUD de esferas, artes | proposta |
+| [m4-balance-progression/report-m4-0b.md](m4-balance-progression/report-m4-0b.md) | M4.0b | **relatório do simulador**: comparativos, recomendações, decisões abertas, 1º lote | entregue |
+| [m4-balance-progression/simulation-m4-0b.md](m4-balance-progression/simulation-m4-0b.md) | M4.0b | resultados **gerados** por `tools/balance/run_m4_0b.mjs` | gerado |
 | [m5-monster-transformation/spec.md](m5-monster-transformation/spec.md) | M5 | ultimate de transformação | proposta |
 | [m6-level-design-narrative/](m6-level-design-narrative/) | M6 | `scope.md` + `content-audit.md` (auditoria do Vazio) | proposta |
 | [m7-score-ranking/spec.md](m7-score-ranking/spec.md) | M7 | pontuação e ranking global | proposta |
