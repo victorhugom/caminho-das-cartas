@@ -107,6 +107,11 @@ var deck_manager: DeckManager
 var ritual: TarotRitual
 ## a card picked up with a full inventory, waiting for replace-or-refuse (empty = none)
 var pending_card: StringName = &""
+## the world pickup waiting for the replace/refuse answer (full deck): it stays in the world until accepted
+var pending_pickup: PickableItem = null
+
+## a pickup interaction ended with this outcome (the HUD/tests can show `PickupResolver.message`)
+signal pickup_reported(outcome: PickupResolver.Outcome, item: InventoryItem)
 var ability_hud: AbilityHud
 ## the shooting card the left button fires: lives in the run (survives scene changes); basic = free and infinite
 var _ready_done := false
@@ -243,6 +248,7 @@ func _ready() -> void:
 	run_cards = run.cards
 	mana = run.mana
 	cooldowns = run.cooldowns
+	RunTelemetry.area(get_tree().current_scene.scene_file_path)
 	run.bind_health(health, user_data.max_health)  # first Player of the run: full from the saved max; later ones: as left
 	hurt_box.damaged.connect(_on_hit)
 	Hud.health_bar.health = health
@@ -537,6 +543,7 @@ func _use_effect(def: AbilityDef, target: Vector2, direction: Vector2) -> bool:
 		effects_refused += 1
 		return false
 	mana.spend(def.mana_cost)
+	RunTelemetry.ability(def.id, def.mana_cost)
 	cooldowns.start(def.id, def.cooldown)
 	if def.effect:
 		def.effect.execute(self, target, direction)
@@ -635,6 +642,7 @@ func _cast(id: StringName, silent := false) -> bool:
 	card_aim.element = def.element
 	card_aim.play_recoil(CombatFx.element_color(def.element))
 	mana.spend(def.mana_cost)
+	RunTelemetry.shot(id, def.mana_cost)
 	shot_player.play()
 	shot_sounds_played += 1
 	if is_basic:
@@ -723,7 +731,8 @@ func debug_set_mana(value: float) -> void:
 func on_enemy_killed(enemy: Node) -> void:
 	if enemy is VoidBoss or not is_instance_valid(enemy) or not enemy.is_in_group("enemies"):
 		return
-	mana.add(AbilityTuning.MANA_PER_COMMON_KILL)
+	mana.add(AbilityTuning.MANA_PER_COMMON_KILL, &"kill")
+	RunTelemetry.enemy_defeated(enemy)
 
 
 ## Origin of the 2nd..nth projectile of a volley: the muzzle follows the moving character, the direction stays.
@@ -779,7 +788,7 @@ func _on_hit():
 	
 func _on_health_empty():
 	is_dying = true
-	Globals.end_run()  # the run is over: the next one starts in the lobby
+	Globals.end_run("death")  # the run is over: the next one starts in the lobby
 	if ritual:
 		ritual.close()
 	animation_player.play("death")
@@ -858,10 +867,55 @@ func _on_card_selected_changed(card_selected: Card):
 ## A card found while exploring (M3.3): to the reserve; with a full inventory the player must replace one or refuse.
 func acquire_card(id: StringName) -> void:
 	if id == &"" or not AbilityTuning.is_card(id):
-		return  # unmapped legacy card (e.g. earth): no ability for it in the M3 table
+		return  # not a card of the deck (PickupResolver classifies the unmapped pickups before they get here)
 	if run_cards.acquire(id) == RunCardState.Result.FULL:
 		pending_card = id
 		ritual.open_replace()
+
+
+## M4.1: every pickup interaction ends in a named outcome (PickupResolver); nothing is lost silently and nothing
+## is consumed unless it was granted. Returns the outcome.
+func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
+	var item := pickable.inventory_item
+	var profile := Globals.current_profile() if PickupResolver.is_reserved_unlock(item) else null
+	var outcome := PickupResolver.classify(item, pickable.spot_id(), run, profile)
+	match outcome:
+		PickupResolver.Outcome.GRANTED:
+			inventory.add_item(item)
+			if item.item_type == Enums.ITEM_TYPE.Key_Gold:
+				RunTelemetry.count(&"keys")
+			pickable.consume()
+		PickupResolver.Outcome.RESERVED:
+			profile.find_single_use(PickupResolver.reserved_card(item), pickable.spot_id())
+			Globals.save_profile()
+			pickable.consume()
+		PickupResolver.Outcome.ALREADY_UNLOCKED:
+			pickable.consume()
+		PickupResolver.Outcome.DECK_FULL:
+			pending_pickup = pickable
+			pending_card = PickupResolver.ability_id(item)
+			pickable.keep_in_world(PickupResolver.message(outcome, item))
+			ritual.open_replace()
+		_:
+			pickable.keep_in_world(PickupResolver.message(outcome, item))
+			if outcome == PickupResolver.Outcome.CONFIG_ERROR:
+				push_warning("Pickup %s: %s" % [pickable.name, PickupResolver.message(outcome, item)])
+	pickup_reported.emit(outcome, item)
+	return outcome
+
+
+## The replace/refuse menu answered for the full-deck pickup: accepted = the card was swapped in (the pickup is
+## consumed); refused = it stays in the world, untouched.
+func finish_pending_pickup(accepted: bool) -> void:
+	var pickable := pending_pickup
+	pending_pickup = null
+	if pickable == null or not is_instance_valid(pickable):
+		return
+	if accepted:
+		inventory.add_item(pickable.inventory_item, false)
+		pickable.consume()
+	else:
+		pickable.keep_in_world("")
 
 
 func _on_inventory_item_added(item: InventoryItem):

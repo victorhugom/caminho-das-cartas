@@ -8,6 +8,10 @@ signal changed(current: float, maximum: float)
 var maximum: float
 var current: float
 var regen_per_second: float
+## Observation counters (telemetry / balance measurement; never read by gameplay). MP.
+var recovered_natural := 0.0
+var recovered_kills := 0.0
+var wasted_at_full := 0.0
 
 
 func _init(max_mana := AbilityTuning.MAX_MANA, regen := AbilityTuning.MANA_REGEN_PER_SECOND) -> void:
@@ -31,15 +35,24 @@ func spend(amount: float) -> bool:
 	return true
 
 
-func add(amount: float) -> void:
-	if amount <= 0.0 or current >= maximum:
+## `source`: &"natural" (regeneration), &"kill" (reward) or &"" (anything else); only labels the counters.
+func add(amount: float, source: StringName = &"") -> void:
+	if amount <= 0.0:
 		return
-	current = minf(current + amount, maximum)
+	var gained := minf(amount, maxf(maximum - current, 0.0))
+	wasted_at_full += amount - gained
+	if source == &"natural":
+		recovered_natural += gained
+	elif source == &"kill":
+		recovered_kills += gained
+	if gained <= 0.0:
+		return
+	current += gained
 	changed.emit(current, maximum)
 
 
 func tick(delta: float) -> void:
-	add(regen_per_second * delta)
+	add(regen_per_second * delta, &"natural")
 
 
 func fraction() -> float:

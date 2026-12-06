@@ -61,9 +61,10 @@ if (-not $NoSync) {
     robocopy $project $Testbed /MIR /XD ".git" "reports" "baselines" "docs" /XF "*.log" "*.log.err" /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { Write-Host "robocopy failed ($LASTEXITCODE)"; exit 2 }
     # Re-import inside the testbed so the class cache / resources match the freshly mirrored scripts.
-    $imp = Start-Process $Godot -ArgumentList @("--headless", "--path", "`"$Testbed`"", "--import", "--quit") -PassThru -NoNewWindow `
-        -RedirectStandardOutput (Join-Path $runDir "import.stdout.log") -RedirectStandardError (Join-Path $runDir "import.stderr.log")
-    if (-not $imp.WaitForExit(180000)) { Stop-Process -Id $imp.Id -Force; Write-Host "[run_scenario] import timeout"; exit 124 }
+    . (Join-Path $PSScriptRoot "..\lib\godot_import.ps1")
+    $impCode = Invoke-GodotImport -Godot $Godot -Project $Testbed -StdoutLog (Join-Path $runDir "import.stdout.log") `
+        -StderrLog (Join-Path $runDir "import.stderr.log") -TimeoutSec 180
+    if ($impCode -eq 124) { Write-Host "[run_scenario] import timeout"; exit 124 }
 }
 $pg = Join-Path $Testbed "project.godot"
 $text = Get-Content $pg -Raw

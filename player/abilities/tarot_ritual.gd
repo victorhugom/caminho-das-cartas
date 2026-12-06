@@ -172,6 +172,7 @@ func close() -> void:
 	if mode == Mode.REPLACE and player.pending_card != &"":
 		last_message = "carta recusada"
 		player.pending_card = &""  # closing the replace menu refuses the card
+		player.finish_pending_pickup(false)  # a world pickup stays where it was (nothing is lost)
 	_options_at_close = _options_key()
 	is_open = false
 	busy = false
@@ -552,6 +553,7 @@ func _on_shuffle_pressed() -> void:
 		_shake(_shuffle_button)
 		return
 	player.health.decrease_health(result["cost"])
+	RunTelemetry.shuffled()
 	player._on_hit()
 	_sacrifice_feedback()
 	selected_option = -1
@@ -697,6 +699,7 @@ func _on_replace_clicked(unit: int) -> void:
 	var id := player.pending_card
 	if player.run_cards.replace_unit(unit, id) == RunCardState.Result.OK:
 		player.pending_card = &""
+		player.finish_pending_pickup(true)
 		last_message = "replaced"
 		_burst(_center(), GOLD, 14)
 		close()

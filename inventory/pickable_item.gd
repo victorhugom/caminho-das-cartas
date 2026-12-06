@@ -1,30 +1,65 @@
 class_name PickableItem extends Node
 
+signal pickup_resolved(outcome: PickupResolver.Outcome)
+
 @onready var interactable: Interactable = $Interactable
 @export var item_id: String
 
 var inventory_item: InventoryItem
+## the message the prompt shows while the item can be taken
+var _take_message := ""
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	
-	var inventory_data = Inventory.load_inventory_data()
-	
 	inventory_item.item_id = item_id
-	
-	var item_found = inventory_data.items.filter(func(x): return x.item_id == item_id)
-	if item_found.size() > 0:
+	_take_message = "Pegar %s" % inventory_item.display_name
+	interactable.interact_message = _take_message
+	# M4.1: "already taken" is RUN state (a new run brings the item back); one-time rewards (the Salsicha) also
+	# consult the permanent profile. Nothing here reads or writes a file.
+	if Globals.current_run().is_spot_collected(run_key()):
 		queue_free()
-	
-	interactable.interact_message = "Pegar %s" %inventory_item.display_name
-	
+		return
+	if PickupResolver.is_reserved_unlock(inventory_item) and Globals.current_profile().is_spot_claimed(spot_id()):
+		queue_free()
+
+
+## Stable id of the place (designer-set `item_id`; validated by tests/test_item_ids.gd).
+func spot_id() -> String:
+	return item_id
+
+
+## Key of this pickup inside one run: scene + id + node name, so even a missing or duplicated id can never hide
+## another item (the ids are still being fixed in the scenes, see the item-id validation test).
+func run_key() -> String:
+	var scene := get_tree().current_scene
+	var scene_path := scene.scene_file_path if scene != null else ""
+	return "%s|%s|%s" % [scene_path, item_id, name]
+
+
 ## called when the player interacts with object
 func interact(body: Node) -> void:
-	var inventory = body.get_node("Inventory") as Inventory
+	if body.has_method("collect_pickup"):
+		body.collect_pickup(self)
+		return
+	# a body without the pickup flow (should not happen): same as before, add and consume
+	var inventory := body.get_node("Inventory") as Inventory
 	assert(inventory != null, "Error: Inventory not found, check if inventory is in the actor, is in the root and with the name 'Inventory' case sensitive")
-	
 	inventory.add_item(inventory_item)
+	Globals.current_run().collect_spot(run_key())
 	queue_free()
+
+
+## The player took it (granted or reserved): it leaves the world for the rest of the run.
+func consume() -> void:
+	Globals.current_run().collect_spot(run_key())
+	queue_free()
+
+
+## The player could not/would not take it now: it stays and the prompt says why.
+func keep_in_world(reason: String) -> void:
+	if interactable != null:
+		interactable.interact_message = reason if reason != "" else _take_message
+
 
 func _on_interactable_interact(body: Node2D) -> void:
 	self.interact(body)

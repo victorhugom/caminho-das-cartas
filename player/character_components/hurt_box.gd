@@ -26,6 +26,7 @@ func _on_area_entered(area: Area2D) -> void:
 		
 		print_debug("HurtBox: Melee: Take Damage %s" %damage )
 		health.decrease_health(damage)
+		_observe(float(damage), melee.owner if melee.owner != null else melee)
 		damaged.emit()
 
 
@@ -36,4 +37,18 @@ func take_projectile(projectile: Projectile) -> void:
 	var damage := projectile.effective_damage()
 	print_debug("HurtBox: Projectile: Take Damage %s, %s" % [damage, projectile.projectile_config.element])
 	health.apply_damage(damage, projectile.source)
+	_observe(damage, projectile.source)
 	damaged.emit()
+
+
+## Dev-only telemetry (observes, never changes anything): damage the player took (HP) / hits the player landed.
+func _observe(amount: float, source: Object) -> void:
+	if not RunTelemetry.enabled:
+		return
+	if owner is Player:
+		var source_name := "unknown"
+		if source is Node:
+			source_name = String((source as Node).name).rstrip("0123456789@_")
+		RunTelemetry.damage_taken(amount, source_name)
+	elif source is Player:
+		RunTelemetry.hit(owner)

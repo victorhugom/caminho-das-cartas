@@ -45,7 +45,10 @@ robocopy $project $Testbed /MIR /XD ".git" "reports" /XF "*.log" "*.log.err" /NF
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
 
 # 2. Import inside the testbed (fills its own .godot cache only; rebuilds the class cache).
-$null = Invoke-Godot @("--headless", "--path", "`"$Testbed`"", "--import", "--quit") "import.log"
+. "$PSScriptRoot\lib\godot_import.ps1"
+$importCode = Invoke-GodotImport -Godot $Godot -Project $Testbed -StdoutLog (Join-Path $Testbed "import.log") `
+    -StderrLog (Join-Path $Testbed "import.log.err") -TimeoutSec $TimeoutSec
+if ($importCode -eq 124) { Write-Host "[run_tests] import failed (code $importCode), see import.log"; exit $importCode }
 
 # 3. Run gdUnit4 headless. -c = continue after first failure, -rd = report directory.
 $reports = Join-Path $Testbed "reports"

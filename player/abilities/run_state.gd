@@ -29,6 +29,11 @@ var starting_reserve: Array[StringName] = []
 ## upgrade id -> total amount acquired. Known ids: "capacity" (+cards), "max_health" (+HP)
 var upgrades := {}
 var extensions := {}
+## Keys and other items picked up in THIS run (kept across scene changes, gone with the run). Memory only.
+var items: Array[InventoryItem] = []
+## World pickups already collected in THIS run (key = PickableItem.run_key). A new run starts empty, so the
+## cards and keys of the dungeons are there again. One-time rewards live in the profile (claimed_spots), not here.
+var collected_spots := {}
 
 
 ## `reserve` = cards that start in the reserve. Production: none (cards come from exploration); the playtest value
@@ -55,6 +60,14 @@ func confirm_build() -> bool:
 		return false
 	build_confirmed = true
 	return true
+
+
+func is_spot_collected(key: String) -> bool:
+	return collected_spots.has(key)
+
+
+func collect_spot(key: String) -> void:
+	collected_spots[key] = true
 
 
 func is_active() -> bool:

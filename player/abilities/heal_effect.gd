@@ -13,7 +13,9 @@ func can_use(player: Node, _target: Vector2, _direction: Vector2) -> bool:
 
 func execute(player: Node, _target: Vector2, _direction: Vector2) -> void:
 	var p := player as Player
-	p.health.increase_health(mini(amount, p.health.max_health - p.health.current_health))
+	var healed := mini(amount, p.health.max_health - p.health.current_health)
+	p.health.increase_health(healed)
+	RunTelemetry.healed(healed)
 
 
 func describe() -> String:

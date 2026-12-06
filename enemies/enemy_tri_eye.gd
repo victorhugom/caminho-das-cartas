@@ -14,6 +14,12 @@ class_name EnemyTriEye extends CharacterBody2D
 ## Minimum distance where the enemy starts to track the player (in pixels), ie: only tracks the player if they are less than 200px far
 @export var tracking_distance:= 250
 
+## M4.1 technical fix. The chase called move_and_slide() TWICE per physics frame, so the enemy really moved at
+## 2 x `speed` (measured: 128 px/s with speed = 64; tests/test_enemy_speed.gd). The duplicate call is gone and this
+## factor keeps the MEASURED speed unchanged (128 px/s), so the fix does not rebalance anything. The M4 enemy balance
+## replaces it by a real `speed` value in the scene (then this constant becomes 1.0 and disappears).
+const LEGACY_SPEED_FACTOR := 2.0
+
 var is_dying = false
 var direction = "left"
 var target_position: Vector2
@@ -54,7 +60,7 @@ func _physics_process(_delta: float) -> void:
 	var animation_type = "walk_"
 	
 	var next_path_position = navigation_agent_2d.get_next_path_position()
-	velocity = global_position.direction_to(next_path_position) * speed
+	velocity = global_position.direction_to(next_path_position) * speed * LEGACY_SPEED_FACTOR
 	
 	var angle = atan2(velocity.y, velocity.x) # angle in [-PI, PI]
 	if abs(angle) < 0.25 * PI:
@@ -66,13 +72,12 @@ func _physics_process(_delta: float) -> void:
 		attack() #run first attack as soon is close
 	else:
 		#too far from player, keep walking
-		move_and_slide()
+		move_and_slide()  # ONE slide per physics frame (M4.1: it used to be called twice)
 		if velocity.length() > 0:
 			animation_type = "walk_"
 		else: #walking
 			animation_type = "idle_"
 			
-		move_and_slide()
 		animation_player.play(animation_type +  direction)
 		
 func follow_player() -> void:
