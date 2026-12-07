@@ -9,9 +9,9 @@ extends RefCounted
 ## Cards that go to the permanent collection (shots and skills). Every id the game knows today.
 const COLLECTION_IDS: Array[StringName] = [&"basic", &"fire", &"water", &"wind", &"earth", &"life"]
 ## Single-use cards (permanent unlocks and, later, attribute upgrades): found once, consumed once.
-## M4.1 only knows the Salsicha (D-99); its behaviour belongs to M5. The 17 upgrade cards are a conceptual catalog
-## (metaprogression.md section 5) and are NOT registered here yet.
-const SINGLE_USE_IDS: Array[StringName] = [&"unlock_monster"]
+## The Salsicha (D-99; behaviour in M5) and the 3 upgrades of batch 1 (UpgradeCatalog; a test keeps both lists in
+## step). The other 14 upgrade cards of the conceptual catalog (metaprogression.md section 5) are NOT registered.
+const SINGLE_USE_IDS: Array[StringName] = [&"unlock_monster", &"upg_vitality_1", &"upg_arcane_1", &"upg_agility_1"]
 ## Copies of one card the collection can hold (1 = owning it or not). Raised per card when a rule needs more.
 const DEFAULT_MAX_COPIES := 1
 

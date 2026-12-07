@@ -225,13 +225,16 @@ func _refresh() -> void:
 		var id := player.loadout.ability_at(i)
 		var s := _slots[i]
 		var def := AbilityTuning.get_def(id) if id != &"" else null
+		var holding_here := player.upgrade_activator.is_holding and player.upgrade_activator.slot == i
 		(s["title"] as Label).text = def.display_name if def else "—"
-		(s["cost"] as Label).text = "%d MP" % roundi(def.mana_cost) if def else ""
+		(s["cost"] as Label).text = _cost_text(def)
 		(s["art"] as TextureRect).texture = def.card_art if def else null
 		(s["icon"] as TextureRect).texture = def.card_icon if def else null
 		var mode_text := ""
 		if def:
 			mode_text = "ativa" if def.kind == AbilityDef.Kind.INSTANT else "tiro"
+			if def.kind == AbilityDef.Kind.UNLOCK:
+				mode_text = "ATIVANDO" if holding_here else "SEGURE"
 			if id == player.preparing:
 				mode_text = "PREPARANDO"
 			elif id == player.selected_shot:
@@ -240,8 +243,12 @@ func _refresh() -> void:
 		var highlighted := def != null and (id == player.preparing or id == player.selected_shot)
 		(s["ring"] as Panel).add_theme_stylebox_override("panel", _ring_box(highlighted, id == player.preparing))
 		var cd_fraction := player.cooldowns.fraction(id) if def else 0.0
+		if def and def.kind == AbilityDef.Kind.UNLOCK:
+			cd_fraction = player.upgrade_activator.progress() if holding_here else 0.0  # the 0.5 s hold fills the slot
 		(s["sweep"] as ColorRect).size.y = (SLOT_SIZE.y - 2.0) * cd_fraction
 		var usable := def != null and player.cooldowns.is_ready(id) and mana.can_spend(def.mana_cost)
+		if def and def.kind == AbilityDef.Kind.UNLOCK:
+			usable = true  # a power card costs no mana
 		(s["dim"] as ColorRect).visible = not usable
 		var is_ready := def != null and player.cooldowns.is_ready(id)
 		if is_ready and not _was_ready[i]:
@@ -253,6 +260,12 @@ func _refresh() -> void:
 		for i in _slots.size():
 			if player.loadout.ability_at(i) == player.last_denied_id:
 				_pulse(_slots[i]["flash"], COL_DENIED)  # ... and so does the slot that was refused
+
+
+func _cost_text(def: AbilityDef) -> String:
+	if def == null:
+		return ""
+	return "poder" if def.kind == AbilityDef.Kind.UNLOCK else "%d MP" % roundi(def.mana_cost)
 
 
 ## A quick colour pulse over `rect` (a ColorRect). The bar variant (mana_fill) tints it and returns to its colour.

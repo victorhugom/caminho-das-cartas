@@ -21,6 +21,11 @@ var mana: ManaPool
 var cooldowns: AbilityCooldowns
 var health_max := -1  # -1 = not bound to a Player yet
 var health_current := -1
+## Effective maximum attributes of this run (base + profile upgrades), see PlayerStats. null = not derived yet.
+var stats: PlayerStats
+## walk-speed multiplier of the permanent Agility upgrades (the dash is never scaled)
+var speed_multiplier := 1.0
+var _health: Health
 ## true after the initial 3 cards were chosen (the journey may start)
 var build_confirmed := false
 ## the shooting card the left button fires (&"" = the first shot card of the hand): kept between scenes
@@ -81,8 +86,9 @@ func end() -> void:
 
 ## The first Player of the run sets health from its saved game; the next ones receive what the run remembers.
 func bind_health(health: Health, base_max: int) -> void:
+	_health = health
 	if health_max < 0:
-		health_max = base_max + int(upgrades.get("max_health", 0))
+		health_max = (stats.max_health if stats != null else base_max) + int(upgrades.get("max_health", 0))
 		health_current = health_max
 	health.max_health = health_max
 	health.current_health = clampi(health_current, 0, health_max)
@@ -92,6 +98,35 @@ func bind_health(health: Health, base_max: int) -> void:
 
 func _on_health_changed(value: int) -> void:
 	health_current = clampi(value, 0, maxi(health_max, 0))
+
+
+## The run STARTS with the maximum attributes derived from the profile (full health and mana at the new maximum).
+func init_stats(derived: PlayerStats) -> void:
+	stats = derived
+	mana.maximum = derived.max_mana
+	mana.current = derived.max_mana
+	speed_multiplier = derived.speed_multiplier
+	health_max = -1  # bind_health fills it from `stats`
+
+
+## A permanent upgrade was just consumed MID-RUN: moves the maxima to the new derived values and grants ONLY the
+## difference as current health/mana. Idempotent (the deltas are measured against the current maxima, so applying the
+## same stats twice grants nothing the second time).
+func apply_profile_stats(derived: PlayerStats) -> void:
+	stats = derived
+	var mana_delta := derived.max_mana - mana.maximum
+	mana.maximum = derived.max_mana
+	if mana_delta > 0.0:
+		mana.current = minf(mana.current + mana_delta, mana.maximum)
+	mana.changed.emit(mana.current, mana.maximum)
+	speed_multiplier = derived.speed_multiplier
+	if health_max < 0:
+		return  # not bound yet: bind_health will read `stats`
+	var heal := maxi(derived.max_health - health_max, 0)
+	health_max = derived.max_health
+	health_current = clampi(health_current + heal, 0, health_max)
+	if is_instance_valid(_health):
+		_health.set_max_health(health_max, heal)
 
 
 ## Permanent improvement for this run. Unknown ids are stored too (a future system reads them).

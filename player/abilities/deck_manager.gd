@@ -935,6 +935,8 @@ func _build_tooltip() -> void:
 ## Tooltip text of a card: name, rules, damage or effect, mana cost and cooldown.
 static func tooltip_text(id: StringName) -> String:
 	var def := AbilityTuning.get_def(id)
+	if def.kind == AbilityDef.Kind.UNLOCK:
+		return "%s\n%s\n%s" % [def.display_name, def.description, def.effect_text()]
 	var cooldown := ("%.2f" % def.cooldown).trim_suffix("0").trim_suffix(".0") if def.cooldown > 0.0 else "0"
 	return (
 		"%s\n%s\n%s\nMana %d · Recarga %s s"

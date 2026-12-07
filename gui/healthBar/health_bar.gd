@@ -38,6 +38,10 @@ func set_max_hearts(value: int = 3, transformation = false):
 		
 func update_hearts(current_health: int):
 
+	# a permanent upgrade changed the maximum: one heart more (M4.4); the redraw below fills it in
+	if health != null and health.max_health != max_health:
+		set_max_hearts(health.max_health)
+
 	var hearts = get_children()
 
 	# Health can be above the max or below zero (overkill damage): the bar only ever shows 0..max_health.

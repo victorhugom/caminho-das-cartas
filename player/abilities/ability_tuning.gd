@@ -101,7 +101,7 @@ static func get_def(id: StringName) -> AbilityDef:
 	if _extra.has(id):
 		return _extra[id]
 	if not _TABLE.has(id):
-		return null
+		return UpgradeCatalog.ability_def(id)  # null for an unknown id
 	if _cache.has(id):
 		return _cache[id]
 	var row: Array = _TABLE[id]
@@ -133,7 +133,7 @@ static func get_def(id: StringName) -> AbilityDef:
 
 ## true for the cards a run can hold (the basic card is one of them: a free, infinite, pinned deck card, D-84)
 static func is_card(id: StringName) -> bool:
-	return id == BASIC or CARD_IDS.has(id) or _extra.has(id)
+	return id == BASIC or CARD_IDS.has(id) or _extra.has(id) or UpgradeCatalog.has(id)
 
 
 ## Adds a card from outside the table (a future card, or a test double). The player needs no change for it.

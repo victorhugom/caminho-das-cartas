@@ -99,7 +99,13 @@ var pending_pickup: PickableItem = null
 
 ## a pickup interaction ended with this outcome (the HUD/tests can show `PickupResolver.message`)
 signal pickup_reported(outcome: PickupResolver.Outcome, item: InventoryItem)
+## a single-use upgrade card finished its activation attempt (M4.4)
+signal upgrade_resolved(card: StringName, result: UpgradeActivation.Result)
 var ability_hud: AbilityHud
+## the 0.5 s hold that confirms a single-use card (M4.4); the HUD reads its progress
+var upgrade_activator: UpgradeActivator
+var upgrades_activated := 0
+var _base_walk_speed := 0.0
 ## the shooting card the left button fires: lives in the run (survives scene changes); basic = free and infinite
 var _ready_done := false
 var selected_shot: StringName:
@@ -233,6 +239,12 @@ func _ready() -> void:
 	run_cards = run.cards
 	mana = run.mana
 	cooldowns = run.cooldowns
+	_base_walk_speed = walk_speed
+	_apply_run_speed()
+	upgrade_activator = UpgradeActivator.new()
+	upgrade_activator.name = "UpgradeActivator"
+	upgrade_activator.completed.connect(_on_upgrade_hold_completed)
+	add_child(upgrade_activator)
 	RunTelemetry.area(get_tree().current_scene.scene_file_path)
 	# first Player of the run: full from the base max; later ones: as the run left it
 	run.bind_health(health, PlayerBaseStats.max_health())
@@ -283,6 +295,7 @@ func _physics_process(_delta: float) -> void:
 		ritual.close()  # a conversation started while the draw was open: the dialog wins, the controls come back
 	mana.tick(_delta)
 	cooldowns.tick(_delta)
+	upgrade_activator.tick(_delta, _controls_blocked() or preparing != &"")
 	_update_firing(_delta)
 
 	if is_dying || is_being_hit: return
@@ -330,6 +343,8 @@ func _input(event):
 		ritual.toggle()
 	if event.is_action_pressed("ui_test"):
 		inventory.drop_item(0, global_position)
+	if event is InputEventKey and not event.pressed:
+		upgrade_activator.release(int(event.keycode) - int(KEY_1))  # letting go before 0.5 s cancels
 	# keys 1/2/3 act by card type (select a shot / instant ability / prepare a targeted one)
 	if event is InputEventKey and event.pressed and not event.echo:
 		var slot := int(event.keycode) - int(KEY_1)
@@ -435,7 +450,8 @@ func press_slot(slot: int) -> bool:
 			cancel_preparation()
 			return _use_effect(def, Vector2.ZERO, card_aim.aim_direction)
 		AbilityDef.Kind.UNLOCK:
-			return false  # one-time unlock cards: reserved for M5 (D-89), no card of this kind exists yet
+			cancel_preparation()
+			return upgrade_activator.begin(slot, id)  # single-use power card: hold the key (see _on_upgrade_hold_completed)
 		_:
 			if preparing == id:
 				cancel_preparation()
@@ -802,6 +818,14 @@ func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 			pickable.consume()
 		PickupResolver.Outcome.ALREADY_UNLOCKED:
 			pickable.consume()
+		PickupResolver.Outcome.UPGRADE_FOUND:
+			profile.find_single_use(item.single_use_id, pickable.spot_id())
+			if Globals.save_profile() == OK:
+				run_cards.acquire(item.single_use_id)
+				pickable.consume()
+			else:
+				profile.found.erase(String(item.single_use_id))  # not persisted: it stays in the world
+				pickable.keep_in_world("Não foi possível salvar o progresso")
 		PickupResolver.Outcome.DECK_FULL:
 			pending_pickup = pickable
 			pending_card = PickupResolver.ability_id(item)
@@ -842,6 +866,30 @@ func send_pending_to_collection() -> bool:
 	if is_instance_valid(pickable):
 		pickable.consume()  # the reward was taken: the world spot is spent, the deck was not touched
 	return true
+
+
+## The hold was completed: ONE transaction (UpgradeActivation), then the feedback. Nothing here changes a number.
+func _on_upgrade_hold_completed(slot: int, card: StringName) -> void:
+	if loadout.ability_at(slot) != card:
+		return  # the card left the slot during the hold
+	var result := UpgradeActivation.activate(card, run, Globals.current_profile(), Globals.save_profile)
+	upgrade_resolved.emit(card, result)
+	if result != UpgradeActivation.Result.DONE:
+		_deny(card)  # the card stays where it was (save failed / already used): the HUD blinks
+		return
+	upgrades_activated += 1
+	RunTelemetry.count(&"upgrades")
+	_apply_run_speed()
+	var def := AbilityTuning.get_def(card)
+	UpgradeFx.play(_fx_parent(), global_position + Vector2(0, -16), UpgradeCatalog.tint(card), def.effect_text())
+
+
+## The walk speed is the scene's BASE speed times the run's permanent multiplier (never accumulated; the dash keeps
+## its own speed, duration and cooldown).
+func _apply_run_speed() -> void:
+	walk_speed = _base_walk_speed * run.speed_multiplier
+	if not is_dashing:
+		speed = walk_speed
 
 
 func _on_inventory_item_added(item: InventoryItem):

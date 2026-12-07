@@ -9,9 +9,11 @@ extends RefCounted
 ##                    pickup in the world (nothing is lost or consumed)
 ##   NOT_IMPLEMENTED  a known card whose ability does not exist yet (Tiro Duplo): stays in the world, says so
 ##   RESERVED         belongs to a later milestone (Salsicha, M5): recorded in the profile as FOUND, not used
+##   UPGRADE_FOUND    a single-use upgrade card (M4.4): recorded as FOUND in the profile and kept in the deck until used
+##   NO_ROOM          an upgrade card with the 12-card deck full: it stays in the world (nothing is lost)
 ##   CONFIG_ERROR     broken data (no card resource, unmapped path, unknown item type): stays, warns in the log
 
-enum Outcome { GRANTED, ALREADY_UNLOCKED, DECK_FULL, NOT_IMPLEMENTED, RESERVED, CONFIG_ERROR }
+enum Outcome { GRANTED, ALREADY_UNLOCKED, DECK_FULL, NOT_IMPLEMENTED, RESERVED, CONFIG_ERROR, UPGRADE_FOUND, NO_ROOM }
 
 ## legacy CardConfig path -> single-use card id of the profile (the behaviour is M5)
 const RESERVED_UNLOCKS := {"res://cards/configs/card_config_transform_sausage.tres": &"unlock_monster"}
@@ -26,8 +28,19 @@ static func classify(item: InventoryItem, spot: String, run: RunState, profile: 
 		Enums.ITEM_TYPE.Key_Gold:
 			return Outcome.GRANTED
 		Enums.ITEM_TYPE.Card:
+			if item.single_use_id != &"":
+				return _classify_upgrade(item, spot, run, profile)
 			return _classify_card(item, spot, run, profile)
 	return Outcome.CONFIG_ERROR
+
+
+static func _classify_upgrade(item: InventoryItem, spot: String, run: RunState, profile: PlayerProfile) -> Outcome:
+	var card := item.single_use_id
+	if not UpgradeCatalog.has(card):
+		return Outcome.CONFIG_ERROR
+	if profile.is_spot_claimed(spot) or profile.is_found(card) or profile.is_consumed(card):
+		return Outcome.ALREADY_UNLOCKED
+	return Outcome.NO_ROOM if run.cards.is_full() else Outcome.UPGRADE_FOUND
 
 
 static func _classify_card(item: InventoryItem, spot: String, run: RunState, profile: PlayerProfile) -> Outcome:
@@ -55,7 +68,7 @@ static func is_reserved_unlock(item: InventoryItem) -> bool:
 ## true for the pickups whose world spot is a ONE-TIME permanent reward (single-use cards: unlocks, later upgrades).
 ## Common collection cards are recurring: their spot is run-scoped like a key.
 static func is_one_time_spot(item: InventoryItem) -> bool:
-	return is_reserved_unlock(item)
+	return is_reserved_unlock(item) or (item != null and item.single_use_id != &"")
 
 
 static func ability_id(item: InventoryItem) -> StringName:
@@ -89,4 +102,8 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 			return "%s (em breve)" % shown
 		Outcome.RESERVED:
 			return "%s guardada para a transformação (em breve)" % shown
+		Outcome.UPGRADE_FOUND:
+			return "%s encontrada: equipe e segure a tecla para usar" % shown
+		Outcome.NO_ROOM:
+			return "Baralho cheio: libere espaço para pegar %s" % shown
 	return "%s: item mal configurado" % shown

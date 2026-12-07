@@ -39,7 +39,7 @@ func test_there_are_four_card_categories_and_unlock_is_reserved_for_m5() -> void
 	assert_str(CardView.kind_caption(def)).contains("desbloqueio")
 
 
-func test_an_unlock_card_is_ignored_by_the_player_today_and_spends_nothing() -> void:
+func test_an_unlock_card_only_starts_a_hold_and_spends_nothing() -> void:
 	var def := AbilityDef.new()
 	def.id = &"test_unlock"
 	def.display_name = "Teste"
@@ -48,7 +48,10 @@ func test_an_unlock_card_is_ignored_by_the_player_today_and_spends_nothing() -> 
 	def.card_art = AbilityTuning.get_def(&"wind").card_art
 	AbilityTuning.register(def)
 	_player.debug_deck([&"fire", &"test_unlock", &""], [])
-	assert_bool(_player.press_slot(1)).is_false()
+	assert_bool(_player.press_slot(1)).is_true()  # M4.4: the key starts the 0.5 s hold; nothing happens until it ends
+	assert_bool(_player.upgrade_activator.is_holding).is_true()
+	_player.upgrade_activator.release(1)  # letting go cancels: no card was used
+	assert_bool(_player.upgrade_activator.is_holding).is_false()
 	assert_float(_player.mana.current).is_equal(100.0)
 	assert_int(_player.abilities_cast).is_equal(0)
 	assert_str(_player.selected_shot_name).is_equal("fire")  # the selected shot is untouched

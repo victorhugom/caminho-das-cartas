@@ -5,9 +5,14 @@ const CARD = preload("res://cards/card.tscn")
 @onready var card: Card = $Interactable/Card
 
 @export var card_config: CardConfig
+## M4.4: makes this pickup a single-use upgrade card (UpgradeCatalog id) instead of a common card
+@export var single_use_id: StringName
 
 func _ready() -> void:
 	inventory_item = InventoryItem.new()
+	if single_use_id != &"":
+		_setup_upgrade()
+		return
 	if card_config == null:
 		# configuration error (M4.1): the pickup stays in the world, says so and warns; PickupResolver.CONFIG_ERROR
 		push_warning("PickableCard '%s' has no card_config" % name)
@@ -24,4 +29,14 @@ func _ready() -> void:
 	inventory_item.item_type = Enums.ITEM_TYPE.Card
 	inventory_item.resouce = card_config
 	
+	super._ready()
+
+
+## An upgrade pickup: named after the catalog entry; the world sprite carries the PLACEHOLDER tint (never new art).
+func _setup_upgrade() -> void:
+	inventory_item.display_name = UpgradeCatalog.display_name(single_use_id) if UpgradeCatalog.has(single_use_id) else "?"
+	inventory_item.description = "Carta de poder"
+	inventory_item.item_type = Enums.ITEM_TYPE.Card
+	inventory_item.single_use_id = single_use_id
+	card.modulate = UpgradeCatalog.tint(single_use_id)
 	super._ready()

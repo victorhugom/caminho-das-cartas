@@ -45,6 +45,7 @@ func start_new_run() -> void:
 		RunTelemetry.finish("new_run_started", run.mana)  # a run left without dying (e.g. after a win): its record
 	var build := starting_build()
 	run = RunState.new_run(build["hand"], build["reserve"])
+	run.init_stats(PlayerStats.derive(current_profile()))
 	RunTelemetry.begin(run, run_context() if RunTelemetry.enabled else {})
 
 
@@ -59,6 +60,13 @@ func starting_build() -> Dictionary:
 	for id in _ids(plan["deck"]):
 		if not hand.has(id):
 			reserve.append(id)
+	# single-use cards found and not used yet travel with the player between runs (they take priority over the room)
+	for id in current_profile().found:
+		var card := StringName(id)
+		if UpgradeCatalog.has(card) and not reserve.has(card) and not hand.has(card):
+			while hand.size() + reserve.size() >= PlayerProfile.JOURNEY_CAPACITY and not reserve.is_empty():
+				reserve.pop_back()
+			reserve.append(card)
 	return {"hand": hand, "reserve": reserve}
 
 

@@ -46,6 +46,13 @@ func apply_damage(amount: float, source: Object = null) -> bool:
 	return result
 
 
+## Changes the maximum (permanent upgrade). `heal` = points of current health granted (never above the new maximum).
+func set_max_health(new_max: int, heal := 0) -> void:
+	max_health = new_max
+	current_health = clampi(current_health + maxi(heal, 0), 0, new_max)
+	health_changed.emit(current_health)
+
+
 func increase_health(value: int = 1) -> bool:
 	
 	if current_health >= max_health: 

@@ -43,7 +43,7 @@ static func build(id: StringName, click := Callable()) -> Control:
 	var lines := [
 		[def.display_name, 12, 70],
 		[kind_caption(def), 10, 84],
-		["%d MP" % roundi(def.mana_cost), 11, 96],
+		["poder" if def.kind == AbilityDef.Kind.UNLOCK else "%d MP" % roundi(def.mana_cost), 11, 96],
 	]
 	for line: Array in lines:
 		var label := Label.new()
