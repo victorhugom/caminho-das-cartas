@@ -34,3 +34,6 @@ Aprovado como lote dedicado. **Sem mudança de balanceamento, sem apagar backups
 - Nenhuma referência residual às classes removidas (teste de varredura de texto, como `test_item_ids`).
 - `ProfileStore` e perfil: inalterados.
 Risco: **Alto** (Player, cenas, cenários em massa). Fazer em branch/commits separados, nunca misturado com balanceamento ou upgrades. Decisão aberta **O-12** (Lilia).
+
+## 5. Estado (2026-12-06): etapas executadas
+Concluído em 3 commits locais, separados do gameplay: `eccff46` (fonte `PlayerBaseStats`), `06a08a4` (runtime legado e escrita do `user_data.tres` removidos; Lilia como guia), `1ac02cd` (arquivos mortos removidos). Mantidos de propósito: `cards/card.gd`/`card.tscn`, `ProfileStore.LEGACY_FILES`/`backup_legacy`. Detalhes em [m4-4-upgrades-batch1.md](m4-4-upgrades-batch1.md) §2.

@@ -1,4 +1,4 @@
-# Lote 1 de cartas de upgrade permanente — PLANO (nada implementado)
+# Lote 1 de cartas de upgrade permanente — PLANO (IMPLEMENTADO no M4.4: ver [m4-4-upgrades-batch1.md](m4-4-upgrades-batch1.md); o texto abaixo é o plano original)
 
 Valida a arquitetura com **3 cartas** antes do catálogo de 17 (`metaprogression.md` §5). Não inclui o M5 (Salsicha), novos valores de mana, novos disparos ou skills. Pressupõe o lote de aposentadoria do legado (`legacy-retirement-plan.md`) ao menos até a etapa 1 (fonte nova da vida máxima).
 
