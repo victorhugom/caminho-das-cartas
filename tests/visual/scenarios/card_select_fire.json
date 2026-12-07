@@ -1,6 +1,6 @@
 {
   "name": "card_select_fire",
-  "description": "M3 revision: original cards under the mana economy. Key 1/2/3 on a SHOT card only selects it (orbit card = its original art, HUD ring), the left button fires it (mana + own cooldown); key 0 returns to the free basic attack; an INSTANT card (Vidinha / life) acts on its key and leaves the selected shot alone; Earth is selectable. Snapshots show the orbit card and the HUD for each card. (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: no key 0; the basic card is a deck card: at frame 79 the hand is fire, water, basic and key 3 selects it.)",
+  "description": "M3 revision: original cards under the mana economy. Key 1/2/3 on a SHOT card only selects it (orbit card = its original art, HUD ring), the left button fires it (mana + own cooldown); key 0 returns to the free basic attack; an INSTANT card (Vidinha / life) acts on its key and leaves the selected shot alone; Earth is selectable. Snapshots show the orbit card and the HUD for each card. (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: no key 0; the basic card is a deck card: at frame 79 the hand is fire, water, basic and key 3 selects it.) (M4.5: the scenario widens the mana pool to 100 at frame 1: it tests selection/heal/the slowed clock, not the 30 MP economy, which has its own scenario mana_orbs_hud.)",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4351,
   "window": [
@@ -13,6 +13,15 @@
     "max_health": 9
   },
   "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_max_mana",
+      "args": [
+        100.0
+      ]
+    },
     {
       "op": "call",
       "frame": 1,

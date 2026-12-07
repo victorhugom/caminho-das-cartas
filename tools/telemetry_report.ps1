@@ -46,7 +46,7 @@ $runs | ForEach-Object {
         run = $_.run_id; mode = $(if ($_.start_mode) { $_.start_mode } else { 'unknown' }); profile = $(if ($_.profile_state) { $_.profile_state } else { 'unknown' }); cards0 = $_.collection_at_start; unlocked = $_.cards_unlocked; result = $_.cause; death_by = $_.death_cause; secs = $_.duration_s; combat = $_.combat_s
         dmg_hp = $_.damage_taken_hp; shots = $_.shots; hits = $_.hits; kills = $_.enemies_defeated
         mp_spent = $_.mana_spent_mp; mp_nat = $_.mana_recovered_natural_mp; mp_kill = $_.mana_from_kills_mp
-        mp_waste = $_.mana_wasted_at_full_mp; heals = $_.heals; shuffles = $_.shuffles; areas = ($_.area_order | ForEach-Object { Split-Path $_ -Leaf }) -join ">"
+        mp_waste = $_.mana_wasted_at_full_mp; mp_max = $_.mana_max_mp; mp_orb = $_.mana_from_orbs_mp; starved_s = $_.mana_seconds_starved_s; full_s = $_.mana_seconds_full_s; denied = $_.mana_denied; upg = $_.upgrades; orbs = $_.orbs; heals = $_.heals; shuffles = $_.shuffles; areas = ($_.area_order | ForEach-Object { Split-Path $_ -Leaf }) -join ">"
     }
 } | ConvertTo-Csv -NoTypeInformation -Delimiter ";" | ForEach-Object { Write-Host $_ }
 $report = [ordered]@{ generated_runs = $runs.Count; note = "dev telemetry, units: HP (1 heart = 3 HP), MP, seconds"; runs = $runs }

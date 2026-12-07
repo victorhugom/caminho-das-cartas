@@ -162,9 +162,9 @@
       "final": "9"
     },
     {
-      "name": "arcane: max mana 110",
+      "name": "arcane: max mana 40",
       "probe": "mana_max",
-      "final": "110.0"
+      "final": "40.0"
     },
     {
       "name": "both used",

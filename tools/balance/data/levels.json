@@ -53,7 +53,7 @@
 				},
 				{
 					"node": "PickableCard2",
-					"item_id": "DUENGON_02_CARD_01",
+					"item_id": "DUENGON_02_CARD_02",
 					"card_config": "res://cards/configs/card_config_earth_shoot.tres",
 					"ability": "earth",
 					"x": 1009,
@@ -1139,7 +1139,7 @@
 				},
 				{
 					"node": "PickableCard9",
-					"item_id": "maindoubleshoot2",
+					"item_id": "maindoubleshoot3",
 					"card_config": "res://cards/configs/card_config_water_shoot.tres",
 					"ability": "water",
 					"x": 1066,
@@ -1181,7 +1181,7 @@
 			"keys": [
 				{
 					"node": "PickableGoldKey",
-					"item_id": "",
+					"item_id": "maingoldkey1",
 					"x": 941,
 					"y": 434
 				}

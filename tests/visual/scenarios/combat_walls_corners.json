@@ -228,7 +228,7 @@
     {
       "name": "the basic attack never spends mana (blocked or not)",
       "probe": "mana",
-      "final": "100.0"
+      "final": "30.0"
     },
     {
       "no_errors": true

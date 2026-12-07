@@ -213,7 +213,7 @@
     {
       "name": "a blocked ability spends NO mana",
       "probe": "mana",
-      "always": "100.0",
+      "always": "30.0",
       "from": 5,
       "to": 38
     },

@@ -160,7 +160,7 @@
     {
       "name": "the basic attack is free: mana is full the whole time (shots that left and blocked ones)",
       "probe": "mana",
-      "always": "100.0"
+      "always": "30.0"
     },
     {
       "name": "POINT-BLANK wall: the shot is blocked",

@@ -6,7 +6,7 @@
   -Fresh   starts the slot from zero: the slot's existing files are MOVED to an archive folder next to it (never deleted).
   -Main    uses the player's real profile instead of a slot (real collection, real progression).
   -Upgrades  debug-only controlled environment: the 3 upgrade cards appear next to the player in the first scene with
-             abilities (a card already found or used by the profile is not offered again).
+             abilities (a card the profile already found or used is not given again: its spot shows a mana orb).
   -InPlace   run straight from the project folder (needs the editor's class cache to be fresh: with new scripts and the
              editor closed Godot fails with 'Identifier not declared'). Default: a mirrored, freshly imported copy
              (<TOOLS>\omdc-playtest) so the editor and its cache are never touched; the user data folder is the same.

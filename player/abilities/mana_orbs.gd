@@ -217,10 +217,11 @@ func _draw_orb(cells: Array[Vector3], fraction: float, pulse: float, spend: floa
 		var d := cell.z
 		var color: Color
 		if d > R_OUT:  # halo: only a full sphere (discreet) or a pulsing one shows it
-			var strength := (0.22 if full else 0.0) + pulse * 0.7
+			var strength := (0.3 if full else 0.0) + pulse * 0.7
 			if strength <= 0.0:
 				continue
-			color = Color(COL_PULSE.r, COL_PULSE.g, COL_PULSE.b, strength * (1.0 - (d - R_OUT) / HALO * 0.5))
+			var tint := COL_EDGE.lerp(COL_PULSE, minf(pulse * 1.5, 1.0))  # a blue halo, whitening while it pulses
+			color = Color(tint.r, tint.g, tint.b, strength * (1.0 - (d - R_OUT) / HALO * 0.5))
 		elif d > R_IN:  # outline
 			color = COL_EDGE_FULL if full else COL_EDGE
 			color = color.lerp(COL_SPEND, spend * 0.8).lerp(COL_PULSE, pulse * 0.7).lerp(COL_DENIED, denied * 0.9)

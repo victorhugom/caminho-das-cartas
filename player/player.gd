@@ -144,6 +144,13 @@ var last_cast_damage := 0.0
 var mana_now: float:
 	get:
 		return snappedf(mana.current, 0.01)
+## whole MP (rounded down) and the number of spheres on the HUD: coarse probes that do not depend on the regeneration
+var mana_whole: int:
+	get:
+		return floori(mana.current)
+var mana_spheres: int:
+	get:
+		return ability_hud.mana_orbs.count
 ## "1" per equipped slot whose ability is cooling down, e.g. "100" = only slot 1
 var time_scale_now: float:
 	get:
@@ -718,6 +725,18 @@ func debug_set_hp(value: int) -> void:
 ## Test hook (scenarios/tests): puts the mana at a known value.
 func debug_set_mana(value: float) -> void:
 	mana.current = clampf(value, 0.0, mana.maximum)
+
+
+## Test hook (scenarios): a common-kill reward, exactly what on_enemy_killed pays (no enemy needed).
+func debug_kill_reward() -> void:
+	mana.add(AbilityTuning.MANA_PER_COMMON_KILL, &"kill")
+
+
+## Test hook (scenarios): moves the maximum mana like a permanent upgrade would (the new sphere materialises).
+func debug_set_max_mana(value: float) -> void:
+	var stats := PlayerStats.base()
+	stats.max_mana = value
+	run.apply_profile_stats(stats)
 
 
 ## Called by Health when a projectile of this player empties an enemy. Common enemies pay mana; the boss does not.

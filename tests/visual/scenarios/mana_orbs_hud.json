@@ -1,0 +1,259 @@
+{
+  "name": "mana_orbs_hud",
+  "description": "M4.5: the radial mana spheres. 30 MP = 3 full spheres; a Fogo cast (12 MP) contracts them to 18 and a Agua cast (8 MP) to 10; the mana is set to 3 and regenerates naturally at 1 MP/s (slow core growth, no pulse); a common-kill reward (+20) expands the spheres quickly with a pulse; the maximum then grows to 40 MP and a 4th sphere materialises. Throw-away profile store, fixed fps.",
+  "seed": 4505,
+  "frames": 215,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 2,
+      "angle_deg": 0
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 14,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 15,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 25,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 26,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 29,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 30,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 45,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        3.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 140,
+      "node": "Player",
+      "method": "debug_kill_reward"
+    },
+    {
+      "op": "call",
+      "frame": 170,
+      "node": "Player",
+      "method": "debug_set_max_mana",
+      "args": [
+        40.0
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 6,
+      "name": "full_3_spheres"
+    },
+    {
+      "frame": 20,
+      "name": "after_fire_18mp"
+    },
+    {
+      "frame": 34,
+      "name": "after_water_10mp"
+    },
+    {
+      "frame": 48,
+      "name": "low_3mp"
+    },
+    {
+      "frame": 120,
+      "name": "natural_regen_6mp"
+    },
+    {
+      "frame": 141,
+      "name": "kill_expanding"
+    },
+    {
+      "frame": 147,
+      "name": "kill_settled_pulse"
+    },
+    {
+      "frame": 168,
+      "name": "before_expansion"
+    },
+    {
+      "frame": 173,
+      "name": "sphere_materializing"
+    },
+    {
+      "frame": 200,
+      "name": "four_spheres"
+    }
+  ],
+  "probes": [
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_whole"
+    },
+    {
+      "name": "mana_max",
+      "node": "Player",
+      "prop": "mana:maximum"
+    },
+    {
+      "name": "spheres",
+      "node": "Player",
+      "prop": "mana_spheres"
+    },
+    {
+      "name": "kill_pulses",
+      "node": "Player",
+      "prop": "ability_hud:mana_orbs:kill_pulses"
+    },
+    {
+      "name": "spend_flashes",
+      "node": "Player",
+      "prop": "ability_hud:mana_orbs:spend_flashes"
+    },
+    {
+      "name": "materialized",
+      "node": "Player",
+      "prop": "ability_hud:mana_orbs:materialized"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    }
+  ],
+  "expect": [
+    {
+      "name": "30 MP start as 3 spheres",
+      "probe": "spheres",
+      "eventually": "3",
+      "from": 2,
+      "to": 10
+    },
+    {
+      "name": "Fogo spends 12 (30 -> 18)",
+      "probe": "mana",
+      "eventually": "18",
+      "from": 16,
+      "to": 24
+    },
+    {
+      "name": "Agua spends 8 (-> 10)",
+      "probe": "mana",
+      "eventually": "10",
+      "from": 31,
+      "to": 44
+    },
+    {
+      "name": "two casts flashed the spheres",
+      "probe": "spend_flashes",
+      "final": "2"
+    },
+    {
+      "name": "mana set to 3",
+      "probe": "mana",
+      "eventually": "3",
+      "from": 45,
+      "to": 50
+    },
+    {
+      "name": "natural regeneration is 1 MP/s: ~3 MP in 3 s",
+      "probe": "mana",
+      "eventually": "6",
+      "from": 115,
+      "to": 139
+    },
+    {
+      "name": "a kill pays +20 (6 -> 26)",
+      "probe": "mana",
+      "eventually": "26",
+      "from": 141,
+      "to": 165
+    },
+    {
+      "name": "the kill pulsed the spheres once, natural regeneration never",
+      "probe": "kill_pulses",
+      "final": "1"
+    },
+    {
+      "name": "max mana 40 after the upgrade",
+      "probe": "mana_max",
+      "final": "40.0"
+    },
+    {
+      "name": "4 spheres after the upgrade",
+      "probe": "spheres",
+      "final": "4"
+    },
+    {
+      "name": "the new sphere materialised once",
+      "probe": "materialized",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

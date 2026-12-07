@@ -1,6 +1,6 @@
 {
   "name": "ritual_draw_flow",
-  "description": "M3.3/M3.4 deterministic: draw seed 777, mana 50, fire cast just before the menu. Q-less: the ritual is opened by call. Free draw ritual (shuffle 300 ms / deal 350 ms / reveal 150 ms in UI time while the world runs at 20 %), free swap (option 1 -> hand 2), paid shuffle (-1 HP), shuffle blocked at 1 HP, close restores the clock, reopening keeps the options. Mana and the fire cooldown must advance with the SLOWED game clock (fire's 0.55 s would be over by frame ~21 at 100 %; at 20 % it takes ~2.75 s). (M3 revision: key 1 selects fire, the click fires it.)",
+  "description": "M3.3/M3.4 deterministic: draw seed 777, mana 50, fire cast just before the menu. Q-less: the ritual is opened by call. Free draw ritual (shuffle 300 ms / deal 350 ms / reveal 150 ms in UI time while the world runs at 20 %), free swap (option 1 -> hand 2), paid shuffle (-1 HP), shuffle blocked at 1 HP, close restores the clock, reopening keeps the options. Mana and the fire cooldown must advance with the SLOWED game clock (fire's 0.55 s would be over by frame ~21 at 100 %; at 20 % it takes ~2.75 s). (M3 revision: key 1 selects fire, the click fires it.) (M4.5: the scenario widens the mana pool to 100 right after the run reset: it tests selection/heal/the slowed clock, not the 30 MP economy, which has its own scenario mana_orbs_hud.)",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 777,
   "window": [
@@ -20,6 +20,15 @@
       "method": "debug_reset_run",
       "args": [
         777
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_max_mana",
+      "args": [
+        100.0
       ]
     },
     {
@@ -342,9 +351,9 @@
       "to": 60
     },
     {
-      "name": "mana follows the slowed clock: +4.75 in 89 frames (89/30 s x 0.2 x 8 MP/s); at 100 % it would be +23.7",
+      "name": "mana follows the slowed clock: +0.59 in 89 frames (89/30 s x 0.2 x 1 MP/s); at 100 % it would be +2.97",
       "probe": "mana",
-      "eventually": "43.550000000000004",
+      "eventually": "38.69",
       "from": 95,
       "to": 95
     },

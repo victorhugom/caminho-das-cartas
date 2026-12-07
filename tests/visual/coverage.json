@@ -47,7 +47,8 @@
         "drag_real_mouse",
         "collection_panel",
         "ritual_send_to_collection",
-        "upgrade_activation"
+        "upgrade_activation",
+        "mana_orbs_hud"
       ]
     },
     {

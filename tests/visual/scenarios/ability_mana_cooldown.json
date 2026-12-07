@@ -1,6 +1,6 @@
 {
   "name": "ability_mana_cooldown",
-  "description": "M3: mana and individual cooldowns. Mana set to 20. Fire (12) casts; pressing fire again inside its 0.55 s cooldown does nothing; water (8) casts right after (another ability, own cooldown); wind (15) is refused for lack of mana and starts nothing; later, with mana regenerated at 8 MP/s, wind casts; the basic attack works with almost no mana and spends none. Cooldowns drain and the HUD shows cost, cooldown and unavailable state. (M3 revision: the keys SELECT the card and the left button fires it, so every cast is key + click; key 0 returns to the basic attack.) (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: the basic attack is a deck card now; at frame 77 the hand becomes basic, water, wind and key 1 selects it. There is no key 0.)",
+  "description": "M3: mana and individual cooldowns. Mana set to 20. Fire (12) casts; pressing fire again inside its 0.55 s cooldown does nothing; water (8) casts right after (another ability, own cooldown); wind (15) is refused for lack of mana and starts nothing; later, after a common-kill reward (+20 MP, the main mana source since M4.5; regeneration is only 1 MP/s), wind casts; the basic attack works with almost no mana and spends none. Cooldowns drain and the HUD shows cost, cooldown and unavailable state. (M3 revision: the keys SELECT the card and the left button fires it, so every cast is key + click; key 0 returns to the basic attack.) (Final refinement: the scenario fixes its hand to fire, water, wind with debug_equip; the real playtest hand is basic, fire, water.) (D-88: the basic attack is a deck card now; at frame 77 the hand becomes basic, water, wind and key 1 selects it. There is no key 0.)",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4344,
   "window": [
@@ -197,6 +197,12 @@
         ],
         []
       ]
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": "Player",
+      "method": "debug_kill_reward"
     }
   ],
   "snapshots": [
@@ -320,7 +326,7 @@
       "to": 60
     },
     {
-      "name": "wind casts once mana regenerated",
+      "name": "wind casts once a kill reward recovered mana",
       "probe": "casts",
       "final": "3"
     },
