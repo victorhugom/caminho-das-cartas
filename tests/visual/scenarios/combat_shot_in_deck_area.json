@@ -2,13 +2,7 @@
   "scene": "res://levels/lobby.tscn",
   "seed": 4242,
   "user_data": {
-    "max_health": 9,
-    "deck": [
-      {
-        "card": "res://cards/configs/card_config_basic_shoot.tres",
-        "quantity": 20
-      }
-    ]
+    "max_health": 9
   },
   "name": "combat_shot_in_deck_area",
   "description": "Bug M1 (2nd playtest report): in the lobby above/right of the red portal (inside CheckDeckArea, a trigger on the furniture layer) shots were fired and destroyed in their first physics frame (sparks next to the card). Real window, real Player: 6 shots at different angles from inside the trigger must all leave and survive their first frames (last_hit_kind stays empty).",
@@ -19,6 +13,21 @@
   "fps": 30,
   "frames": 140,
   "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_build_confirmed",
+      "args": [
+        true
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 1,
+      "node": ".",
+      "method": "_update_lilia_call"
+    },
     {
       "op": "set",
       "frame": 1,
