@@ -107,7 +107,7 @@ func test_the_same_card_cannot_be_found_twice_in_any_spot() -> void:
 	var player := _enter()
 	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V"))
 	var again := player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V2"))
-	assert_int(again).is_equal(PickupResolver.Outcome.ALREADY_UNLOCKED)
+	assert_int(again).is_equal(PickupResolver.Outcome.MANA_ORB_FULL)  # no second card: the spot is an orb (full mana)
 	assert_int(player.run_cards.owned.count(UpgradeCatalog.VITALITY)).is_equal(1)
 
 
@@ -173,13 +173,13 @@ func test_releasing_before_half_a_second_cancels_and_uses_nothing() -> void:
 func test_arcane_expansion_grows_the_mana_bar_and_grants_10() -> void:
 	var player := _enter()
 	_find_and_equip(player, UpgradeCatalog.ARCANE, "UP_A")
-	player.mana.current = 30.0
+	player.mana.current = 10.0
 	await _hold(player, 1)
-	assert_float(player.mana.maximum).is_equal(110.0)
-	# 30 + the 10 granted + the natural regeneration of the 0.67 s hold (8 MP/s), never above the new maximum
-	assert_float(player.mana.current).is_between(40.0, 46.0)
+	assert_float(player.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 10.0)
+	# 10 + the 10 granted + the natural regeneration of the ~0.67 s hold (1 MP/s), never above the new maximum
+	assert_float(player.mana.current).is_between(20.0, 21.5)
 	player.ability_hud._refresh()
-	assert_str(player.ability_hud.mana_label.text).contains("/ 110")
+	assert_str(player.ability_hud.mana_label.text).contains("/ 40")
 
 
 func test_agility_speeds_the_walk_5_percent_and_never_touches_the_dash() -> void:
