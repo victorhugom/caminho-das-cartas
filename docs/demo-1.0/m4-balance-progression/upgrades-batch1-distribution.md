@@ -34,3 +34,37 @@ Sem tocar o chefe nem a Salsicha (M5): a `transformsausicha1` (4758, 2523) fica 
 
 ## 5. Perguntas para você
 1) Aprova a coluna **Recomendada** (ou escolhe a alternativa por carta)? 2) Posso inserir os `PickableCard` nas cenas pelo MCP quando ele estiver conectado (uma alteração por cena, cada uma com cenário)? 3) A Agilidade fica "experimental" até um playtest?
+
+---
+
+## 6. Direção aprovada e plano de aplicação (M4.5) — **PENDENTE: Godot MCP desconectado**
+
+Você aprovou: **Vitalidade → dungeon 1, Expansão Arcana → dungeon 2, Agilidade → dungeon 3**. As cenas **não foram tocadas**: a inserção só pode ser feita pelo Godot MCP (regra 3 do CLAUDE.md) e o editor estava desconectado (`ECONNREFUSED 127.0.0.1:6505`). Tudo abaixo foi **lido** (somente leitura) dos `.tscn` por `tools/balance/extract_levels.mjs` (os ids de `levels.json` foram atualizados: estavam defasados em 3 campos).
+
+### 6.1 Verificações feitas (leitura)
+Distância de cada ponto candidato aos inimigos da cena (px; `tracking_distance` dos inimigos: 200 na dungeon 1, 250 nas demais):
+
+| Cena | Candidato | 3 inimigos mais próximos (px) | Inimigos a ≤ 250 px | Distância do início |
+|---|---|---|---|---|
+| `dungeon_1` | **(1049, 1021)** ao lado do Fogo (`DUENGON_01_CARD_01` em 1009, 1021) | 89 (Eye) · 284 · 297 (TriEye) | 1 | 604 |
+| `dungeon_1` | (924, 1145) ao lado da chave | 170 (Eye) · 231 · 252 | 2 | 767 |
+| `dungeon_2` | **(1181, 1163)** ao lado da cura (`DUENGON_02_CARD_01`, 1136, 1163) | 95 · 190 · 258 (todos Eye) | 2 | 695 |
+| `dungeon_2` | (964, 1167) ao lado da Terra (`DUENGON_02_CARD_02`, 1009, 1167) | **39** · 181 · 260 | 2 | 678 |
+| `dungeon_3` | **(1329, 915)** ao lado da Terra (`DUENGON_03_CARD_02`, 1284, 915) | 84 · 100 · 100 (Eye) | **9** | 492 |
+| `dungeon_3` | (1141, 921) ao lado da chave | **29** (TriEye) · 62 · 74 | 6 | 462 |
+
+### 6.2 Recomendação por cena
+* **Vitalidade, `dungeon_1` (1049, 1021)** — junto da carta de Fogo, no mesmo "baú". Só 1 inimigo a ≤ 250 px: o +1 coração chega cedo e sem exigir limpar a masmorra. **Coerente** com a primeira exploração.
+* **Expansão Arcana, `dungeon_2` (1181, 1163)** — a masmorra mais calma (6 Eyes, 0 TriEyes) fica com a recompensa "mágica". O ponto da Terra (964, 1167) **não** serve: um Eye a 39 px. 95 px do Eye mais próximo é aceitável, mas **os Eyes devem ser abatidos antes**: o jogador precisa lutar para pegar a carta (recompensa de exploração, não de graça).
+* **Agilidade, `dungeon_3` (1329, 915)** — a masmorra mais densa (14 Eyes + 14 TriEyes; 9 inimigos a ≤ 250 px). O ponto junto da chave tem um TriEye a 29 px: descartado. Em (1329, 915) o jogador chega **depois** de abrir caminho, o que combina com uma recompensa de movimento. **Risco:** a região é a mais perigosa do jogo; se o playtest mostrar que a carta é inalcançável para um jogador novo, a alternativa é o chefe da dungeon 3 morrer antes (não existe) ou mover para (1251, 922).
+
+### 6.3 O que o MCP precisa fazer (uma cena por vez, nada além disto)
+Para cada linha: abrir a cena, `instance_scene` de `res://inventory/pickable_items/pickableCard.tscn` sob o mesmo pai dos `PickableCard` existentes, `modify_node` com os valores abaixo, `save_scene`.
+
+| Cena | Nome do nó | `position` | `item_id` | `single_use_id` | `card_config` |
+|---|---|---|---|---|---|
+| `dungeon_1.tscn` | `PickableUpgradeVitality` | `Vector2(1049, 1021)` | `DUENGON_01_UPGRADE_01` | `upg_vitality_1` | vazio |
+| `dungeon_2.tscn` | `PickableUpgradeArcane` | `Vector2(1181, 1163)` | `DUENGON_02_UPGRADE_01` | `upg_arcane_1` | vazio |
+| `dungeon_3.tscn` | `PickableUpgradeAgility` | `Vector2(1329, 915)` | `DUENGON_03_UPGRADE_01` | `upg_agility_1` | vazio |
+
+Depois de cada cena: (1) `tests/test_item_ids.gd` (ids únicos e bem formados); (2) um cenário curto com o jogador ao lado do ponto: coletar → carta no baralho e no perfil; coletar de novo na mesma run → nada; **nova run com o upgrade já consumido → o ponto vira orbe de mana** (já implementado e testado com a cena do pickup); (3) `check`/`gate`. **Uma cena por vez**, com aprovação visual antes da próxima. Enquanto isso, `tools\playtest.ps1 -Fresh -Upgrades` coloca as mesmas 3 cartas (e, depois de usadas, 3 orbes) ao lado do jogador sem tocar nas cenas.

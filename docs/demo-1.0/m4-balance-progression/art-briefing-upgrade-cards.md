@@ -47,3 +47,9 @@ mesma silhueta **83 × 126**, mesmas **5 cores**, com um detalhe de moldura (can
 
 ## 6. O que NÃO fazer
 Não substituir `hpicon.png`, `specialcardbg.png` nem `neutralshooticon.png` (são arte original em uso por outras cartas).
+
+## Esferas de mana e orbe (M4.5) — briefing técnico
+* **Esfera de mana** (HUD): hoje desenhada em código, 36×36 px de tela (grade de 2 px; raio 8 células). Estados: vazia (contorno azul `#4D85F2`, interior `#080D21`), parcial (núcleo radial em 3 faixas `#EBF7FF`/`#9ED6FF`/`#407AF5`), cheia (preenchimento total + halo discreto + 1 pixel de brilho). Arte final: sprite sheet por estado ou shader radial em pixel art; manter o crescimento **do centro para fora** e a área proporcional à fração (raio ∝ √fração).
+* **Nova esfera**: animação de materialização (0,45 s) com um som curto e discreto (hoje usa o som do upgrade).
+* **Orbe de mana do mundo**: hoje o sprite da carta tingido de azul a 60 % de escala (marcador). Arte final: orbe 24×24 px com 3–4 quadros de pulsação, coerente com a esfera do HUD.
+* Espaço reservado ao lado das esferas para a futura ultimate (`TransformationSlot`, 60 px).
