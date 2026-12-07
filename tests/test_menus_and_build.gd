@@ -90,7 +90,7 @@ func test_an_active_dialog_blocks_attack_abilities_and_dash() -> void:
 	ev.pressed = true
 	a._input(ev)
 	assert_bool(a.is_dashing).is_false()
-	assert_float(a.mana.current).is_equal(100.0)
+	assert_float(a.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	dialog.free()  # the dialog ends: everything works again
 	assert_bool(a.is_dialog_active()).is_false()
 	assert_bool(a.try_fire()).is_true()
@@ -153,5 +153,6 @@ func test_slow_motion_scales_mana_and_cooldowns_with_the_game_clock() -> void:
 	for i in slowed_ticks:
 		a.mana.tick(delta)
 		a.cooldowns.tick(delta)
-	assert_float(a.mana.current).is_equal_approx(8.0 * delta * slowed_ticks, 1e-4)  # 1.6 MP, not 8
+	var expected := AbilityTuning.MANA_REGEN_PER_SECOND * delta * slowed_ticks  # 0.2 MP, not 1
+	assert_float(a.mana.current).is_equal_approx(expected, 1e-4)
 	assert_float(a.cooldowns.remaining(&"wind")).is_equal_approx(0.85 - delta * slowed_ticks, 1e-4)

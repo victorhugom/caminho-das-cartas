@@ -87,7 +87,7 @@ func test_the_lobby_starts_a_new_run_with_full_resources() -> void:
 	var old_id := Globals.run.id
 	var lobby := _enter(LOBBY)
 	assert_int(Globals.run.id).is_not_equal(old_id)
-	assert_float(lobby.mana.current).is_equal(100.0)
+	assert_float(lobby.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_bool(lobby.cooldowns.is_ready(&"fire")).is_true()
 	assert_int(lobby.health.current_health).is_equal(9)
 	assert_bool(Globals.run.build_confirmed).is_false()
@@ -103,7 +103,7 @@ func test_death_ends_the_run_and_the_next_dungeon_opens_a_fresh_one() -> void:
 	var b := _enter(DUNGEON_2)  # e.g. a dungeon opened directly after dying
 	assert_int(Globals.run.id).is_not_equal(old.id)
 	assert_bool(Globals.run.is_active()).is_true()
-	assert_float(b.mana.current).is_equal(100.0)
+	assert_float(b.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_int(b.health.current_health).is_equal(9)
 
 
@@ -115,7 +115,7 @@ func test_restarting_through_the_lobby_after_death_resets_everything() -> void:
 	var lobby := _enter(LOBBY)  # death screen / pause menu restart both load the lobby
 	assert_bool(Globals.run.is_active()).is_true()
 	assert_bool(lobby.run_cards.draw.free_used).is_false()  # the free draw is available again
-	assert_float(lobby.mana.current).is_equal(100.0)
+	assert_float(lobby.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_str(lobby.cooling_slots).is_equal("000")
 
 

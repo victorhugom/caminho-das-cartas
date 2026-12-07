@@ -20,7 +20,12 @@ func _ready() -> void:
 	if Globals.current_run().is_spot_collected(run_key()):
 		queue_free()
 		return
-	if PickupResolver.is_one_time_spot(inventory_item) and Globals.current_profile().is_spot_claimed(spot_id()):
+	# an UPGRADE spot already claimed stays: it pays the alternative reward (mana orb, once per run)
+	if (
+		PickupResolver.is_one_time_spot(inventory_item)
+		and inventory_item.single_use_id == &""
+		and Globals.current_profile().is_spot_claimed(spot_id())
+	):
 		queue_free()
 
 

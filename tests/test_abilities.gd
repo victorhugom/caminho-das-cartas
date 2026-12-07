@@ -24,9 +24,9 @@ func test_tuning_table_matches_the_spec() -> void:
 		assert_float(def.mana_cost).is_equal(table[id][1])
 		assert_float(def.cooldown).is_equal(table[id][2])
 		assert_object(def.projectile_config).is_not_null()
-	assert_float(AbilityTuning.MAX_MANA).is_equal(100.0)
-	assert_float(AbilityTuning.MANA_REGEN_PER_SECOND).is_equal(8.0)
-	assert_float(AbilityTuning.MANA_PER_COMMON_KILL).is_equal(5.0)
+	assert_float(AbilityTuning.MAX_MANA).is_equal(30.0)
+	assert_float(AbilityTuning.MANA_REGEN_PER_SECOND).is_equal(1.0)
+	assert_float(AbilityTuning.MANA_PER_COMMON_KILL).is_equal(20.0)
 	assert_object(AbilityTuning.get_def(&"nope")).is_null()
 
 
@@ -48,9 +48,9 @@ func test_a_cast_total_is_split_across_its_projectiles() -> void:
 
 func test_mana_starts_full_and_spends_all_or_nothing() -> void:
 	var mana := ManaPool.new()
-	assert_float(mana.current).is_equal(100.0)
+	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_bool(mana.spend(12.0)).is_true()
-	assert_float(mana.current).is_equal(88.0)
+	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA - 12.0)
 	mana.current = 5.0
 	assert_bool(mana.spend(8.0)).is_false()
 	assert_float(mana.current).is_equal(5.0)  # untouched when it was refused
@@ -58,15 +58,15 @@ func test_mana_starts_full_and_spends_all_or_nothing() -> void:
 	assert_float(mana.current).is_equal(0.0)
 
 
-func test_mana_regenerates_8_per_second_and_caps() -> void:
+func test_mana_regenerates_1_per_second_and_caps() -> void:
 	var mana := ManaPool.new()
 	mana.current = 0.0
 	for i in 60:
 		mana.tick(1.0 / 60.0)
-	assert_float(mana.current).is_equal_approx(8.0, 1e-3)
-	mana.current = 99.0
+	assert_float(mana.current).is_equal_approx(1.0, 1e-3)
+	mana.current = AbilityTuning.MAX_MANA - 1.0
 	mana.tick(5.0)
-	assert_float(mana.current).is_equal(100.0)
+	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 
 func test_regeneration_follows_the_game_clock() -> void:
@@ -82,9 +82,9 @@ func test_regeneration_follows_the_game_clock() -> void:
 
 func test_a_kill_reward_is_capped_at_the_maximum() -> void:
 	var mana := ManaPool.new()
-	mana.current = 98.0
+	mana.current = AbilityTuning.MAX_MANA - 2.0
 	mana.add(AbilityTuning.MANA_PER_COMMON_KILL)
-	assert_float(mana.current).is_equal(100.0)
+	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 
 func test_cooldowns_are_individual_and_tick_down() -> void:

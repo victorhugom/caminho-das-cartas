@@ -39,4 +39,11 @@ func _setup_upgrade() -> void:
 	inventory_item.item_type = Enums.ITEM_TYPE.Card
 	inventory_item.single_use_id = single_use_id
 	card.modulate = UpgradeCatalog.tint(single_use_id)
+	inventory_item.item_id = item_id
+	if PickupResolver.is_orb_spot(inventory_item, item_id, Globals.current_profile()):
+		# the permanent card was already taken: the spot pays a mana orb (placeholder: the card sprite, blue, smaller)
+		inventory_item.display_name = "Orbe de mana"
+		inventory_item.description = "Recupera %d MP" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
+		card.modulate = Color(0.45, 0.7, 1.0)
+		card.scale = Vector2(0.6, 0.6)
 	super._ready()

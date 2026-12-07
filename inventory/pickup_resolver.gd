@@ -11,9 +11,23 @@ extends RefCounted
 ##   RESERVED         belongs to a later milestone (Salsicha, M5): recorded in the profile as FOUND, not used
 ##   UPGRADE_FOUND    a single-use upgrade card (M4.4): recorded as FOUND in the profile and kept in the deck until used
 ##   NO_ROOM          an upgrade card with the 12-card deck full: it stays in the world (nothing is lost)
+##   MANA_ORB         the spot of an upgrade the profile already has (found, consumed or its spot claimed) pays a mana
+##                    orb instead: +10 MP once per run, no maximum change (M4.5)
+##   MANA_ORB_FULL    the same orb with full mana: nothing is taken or consumed, it waits in the world
 ##   CONFIG_ERROR     broken data (no card resource, unmapped path, unknown item type): stays, warns in the log
 
-enum Outcome { GRANTED, ALREADY_UNLOCKED, DECK_FULL, NOT_IMPLEMENTED, RESERVED, CONFIG_ERROR, UPGRADE_FOUND, NO_ROOM }
+enum Outcome {
+	GRANTED,
+	ALREADY_UNLOCKED,
+	DECK_FULL,
+	NOT_IMPLEMENTED,
+	RESERVED,
+	CONFIG_ERROR,
+	UPGRADE_FOUND,
+	NO_ROOM,
+	MANA_ORB,
+	MANA_ORB_FULL,
+}
 
 ## legacy CardConfig path -> single-use card id of the profile (the behaviour is M5)
 const RESERVED_UNLOCKS := {"res://cards/configs/card_config_transform_sausage.tres": &"unlock_monster"}
@@ -38,8 +52,8 @@ static func _classify_upgrade(item: InventoryItem, spot: String, run: RunState, 
 	var card := item.single_use_id
 	if not UpgradeCatalog.has(card):
 		return Outcome.CONFIG_ERROR
-	if profile.is_spot_claimed(spot) or profile.is_found(card) or profile.is_consumed(card):
-		return Outcome.ALREADY_UNLOCKED
+	if is_orb_spot(item, spot, profile):
+		return Outcome.MANA_ORB_FULL if run.mana.current >= run.mana.maximum - 1e-6 else Outcome.MANA_ORB
 	return Outcome.NO_ROOM if run.cards.is_full() else Outcome.UPGRADE_FOUND
 
 
@@ -59,6 +73,13 @@ static func _classify_card(item: InventoryItem, spot: String, run: RunState, pro
 	if NOT_IMPLEMENTED_CARDS.has(path):
 		return Outcome.NOT_IMPLEMENTED
 	return Outcome.CONFIG_ERROR
+
+
+## true when an upgrade pickup no longer gives the card (the profile has it, or this spot was already claimed): the spot
+## shows the alternative reward, a mana orb.
+static func is_orb_spot(item: InventoryItem, spot: String, profile: PlayerProfile) -> bool:
+	var card := item.single_use_id
+	return card != &"" and (profile.is_spot_claimed(spot) or profile.is_found(card) or profile.is_consumed(card))
 
 
 static func is_reserved_unlock(item: InventoryItem) -> bool:
@@ -106,4 +127,8 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 			return "%s encontrada: equipe e segure a tecla para usar" % shown
 		Outcome.NO_ROOM:
 			return "Baralho cheio: libere espaço para pegar %s" % shown
+		Outcome.MANA_ORB:
+			return "+%d MP" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
+		Outcome.MANA_ORB_FULL:
+			return "Mana cheia: guarde o orbe para depois"
 	return "%s: item mal configurado" % shown

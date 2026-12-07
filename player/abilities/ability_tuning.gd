@@ -3,9 +3,13 @@ extends RefCounted
 ## THE tuning point of M3 (balance happens in M4): every number of mana, regeneration, rewards and abilities.
 ## Experimental values from the M3 spec; edit them here only.
 
-const MAX_MANA := 100.0
-const MANA_REGEN_PER_SECOND := 8.0
-const MANA_PER_COMMON_KILL := 5.0
+const MAX_MANA := 30.0
+const MANA_REGEN_PER_SECOND := 1.0
+const MANA_PER_COMMON_KILL := 20.0
+## The boss pays no mana at first (balance decision still open); there is no elite category.
+const MANA_PER_BOSS_KILL := 0.0
+## Mana orb (alternative reward of a spot whose permanent upgrade is already taken): MP restored, never the maximum.
+const MANA_ORB_AMOUNT := 10.0
 ## Damage of one basic shot (1x). Abilities are multiples of it.
 const BASE_DAMAGE := 1.0
 const EQUIPPED_SLOTS := 3

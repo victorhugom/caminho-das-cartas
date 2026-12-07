@@ -36,7 +36,14 @@ func _tick(seconds: float) -> void:
 	_player.fire_cooldown_timer = maxf(_player.fire_cooldown_timer - seconds, 0.0)
 
 
+## Test isolation: a pool big enough that the economy (30 MP) is not what a cooldown test measures.
+func _roomy_mana() -> void:
+	_player.mana.maximum = 100.0
+	_player.mana.current = 100.0
+
+
 func test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown() -> void:
+	_roomy_mana()  # the three casts cost 35 MP: more than the 30 MP base, and this test is about costs, not capacity
 	var cases := {0: [&"fire", 12.0, 0.50], 1: [&"water", 8.0, 0.35], 2: [&"wind", 15.0, 0.75]}
 	for slot: int in cases:
 		var before := _player.mana.current
@@ -92,6 +99,7 @@ func test_the_basic_card_is_independent_of_other_cards_cooldowns() -> void:
 
 
 func test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_cooldown() -> void:
+	_roomy_mana()
 	assert_bool(_player.cast_slot(0)).is_true()
 	assert_bool(_player.cast_slot(1)).is_true()
 	assert_bool(_player.cast_slot(2)).is_true()
@@ -109,14 +117,14 @@ func test_a_menu_pause_blocks_casts_and_does_not_start_cooldowns_or_spend_mana()
 	assert_bool(_player.cast_slot(0)).is_false()
 	assert_bool(_player.try_fire()).is_false()
 	get_tree().paused = false
-	assert_float(_player.mana.current).is_equal(100.0)
+	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 
 
 func test_a_dead_player_cannot_cast() -> void:
 	_player.is_dying = true
 	assert_bool(_player.cast_slot(0)).is_false()
-	assert_float(_player.mana.current).is_equal(100.0)
+	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 
 func test_empty_or_invalid_slots_do_nothing() -> void:
@@ -124,7 +132,7 @@ func test_empty_or_invalid_slots_do_nothing() -> void:
 	assert_bool(_player.cast_slot(1)).is_false()
 	assert_bool(_player.cast_slot(7)).is_false()
 	assert_bool(_player.cast_slot(-1)).is_false()
-	assert_float(_player.mana.current).is_equal(100.0)
+	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 
 func test_fire_projectile_carries_the_ability_damage() -> void:
@@ -145,16 +153,16 @@ func _eye() -> EnemyEye:
 
 func test_killing_a_common_enemy_pays_mana_once_and_the_boss_pays_none() -> void:
 	var eye := _eye()
-	_player.mana.current = 50.0
+	_player.mana.current = 5.0
 	eye.health.apply_damage(1.0, _player)
 	eye.health.apply_damage(1.0, _player)
-	assert_float(_player.mana.current).is_equal(50.0)  # still alive (3 HP)
+	assert_float(_player.mana.current).is_equal(5.0)  # still alive (3 HP)
 	eye.health.apply_damage(1.0, _player)
-	assert_float(_player.mana.current).is_equal(55.0)
+	assert_float(_player.mana.current).is_equal(5.0 + AbilityTuning.MANA_PER_COMMON_KILL)
 	eye.health.apply_damage(1.0, _player)  # corpse hit again: no second reward
-	assert_float(_player.mana.current).is_equal(55.0)
+	assert_float(_player.mana.current).is_equal(5.0 + AbilityTuning.MANA_PER_COMMON_KILL)
 	_player.on_enemy_killed(auto_free(Node.new()))  # not an enemy: nothing
-	assert_float(_player.mana.current).is_equal(55.0)
+	assert_float(_player.mana.current).is_equal(5.0 + AbilityTuning.MANA_PER_COMMON_KILL)
 
 
 func test_fractional_ability_damage_kills_an_eye_in_two_fire_hits() -> void:
@@ -164,4 +172,4 @@ func test_fractional_ability_damage_kills_an_eye_in_two_fire_hits() -> void:
 	_player.mana.current = 0.0
 	eye.health.apply_damage(2.5, _player)
 	assert_int(eye.health.current_health).is_less_equal(0)
-	assert_float(_player.mana.current).is_equal(5.0)  # exactly one reward
+	assert_float(_player.mana.current).is_equal(AbilityTuning.MANA_PER_COMMON_KILL)  # exactly one reward

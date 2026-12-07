@@ -133,9 +133,12 @@ func test_an_upgrade_pickup_is_found_once_and_never_again() -> void:
 	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.UPGRADE_FOUND)
 	assert_bool(PickupResolver.is_one_time_spot(item)).is_true()
 	profile.find_single_use(UpgradeCatalog.VITALITY, "S1")
-	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.ALREADY_UNLOCKED)
-	profile.consume(UpgradeCatalog.VITALITY)  # used: the spot (or any other copy) gives nothing, ever
-	assert_int(PickupResolver.classify(item, "OTHER", run, profile)).is_equal(PickupResolver.Outcome.ALREADY_UNLOCKED)
+	# the card is never given twice: the spot pays the alternative reward (mana orb) instead (full mana: it waits)
+	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB_FULL)
+	run.mana.current = 5.0
+	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB)
+	profile.consume(UpgradeCatalog.VITALITY)  # used: any other spot of the same card pays the orb too, never the card
+	assert_int(PickupResolver.classify(item, "OTHER", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB)
 
 
 func test_an_upgrade_with_a_full_deck_stays_in_the_world() -> void:

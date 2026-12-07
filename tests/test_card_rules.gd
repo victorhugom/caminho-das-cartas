@@ -52,7 +52,7 @@ func test_an_unlock_card_only_starts_a_hold_and_spends_nothing() -> void:
 	assert_bool(_player.upgrade_activator.is_holding).is_true()
 	_player.upgrade_activator.release(1)  # letting go cancels: no card was used
 	assert_bool(_player.upgrade_activator.is_holding).is_false()
-	assert_float(_player.mana.current).is_equal(100.0)
+	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_int(_player.abilities_cast).is_equal(0)
 	assert_str(_player.selected_shot_name).is_equal("fire")  # the selected shot is untouched
 

@@ -555,6 +555,7 @@ func _fx_parent() -> Node:
 
 func _deny(id: StringName) -> void:
 	mana_denied += 1
+	RunTelemetry.count(&"mana_denied")
 	denied_serial += 1
 	last_denied_id = id
 
@@ -721,9 +722,9 @@ func debug_set_mana(value: float) -> void:
 
 ## Called by Health when a projectile of this player empties an enemy. Common enemies pay mana; the boss does not.
 func on_enemy_killed(enemy: Node) -> void:
-	if enemy is VoidBoss or not is_instance_valid(enemy) or not enemy.is_in_group("enemies"):
+	if not is_instance_valid(enemy) or not (enemy is VoidBoss or enemy.is_in_group("enemies")):
 		return
-	mana.add(AbilityTuning.MANA_PER_COMMON_KILL, &"kill")
+	mana.add(AbilityTuning.MANA_PER_BOSS_KILL if enemy is VoidBoss else AbilityTuning.MANA_PER_COMMON_KILL, &"kill")
 	RunTelemetry.enemy_defeated(enemy)
 
 
@@ -828,6 +829,11 @@ func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 			else:
 				profile.found.erase(String(item.single_use_id))  # not persisted: it stays in the world
 				pickable.keep_in_world("Não foi possível salvar o progresso")
+		PickupResolver.Outcome.MANA_ORB:
+			var taken := mana.add(AbilityTuning.MANA_ORB_AMOUNT, &"orb")
+			RunTelemetry.count(&"orbs")
+			RunTelemetry.count(&"orb_mana", taken)
+			pickable.consume()  # once per run: the spot is run-scoped (a scene reload does not bring it back)
 		PickupResolver.Outcome.DECK_FULL:
 			pending_pickup = pickable
 			pending_card = PickupResolver.ability_id(item)

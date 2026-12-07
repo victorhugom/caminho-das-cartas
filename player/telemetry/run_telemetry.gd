@@ -27,6 +27,7 @@ static var _areas: Array[String] = []
 static var _counts := {}
 static var _faced := {}
 static var _defeated := {}
+static var _defeated_types := {}
 static var _damage_by_source := {}
 static var _cards_used := {}
 static var _combat_times: Array[float] = []
@@ -48,6 +49,7 @@ static func begin(run: RunState, context := {}) -> void:
 	_counts = {}
 	_faced = {}
 	_defeated = {}
+	_defeated_types = {}
 	_damage_by_source = {}
 	_cards_used = {}
 	_combat_times = []
@@ -109,6 +111,11 @@ static func hit(target: Node) -> void:
 static func enemy_defeated(enemy: Node) -> void:
 	if not _active or enemy == null:
 		return
+	if not _defeated.has(enemy.get_instance_id()):
+		var kind: String = String(enemy.name)
+		if enemy.scene_file_path != "":
+			kind = enemy.scene_file_path.get_file().get_basename()
+		_defeated_types[kind] = int(_defeated_types.get(kind, 0)) + 1
 	_defeated[enemy.get_instance_id()] = true
 	_faced[enemy.get_instance_id()] = true
 
@@ -162,7 +169,7 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 	var combat := _combat_seconds(total)
 	var record := {
 		"run_id": _run_id,
-		"balance": "m4.1 (production numbers unchanged)",
+		"balance": "m4.5 (mana 30 MP, 1 MP/s, 20 MP per common kill, boss 0; card numbers of M3)",
 		"units": {"health": "HP (1 heart = 3 HP)", "mana": "MP", "time": "seconds (wall clock)"},
 		"cause": cause,
 		"death_cause": _last_damage_source if cause == "death" else "",
@@ -173,6 +180,10 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 		"keys": int(_counts.get(&"keys", 0.0)),
 		"enemies_faced": _faced.size(),
 		"enemies_defeated": _defeated.size(),
+		"defeated_by_type": _defeated_types.duplicate(),
+		"upgrades": int(_counts.get(&"upgrades", 0.0)),
+		"orbs": int(_counts.get(&"orbs", 0.0)),
+		"mana_denied": int(_counts.get(&"mana_denied", 0.0)),
 		"damage_taken_hp": snappedf(float(_counts.get(&"damage_taken_hp", 0.0)), 0.01),
 		"damage_by_source_hp": _damage_by_source.duplicate(),
 		"shots": int(_counts.get(&"shots", 0.0)),
@@ -189,6 +200,10 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 		"cards_unlocked": int(_counts.get(&"cards_unlocked", 0.0)),
 	}
 	if mana_pool != null:
+		record["mana_max_mp"] = snappedf(mana_pool.maximum, 0.01)
+		record["mana_from_orbs_mp"] = snappedf(mana_pool.recovered_orbs, 0.01)
+		record["mana_seconds_starved_s"] = snappedf(mana_pool.seconds_starved, 0.01)
+		record["mana_seconds_full_s"] = snappedf(mana_pool.seconds_full, 0.01)
 		record["mana_recovered_natural_mp"] = snappedf(mana_pool.recovered_natural, 0.01)
 		record["mana_from_kills_mp"] = snappedf(mana_pool.recovered_kills, 0.01)
 		record["mana_wasted_at_full_mp"] = snappedf(mana_pool.wasted_at_full, 0.01)

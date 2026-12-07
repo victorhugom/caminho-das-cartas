@@ -9,7 +9,7 @@ extends RefCounted
 ## never scaled).
 
 var max_health := PlayerBaseStats.MAX_HEALTH
-var max_mana := 100.0
+var max_mana := PlayerBaseStats.max_mana()
 var speed_multiplier := 1.0
 
 
