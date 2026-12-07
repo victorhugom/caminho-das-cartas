@@ -1,9 +1,9 @@
 {
 	"source": "read from the repository by tools/balance/read_code.mjs (not typed by hand)",
 	"mana": {
-		"max": 100,
-		"regen_per_second": 8,
-		"per_common_kill": 5,
+		"max": 30,
+		"regen_per_second": 1,
+		"per_common_kill": 20,
 		"per_boss_kill": 0
 	},
 	"cards": {
@@ -58,8 +58,8 @@
 		"walk_speed": 160,
 		"dash_speed": 320,
 		"dash_duration": 0.35,
-		"dash_cooldown_declared": 1,
-		"dash_cooldown_ticks_per_frame": 2
+		"dash_cooldown_declared": 0.5,
+		"dash_cooldown_ticks_per_frame": 1
 	},
 	"enemies": {
 		"eye": {

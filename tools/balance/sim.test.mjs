@@ -24,7 +24,8 @@ test("committed data files match the repository (re-run the extractors when this
 });
 
 test("code reading reproduces the audited M3 values", () => {
-	assert.equal(code.mana.max, 100);
+	assert.deepEqual(code.mana, { max: 30, regen_per_second: 1, per_common_kill: 20, per_boss_kill: 0 }); // M4.5 economy
+	assert.equal(code.player.dash_cooldown_ticks_per_frame, 1); // the dash cooldown is decremented once per frame
 	assert.equal(code.cards.earth.damage_mult, 3);
 	assert.equal(code.enemies.trieye.move_and_slide_calls, 2);
 	const counts = Object.fromEntries(levels.map((l) => [l.id, l.counts.eye + l.counts.trieye]));
