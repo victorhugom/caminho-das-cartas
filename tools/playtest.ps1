@@ -5,6 +5,11 @@
   profile (user://profile.json), its .bak files and user://legacy_backup are never read, written or moved.
   -Fresh   starts the slot from zero: the slot's existing files are MOVED to an archive folder next to it (never deleted).
   -Main    uses the player's real profile instead of a slot (real collection, real progression).
+  -Upgrades  debug-only controlled environment: the 3 upgrade cards appear next to the player in the first scene with
+             abilities (a card already found or used by the profile is not offered again).
+  -InPlace   run straight from the project folder (needs the editor's class cache to be fresh: with new scripts and the
+             editor closed Godot fails with 'Identifier not declared'). Default: a mirrored, freshly imported copy
+             (<TOOLS>\omdc-playtest) so the editor and its cache are never touched; the user data folder is the same.
   -DryRun  prints what would run and which folder is used, without starting the game.
   The run is recorded by the dev telemetry (start_mode=real_collection, profile_slot, profile_state new|with_progression);
   read it with: .\tools\telemetry_report.ps1 -Today -StartMode real_collection
@@ -15,6 +20,8 @@ param(
     [string]$Slot = "playtest",
     [switch]$Fresh,
     [switch]$Main,
+    [switch]$Upgrades,
+    [switch]$InPlace,
     [switch]$DryRun
 )
 $ErrorActionPreference = "Stop"
@@ -22,7 +29,10 @@ $ErrorActionPreference = "Stop"
 if (-not $Main -and $Slot -notmatch '^[A-Za-z0-9_-]{1,40}$') { throw "Invalid slot name '$Slot' (allowed: letters, digits, _ and -, up to 40)." }
 $userRoot = Join-Path $env:APPDATA "Godot\app_userdata\O Misterio das Cartas"
 $project = Split-Path -Parent $PSScriptRoot
-$godotArgs = @("--path", $project, "--", "--real-collection")
+$runPath = $project
+if (-not $InPlace) { $runPath = Join-Path $OMDC.Tools "omdc-playtest" }
+$godotArgs = @("--path", $runPath, "--", "--real-collection")
+if ($Upgrades) { $godotArgs += "--upgrade-test" }
 if ($Main) {
     $where = Join-Path $userRoot "profile.json"
     Write-Host "Profile: the REAL one ($where) - progress made now is kept."
@@ -45,5 +55,19 @@ if ($Main) {
     Write-Host "Profile: slot '$Slot' ($where). The real profile and its backups are not touched."
 }
 Write-Host "Command: $($OMDC.Godot) $($godotArgs -join ' ')"
-if ($DryRun) { exit 0 }
+if ($DryRun) {
+    if (-not $InPlace) { Write-Host "[dry-run] would mirror the project to $runPath and import it (first time: a few minutes)." }
+    exit 0
+}
+if (-not $InPlace) {
+    if ($runPath -notmatch "omdc-playtest") { throw "Unexpected playtest copy path: $runPath" }
+    robocopy $project $runPath /MIR /XD ".git" "reports" "baselines" "docs" /XF "*.log" "*.log.err" /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
+    . (Join-Path $PSScriptRoot "lib\godot_import.ps1")
+    $importLog = Join-Path $OMDC.Tools "omdc-playtest-import"
+    New-Item -ItemType Directory -Force $importLog | Out-Null
+    $code = Invoke-GodotImport -Godot $OMDC.Godot -Project $runPath -StdoutLog (Join-Path $importLog "import.stdout.log") `
+        -StderrLog (Join-Path $importLog "import.stderr.log") -TimeoutSec 600
+    if ($code -ne 0) { throw "import of the playtest copy failed (exit $code); see $importLog" }
+}
 & $OMDC.Godot @godotArgs

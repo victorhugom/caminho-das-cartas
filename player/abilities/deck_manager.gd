@@ -560,6 +560,14 @@ func _debug_real_collection(unlocked: Array) -> void:
 	player.run.bind_health(player.health, player.health.max_health)
 
 
+## Test hook (scenarios): a run with these upgrade cards already found, picked up and sitting in the reserve.
+func _debug_upgrade_run(found: Array) -> void:
+	_debug_real_collection([])
+	for id in found:
+		Globals.profile.find_single_use(StringName(id), "SCN_%s" % id)
+		player.run_cards.acquire(StringName(id))
+
+
 ## Test hook (scenarios): the full-deck menu opens for a found card, as if its pickup had been interacted with.
 func _debug_offer_card(id: String) -> void:
 	player.pending_card = StringName(id)

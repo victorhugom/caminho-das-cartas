@@ -1,0 +1,183 @@
+{
+  "name": "upgrade_activation",
+  "description": "M4.4: two upgrade cards (Vitalidade in slot 2, Expansao Arcana in slot 3) found and equipped. Holding key 2 for 0.5 s applies Vitalidade (+1 heart, heals only the 3 new points, card consumed, slot freed); a 4-frame press of key 3 is cancelled by releasing early (nothing used); holding key 3 applies Expansao Arcana (+10 max mana, +10 mana). The scenario uses a throw-away profile store.",
+  "seed": 4404,
+  "frames": 125,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player/DeckManager",
+      "method": "_debug_upgrade_run",
+      "args": [
+        [
+          "upg_vitality_1",
+          "upg_arcane_1"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "upg_vitality_1",
+          "upg_arcane_1"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_hp",
+      "args": [
+        6
+      ]
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 60,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 62,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 66,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "key",
+      "frame": 80,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 110,
+      "keycode": 51,
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "before_hold"
+    },
+    {
+      "frame": 17,
+      "name": "holding_vitality"
+    },
+    {
+      "frame": 50,
+      "name": "vitality_applied"
+    },
+    {
+      "frame": 67,
+      "name": "arcane_cancelled"
+    },
+    {
+      "frame": 105,
+      "name": "arcane_applied"
+    }
+  ],
+  "probes": [
+    {
+      "name": "hp",
+      "node": "Player",
+      "prop": "hp_now"
+    },
+    {
+      "name": "hp_max",
+      "node": "Player/Health",
+      "prop": "max_health"
+    },
+    {
+      "name": "mana_max",
+      "node": "Player",
+      "prop": "mana:maximum"
+    },
+    {
+      "name": "used",
+      "node": "Player",
+      "prop": "upgrades_activated"
+    },
+    {
+      "name": "hand",
+      "node": "Player",
+      "prop": "equipped_text"
+    }
+  ],
+  "expect": [
+    {
+      "name": "before: nothing used, 9 max hp",
+      "probe": "hp_max",
+      "eventually": "9",
+      "from": 4,
+      "to": 14
+    },
+    {
+      "name": "the 4-frame press cancelled: still one upgrade used",
+      "probe": "used",
+      "eventually": "1",
+      "from": 40,
+      "to": 75
+    },
+    {
+      "name": "vitality: 12 max hp",
+      "probe": "hp_max",
+      "eventually": "12",
+      "from": 30,
+      "to": 60
+    },
+    {
+      "name": "vitality heals only the 3 new points (6 -> 9)",
+      "probe": "hp",
+      "final": "9"
+    },
+    {
+      "name": "arcane: max mana 110",
+      "probe": "mana_max",
+      "final": "110.0"
+    },
+    {
+      "name": "both used",
+      "probe": "used",
+      "final": "2"
+    },
+    {
+      "name": "the used cards left the hand",
+      "probe": "hand",
+      "final": "basic,-,-"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

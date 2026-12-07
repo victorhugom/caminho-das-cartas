@@ -260,6 +260,8 @@ func _ready() -> void:
 	sync_loadout()
 	card_aim.set_card(AbilityTuning.get_def(selected_shot), false)
 	_ready_done = true
+	if UpgradePlaytest.enabled() and abilities_enabled():
+		UpgradePlaytest.spawn(self)  # debug-only controlled environment (playtest.ps1 -Upgrades)
 
 	ability_hud = AbilityHud.new()
 	ability_hud.name = "AbilityHud"

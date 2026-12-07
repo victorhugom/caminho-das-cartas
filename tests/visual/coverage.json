@@ -46,7 +46,8 @@
         "deck_fan_screen",
         "drag_real_mouse",
         "collection_panel",
-        "ritual_send_to_collection"
+        "ritual_send_to_collection",
+        "upgrade_activation"
       ]
     },
     {

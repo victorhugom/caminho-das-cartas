@@ -148,6 +148,8 @@ func end_run(cause := "ended") -> void:
 func _ready() -> void:
 	# M4.1: the legacy save files are copied ONCE to user://legacy_backup/ at startup (never read, migrated or deleted)
 	profile_store.backup_legacy()
+	if OS.is_debug_build():  # proof, in the log, of which profile this run uses (tools/playtest.ps1)
+		print("[profile] slot='%s' file=%s" % [profile_slot, ProjectSettings.globalize_path(profile_store.path)])
 
 
 func _input(event: InputEvent) -> void:

@@ -379,6 +379,19 @@ func _prepare_user_data(spec: Dictionary) -> void:
 	# the max health of the scenario now comes from PlayerBaseStats (the legacy save no longer owns it)
 	# (the legacy "deck" entries of old scenarios fed the retired consumable-card hand: ignored)
 	PlayerBaseStats.max_health_override = int(spec.get("max_health", -1)) if not spec.is_empty() else -1
+	_isolate_profile()
+
+
+## A scenario NEVER reads or writes the player's real profile: it gets a throw-away store and a fresh profile, so an
+## upgrade used inside a scenario cannot change the player's progress (and the scenario cannot depend on it).
+func _isolate_profile() -> void:
+	var folder := "user://_scenario"
+	DirAccess.make_dir_recursive_absolute(folder)
+	for f in DirAccess.get_files_at(folder):
+		DirAccess.remove_absolute(folder + "/" + f)
+	Globals.profile_store = ProfileStore.new(folder + "/profile.json")
+	Globals.profile_store.legacy_dir = folder + "/legacy"
+	Globals.profile = PlayerProfile.create_new(4242)
 
 
 # ---- probes / snapshots / report -----------------------------------------------------------------
