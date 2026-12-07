@@ -1,7 +1,8 @@
 class_name AbilityHud
 extends CanvasLayer
-## M3.5 HUD (first slice): mana bar, the 3 equipped abilities with key, mana cost, cooldown fill and an
-## "unavailable" dimming, plus a reserved empty slot for the future transformation bar (no M5 ultimate yet).
+## M3.5 HUD (first slice): mana spheres (M4.5, ManaOrbs; 10 MP each), the 3 equipped abilities with key, mana cost,
+## cooldown fill and an "unavailable" dimming, plus a reserved empty slot for the future transformation bar (no M5
+## ultimate yet).
 ## Built in code (no scene), every control ignores the mouse so a click on it never swallows an attack.
 
 const SLOT_SIZE := Vector2(74, 92)
@@ -9,7 +10,6 @@ const BAR_SIZE := Vector2(236, 14)
 const COL_PANEL := Color(0.07, 0.07, 0.16, 0.86)
 const COL_BORDER := Color(0.45, 0.38, 0.85, 0.9)
 const COL_MANA := Color(0.36, 0.56, 1.0)
-const COL_MANA_BG := Color(0.05, 0.06, 0.2, 0.9)
 const COL_TEXT := Color(0.92, 0.9, 1.0)
 const COL_READY := Color(0.55, 1.0, 0.8)
 const COL_DENIED := Color(1.0, 0.25, 0.3)
@@ -18,7 +18,8 @@ const COL_DIM := Color(0.0, 0.0, 0.05, 0.62)
 var player: Player
 
 ## nodes other code (tests, scenarios) can read
-var mana_fill: ColorRect
+## the mana spheres (radial fill, 10 MP each) and the exact value next to them
+var mana_orbs: ManaOrbs
 var mana_label: Label
 ## "cards owned / capacity" (e.g. 8/12)
 var capacity_label: Label
@@ -58,25 +59,15 @@ func _build_resource_row() -> Control:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
-	var bar := Panel.new()
-	bar.name = "ManaBar"
-	bar.custom_minimum_size = BAR_SIZE
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.add_theme_stylebox_override("panel", _box(COL_MANA_BG, COL_BORDER))
-	mana_fill = ColorRect.new()
-	mana_fill.name = "Fill"
-	mana_fill.color = COL_MANA
-	mana_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mana_fill.position = Vector2(2, 2)
-	mana_fill.size = Vector2(BAR_SIZE.x - 4.0, BAR_SIZE.y - 4.0)
-	bar.add_child(mana_fill)
-	mana_label = _label("", 11)
+	mana_orbs = ManaOrbs.new()
+	mana_orbs.name = "ManaOrbs"
+	mana_orbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(mana_orbs)
+	mana_label = _label("", 12)
 	mana_label.name = "Value"
-	mana_label.set_anchors_preset(Control.PRESET_FULL_RECT)
-	mana_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mana_label.custom_minimum_size = Vector2(56, BAR_SIZE.y)
 	mana_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bar.add_child(mana_label)
-	row.add_child(bar)
+	row.add_child(mana_label)
 	capacity_label = _label("", 12)
 	capacity_label.name = "Capacity"
 	capacity_label.custom_minimum_size = Vector2(64, BAR_SIZE.y)
@@ -215,7 +206,8 @@ func _process(_delta: float) -> void:
 ## Pulls the state from the player (cheap: 3 slots). Public so a test can refresh without waiting a frame.
 func _refresh() -> void:
 	var mana := player.mana
-	mana_fill.size.x = (BAR_SIZE.x - 4.0) * mana.fraction()
+	if mana_orbs.pool != mana:
+		mana_orbs.bind(mana)
 	mana_label.text = "%d / %d" % [floori(mana.current), roundi(mana.maximum)]
 	capacity_label.text = "Cartas %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
 	var shot_def := AbilityTuning.get_def(player.selected_shot)
@@ -256,7 +248,7 @@ func _refresh() -> void:
 		_was_ready[i] = is_ready
 	if player.denied_serial != _seen_denials:
 		_seen_denials = player.denied_serial
-		_pulse(mana_fill, COL_DENIED, 0.55)  # not enough mana: the bar blinks red ...
+		mana_orbs.flash_denied()  # not enough mana: the spheres blink red ...
 		for i in _slots.size():
 			if player.loadout.ability_at(i) == player.last_denied_id:
 				_pulse(_slots[i]["flash"], COL_DENIED)  # ... and so does the slot that was refused
@@ -268,15 +260,11 @@ func _cost_text(def: AbilityDef) -> String:
 	return "poder" if def.kind == AbilityDef.Kind.UNLOCK else "%d MP" % roundi(def.mana_cost)
 
 
-## A quick colour pulse over `rect` (a ColorRect). The bar variant (mana_fill) tints it and returns to its colour.
+## A quick colour pulse over `rect` (a ColorRect) that fades out.
 func _pulse(rect: ColorRect, color: Color, strength := 0.5) -> void:
 	var tween := create_tween()
-	if rect == mana_fill:
-		rect.color = color
-		tween.tween_property(rect, "color", COL_MANA, 0.35)
-	else:
-		rect.color = Color(color.r, color.g, color.b, strength)
-		tween.tween_property(rect, "color:a", 0.0, 0.35)
+	rect.color = Color(color.r, color.g, color.b, strength)
+	tween.tween_property(rect, "color:a", 0.0, 0.35)
 
 
 ## Probe for tests/scenarios: is the ability in `slot` shown as unavailable?
