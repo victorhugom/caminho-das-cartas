@@ -645,7 +645,9 @@ func _cast(id: StringName, silent := false) -> bool:
 	shooter.area_radius = def.area_radius
 	if def.delivery == AbilityDef.Delivery.GROUND_SPIKES:
 		var parent := get_tree().current_scene
-		last_earth_spikes = EarthSpikes.cast(parent, shot.origin, shot.direction, def, self, shooter.projectile_mask())
+		last_earth_spikes = EarthSpikes.cast(
+			parent, shot.origin, shot.direction, def, self, shooter.projectile_mask(), global_position.y
+		)
 	else:
 		shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)
 	card_aim.element = def.element

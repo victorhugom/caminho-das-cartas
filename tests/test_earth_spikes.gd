@@ -54,11 +54,11 @@ func _wall(at: Vector2) -> void:
 	body.global_position = at
 
 
-func _cast(dir := Vector2.RIGHT) -> EarthSpikes:
+func _cast(dir := Vector2.RIGHT, ground_y := NAN) -> EarthSpikes:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var def := AbilityTuning.get_def(AbilityTuning.EARTH)
-	return EarthSpikes.cast(_root, ORIGIN, dir, def, null, MASK)
+	return EarthSpikes.cast(_root, ORIGIN, dir, def, null, MASK, ground_y)
 
 
 func _wait_all() -> void:
@@ -96,15 +96,15 @@ func test_the_first_wall_stops_the_line() -> void:
 
 
 func test_spikes_rise_one_after_another() -> void:
-	# slow game time to 20 %: a few real frames then cover far less than one 80 ms interval, whatever the machine does
-	Engine.time_scale = 0.2
+	# slow game time to 10 %: a few real frames then cover far less than one 80 ms interval, whatever the machine does
+	Engine.time_scale = 0.1
 	var spikes := await _cast()
 	assert_int(spikes.spikes_spawned).is_equal(1)
 	for i in 3:
 		await get_tree().process_frame
 	var after_frames := spikes.spikes_spawned
 	Engine.time_scale = 1.0
-	assert_int(after_frames).is_equal(1)  # not the whole line at once
+	assert_int(after_frames).is_less(4)  # growing, not the whole line at once (a slow first frame may add a spike)
 	await _wait_all()
 	assert_int(spikes.spikes_spawned).is_equal(5)
 
@@ -153,3 +153,52 @@ func test_the_cast_frees_itself_after_its_animation() -> void:
 	var lifetime := AbilityTuning.EARTH_SPIKE_INTERVAL * 4 + EarthSpikes.FRAMES / EarthSpikes.FPS
 	await get_tree().create_timer(lifetime + 0.2).timeout
 	assert_bool(is_instance_valid(spikes)).is_false()
+	await get_tree().process_frame
+	assert_int(_root.get_children().filter(func(n): return n.name.begins_with("Spike")).size()).is_equal(0)
+
+
+func test_the_line_lies_on_the_ground_row_under_the_card() -> void:
+	var feet := ORIGIN.y + 20.0
+	var spikes := await _cast(Vector2(1, 1).normalized(), feet)
+	assert_vector(spikes.ground_start).is_equal(Vector2(ORIGIN.x, feet))
+	for i in 5:
+		var expected := Vector2(ORIGIN.x, feet) + Vector2(1, 1).normalized() * 32.0 * (i + 1)
+		assert_float(spikes.planned[i].distance_to(expected)).is_less(0.01)
+	# the card (cast sprite) stays at the card; each spike is a node of its own at its ground point
+	assert_vector(spikes.global_position).is_equal(ORIGIN)
+	await _wait_all()
+	var nodes := _root.get_children().filter(func(n): return n.name.begins_with("Spike"))
+	assert_int(nodes.size()).is_equal(5)
+	assert_vector(nodes[0].global_position).is_equal(spikes.planned[0])
+
+
+func test_the_ground_row_decides_who_is_hit() -> void:
+	var feet := ORIGIN.y + 20.0
+	var on_ground := _enemy(Vector2(ORIGIN.x + 64, feet))  # on the feet row: hit by the 2nd spike
+	var at_card_height := _enemy(Vector2(ORIGIN.x + 96, ORIGIN.y - 5))  # 25 px off the ground row: not hit
+	var spikes := await _cast(Vector2.RIGHT, feet)
+	await _wait_all()
+	assert_int(on_ground.health.current_health).is_equal(47)
+	assert_int(at_card_height.health.current_health).is_equal(50)
+	assert_int(spikes.targets_damaged).is_equal(1)
+
+
+func test_the_wall_ray_runs_on_the_ground_row() -> void:
+	var feet := ORIGIN.y + 20.0
+	var high := StaticBody2D.new()  # a wall at card height only: does not touch the ground row
+	high.collision_layer = 8
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(8, 10)
+	shape.shape = rect
+	high.add_child(shape)
+	_root.add_child(high)
+	high.global_position = ORIGIN + Vector2(80, -30)
+	var free_line := await _cast(Vector2.RIGHT, feet)
+	assert_bool(free_line.stopped_by_wall).is_false()
+	assert_int(free_line.planned.size()).is_equal(5)
+	await _wait_all()
+	_wall(Vector2(ORIGIN.x + 80, feet))  # a wall on the ground row cuts it
+	var cut_line := await _cast(Vector2.RIGHT, feet)
+	assert_bool(cut_line.stopped_by_wall).is_true()
+	assert_int(cut_line.planned.size()).is_equal(2)

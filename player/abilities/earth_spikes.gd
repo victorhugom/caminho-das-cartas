@@ -5,6 +5,11 @@ extends Node2D
 ## the enemy hurt boxes under it; the last one also bursts over an area. A target is hurt AT MOST ONCE per cast.
 ## Numbers live in AbilityTuning (EARTH_SPIKE_*); damage, mana and cooldown are the card's own (unchanged).
 ## Art: the six approved Terra V04 sheets (8 frames 32x32, 12 FPS, one-shot, pivot (16,25)).
+## Ground plane (Sprint 01B): the card stays the visual origin of the cast (the "cast" sprite), but the line itself
+## lies on the ground: it starts under the card at the caster's feet row (`ground_y`), so the spikes, their 14 px hit
+## circles and the wall ray share the plane where feet and wall colliders live (an Eye's hurt box reaches 33 px up from
+## its feet). Each spike is a node of its own under the cast's parent, so a y-sorting level orders it against the actors
+## by its base.
 
 signal finished
 
@@ -34,13 +39,17 @@ var aoe_radius := 32.0
 var direction := Vector2.RIGHT
 var planned: Array[Vector2] = []  # world positions of the spikes this cast will raise
 var spikes_spawned := 0
+var ground_start := Vector2.ZERO  # where the line starts (the card's x, the feet row)
+var _spike_nodes: Array[Node2D] = []
 var targets_damaged := 0
 var stopped_by_wall := false
 var _damaged: Array[HurtBox] = []
 
 
 ## Creates and starts one cast under `parent`. `origin` = the card, `dir` = the aim (world space).
-static func cast(parent: Node, origin: Vector2, dir: Vector2, def: AbilityDef, by: Node, mask: int) -> EarthSpikes:
+static func cast(
+	parent: Node, origin: Vector2, dir: Vector2, def: AbilityDef, by: Node, mask: int, ground_y := NAN
+) -> EarthSpikes:
 	var spikes := EarthSpikes.new()
 	spikes.damage = def.damage_per_projectile()
 	spikes.aoe_radius = def.area_radius
@@ -48,7 +57,7 @@ static func cast(parent: Node, origin: Vector2, dir: Vector2, def: AbilityDef, b
 	spikes.hurt_mask = mask
 	spikes.wall_mask = mask
 	parent.add_child(spikes)
-	spikes.start(origin, dir)
+	spikes.start(origin, dir, ground_y)
 	return spikes
 
 
@@ -58,10 +67,12 @@ func _init() -> void:
 
 
 ## Plans the line (stopped by the first wall) and raises one spike every `interval` seconds.
-func start(origin: Vector2, dir: Vector2) -> void:
+## `origin` = the card; `ground_y` = the feet row of the caster (NAN: the line starts at the card itself).
+func start(origin: Vector2, dir: Vector2, ground_y := NAN) -> void:
 	global_position = origin
 	direction = dir.normalized()
-	planned = plan_line(origin, direction)
+	ground_start = origin if is_nan(ground_y) else Vector2(origin.x, ground_y)
+	planned = plan_line(ground_start, direction)
 	_add_sprite("cast", Vector2.ZERO)
 	if planned.is_empty():
 		_finish_later(0.0)
@@ -80,6 +91,7 @@ func plan_line(origin: Vector2, dir: Vector2) -> Array[Vector2]:
 	var query := PhysicsRayQueryParameters2D.create(origin, origin + dir * reach, wall_mask)
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
+	query.hit_from_inside = true
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		wall_distance = origin.distance_to(hit["position"])
@@ -97,9 +109,14 @@ func _raise(index: int) -> void:
 	var point := planned[index]
 	var last := index == planned.size() - 1
 	var sheet := "aoe" if last else SEGMENT_SHEETS[mini(index, SEGMENT_SHEETS.size() - 1)]
-	var local := point - global_position
-	_add_sprite("dust", local)
-	_add_sprite(sheet, local)
+	var spike := Node2D.new()
+	spike.name = "Spike%d" % index
+	spike.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	get_parent().add_child(spike)
+	spike.global_position = point
+	_spike_nodes.append(spike)
+	_add_sprite("dust", Vector2.ZERO, spike)
+	_add_sprite(sheet, Vector2.ZERO, spike)
 	spikes_spawned += 1
 	_hurt_around(point, hit_radius)
 	if last:
@@ -125,13 +142,13 @@ func _hurt_around(point: Vector2, radius: float) -> void:
 		box.take_hit(damage, source)
 
 
-func _add_sprite(sheet: String, local: Vector2) -> void:
+func _add_sprite(sheet: String, local: Vector2, host: Node = self) -> void:
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = _frames(sheet)
 	sprite.centered = false
 	sprite.offset = -PIVOT
 	sprite.position = local
-	add_child(sprite)
+	host.add_child(sprite)
 	sprite.play(&"default")
 
 
@@ -144,6 +161,12 @@ func _finish_later(after: float) -> void:
 func _finish() -> void:
 	finished.emit()
 	queue_free()
+
+
+func _exit_tree() -> void:
+	for spike in _spike_nodes:
+		if is_instance_valid(spike):
+			spike.queue_free()
 
 
 static func _frames(sheet: String) -> SpriteFrames:
