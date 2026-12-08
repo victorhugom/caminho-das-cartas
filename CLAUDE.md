@@ -48,6 +48,11 @@ Jogo indie, não software de missão crítica: **o rigor é proporcional ao risc
 Códigos de saída: 0 ok · 1 falha funcional · 2 falha de infraestrutura (timeout, nada rodou, contagem de testes diferente da esperada) · 3 outra validação em curso (trava por testbed). Passo não executado = **NÃO EXECUTADO**, nunca "aprovado"; adiado para a auditoria do marco.
 Autonomia: dentro da sprint autorizada, implementar → testar → corrigir → revalidar → commit local → documentar → seguir. Parar só por regressão funcional crítica, risco de perda de dados, mudança de mecânica aprovada, decisão artística relevante ou bloqueio técnico real. Diferenças cosméticas esperadas e pendências documentais menores se agrupam para a revisão do marco. Nunca alterar código de produção só para um teste passar. Baselines continuam exigindo aprovação humana; nada de push/merge. Detalhes: `docs/ai-dev-environment/validation.md`.
 
+## Diretriz arquitetural — cartas modulares (direção, 2026-12-08)
+
+A expansão do catálogo de cartas é prioridade central. **Uma carta nova feita de módulos existentes não pode exigir mudança no Player, HUD, inventário, combate nem nos testes.** Rumo: uma `CardDefinition` (Resource) como fonte única dos atributos, `DeliveryModule`s reutilizáveis (projétil, múltiplos, sequencial, meteoro, área), registro automático num `CardCatalog`, `tools
+ew-card.ps1` e uma suíte de testes genérica por catálogo. Nada de abstração além do necessário; evolução incremental (F1–F4), Terra/Fogo/demais preservados, ids e saves compatíveis, sem consolidar balanceamento antes da economia de mana (máx. 10, início 3), sem alterar loot/progressão sem configuração explícita. Proposta e auditoria: `docs/demo-1.0/v22-integration/card-system-architecture.md`. Até a aprovação das fases, **não** mover cartas existentes para o novo sistema.
+
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 
 **Os 9 passos** valem para toda implementação, na profundidade do protocolo acima (Quick por padrão); o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
