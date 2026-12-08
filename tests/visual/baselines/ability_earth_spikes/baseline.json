@@ -1,0 +1,95 @@
+{
+  "scenario": "ability_earth_spikes",
+  "approved_at": "2026-12-08T17:07:00.737Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 70,
+  "seed": 4410,
+  "trail_digest": "061c2802f71dd8e53466ff21fa38ec81afe491e6928c90f8622c9c2e295b573f",
+  "probe_digest": "90810d5c7abab5cb308f63f1c48762d028ce957d502afb6ab5375fed776910ed",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "before_cast",
+      "frame": 7,
+      "sha256": "de1c4e6f525e10ec97963e6cbac36e411e042172575ebf81a556c0c8d244c446",
+      "state": {
+        "casts": "0",
+        "cd1": "0.0",
+        "enemy_dying": "false",
+        "enemy_hp": "3",
+        "ground_start": "<missing>",
+        "last": "&\"\"",
+        "shots": "0",
+        "spike_hits": "<missing>",
+        "spikes": "<missing>",
+        "stopped": "<missing>"
+      }
+    },
+    {
+      "name": "second_spike_hits_eye",
+      "frame": 11,
+      "sha256": "c36ebc20e2644a9543c4de751e2675c4ac7da7eaa4ae8a37b89da215693f90dd",
+      "state": {
+        "casts": "1",
+        "cd1": "1.0",
+        "enemy_dying": "true",
+        "enemy_hp": "0",
+        "ground_start": "Vector2(900, 790)",
+        "last": "&\"earth\"",
+        "shots": "1",
+        "spike_hits": "1",
+        "spikes": "2",
+        "stopped": "false"
+      }
+    },
+    {
+      "name": "line_complete_aoe",
+      "frame": 19,
+      "sha256": "8f2c13a9a1f7ce51f96a6fdeb056cf7255fa7fc3eee410e60c7a4c7bea9a9300",
+      "state": {
+        "casts": "1",
+        "cd1": "0.73",
+        "enemy_dying": "true",
+        "enemy_hp": "0",
+        "ground_start": "Vector2(900, 790)",
+        "last": "&\"earth\"",
+        "shots": "1",
+        "spike_hits": "1",
+        "spikes": "5",
+        "stopped": "false"
+      }
+    },
+    {
+      "name": "after_cast",
+      "frame": 40,
+      "sha256": "a23beeadb15c14bcca12760106409ef6fb29f458c72c7fe5b0e8ef5a1de2ec88",
+      "state": {
+        "casts": "1",
+        "cd1": "0.03",
+        "enemy_dying": "true",
+        "enemy_hp": "0",
+        "ground_start": "<missing>",
+        "last": "&\"earth\"",
+        "shots": "1",
+        "spike_hits": "<missing>",
+        "spikes": "<missing>",
+        "stopped": "<missing>"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

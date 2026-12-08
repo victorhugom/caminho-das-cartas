@@ -1,0 +1,67 @@
+{
+  "scenario": "ability_earth_arena",
+  "approved_at": "2026-12-08T17:07:01.138Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 200,
+  "seed": 4413,
+  "trail_digest": "9ebb3b31322d15fcddb5a41e3e74997aa30df2e0762b9e49a706ac3129239079",
+  "probe_digest": "a2b3fa0ec35a6e828617938b0ab2044f182800d6e8046c3aa13531a7da80601b",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "arena_idle",
+      "frame": 20,
+      "sha256": "9acd8b91ca667e4b1d83b842ee313fcd045b0cdf3fe790e9c979de3bd2c30e22",
+      "state": {
+        "built": "14",
+        "casts": "0",
+        "shots": "0"
+      }
+    },
+    {
+      "name": "aligned_group_hit",
+      "frame": 38,
+      "sha256": "a1936c017b41d70b47da3ba000bcd12a5ee83e88b4287b52909d65827eb2e58d",
+      "state": {
+        "built": "14",
+        "casts": "1",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "aligned_group_dead",
+      "frame": 50,
+      "sha256": "63fdad2e20f27529f051b443d00dc937826afd0c3ed9bc190025656882af88cb",
+      "state": {
+        "built": "14",
+        "casts": "1",
+        "shots": "1"
+      }
+    },
+    {
+      "name": "aligned_group_back",
+      "frame": 150,
+      "sha256": "a61f93c35ffa294af5c28af444761b44fa3b85d828b4207f90e2042b2bfa8940",
+      "state": {
+        "built": "14",
+        "casts": "1",
+        "shots": "1"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

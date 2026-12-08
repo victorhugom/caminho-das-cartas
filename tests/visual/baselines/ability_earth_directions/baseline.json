@@ -1,0 +1,347 @@
+{
+  "scenario": "ability_earth_directions",
+  "approved_at": "2026-12-08T17:07:00.869Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 360,
+  "seed": 4411,
+  "trail_digest": "cd378b9869469541ba6a7841e5eeaac6157b86f1b877df9fa79481bad344383c",
+  "probe_digest": "e492913e68b87d4c8be4a78fd70451d6446bfdaf531052f669f105fcdfe5f485",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "dir_000_E_t10",
+      "frame": 20,
+      "sha256": "c35ffbd88fab9f46f2bbcb7f190f923888c06086eba275b17a6be5f5bd9e2bac",
+      "state": {
+        "casts": "1",
+        "dir": "Vector2(1, 0)",
+        "dying_E": "true",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "false",
+        "dying_SE": "false",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(936, 774)",
+        "shots": "1",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_000_E_t16",
+      "frame": 26,
+      "sha256": "d2c6abdb1308f6044f5483edea93e1804e617f14e2a6324354e315d43f3432ec",
+      "state": {
+        "casts": "1",
+        "dir": "Vector2(1, 0)",
+        "dying_E": "true",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "false",
+        "dying_SE": "false",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(936, 774)",
+        "shots": "1",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_045_SE_t10",
+      "frame": 60,
+      "sha256": "1ace3b52cb096852f29a99229fdd462c98295b92f7e5ad4720010573719ac3a1",
+      "state": {
+        "casts": "2",
+        "dir": "Vector2(0.7071068, 0.7071068)",
+        "dying_E": "true",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "false",
+        "dying_SE": "true",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(930.7279, 786.7279)",
+        "shots": "2",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_045_SE_t16",
+      "frame": 66,
+      "sha256": "a98f75f9bfe870c5ae2f5f79df6cbee81e692e40f6a89e524b74a4f498965941",
+      "state": {
+        "casts": "2",
+        "dir": "Vector2(0.7071068, 0.7071068)",
+        "dying_E": "true",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "false",
+        "dying_SE": "true",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(930.7279, 786.7279)",
+        "shots": "2",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_090_S_t10",
+      "frame": 100,
+      "sha256": "6793e30724f042c2ae53b219e024d69282f86c944e1c284d230fa915a897b56c",
+      "state": {
+        "casts": "3",
+        "dir": "Vector2(-4.371139e-08, 1)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "true",
+        "dying_SE": "true",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(918, 792)",
+        "shots": "3",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_090_S_t16",
+      "frame": 106,
+      "sha256": "fb81126c87b38ced12aae761b2254a169508d1b1f3e957de18e7dcc4402b909a",
+      "state": {
+        "casts": "3",
+        "dir": "Vector2(-4.371139e-08, 1)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "true",
+        "dying_SE": "true",
+        "dying_SW": "false",
+        "dying_W": "false",
+        "origin": "Vector2(918, 792)",
+        "shots": "3",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_135_SW_t10",
+      "frame": 140,
+      "sha256": "0a073e4d0e628bf663856465215534caf5388c1d4ef5fd261762666a6b42c7ed",
+      "state": {
+        "casts": "4",
+        "dir": "Vector2(-0.7071068, 0.7071068)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "true",
+        "dying_SE": "<missing>",
+        "dying_SW": "true",
+        "dying_W": "false",
+        "origin": "Vector2(905.2721, 786.7279)",
+        "shots": "4",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_135_SW_t16",
+      "frame": 146,
+      "sha256": "8c0369e30e412ff83d9475de2ce83c9dbb3fc7e42ec06403fb74cc0330fb7f41",
+      "state": {
+        "casts": "4",
+        "dir": "Vector2(-0.7071068, 0.7071068)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "true",
+        "dying_SE": "<missing>",
+        "dying_SW": "true",
+        "dying_W": "false",
+        "origin": "Vector2(905.2721, 786.7279)",
+        "shots": "4",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_180_W_t10",
+      "frame": 180,
+      "sha256": "8edc9d96e45a09bd79f35b5cbc223e8a80c82bd6f8dd5e4963a7f15414da8e98",
+      "state": {
+        "casts": "5",
+        "dir": "Vector2(-1, -8.742278e-08)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "true",
+        "dying_W": "true",
+        "origin": "Vector2(900, 774)",
+        "shots": "5",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_180_W_t16",
+      "frame": 186,
+      "sha256": "6a781e28b6e17598363b1d7b1c7463ee2863fa21669dbac7370404fb557517d2",
+      "state": {
+        "casts": "5",
+        "dir": "Vector2(-1, -8.742278e-08)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "false",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "true",
+        "dying_W": "true",
+        "origin": "Vector2(900, 774)",
+        "shots": "5",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_225_NW_t10",
+      "frame": 220,
+      "sha256": "a712a9b4d9c02a2b2ffaa7e32ce929f249ba1191c6509340f10c79471892d3db",
+      "state": {
+        "casts": "6",
+        "dir": "Vector2(-0.7071068, -0.7071067)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "true",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "true",
+        "origin": "Vector2(905.2721, 761.2721)",
+        "shots": "6",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_225_NW_t16",
+      "frame": 226,
+      "sha256": "40efbbbe10cee94e08c1e6cffbc2d7303a023326a080a4929149ddbf766738ab",
+      "state": {
+        "casts": "6",
+        "dir": "Vector2(-0.7071068, -0.7071067)",
+        "dying_E": "<missing>",
+        "dying_N": "false",
+        "dying_NE": "false",
+        "dying_NW": "true",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "true",
+        "origin": "Vector2(905.2721, 761.2721)",
+        "shots": "6",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_270_N_t10",
+      "frame": 260,
+      "sha256": "fa6ea71f7bf34e27a8f907e7b37987ec9fbc4228498faeca5c5cee25b7492f5f",
+      "state": {
+        "casts": "7",
+        "dir": "Vector2(1.1924881e-08, -1)",
+        "dying_E": "<missing>",
+        "dying_N": "true",
+        "dying_NE": "false",
+        "dying_NW": "true",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "<missing>",
+        "origin": "Vector2(918, 756)",
+        "shots": "7",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_270_N_t16",
+      "frame": 266,
+      "sha256": "11fb5d034a23359a9fbc8ddedeacd118fdb2637b31eaa0a379e391509908f262",
+      "state": {
+        "casts": "7",
+        "dir": "Vector2(1.1924881e-08, -1)",
+        "dying_E": "<missing>",
+        "dying_N": "true",
+        "dying_NE": "false",
+        "dying_NW": "true",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "<missing>",
+        "origin": "Vector2(918, 756)",
+        "shots": "7",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_315_NE_t10",
+      "frame": 300,
+      "sha256": "b974dcf78f6e19fe14e312cef22487d56023fee8f2429b23907579896c6e86b9",
+      "state": {
+        "casts": "8",
+        "dir": "Vector2(0.70710665, -0.7071069)",
+        "dying_E": "<missing>",
+        "dying_N": "true",
+        "dying_NE": "true",
+        "dying_NW": "<missing>",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "<missing>",
+        "origin": "Vector2(930.7279, 761.2721)",
+        "shots": "8",
+        "spikes": "5"
+      }
+    },
+    {
+      "name": "dir_315_NE_t16",
+      "frame": 306,
+      "sha256": "c1ff17dde129d91e3e0171307b86015179e1ec6625e5732d8e2cb12ae2511bad",
+      "state": {
+        "casts": "8",
+        "dir": "Vector2(0.70710665, -0.7071069)",
+        "dying_E": "<missing>",
+        "dying_N": "true",
+        "dying_NE": "true",
+        "dying_NW": "<missing>",
+        "dying_S": "<missing>",
+        "dying_SE": "<missing>",
+        "dying_SW": "<missing>",
+        "dying_W": "<missing>",
+        "origin": "Vector2(930.7279, 761.2721)",
+        "shots": "8",
+        "spikes": "5"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}

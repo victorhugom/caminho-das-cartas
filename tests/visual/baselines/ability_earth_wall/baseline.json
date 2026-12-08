@@ -1,0 +1,179 @@
+{
+  "scenario": "ability_earth_wall",
+  "approved_at": "2026-12-08T17:07:01.005Z",
+  "godot": "4.7.2-stable (steam)",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "renderer": "vulkan/forward_plus",
+  "viewport_size": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 210,
+  "seed": 4412,
+  "trail_digest": "4abe3c12334b67ea12ba423435ae002fbf9dab55939dcdcd6fde210dd6eb759f",
+  "probe_digest": "11f2e207d3b38e3fa1ce0a8df69460afa3b819a4af4c3d68ccff3918df537bda",
+  "image_determinism": true,
+  "image_determinism_reason": "",
+  "ssim_min": 0.995,
+  "snapshots": [
+    {
+      "name": "wall_1_t10",
+      "frame": 20,
+      "sha256": "add36c7fe6cc67cb9c332914fbd73fa252abdbf3d2313d6dbb3ba4565d122b85",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "1",
+        "front": "false",
+        "inside": "false",
+        "mana": "20.330000000000002",
+        "origin": "Vector2(936, 774)",
+        "planned": "Array[Vector2]([Vector2(968, 790), Vector2(1000, 790)])",
+        "shots": "1",
+        "spikes": "2",
+        "stopped": "true"
+      }
+    },
+    {
+      "name": "wall_1_t18",
+      "frame": 28,
+      "sha256": "8c331d0cd93eba9580d848b826748881f3a33ed7136b8c7d821b5ca91c3a3d1e",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "1",
+        "front": "false",
+        "inside": "false",
+        "mana": "20.6",
+        "origin": "Vector2(936, 774)",
+        "planned": "Array[Vector2]([Vector2(968, 790), Vector2(1000, 790)])",
+        "shots": "1",
+        "spikes": "2",
+        "stopped": "true"
+      }
+    },
+    {
+      "name": "wall_2_t10",
+      "frame": 60,
+      "sha256": "6f6f00be10b2e87986e4c75ed8d6a1eaa734bc84d48f13b3bca742ecb0f6c6d5",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "2",
+        "front": "false",
+        "inside": "true",
+        "mana": "30.0",
+        "origin": "Vector2(900, 774)",
+        "planned": "Array[Vector2]([Vector2(868, 790), Vector2(836, 790), Vector2(804, 790), Vector2(772, 790), Vector2(740, 790)])",
+        "shots": "2",
+        "spikes": "5",
+        "stopped": "false"
+      }
+    },
+    {
+      "name": "wall_2_t18",
+      "frame": 68,
+      "sha256": "5badad2f62576530934d3a5be4772d8737577cc9fa81b43a846de32ca3ba71fe",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "2",
+        "front": "false",
+        "inside": "true",
+        "mana": "30.0",
+        "origin": "Vector2(900, 774)",
+        "planned": "Array[Vector2]([Vector2(868, 790), Vector2(836, 790), Vector2(804, 790), Vector2(772, 790), Vector2(740, 790)])",
+        "shots": "2",
+        "spikes": "5",
+        "stopped": "false"
+      }
+    },
+    {
+      "name": "wall_3_t10",
+      "frame": 100,
+      "sha256": "5deb19967ea1c337e0e414807e36a286572df2f2b6d53dbafcb77f70cbd2fca7",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "3",
+        "front": "true",
+        "inside": "true",
+        "mana": "30.0",
+        "origin": "Vector2(918, 792)",
+        "planned": "Array[Vector2]([Vector2(918, 822), Vector2(918, 854), Vector2(918, 886), Vector2(918, 918)])",
+        "shots": "3",
+        "spikes": "4",
+        "stopped": "true"
+      }
+    },
+    {
+      "name": "wall_3_t18",
+      "frame": 108,
+      "sha256": "a01c1aad31c9d34500202bc989196187247783ab1ce4e3afebe8bd65cccdf2d4",
+      "state": {
+        "behind": "false",
+        "blk": "<missing>",
+        "blocked": "0",
+        "casts": "3",
+        "front": "true",
+        "inside": "true",
+        "mana": "30.0",
+        "origin": "Vector2(918, 792)",
+        "planned": "Array[Vector2]([Vector2(918, 822), Vector2(918, 854), Vector2(918, 886), Vector2(918, 918)])",
+        "shots": "3",
+        "spikes": "4",
+        "stopped": "true"
+      }
+    },
+    {
+      "name": "wall_4_t10",
+      "frame": 140,
+      "sha256": "0322eeb49aa0f49e04ff61abf953ed1eefaf22642dfcab2296803b4c7fd3d97e",
+      "state": {
+        "behind": "false",
+        "blk": "false",
+        "blocked": "1",
+        "casts": "3",
+        "front": "true",
+        "inside": "<missing>",
+        "mana": "30.0",
+        "origin": "Vector2(918, 792)",
+        "planned": "<missing>",
+        "shots": "3",
+        "spikes": "<missing>",
+        "stopped": "<missing>"
+      }
+    },
+    {
+      "name": "wall_4_t18",
+      "frame": 148,
+      "sha256": "5488abaabcb64a62d003a78b831a8f397ca8f8ba14c369d74fdca218a4669712",
+      "state": {
+        "behind": "false",
+        "blk": "false",
+        "blocked": "1",
+        "casts": "3",
+        "front": "true",
+        "inside": "<missing>",
+        "mana": "30.0",
+        "origin": "Vector2(918, 792)",
+        "planned": "<missing>",
+        "shots": "3",
+        "spikes": "<missing>",
+        "stopped": "<missing>"
+      }
+    }
+  ],
+  "log_baseline": [
+    {
+      "level": "warning",
+      "key": "warning|The Project Setting 'emulate_mouse_from_touch' should be set to False"
+    }
+  ]
+}
