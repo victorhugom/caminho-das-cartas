@@ -1,0 +1,826 @@
+{
+  "name": "ability_earth_directions",
+  "description": "Sprint 01-D (D-110): the Earth spikes in the 8 directions. A dummy Eye (tracking distance 0: it never chases or shoots) stands 110 px from the player in each of the 8 directions; the hand is earth/water/wind, mana refilled before each cast, aim set to each angle, key 1 + click. Expected per direction: exactly one cast, the line rises along the aim, ONLY the Eye on that line dies (no collateral), and never before the cast (the frame it dies at depends on how far its hurt box, 15 px above its feet, is from the card: spike 2 to 4). The snapshots (cast+10 and cast+16) feed the comparison board.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4411,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 360,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_E",
+      "pos": "Vector2(1028, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_E",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_E",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_SE",
+      "pos": "Vector2(996, 868)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_SE",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_SE",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_S",
+      "pos": "Vector2(918, 900)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_S",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_S",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_SW",
+      "pos": "Vector2(840, 868)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_SW",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_SW",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_W",
+      "pos": "Vector2(808, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_W",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_W",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_NW",
+      "pos": "Vector2(840, 712)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_NW",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_NW",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_N",
+      "pos": "Vector2(918, 680)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_N",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_N",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "D_NE",
+      "pos": "Vector2(996, 712)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_NE",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "D_NE",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "earth",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 6,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 7,
+      "angle_deg": 0
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 46,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 47,
+      "angle_deg": 45
+    },
+    {
+      "op": "key",
+      "frame": 50,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 51,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 86,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 87,
+      "angle_deg": 90
+    },
+    {
+      "op": "key",
+      "frame": 90,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 91,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 126,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 127,
+      "angle_deg": 135
+    },
+    {
+      "op": "key",
+      "frame": 130,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 130,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 131,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 131,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 166,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 167,
+      "angle_deg": 180
+    },
+    {
+      "op": "key",
+      "frame": 170,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 170,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 171,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 171,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 206,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 207,
+      "angle_deg": 225
+    },
+    {
+      "op": "key",
+      "frame": 210,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 210,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 211,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 211,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 246,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 247,
+      "angle_deg": 270
+    },
+    {
+      "op": "key",
+      "frame": 250,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 250,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 251,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 251,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 286,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 287,
+      "angle_deg": 315
+    },
+    {
+      "op": "key",
+      "frame": 290,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 290,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 291,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 291,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "dir_000_E_t10"
+    },
+    {
+      "frame": 26,
+      "name": "dir_000_E_t16"
+    },
+    {
+      "frame": 60,
+      "name": "dir_045_SE_t10"
+    },
+    {
+      "frame": 66,
+      "name": "dir_045_SE_t16"
+    },
+    {
+      "frame": 100,
+      "name": "dir_090_S_t10"
+    },
+    {
+      "frame": 106,
+      "name": "dir_090_S_t16"
+    },
+    {
+      "frame": 140,
+      "name": "dir_135_SW_t10"
+    },
+    {
+      "frame": 146,
+      "name": "dir_135_SW_t16"
+    },
+    {
+      "frame": 180,
+      "name": "dir_180_W_t10"
+    },
+    {
+      "frame": 186,
+      "name": "dir_180_W_t16"
+    },
+    {
+      "frame": 220,
+      "name": "dir_225_NW_t10"
+    },
+    {
+      "frame": 226,
+      "name": "dir_225_NW_t16"
+    },
+    {
+      "frame": 260,
+      "name": "dir_270_N_t10"
+    },
+    {
+      "frame": 266,
+      "name": "dir_270_N_t16"
+    },
+    {
+      "frame": 300,
+      "name": "dir_315_NE_t10"
+    },
+    {
+      "frame": 306,
+      "name": "dir_315_NE_t16"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "spikes",
+      "node": "EarthSpikes",
+      "prop": "spikes_spawned"
+    },
+    {
+      "name": "origin",
+      "node": "Player",
+      "prop": "last_shot_origin"
+    },
+    {
+      "name": "dir",
+      "node": "Player",
+      "prop": "last_shot_direction"
+    },
+    {
+      "name": "dying_E",
+      "node": "D_E",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_SE",
+      "node": "D_SE",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_S",
+      "node": "D_S",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_SW",
+      "node": "D_SW",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_W",
+      "node": "D_W",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_NW",
+      "node": "D_NW",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_N",
+      "node": "D_N",
+      "prop": "is_dying"
+    },
+    {
+      "name": "dying_NE",
+      "node": "D_NE",
+      "prop": "is_dying"
+    }
+  ],
+  "expect": [
+    {
+      "name": "E: the Eye is untouched before its own cast",
+      "probe": "dying_E",
+      "never": "true",
+      "from": 1,
+      "to": 10
+    },
+    {
+      "name": "E: the Eye on the line dies after the cast",
+      "probe": "dying_E",
+      "eventually": "true",
+      "from": 11,
+      "to": 30
+    },
+    {
+      "name": "E: the cast number 1 happened",
+      "probe": "casts",
+      "eventually": "1",
+      "from": 10,
+      "to": 13
+    },
+    {
+      "name": "SE: the Eye is untouched before its own cast",
+      "probe": "dying_SE",
+      "never": "true",
+      "from": 1,
+      "to": 50
+    },
+    {
+      "name": "SE: the Eye on the line dies after the cast",
+      "probe": "dying_SE",
+      "eventually": "true",
+      "from": 51,
+      "to": 70
+    },
+    {
+      "name": "SE: the cast number 2 happened",
+      "probe": "casts",
+      "eventually": "2",
+      "from": 50,
+      "to": 53
+    },
+    {
+      "name": "S: the Eye is untouched before its own cast",
+      "probe": "dying_S",
+      "never": "true",
+      "from": 1,
+      "to": 90
+    },
+    {
+      "name": "S: the Eye on the line dies after the cast",
+      "probe": "dying_S",
+      "eventually": "true",
+      "from": 91,
+      "to": 110
+    },
+    {
+      "name": "S: the cast number 3 happened",
+      "probe": "casts",
+      "eventually": "3",
+      "from": 90,
+      "to": 93
+    },
+    {
+      "name": "SW: the Eye is untouched before its own cast",
+      "probe": "dying_SW",
+      "never": "true",
+      "from": 1,
+      "to": 130
+    },
+    {
+      "name": "SW: the Eye on the line dies after the cast",
+      "probe": "dying_SW",
+      "eventually": "true",
+      "from": 131,
+      "to": 150
+    },
+    {
+      "name": "SW: the cast number 4 happened",
+      "probe": "casts",
+      "eventually": "4",
+      "from": 130,
+      "to": 133
+    },
+    {
+      "name": "W: the Eye is untouched before its own cast",
+      "probe": "dying_W",
+      "never": "true",
+      "from": 1,
+      "to": 170
+    },
+    {
+      "name": "W: the Eye on the line dies after the cast",
+      "probe": "dying_W",
+      "eventually": "true",
+      "from": 171,
+      "to": 190
+    },
+    {
+      "name": "W: the cast number 5 happened",
+      "probe": "casts",
+      "eventually": "5",
+      "from": 170,
+      "to": 173
+    },
+    {
+      "name": "NW: the Eye is untouched before its own cast",
+      "probe": "dying_NW",
+      "never": "true",
+      "from": 1,
+      "to": 210
+    },
+    {
+      "name": "NW: the Eye on the line dies after the cast",
+      "probe": "dying_NW",
+      "eventually": "true",
+      "from": 211,
+      "to": 230
+    },
+    {
+      "name": "NW: the cast number 6 happened",
+      "probe": "casts",
+      "eventually": "6",
+      "from": 210,
+      "to": 213
+    },
+    {
+      "name": "N: the Eye is untouched before its own cast",
+      "probe": "dying_N",
+      "never": "true",
+      "from": 1,
+      "to": 250
+    },
+    {
+      "name": "N: the Eye on the line dies after the cast",
+      "probe": "dying_N",
+      "eventually": "true",
+      "from": 251,
+      "to": 270
+    },
+    {
+      "name": "N: the cast number 7 happened",
+      "probe": "casts",
+      "eventually": "7",
+      "from": 250,
+      "to": 253
+    },
+    {
+      "name": "NE: the Eye is untouched before its own cast",
+      "probe": "dying_NE",
+      "never": "true",
+      "from": 1,
+      "to": 290
+    },
+    {
+      "name": "NE: the Eye on the line dies after the cast",
+      "probe": "dying_NE",
+      "eventually": "true",
+      "from": 291,
+      "to": 310
+    },
+    {
+      "name": "NE: the cast number 8 happened",
+      "probe": "casts",
+      "eventually": "8",
+      "from": 290,
+      "to": 293
+    },
+    {
+      "name": "eight casts, eight volleys (no projectile besides the spikes)",
+      "probe": "shots",
+      "final": "8"
+    },
+    {
+      "name": "all spike nodes freed",
+      "probe": "spikes",
+      "final": "<missing>"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

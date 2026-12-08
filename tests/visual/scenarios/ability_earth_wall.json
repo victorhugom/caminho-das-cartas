@@ -1,0 +1,491 @@
+{
+  "name": "ability_earth_wall",
+  "description": "Sprint 01-D (D-110): the Earth spikes next to walls. Four casts, each at a dummy Eye: (1) a wall 100 px ahead with an Eye behind it: the line is cut, the Eye is safe; (2) a wall BEYOND the 160 px reach: the line is complete and the Eye inside it dies; (3) an Eye in front of a wall: the spikes before the wall still hurt it, the line then stops; (4) a wall right at the pivot (the geometry of ability_blocked_by_wall) with an Eye behind it: the cast is blocked as for any shot (no mana, no cooldown, no spikes) and the Eye is untouched.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4412,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 210,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "earth",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "WallR",
+      "pos": "Vector2(1018, 790)",
+      "size": "Vector2(4, 160)"
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "W_behind",
+      "pos": "Vector2(1068, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_behind",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_behind",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "WallL",
+      "pos": "Vector2(658, 790)",
+      "size": "Vector2(4, 160)"
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "W_inside",
+      "pos": "Vector2(788, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_inside",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_inside",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "WallD",
+      "pos": "Vector2(918, 940)",
+      "size": "Vector2(160, 4)"
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "W_front",
+      "pos": "Vector2(918, 880)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_front",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "W_front",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 125,
+      "name": "WallPB",
+      "pos": "Vector2(905, 774)",
+      "size": "Vector2(2, 80)"
+    },
+    {
+      "op": "spawn",
+      "frame": 125,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "W_blocked",
+      "pos": "Vector2(858, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 125,
+      "node": "W_blocked",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 125,
+      "node": "W_blocked",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "call",
+      "frame": 6,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 7,
+      "angle_deg": 0
+    },
+    {
+      "op": "key",
+      "frame": 10,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 11,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 46,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 47,
+      "angle_deg": 180
+    },
+    {
+      "op": "key",
+      "frame": 50,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 51,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 86,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 87,
+      "angle_deg": 90
+    },
+    {
+      "op": "key",
+      "frame": 90,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 91,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 126,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 127,
+      "angle_deg": 180
+    },
+    {
+      "op": "key",
+      "frame": 130,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 130,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 131,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 131,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "wall_1_t10"
+    },
+    {
+      "frame": 28,
+      "name": "wall_1_t18"
+    },
+    {
+      "frame": 60,
+      "name": "wall_2_t10"
+    },
+    {
+      "frame": 68,
+      "name": "wall_2_t18"
+    },
+    {
+      "frame": 100,
+      "name": "wall_3_t10"
+    },
+    {
+      "frame": 108,
+      "name": "wall_3_t18"
+    },
+    {
+      "frame": 140,
+      "name": "wall_4_t10"
+    },
+    {
+      "frame": 148,
+      "name": "wall_4_t18"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "blocked",
+      "node": "Player",
+      "prop": "shots_blocked"
+    },
+    {
+      "name": "spikes",
+      "node": "EarthSpikes",
+      "prop": "spikes_spawned"
+    },
+    {
+      "name": "stopped",
+      "node": "EarthSpikes",
+      "prop": "stopped_by_wall"
+    },
+    {
+      "name": "planned",
+      "node": "EarthSpikes",
+      "prop": "planned"
+    },
+    {
+      "name": "origin",
+      "node": "Player",
+      "prop": "last_shot_origin"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "behind",
+      "node": "W_behind",
+      "prop": "is_dying"
+    },
+    {
+      "name": "inside",
+      "node": "W_inside",
+      "prop": "is_dying"
+    },
+    {
+      "name": "front",
+      "node": "W_front",
+      "prop": "is_dying"
+    },
+    {
+      "name": "blk",
+      "node": "W_blocked",
+      "prop": "is_dying"
+    }
+  ],
+  "expect": [
+    {
+      "name": "case 1: the wall cuts the line",
+      "probe": "stopped",
+      "eventually": "true",
+      "from": 11,
+      "to": 25
+    },
+    {
+      "name": "case 1: only the spikes before the wall rise (2 at most, never a 3rd)",
+      "probe": "spikes",
+      "never": "3",
+      "from": 11,
+      "to": 49
+    },
+    {
+      "name": "case 1: the Eye behind the wall is never hurt",
+      "probe": "behind",
+      "never": "true",
+      "from": 1,
+      "to": 209
+    },
+    {
+      "name": "case 2: the wall beyond the reach does not cut the line",
+      "probe": "stopped",
+      "never": "true",
+      "from": 52,
+      "to": 89
+    },
+    {
+      "name": "case 2: all five spikes rise",
+      "probe": "spikes",
+      "eventually": "5",
+      "from": 52,
+      "to": 70
+    },
+    {
+      "name": "case 2: the Eye inside the reach dies",
+      "probe": "inside",
+      "eventually": "true",
+      "from": 51,
+      "to": 80
+    },
+    {
+      "name": "case 3: the wall 146 px away allows 4 spikes",
+      "probe": "spikes",
+      "eventually": "4",
+      "from": 92,
+      "to": 110
+    },
+    {
+      "name": "case 3: never a 5th",
+      "probe": "spikes",
+      "never": "5",
+      "from": 92,
+      "to": 110
+    },
+    {
+      "name": "case 3: the Eye before the wall dies",
+      "probe": "front",
+      "eventually": "true",
+      "from": 91,
+      "to": 120
+    },
+    {
+      "name": "case 4: the cast at the pivot wall is blocked",
+      "probe": "blocked",
+      "eventually": "1",
+      "from": 130,
+      "to": 135
+    },
+    {
+      "name": "case 4: no fourth cast",
+      "probe": "casts",
+      "final": "3"
+    },
+    {
+      "name": "case 4: no mana spent by the blocked cast",
+      "probe": "mana",
+      "final": "30.0"
+    },
+    {
+      "name": "case 4: the Eye behind the pivot wall is never hurt",
+      "probe": "blk",
+      "never": "true",
+      "from": 125,
+      "to": 209
+    },
+    {
+      "name": "three volleys in total",
+      "probe": "shots",
+      "final": "3"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}
