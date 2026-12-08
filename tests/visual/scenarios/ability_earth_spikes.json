@@ -1,52 +1,224 @@
 {
   "name": "ability_earth_spikes",
-  "description": "D-110 (V22 Terra V04): the Earth card raises a line of spikes along the aim instead of firing a projectile. A stationary EnemyEye (speed 0, 3 HP) stands 80 px to the player's left on the playground; the hand is earth, water, wind; aim left (180 deg); key 1 + one click. Expected: one cast (10 MP spent, Earth cooldown 1.10 s), 5 spikes raised one after another (0.08 s apart), the Eye takes the card damage once (3) and dies, the cast node frees itself after its animation, no projectile volley besides the spikes.",
+  "description": "D-110 (V22 Terra V04): the Earth card raises a line of spikes along the aim instead of firing a projectile. A stationary EnemyEye (speed 0, 3 HP) stands 80 px to the player's left on the playground; the hand is earth, water, wind; aim left (180 deg); key 1 + one click. Expected: one cast (10 MP spent, Earth cooldown 1.10 s), 5 spikes raised one after another (0.08 s apart), the Eye takes the card damage once (3) and dies, the cast node frees itself after its animation, no projectile volley besides the spikes. Sprint 01B: the line lies on the feet row (ground_start y = the player's y) while the card stays the visual origin.",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 4410,
-  "window": [960, 540],
+  "window": [
+    960,
+    540
+  ],
   "fps": 30,
   "frames": 70,
   "user_data": {
     "max_health": 9
   },
   "inputs": [
-    {"op": "spawn", "frame": 1, "scene": "res://enemies/enemyEye.tscn", "parent": ".", "name": "TestEye", "pos": "Vector2(838, 790)"},
-    {"op": "set", "frame": 1, "node": "TestEye", "prop": "speed", "value": 0},
-    {"op": "call", "frame": 2, "node": "Player", "method": "debug_equip", "args": [["earth", "water", "wind"]]},
-    {"op": "call", "frame": 3, "node": "Player", "method": "debug_set_mana", "args": [30]},
-    {"op": "aim", "frame": 4, "angle_deg": 180},
-    {"op": "key", "frame": 8, "keycode": 49, "pressed": true},
-    {"op": "action", "frame": 8, "action": "ui_attack", "pressed": true},
-    {"op": "key", "frame": 9, "keycode": 49, "pressed": false},
-    {"op": "action", "frame": 9, "action": "ui_attack", "pressed": false}
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "TestEye",
+      "pos": "Vector2(838, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "TestEye",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "earth",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 4,
+      "angle_deg": 180
+    },
+    {
+      "op": "key",
+      "frame": 8,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 8,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 9,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 9,
+      "action": "ui_attack",
+      "pressed": false
+    }
   ],
   "snapshots": [
-    {"frame": 7, "name": "before_cast"},
-    {"frame": 11, "name": "second_spike_hits_eye"},
-    {"frame": 19, "name": "line_complete_aoe"},
-    {"frame": 40, "name": "after_cast"}
+    {
+      "frame": 7,
+      "name": "before_cast"
+    },
+    {
+      "frame": 11,
+      "name": "second_spike_hits_eye"
+    },
+    {
+      "frame": 19,
+      "name": "line_complete_aoe"
+    },
+    {
+      "frame": 40,
+      "name": "after_cast"
+    }
   ],
   "probes": [
-    {"name": "casts", "node": "Player", "prop": "abilities_cast"},
-    {"name": "shots", "node": "Player", "prop": "shots_fired"},
-    {"name": "last", "node": "Player", "prop": "last_ability"},
-    {"name": "cd1", "node": "Player", "prop": "cooldown_slot_1"},
-    {"name": "spikes", "node": "EarthSpikes", "prop": "spikes_spawned"},
-    {"name": "spike_hits", "node": "EarthSpikes", "prop": "targets_damaged"},
-    {"name": "stopped", "node": "EarthSpikes", "prop": "stopped_by_wall"},
-    {"name": "enemy_hp", "node": "TestEye/Health", "prop": "current_health"},
-    {"name": "enemy_dying", "node": "TestEye", "prop": "is_dying"}
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "last",
+      "node": "Player",
+      "prop": "last_ability"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "spikes",
+      "node": "EarthSpikes",
+      "prop": "spikes_spawned"
+    },
+    {
+      "name": "spike_hits",
+      "node": "EarthSpikes",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "stopped",
+      "node": "EarthSpikes",
+      "prop": "stopped_by_wall"
+    },
+    {
+      "name": "enemy_hp",
+      "node": "TestEye/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "enemy_dying",
+      "node": "TestEye",
+      "prop": "is_dying"
+    },
+    {
+      "name": "ground_start",
+      "node": "EarthSpikes",
+      "prop": "ground_start"
+    }
   ],
   "expect": [
-    {"name": "one Earth cast", "probe": "casts", "eventually": "1", "from": 8, "to": 10},
-    {"name": "the cast is the Earth card", "probe": "last", "eventually": "earth", "from": 8, "to": 10},
-    {"name": "the spikes start with one spike", "probe": "spikes", "eventually": "1", "from": 8, "to": 10},
-    {"name": "five spikes rise one after another (no wall in the way)", "probe": "spikes", "eventually": "5", "from": 10, "to": 20},
-    {"name": "the line is not cut by a wall", "probe": "stopped", "eventually": "false", "from": 8, "to": 20},
-    {"name": "the Eye is hurt exactly once by the cast", "probe": "spike_hits", "eventually": "1", "from": 8, "to": 20},
-    {"name": "the card damage (3) kills the 3 HP Eye in one cast", "probe": "enemy_dying", "eventually": "true", "from": 8, "to": 25},
-    {"name": "the cast node frees itself after its animation", "probe": "spikes", "final": "<missing>"},
-    {"name": "only one volley in the run (the spikes, no extra projectile)", "probe": "shots", "final": "1"},
-    {"no_errors": true}
+    {
+      "name": "one Earth cast",
+      "probe": "casts",
+      "eventually": "1",
+      "from": 8,
+      "to": 10
+    },
+    {
+      "name": "the cast is the Earth card",
+      "probe": "last",
+      "eventually": "earth",
+      "from": 8,
+      "to": 10
+    },
+    {
+      "name": "the spikes start with one spike",
+      "probe": "spikes",
+      "eventually": "1",
+      "from": 8,
+      "to": 10
+    },
+    {
+      "name": "the line lies on the caster's feet row (y 790), under the card (x 900)",
+      "probe": "ground_start",
+      "eventually": "Vector2(900, 790)",
+      "from": 8,
+      "to": 12
+    },
+    {
+      "name": "five spikes rise one after another (no wall in the way)",
+      "probe": "spikes",
+      "eventually": "5",
+      "from": 10,
+      "to": 20
+    },
+    {
+      "name": "the line is not cut by a wall",
+      "probe": "stopped",
+      "eventually": "false",
+      "from": 8,
+      "to": 20
+    },
+    {
+      "name": "the Eye is hurt exactly once by the cast",
+      "probe": "spike_hits",
+      "eventually": "1",
+      "from": 8,
+      "to": 20
+    },
+    {
+      "name": "the card damage (3) kills the 3 HP Eye in one cast",
+      "probe": "enemy_dying",
+      "eventually": "true",
+      "from": 8,
+      "to": 25
+    },
+    {
+      "name": "the cast node frees itself after its animation",
+      "probe": "spikes",
+      "final": "<missing>"
+    },
+    {
+      "name": "only one volley in the run (the spikes, no extra projectile)",
+      "probe": "shots",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
   ]
 }
