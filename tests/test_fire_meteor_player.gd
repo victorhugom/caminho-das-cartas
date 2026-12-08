@@ -23,6 +23,10 @@ func before_test() -> void:
 	_player.position = FEET
 	_holder.add_child(_player)
 	_player.card_aim.aim_override = Vector2.RIGHT  # forced: the facing hint would turn it down
+	# the cursor is pinned too: other suites leave scripted/real mouse state behind and the aim point follows the cursor
+	CardAim.deterministic_input = true
+	var aim := _player.card_aim
+	aim.set_mouse_view_position(aim.get_viewport().get_canvas_transform() * (aim.orbit_center() + Vector2.RIGHT * 192.0))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 

@@ -6,13 +6,13 @@
   scratch "testbed" outside the repo, imported there, and tested there. Safe to run while the
   editor is open. Every Godot invocation has a hard timeout so a hang can never run away.
   Exit code 0 = all tests passed; 124 = timeout; other = gdUnit4/Godot failure.
-.PARAMETER Path       Test folder/file, res:// style (default res://tests)
+.PARAMETER Path       Test folder/file(s), res:// style, comma-separated for several in ONE Godot session (default res://tests)
 .PARAMETER Testbed    Scratch directory (must contain "testbed" in its name)
 .PARAMETER Godot      Godot executable (default: Steam install)
 .PARAMETER TimeoutSec Per-invocation timeout (default 300)
 #>
 param(
-    [string]$Path = "res://tests",
+    [string]$Path = "res://tests",   # "res://tests/a.gd,res://tests/b.gd" = one session, one import
     [string]$Testbed = "",
     [string]$Godot = "",
     [int]$TimeoutSec = 300
@@ -52,8 +52,8 @@ if ($importCode -eq 124) { Write-Host "[run_tests] import failed (code $importCo
 
 # 3. Run gdUnit4 headless. -c = continue after first failure, -rd = report directory.
 $reports = Join-Path $Testbed "reports"
-$code = Invoke-Godot @("--headless", "--path", "`"$Testbed`"", "-s", "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
-    "--ignoreHeadlessMode", "-c", "-a", $Path, "-rd", "`"$reports`"") "last-run.log"
+$code = Invoke-Godot (@("--headless", "--path", "`"$Testbed`"", "-s", "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+    "--ignoreHeadlessMode", "-c") + @($Path -split "," | Where-Object { $_ } | ForEach-Object { "-a"; $_.Trim() }) + @("-rd", "`"$reports`"")) "last-run.log"
 
 Get-Content (Join-Path $Testbed "last-run.log") -Tail 60
 

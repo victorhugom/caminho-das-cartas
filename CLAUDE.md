@@ -35,9 +35,22 @@ Sinais > referências diretas; `@onready var x: Tipo = $Caminho`. **Código novo
 Dados = `Resource`. Camadas de física nomeadas em `project.godot`. Inputs `ui_*` (E interage, Espaço/mouse ataca, botão direito
 esquiva, Q compra cartas). `gdformat --line-length 120` só em arquivos **novos** ou que você está criando.
 
+## Protocolo de validação V2.2 (decisão da direção, 2026-12-08 — substitui testes exaustivos a cada pequena funcionalidade)
+
+Jogo indie, não software de missão crítica: **o rigor é proporcional ao risco**. Orquestrador único: `tools\validate.ps1`.
+
+| Modo | Quando | O que faz | Meta |
+|---|---|---|---|
+| `-Mode Quick` (padrão) | durante o desenvolvimento | arquivos modificados → parse/lint/format → testes relacionados numa só sessão do Godot → erros do motor → relatório compacto | ~60 s |
+| `-Mode Integration` | ao concluir uma funcionalidade relevante | Quick + cenários relacionados (`coverage.json`) + integridade da árvore | ~5 min |
+| `-Mode Full` | marcos e releases (nunca após cada alteração) | suíte completa + `gate.ps1` (G1–G8, regressões visuais) + auditoria; mutação selecionada por criticidade, manual | — |
+
+Códigos de saída: 0 ok · 1 falha funcional · 2 falha de infraestrutura (timeout, nada rodou, contagem de testes diferente da esperada) · 3 outra validação em curso (trava por testbed). Passo não executado = **NÃO EXECUTADO**, nunca "aprovado"; adiado para a auditoria do marco.
+Autonomia: dentro da sprint autorizada, implementar → testar → corrigir → revalidar → commit local → documentar → seguir. Parar só por regressão funcional crítica, risco de perda de dados, mudança de mecânica aprovada, decisão artística relevante ou bloqueio técnico real. Diferenças cosméticas esperadas e pendências documentais menores se agrupam para a revisão do marco. Nunca alterar código de produção só para um teste passar. Baselines continuam exigindo aprovação humana; nada de push/merge. Detalhes: `docs/ai-dev-environment/validation.md`.
+
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 
-**Os 9 passos** valem para toda implementação; o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
+**Os 9 passos** valem para toda implementação, na profundidade do protocolo acima (Quick por padrão); o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
 
 1. **Entender** o pedido e a arquitetura afetada (ler os scripts/cenas envolvidos, autoloads usados, `tests/visual/coverage.json`). Dúvida real → perguntar; senão, decidir e registrar.
 2. **Snapshot inicial**: `.\tools\gate.ps1 -Snapshot` (registra o que já estava modificado).

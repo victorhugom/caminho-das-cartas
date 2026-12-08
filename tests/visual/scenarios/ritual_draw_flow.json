@@ -358,11 +358,11 @@
       "to": 95
     },
     {
-      "name": "the fire cooldown (0.55 s of game time) is still running after 2 real seconds and is over around frame 88",
+      "name": "the fire cooldown (0.90 s of game time, V22 meteor) is still running after 3 real seconds and is over around frame 115",
       "probe": "cooling",
       "eventually": "000",
-      "from": 84,
-      "to": 100
+      "from": 110,
+      "to": 125
     },
     {
       "no_errors": true

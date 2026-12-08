@@ -1,4 +1,4 @@
-# V22 — Fogo V04 (meteoro): planejamento técnico (NÃO implementado)
+# V22 — Fogo V04 (meteoro): planejamento técnico (histórico; implementado no Sprint 02 — ver [fire-meteor.md](fire-meteor.md). Mudança decidida pelo diretor: **as paredes PROTEGEM** os inimigos, ao contrário do que esta proposta dizia)
 
 Data: 2026-12-08 · Estado: **proposta para aprovação**. Nenhum código, arte ou teste do meteoro foi escrito. Fonte da arte: `fogo_v04.zip` (Handoff Mestre V22 §4: "Fogo: meteoro cai sobre o alvo; área; não projétil de trajetória reta").
 
