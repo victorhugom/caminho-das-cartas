@@ -142,6 +142,9 @@ var denied_serial := 0
 var last_cast_damage := 0.0
 ## the last Earth cast (EarthSpikes, freed when its animation ends), for probes
 var last_earth_spikes: EarthSpikes
+## Fire V04: the last meteor cast, and the clicks refused because the point was not a legal impact point
+var last_fire_meteor: FireMeteor
+var meteors_refused := 0
 ## state probes (scenarios read plain properties): mana, and the seconds left on each equipped ability
 var mana_now: float:
 	get:
@@ -421,6 +424,8 @@ func _update_firing(delta: float) -> void:
 			_cast(selected_shot, true)  # holding: repeats at the card's own cadence, refusals stay silent
 	if preparing != &"":
 		_refresh_preparation()
+	else:
+		_sync_shot_preview()
 
 func _facing_vector() -> Vector2:
 	match last_anim_direction:
@@ -482,6 +487,7 @@ func select_shot(id: StringName, animate := true) -> void:
 		shot_selections += 1
 	selected_shot = id
 	card_aim.set_card(def, animate)
+	_sync_shot_preview()
 
 
 ## Opens the preparation mode of a targeted card: preview on, orbit card = that card. Nothing is spent yet.
@@ -523,6 +529,17 @@ func _end_preparation() -> void:
 	preparing = &""
 	card_aim.clear_preview()
 	card_aim.set_card(AbilityTuning.get_def(selected_shot))
+	_sync_shot_preview()
+
+
+## Fire V04: while the meteor card is the selected shot the aim shows where it would fall (a pixel ring at the cursor
+## point, 48-192 px from the card); the ring turns red when the click would be refused (no mana or not a legal point).
+func _sync_shot_preview() -> void:
+	if preparing != &"" or card_aim == null or mana == null:
+		return
+	var def := AbilityTuning.get_def(selected_shot)
+	var live := def != null and abilities_enabled() and not _controls_blocked()
+	FireMeteor.sync_preview(card_aim, def if live else null, global_position, live and mana.can_spend(def.mana_cost))
 
 
 ## Keeps the preview colour honest: red when the click would be refused.
@@ -628,6 +645,11 @@ func _cast(id: StringName, silent := false) -> bool:
 			_deny(id)
 		return false
 	var shot := card_aim.solve_shot()
+	var meteor_point := card_aim.target_point()
+	if def.delivery == AbilityDef.Delivery.METEOR:
+		# the meteor needs a legal ground point, not a free muzzle: an illegal one is refused, nothing spent
+		shot.ok = FireMeteor.target_ok(get_world_2d(), global_position, meteor_point)
+		meteors_refused += 0 if shot.ok else 1
 	if not shot.ok:
 		shots_blocked += 1
 		if is_basic:
@@ -647,6 +669,10 @@ func _cast(id: StringName, silent := false) -> bool:
 		var parent := get_tree().current_scene
 		last_earth_spikes = EarthSpikes.cast(
 			parent, shot.origin, shot.direction, def, self, shooter.projectile_mask(), global_position.y
+		)
+	elif def.delivery == AbilityDef.Delivery.METEOR:
+		last_fire_meteor = FireMeteor.cast(
+			get_tree().current_scene, card_aim, meteor_point, def, self, shooter.projectile_mask()
 		)
 	else:
 		shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)

@@ -44,7 +44,7 @@ func _roomy_mana() -> void:
 
 func test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown() -> void:
 	_roomy_mana()  # the three casts cost 35 MP: more than the 30 MP base, and this test is about costs, not capacity
-	var cases := {0: [&"fire", 12.0, 0.50], 1: [&"water", 8.0, 0.35], 2: [&"wind", 15.0, 0.75]}
+	var cases := {0: [&"fire", 12.0, 0.90], 1: [&"water", 8.0, 0.35], 2: [&"wind", 15.0, 0.75]}
 	for slot: int in cases:
 		var before := _player.mana.current
 		assert_bool(_player.cast_slot(slot)).is_true()
@@ -105,10 +105,10 @@ func test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_coo
 	assert_bool(_player.cast_slot(2)).is_true()
 	assert_bool(_player.cast_slot(0)).is_false()
 	assert_bool(_player.cast_slot(1)).is_false()
-	_tick(0.41)  # water (0.35) is back, fire (0.50) is not
+	_tick(0.41)  # water (0.35) is back, fire (0.90) is not
 	assert_bool(_player.cast_slot(1)).is_true()
 	assert_bool(_player.cast_slot(0)).is_false()
-	_tick(0.2)
+	_tick(0.5)  # fire (0.90) is back at 0.91 s
 	assert_bool(_player.cast_slot(0)).is_true()
 
 
@@ -135,10 +135,11 @@ func test_empty_or_invalid_slots_do_nothing() -> void:
 	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 
-func test_fire_projectile_carries_the_ability_damage() -> void:
+func test_fire_meteor_carries_the_ability_damage() -> void:
 	assert_bool(_player.cast_slot(0)).is_true()
-	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal_approx(2.5, 1e-6)
-	assert_object(_player.shooter.last_projectile.source).is_same(_player)
+	assert_float(_player.last_fire_meteor.damage).is_equal_approx(2.5, 1e-6)  # V22 Fogo V04: a meteor, no projectile
+	assert_object(_player.last_fire_meteor.source).is_same(_player)
+	assert_object(_player.shooter.last_projectile).is_null()
 	_player.debug_deck([&"basic", &"fire", &"water"], [])
 	assert_bool(_player.cast_slot(0)).is_true()
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal(1.0)

@@ -74,8 +74,10 @@ func test_earth_is_ground_spikes_and_keeps_its_card_numbers() -> void:
 
 
 func test_the_other_shot_cards_still_fire_projectiles() -> void:
-	for id in [AbilityTuning.BASIC, AbilityTuning.FIRE, AbilityTuning.WATER, AbilityTuning.WIND]:
+	for id in [AbilityTuning.BASIC, AbilityTuning.WATER, AbilityTuning.WIND]:
 		assert_int(AbilityTuning.get_def(id).delivery).is_equal(AbilityDef.Delivery.PROJECTILE)
+	# Fogo V04 (D-112) has its own delivery; it is covered by test_fire_meteor.gd
+	assert_int(AbilityTuning.get_def(AbilityTuning.FIRE).delivery).is_equal(AbilityDef.Delivery.METEOR)
 
 
 func test_an_open_line_has_five_spikes_32_px_apart_along_the_aim() -> void:

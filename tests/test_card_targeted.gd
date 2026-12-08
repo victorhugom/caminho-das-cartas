@@ -112,7 +112,9 @@ func test_confirming_executes_spends_and_returns_to_the_previous_shooting_card()
 	assert_str(_player.preparing_name).is_equal("")
 	assert_str(_player.selected_shot_name).is_equal("fire")
 	assert_str(_player.orbit_card_name).is_equal("fire")
-	assert_bool(_player.card_aim.preview_active).is_false()
+	# the targeted preview is gone; what shows now is the selected Fire card's own meteor ring (Fogo V04)
+	assert_bool(_player.card_aim.preview_active).is_true()
+	assert_int(_player.card_aim.preview_style).is_equal(CardAim.PreviewStyle.METEOR)
 
 
 func test_the_confirming_click_does_not_also_fire_the_selected_card() -> void:

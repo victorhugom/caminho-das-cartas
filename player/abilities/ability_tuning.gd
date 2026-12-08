@@ -49,7 +49,7 @@ const _ART := {
 ## For the INSTANT card (Vidinha) the damage column is unused: its effect is HEAL_AMOUNT.
 const _TABLE := {
 	&"basic": ["Ataque Básico", 1.0, 0.0, 0.45],
-	&"fire": ["Fogo", 2.5, 12.0, 0.50],
+	&"fire": ["Fogo", 2.5, 12.0, 0.90],
 	&"water": ["Água", 1.5, 8.0, 0.35],
 	&"wind": ["Vento", 2.0, 15.0, 0.75],
 	&"earth": ["Terra", 3.0, 10.0, 1.10],
@@ -58,7 +58,7 @@ const _TABLE := {
 ## id -> rules text of the deck tooltip
 const _TEXT := {
 	&"basic": "Tiro mágico gratuito e infinito. Fica sempre na mão.",
-	&"fire": "Tiro de fogo: dano alto, cadência média.",
+	&"fire": "Meteoro no ponto marcado: cai em 0,6 s e explode em área. Paredes protegem.",
 	&"water": "Tiro de água: dano baixo, cadência rápida.",
 	&"wind": "Tiro de vento: veloz, cadência lenta.",
 	&"earth": "Espigões de terra em linha na direção da mira; o último explode em área.",
@@ -73,7 +73,7 @@ const HEAL_AMOUNT := 3
 ## Card ids whose projectile is NOT the default CONVENTIONAL one (D-85). Nothing pierces or explodes yet.
 const _BEHAVIOR := {}
 ## Shot cards that do not fire a projectile (AbilityDef.Delivery). Earth = ground spikes (V22 Terra V04, D-110).
-const _DELIVERY := {&"earth": AbilityDef.Delivery.GROUND_SPIKES}
+const _DELIVERY := {&"earth": AbilityDef.Delivery.GROUND_SPIKES, &"fire": AbilityDef.Delivery.METEOR}
 ## Earth spikes (numbers approved by Mateos 2026-12-08; review in playtest): spikes in a line along the aim, one every
 ## SPACING px, the next one INTERVAL s later, stopped by the first wall. Each target is hurt at most once per cast,
 ## by the card's damage; the last spike also bursts over AbilityDef.area_radius (the existing AREA default, 32 px).
@@ -82,6 +82,17 @@ const EARTH_SPIKE_SPACING := 32.0
 const EARTH_SPIKE_INTERVAL := 0.08
 ## Radius of the hit area of each spike (the 32x32 art, centred on its base).
 const EARTH_SPIKE_HIT_RADIUS := 14.0
+## Fire meteor (V22 Fogo V04, D-112; numbers authorised by Mateos 2026-12-08, to be revisited in the global balance):
+## the click confirms a ground point 48-192 px from the card; the card conjures FIRE_METEOR_CONJURE s, the meteor falls
+## FIRE_METEOR_FALL s from FIRE_METEOR_FALL_HEIGHT px above, and the damage (the card's, once per enemy) happens only at the
+## impact, inside FIRE_METEOR_RADIUS. Walls protect. Damage, mana, cooldown and uses are the card's own (table above).
+const FIRE_METEOR_RANGE_MIN := 48.0
+const FIRE_METEOR_RANGE_MAX := 192.0
+const FIRE_METEOR_RADIUS := 32.0
+const FIRE_METEOR_CONJURE := 0.33
+const FIRE_METEOR_FALL := 0.25
+const FIRE_METEOR_FALL_HEIGHT := 160.0
+const FIRE_METEOR_IMPACT_SCALE := 2.0
 ## Cards whose key is not "select a shot" (everything else is a SHOT). Experimental, balance = M4.
 const _KIND := {&"life": AbilityDef.Kind.INSTANT}
 ## Abilities a run can hold (the basic attack is not a card).
@@ -128,6 +139,10 @@ static func get_def(id: StringName) -> AbilityDef:
 	def.kind = _KIND.get(id, AbilityDef.Kind.SHOT)
 	def.delivery = _DELIVERY.get(id, AbilityDef.Delivery.PROJECTILE)
 	def.description = _TEXT.get(id, "")
+	if def.delivery == AbilityDef.Delivery.METEOR:
+		def.target_range = FIRE_METEOR_RANGE_MAX
+		def.target_range_min = FIRE_METEOR_RANGE_MIN
+		def.area_radius = FIRE_METEOR_RADIUS
 	def.behavior = _BEHAVIOR.get(id, Projectile.Behavior.CONVENTIONAL)
 	def.card_art = load("res://assets/cards/%s.png" % _ART[id][0])
 	def.card_icon = load("res://assets/cards/%s.png" % _ART[id][1])

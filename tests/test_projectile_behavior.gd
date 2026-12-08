@@ -114,7 +114,7 @@ func test_earth_kills_a_three_hp_eye_with_one_hit() -> void:
 func test_the_experimental_card_numbers_of_the_final_refinement() -> void:
 	var expected := {
 		&"basic": [1.0, 0.0, 0.45],
-		&"fire": [2.5, 12.0, 0.50],
+		&"fire": [2.5, 12.0, 0.90],  # V22 Fogo V04 (D-112): 0.50 -> 0.90 s
 		&"water": [1.5, 8.0, 0.35],
 		&"wind": [2.0, 15.0, 0.75],
 		&"earth": [3.0, 10.0, 1.10],

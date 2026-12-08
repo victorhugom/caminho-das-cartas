@@ -13,7 +13,7 @@ class KillWatcher:
 func test_tuning_table_matches_the_spec() -> void:
 	var table := {
 		&"basic": [1.0, 0.0, 0.45],
-		&"fire": [2.5, 12.0, 0.50],
+		&"fire": [2.5, 12.0, 0.90],
 		&"water": [1.5, 8.0, 0.35],
 		&"wind": [2.0, 15.0, 0.75],
 	}

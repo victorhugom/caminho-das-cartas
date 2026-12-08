@@ -1,0 +1,276 @@
+class_name FireMeteor
+extends Node2D
+## Fire V04 (V22 handoff, D-112): the Fire card no longer fires a projectile. The click confirms a ground point (the
+## cursor, clamped to the card's range); the point is FIXED. The card conjures at the orbit (0.33 s), the meteor falls
+## straight down onto the point (0.25 s) and the damage happens ONLY at the impact, in one area, once per enemy.
+## Walls protect: a point inside a wall, or not reachable in a straight line from the caster, is refused (the Player
+## spends nothing), and an enemy separated from the centre of the impact by a wall takes no damage.
+## Numbers live in AbilityTuning (FIRE_METEOR_*). Art: the approved Fogo V04 sheets (8 frames 32x32, pivot (16,16),
+## head towards +X: the falling sheet is turned 90 degrees). There is no telegraph art: the marker is procedural.
+## The cast runs on its own clock (_process), so it follows Engine.time_scale and pauses with the tree.
+
+signal impacted
+signal finished
+
+const SHEET_DIR := "res://assets/props/projectile/fire_v04/"
+const FRAMES := 8
+const FRAME_SIZE := Vector2i(32, 32)
+const PIVOT := Vector2(16, 16)
+## the impact sheet plays at its native 12 FPS; the other two are stretched over the authorised times
+const IMPACT_FPS := 12.0
+## obstacles that stop a line of sight: furniture (layer 3) + wall (layer 4), the same as CardAim.obstacle_mask
+const WALL_LAYERS := 12
+const HEAT := Color(1.0, 0.5, 0.12)
+
+static var _frames_cache := {}
+
+var damage := 0.0
+var source: Node
+var hurt_mask := 256
+var radius := AbilityTuning.FIRE_METEOR_RADIUS
+var conjure_time := AbilityTuning.FIRE_METEOR_CONJURE
+var fall_time := AbilityTuning.FIRE_METEOR_FALL
+var fall_height := AbilityTuning.FIRE_METEOR_FALL_HEIGHT
+var impact_scale := AbilityTuning.FIRE_METEOR_IMPACT_SCALE
+var follow: CardAim  # the orbiting card the conjuration sprite stays on
+
+## state probes (tests and scenarios)
+var impact_point := Vector2.ZERO
+var elapsed := 0.0
+var phase := &"conjuring"  # conjuring -> falling -> impact -> done
+var has_impacted := false
+var targets_damaged := 0
+var targets_shielded := 0
+
+var _damaged: Array[HurtBox] = []
+var _conjure: AnimatedSprite2D
+var _meteor: AnimatedSprite2D
+var _marker: _Marker
+
+
+## Creates and starts one cast under `parent`. `card` = the orbiting card, `point` = the confirmed ground point.
+static func cast(parent: Node, card: CardAim, point: Vector2, def: AbilityDef, by: Node, mask: int) -> FireMeteor:
+	var meteor := FireMeteor.new()
+	meteor.damage = def.damage_per_projectile()
+	meteor.radius = def.area_radius
+	meteor.source = by
+	meteor.hurt_mask = mask
+	meteor.follow = card
+	meteor.impact_point = point
+	parent.add_child(meteor)
+	meteor.global_position = point
+	meteor._sync_conjure()
+	return meteor
+
+
+## Is `point` a legal impact point for a caster standing at `from` (its feet)? Not inside a wall, and reachable in a
+## straight line (a wall between caster and point refuses it: closed rooms cannot be hit through the wall).
+static func target_ok(world: World2D, from: Vector2, point: Vector2, walls := WALL_LAYERS) -> bool:
+	if world == null:
+		return false
+	var space := world.direct_space_state
+	var inside := PhysicsPointQueryParameters2D.new()
+	inside.position = point
+	inside.collision_mask = walls
+	inside.collide_with_areas = false
+	if not space.intersect_point(inside, 1).is_empty():
+		return false
+	return line_clear(space, from, point, walls)
+
+
+## True when no wall/furniture body lies between the two points.
+static func line_clear(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, walls := WALL_LAYERS) -> bool:
+	var ray := PhysicsRayQueryParameters2D.create(from, to, walls)
+	ray.collide_with_areas = false
+	ray.collide_with_bodies = true
+	ray.hit_from_inside = true
+	return space.intersect_ray(ray).is_empty()
+
+
+func _init() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	name = "FireMeteor"
+
+
+func _ready() -> void:
+	_marker = _Marker.new()
+	_marker.owner_cast = self
+	_marker.z_index = 1
+	add_child(_marker)
+	_conjure = _sprite("conjuracao", FRAMES / conjure_time, false)
+	_conjure.name = "Conjure"
+	_conjure.z_index = 1
+
+
+func total_time() -> float:
+	return conjure_time + fall_time
+
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	if phase == &"conjuring":
+		_sync_conjure()
+		if elapsed >= conjure_time:
+			_begin_fall()
+	if phase == &"falling":
+		var t := clampf((elapsed - conjure_time) / fall_time, 0.0, 1.0)
+		_meteor.position = Vector2(0.0, -fall_height * (1.0 - t * t))
+		if elapsed >= total_time():
+			_impact()
+	if _marker != null:
+		_marker.queue_redraw()
+
+
+## The conjuration sprite stays on the orbiting card (or on the point when there is none).
+func _sync_conjure() -> void:
+	if _conjure != null:
+		_conjure.global_position = _card_position()
+
+
+func _card_position() -> Vector2:
+	if follow != null and is_instance_valid(follow):
+		return follow.get_muzzle_position()
+	return impact_point
+
+
+func _begin_fall() -> void:
+	phase = &"falling"
+	if _conjure != null:
+		_conjure.queue_free()
+		_conjure = null
+	_meteor = _sprite("percurso", FRAMES / fall_time, true)
+	_meteor.name = "Meteor"
+	_meteor.rotation = PI / 2.0  # the art flies towards +X: turned so the head points down
+	_meteor.z_index = 2
+	_meteor.position = Vector2(0.0, -fall_height)
+
+
+## The one moment of damage: everything inside `radius` of the point that no wall protects.
+func _impact() -> void:
+	phase = &"impact"
+	has_impacted = true
+	if _meteor != null:
+		_meteor.queue_free()
+		_meteor = null
+	if _marker != null:
+		_marker.queue_free()
+		_marker = null
+	var blast := _sprite("impacto", IMPACT_FPS, false)
+	blast.name = "Impact"
+	blast.scale = Vector2(impact_scale, impact_scale)
+	blast.z_index = 1
+	blast.animation_finished.connect(_finish)
+	CombatFx.burst(get_parent(), impact_point, HEAT, Vector2.UP, 12, 90.0, 0.4, 170.0)
+	_hurt_area()
+	impacted.emit()
+
+
+func _hurt_area() -> void:
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = radius
+	query.shape = circle
+	query.transform = Transform2D(0.0, impact_point)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	query.collision_mask = hurt_mask
+	for info in space.intersect_shape(query, 64):
+		var box := info["collider"] as HurtBox
+		if box == null or _damaged.has(box) or not box.can_be_hurt:
+			continue
+		if not line_clear(space, impact_point, _feet_of(box)):
+			targets_shielded += 1
+			continue
+		_damaged.append(box)
+		targets_damaged += 1
+		box.take_hit(damage, source)
+
+
+## Ground position of whoever owns the hurt box (the hurt box itself sits above the feet).
+static func _feet_of(box: HurtBox) -> Vector2:
+	var owner_node := box.get_parent() as Node2D
+	return owner_node.global_position if owner_node != null else box.global_position
+
+
+func _finish() -> void:
+	phase = &"done"
+	finished.emit()
+	queue_free()
+
+
+func _sprite(sheet: String, fps: float, looped: bool) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = _frames(sheet, fps, looped)
+	sprite.centered = false
+	sprite.offset = -PIVOT
+	add_child(sprite)
+	sprite.play(&"default")
+	return sprite
+
+
+## Keeps the aim preview of the selected card honest (Fire V04): while the selected shot is a METEOR the aim shows a
+## pixel ring where it would fall, red when the click would be refused (no mana or not a legal point); any other card
+## (or `def` null) shows nothing. 48-192 px from the card, 32 px radius (AbilityTuning.FIRE_METEOR_*).
+static func sync_preview(aim: CardAim, def: AbilityDef, feet: Vector2, affordable: bool) -> void:
+	if def == null or def.delivery != AbilityDef.Delivery.METEOR:
+		if aim.preview_active:
+			aim.clear_preview()
+		return
+	if not aim.preview_active:
+		aim.show_preview(def.target_range, def.area_radius, true, CardAim.PreviewStyle.METEOR, def.target_range_min)
+	aim.preview_valid = affordable and target_ok(aim.get_world_2d(), feet, aim.target_point())
+
+
+## Pixel-art ring around `centre` (1 px squares on whole pixels, never anti-aliased). Used by the marker of the cast and
+## by the aim preview, so both read the same.
+static func draw_ring(item: CanvasItem, centre: Vector2, ring_radius: float, color: Color, dashes := 0) -> void:
+	if ring_radius < 1.0:
+		return
+	var steps := int(ceilf(TAU * ring_radius))
+	var last := Vector2i(-99999, -99999)
+	var index := 0
+	for i in steps:
+		var a := TAU * float(i) / float(steps)
+		var p := Vector2i((centre + Vector2.from_angle(a) * ring_radius).round())
+		if p == last:
+			continue
+		last = p
+		index += 1
+		if dashes > 0 and (index / dashes) % 2 == 1:
+			continue
+		item.draw_rect(Rect2(Vector2(p), Vector2.ONE), color)
+
+
+static func _frames(sheet: String, fps: float, looped: bool) -> SpriteFrames:
+	var key := "%s@%.3f" % [sheet, fps]
+	if _frames_cache.has(key):
+		return _frames_cache[key]
+	var texture := load(SHEET_DIR + sheet + ".png") as Texture2D
+	var frames := SpriteFrames.new()
+	frames.set_animation_loop(&"default", looped)
+	frames.set_animation_speed(&"default", fps)
+	for i in FRAMES:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2(Vector2(i * FRAME_SIZE.x, 0), Vector2(FRAME_SIZE))
+		frames.add_frame(&"default", atlas)
+	_frames_cache[key] = frames
+	return frames
+
+
+## The anticipation: the full area as a ring, plus a second ring closing on the centre until the impact.
+class _Marker:
+	extends Node2D
+	var owner_cast: FireMeteor
+
+	func _draw() -> void:
+		if owner_cast == null:
+			return
+		var progress := clampf(owner_cast.elapsed / owner_cast.total_time(), 0.0, 1.0)
+		var r := owner_cast.radius
+		FireMeteor.draw_ring(self, Vector2.ZERO, r, Color(HEAT.r, HEAT.g, HEAT.b, 0.55))
+		FireMeteor.draw_ring(
+			self, Vector2.ZERO, maxf(r * (1.0 - progress), 1.0), Color(1.0, 0.85, 0.4, 0.5 + 0.4 * progress)
+		)
+		draw_rect(Rect2(-1, -1, 2, 2), Color(1.0, 0.85, 0.4, 0.8))

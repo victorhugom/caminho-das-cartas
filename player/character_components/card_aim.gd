@@ -12,6 +12,8 @@ class_name CardAim extends Node2D
 signal aimed(direction: Vector2)
 
 enum AimSource { MOUSE, MOVE_DIRECTION, STICK }
+## LINE: dashed line + filled circle (targeted abilities). METEOR: pixel-art ring only (Fire V04).
+enum PreviewStyle { LINE, METEOR }
 
 ## Device id carried by mouse events injected by the scenario driver (a real mouse is device 0).
 const SCRIPTED_DEVICE := -3
@@ -93,6 +95,9 @@ var preview_active := false
 var preview_range := 0.0
 var preview_radius := 0.0
 var preview_valid := true
+## nearest distance the preview/target point keeps from the orbit centre (Fire meteor: 48 px); 0 = only min_aim_distance
+var preview_range_min := 0.0
+var preview_style := PreviewStyle.LINE
 var _recoil_amount := 0.0
 var _behind := false
 ## true while the card is drawn behind the body (aiming away from the camera)
@@ -492,11 +497,15 @@ func orbit_art() -> Texture2D:
 
 ## Preparation preview of a targeted ability: a line along the aim and a circle where it would land.
 ## `valid` tints it (red = cannot be confirmed). Cleared with clear_preview().
-func show_preview(range_px: float, radius_px: float, valid := true) -> void:
+func show_preview(
+	range_px: float, radius_px: float, valid := true, style := PreviewStyle.LINE, range_min_px := 0.0
+) -> void:
 	preview_active = true
 	preview_range = range_px
 	preview_radius = radius_px
 	preview_valid = valid
+	preview_style = style
+	preview_range_min = range_min_px
 	if _preview == null:
 		_preview = _AimPreview.new()
 		_preview.name = "Preview"
@@ -517,7 +526,7 @@ func clear_preview() -> void:
 func target_point() -> Vector2:
 	var center := orbit_center()
 	var cursor_distance := (mouse_world_position() - center).length() if mouse_active else preview_range
-	return center + aim_direction * clampf(cursor_distance, min_aim_distance, preview_range)
+	return center + aim_direction * clampf(cursor_distance, maxf(min_aim_distance, preview_range_min), preview_range)
 
 
 class _AimPreview:
@@ -532,6 +541,11 @@ class _AimPreview:
 			return
 		var origin := owner_aim.orbit_center() - global_position
 		var target := owner_aim.target_point() - global_position
+		if owner_aim.preview_style == PreviewStyle.METEOR:
+			var heat := Color(1.0, 0.5, 0.12, 0.75) if owner_aim.preview_valid else Color(1.0, 0.25, 0.3, 0.8)
+			FireMeteor.draw_ring(self, target, owner_aim.preview_radius, heat, 3)
+			draw_rect(Rect2(target - Vector2.ONE, Vector2(2, 2)), heat)
+			return
 		var col := Color(0.55, 1.0, 0.8, 0.9) if owner_aim.preview_valid else Color(1.0, 0.3, 0.35, 0.9)
 		draw_dashed_line(origin, target, col, 1.0, 3.0)
 		draw_circle(target, owner_aim.preview_radius, Color(col.r, col.g, col.b, 0.18))

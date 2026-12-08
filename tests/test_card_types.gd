@@ -106,9 +106,9 @@ func test_the_left_button_fires_the_selected_card_and_spends_its_own_mana_and_co
 func test_every_shot_of_a_held_button_pays_mana_at_the_cards_cadence() -> void:
 	_key(KEY_1)
 	_click()
-	_tick(0.56)
+	_tick(0.91)  # Fogo V04: 0.90 s of cooldown
 	assert_bool(_player._cast(_player.selected_shot, true)).is_true()
-	var regenerated := 0.56 * AbilityTuning.MANA_REGEN_PER_SECOND
+	var regenerated := 0.91 * AbilityTuning.MANA_REGEN_PER_SECOND
 	assert_float(AbilityTuning.MAX_MANA - _player.mana.current + regenerated).is_equal_approx(24.0, 1e-3)
 	assert_bool(_player._cast(_player.selected_shot, true)).is_false()  # cooling down: silent, no denial counted
 	assert_int(_player.mana_denied).is_equal(0)

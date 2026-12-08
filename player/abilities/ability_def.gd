@@ -15,7 +15,8 @@ enum Kind { SHOT, INSTANT, TARGETED, UNLOCK }
 ## How a SHOT reaches its targets (V22, D-110):
 ##  PROJECTILE    - a flying projectile from the card (every shot card so far).
 ##  GROUND_SPIKES - Earth V04: spikes emerge one after another in a line along the aim (EarthSpikes), no projectile.
-enum Delivery { PROJECTILE, GROUND_SPIKES }
+##  METEOR        - Fire V04 (D-112): the click confirms a ground point; a meteor falls on it after a delay (FireMeteor).
+enum Delivery { PROJECTILE, GROUND_SPIKES, METEOR }
 
 var id: StringName
 var kind := Kind.SHOT
@@ -36,6 +37,8 @@ var card_icon: Texture2D
 var effect: AbilityEffect
 ## TARGETED preview: how far the target may be from the player and the radius of the affected area (pixels).
 var target_range := 120.0
+## nearest distance (from the card) a METEOR may be aimed at; 0 = no minimum
+var target_range_min := 0.0
 var target_radius := 24.0
 ## What the projectile of a SHOT does on contact (Projectile.Behavior). CONVENTIONAL unless the card says otherwise.
 var behavior := Projectile.Behavior.CONVENTIONAL
