@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/water/watercardbg.png" id="1_ubeca"]
+[ext_resource type="Texture2D" path="res://assets/cards/water/watershooticon.png" id="2_jo7l1"]
+[ext_resource type="Resource" path="res://player/projectile/playerProjectile/water_projectile.tres" id="3_df680"]
+[ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_x6xcu"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="5_sr8ql"]
+
+[sub_resource type="Resource" id="Resource_it2aq"]
+script = ExtResource("4_x6xcu")
+count = 2
+interval = 0.12
+speed = 229.99999999999997
+projectile_config = ExtResource("3_df680")
+
+[resource]
+script = ExtResource("5_sr8ql")
+id = &"water_lance"
+display_name = "Lanca dagua"
+description = "Experimental: duas lancas de agua em rajada."
+element = 1
+rarity = 0
+damage_mult = 2.0
+mana_cost = 10.0
+cooldown = 0.6
+range_min = 0.0
+range_max = 0.0
+area_radius = 32.0
+uses = 0
+delivery = SubResource("Resource_it2aq")
+card_bg = ExtResource("1_ubeca")
+card_icon = ExtResource("2_jo7l1")
+sheet_dir = ""
+experimental = true
+placeholder = false
+provisional = true
+in_collection = false
+playtest_reserve = false
