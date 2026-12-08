@@ -53,7 +53,7 @@ func start_new_run() -> void:
 ## journey (saved selection, or the collection up to 12 cards with its first 3 in hand).
 func starting_build() -> Dictionary:
 	if playtest_reserve:
-		return {"hand": AbilityTuning.PLAYTEST_LOADOUT, "reserve": AbilityTuning.PLAYTEST_DECK}
+		return {"hand": AbilityTuning.PLAYTEST_LOADOUT, "reserve": AbilityTuning.playtest_deck()}
 	var plan := current_profile().journey_plan()
 	var hand := _ids(plan["hand"])
 	var reserve: Array[StringName] = []

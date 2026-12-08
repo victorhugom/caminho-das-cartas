@@ -3,7 +3,8 @@ extends Node2D
 ## Earth V04 (V22 handoff, D-110): the Earth card no longer fires a projectile. Spikes emerge one after another in a
 ## straight line along the aim, starting at the orbiting card, and the line stops at the first wall. Each spike hurts
 ## the enemy hurt boxes under it; the last one also bursts over an area. A target is hurt AT MOST ONCE per cast.
-## Numbers live in AbilityTuning (EARTH_SPIKE_*); damage, mana and cooldown are the card's own (unchanged).
+## Numbers: the defaults below are the module's own; each card sets its own through its SequentialDelivery (Sprint 03),
+## the Earth card's numbers live in AbilityTuning (EARTH_SPIKE_*); damage, mana and cooldown are the card's own.
 ## Art: the six approved Terra V04 sheets (8 frames 32x32, 12 FPS, one-shot, pivot (16,25)).
 ## Ground plane (Sprint 01B): the card stays the visual origin of the cast (the "cast" sprite), but the line itself
 ## lies on the ground: it starts under the card at the caster's feet row (`ground_y`), so the spikes, their 14 px hit
@@ -14,6 +15,7 @@ extends Node2D
 signal finished
 
 const SHEET_DIR := "res://assets/props/projectile/earth_v04/"
+const SHEET_NAMES: Array[String] = ["cast", "dust", "small", "medium", "large", "aoe"]
 const FRAMES := 8
 const FPS := 12.0
 const FRAME_SIZE := Vector2i(32, 32)
@@ -29,10 +31,11 @@ var source: Node
 ## physics layers of the hurt boxes the spikes may hit (areas) and of what stops the line (bodies)
 var hurt_mask := 256
 var wall_mask := 12
-var count := AbilityTuning.EARTH_SPIKE_COUNT
-var spacing := AbilityTuning.EARTH_SPIKE_SPACING
-var interval := AbilityTuning.EARTH_SPIKE_INTERVAL
-var hit_radius := AbilityTuning.EARTH_SPIKE_HIT_RADIUS
+var count := 5
+var spacing := 32.0
+var interval := 0.08
+var hit_radius := 14.0
+var sheet_dir := SHEET_DIR
 var aoe_radius := 32.0
 
 ## state probes (tests and scenarios)
@@ -48,9 +51,23 @@ var _damaged: Array[HurtBox] = []
 
 ## Creates and starts one cast under `parent`. `origin` = the card, `dir` = the aim (world space).
 static func cast(
-	parent: Node, origin: Vector2, dir: Vector2, def: AbilityDef, by: Node, mask: int, ground_y := NAN
+	parent: Node,
+	origin: Vector2,
+	dir: Vector2,
+	def: AbilityDef,
+	by: Node,
+	mask: int,
+	ground_y := NAN,
+	settings: SequentialDelivery = null
 ) -> EarthSpikes:
 	var spikes := EarthSpikes.new()
+	if settings != null:
+		spikes.count = settings.count
+		spikes.spacing = settings.spacing
+		spikes.interval = settings.interval
+		spikes.hit_radius = settings.hit_radius
+	if def.sheet_dir != "":
+		spikes.sheet_dir = def.sheet_dir.trim_suffix("/") + "/"
 	spikes.damage = def.damage_per_projectile()
 	spikes.aoe_radius = def.area_radius
 	spikes.source = by
@@ -144,7 +161,7 @@ func _hurt_around(point: Vector2, radius: float) -> void:
 
 func _add_sprite(sheet: String, local: Vector2, host: Node = self) -> void:
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = _frames(sheet)
+	sprite.sprite_frames = _frames(sheet_dir, sheet)
 	sprite.centered = false
 	sprite.offset = -PIVOT
 	sprite.position = local
@@ -169,10 +186,11 @@ func _exit_tree() -> void:
 			spike.queue_free()
 
 
-static func _frames(sheet: String) -> SpriteFrames:
-	if _frames_cache.has(sheet):
-		return _frames_cache[sheet]
-	var texture := load(SHEET_DIR + sheet + ".png") as Texture2D
+static func _frames(dir: String, sheet: String) -> SpriteFrames:
+	var key := dir + sheet
+	if _frames_cache.has(key):
+		return _frames_cache[key]
+	var texture := load(key + ".png") as Texture2D
 	var frames := SpriteFrames.new()
 	frames.set_animation_loop(&"default", false)
 	frames.set_animation_speed(&"default", FPS)
@@ -181,5 +199,5 @@ static func _frames(sheet: String) -> SpriteFrames:
 		atlas.atlas = texture
 		atlas.region = Rect2(Vector2(i * FRAME_SIZE.x, 0), Vector2(FRAME_SIZE))
 		frames.add_frame(&"default", atlas)
-	_frames_cache[sheet] = frames
+	_frames_cache[key] = frames
 	return frames

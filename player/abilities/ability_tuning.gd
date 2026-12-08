@@ -125,6 +125,8 @@ static var _extra := {}  # id -> AbilityDef registered from outside (future card
 static func get_def(id: StringName) -> AbilityDef:
 	if _extra.has(id):
 		return _extra[id]
+	if not _TABLE.has(id) and CardCatalog.has(id):
+		return CardCatalog.ability_def(id)  # a CardDefinition of res://cards/defs (Sprint 03)
 	if not _TABLE.has(id):
 		return UpgradeCatalog.ability_def(id)  # null for an unknown id
 	if _cache.has(id):
@@ -163,7 +165,45 @@ static func get_def(id: StringName) -> AbilityDef:
 
 ## true for the cards a run can hold (the basic card is one of them: a free, infinite, pinned deck card, D-84)
 static func is_card(id: StringName) -> bool:
-	return id == BASIC or CARD_IDS.has(id) or _extra.has(id) or UpgradeCatalog.has(id)
+	return id == BASIC or CARD_IDS.has(id) or _extra.has(id) or UpgradeCatalog.has(id) or CardCatalog.has(id)
+
+
+## ids that belong to the original six cards or to the upgrades: persistent, never reusable by a CardDefinition
+static func is_legacy_id(id: StringName) -> bool:
+	if _TABLE.has(id) or UpgradeCatalog.has(id):
+		return true
+	return ProfileCatalog.COLLECTION_IDS.has(id) or ProfileCatalog.SINGLE_USE_IDS.has(id)
+
+
+## Playtest reserve: the original cards plus the catalog cards that ask for it (flag, default off).
+static func playtest_deck() -> Array[StringName]:
+	var deck := PLAYTEST_DECK.duplicate()
+	for id in CardCatalog.playtest_ids():
+		if not deck.has(id):
+			deck.append(id)
+	return deck
+
+
+## The module a legacy card runs through: the Earth / Fire numbers live here (the shared modules read none).
+static func legacy_module(delivery: int) -> DeliveryModule:
+	match delivery:
+		AbilityDef.Delivery.GROUND_SPIKES:
+			var seq := SequentialDelivery.new()
+			seq.count = EARTH_SPIKE_COUNT
+			seq.spacing = EARTH_SPIKE_SPACING
+			seq.interval = EARTH_SPIKE_INTERVAL
+			seq.hit_radius = EARTH_SPIKE_HIT_RADIUS
+			return seq
+		AbilityDef.Delivery.METEOR:
+			var meteor := MeteorDelivery.new()
+			meteor.conjure = FIRE_METEOR_CONJURE
+			meteor.fall = FIRE_METEOR_FALL
+			meteor.height = FIRE_METEOR_FALL_HEIGHT
+			meteor.impact_scale = FIRE_METEOR_IMPACT_SCALE
+			return meteor
+		AbilityDef.Delivery.AREA_BURST:
+			return AreaBurstDelivery.new()
+	return ProjectileDelivery.new()
 
 
 ## Adds a card from outside the table (a future card, or a test double). The player needs no change for it.

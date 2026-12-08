@@ -16,11 +16,24 @@ enum Kind { SHOT, INSTANT, TARGETED, UNLOCK }
 ##  PROJECTILE    - a flying projectile from the card (every shot card so far).
 ##  GROUND_SPIKES - Earth V04: spikes emerge one after another in a line along the aim (EarthSpikes), no projectile.
 ##  METEOR        - Fire V04 (D-112): the click confirms a ground point; a meteor falls on it after a delay (FireMeteor).
-enum Delivery { PROJECTILE, GROUND_SPIKES, METEOR }
+##  AREA_BURST    - Sprint 03: an area hit on a ground point with no falling object (AreaBurstDelivery).
+## The behaviour itself lives in a DeliveryModule (`module`); this enum is the legacy classification kept for probes.
+enum Delivery { PROJECTILE, GROUND_SPIKES, METEOR, AREA_BURST }
 
 var id: StringName
 var kind := Kind.SHOT
 var delivery := Delivery.PROJECTILE
+## The delivery module with this card's own parameters (null = the default one for `delivery`, see get_module)
+var module: DeliveryModule
+## folder with the card's sprite sheets ("" = the module's default); art conventions in docs/card-creation.md
+var sheet_dir := ""
+## experimental / placeholder cards (Sprint 03): never in the normal progression; placeholder = temporary art
+var experimental := false
+var placeholder := false
+## sound references (stored for the audio stage; nothing plays them yet)
+var sfx_cast: AudioStream
+var sfx_travel: AudioStream
+var sfx_impact: AudioStream
 var display_name := ""
 var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
 ## Total damage of one cast, in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of the cast).
@@ -55,6 +68,13 @@ var shoot_interval := 0.1
 ## Damage each projectile carries: the cast total split evenly.
 func damage_per_projectile() -> float:
 	return damage_mult * AbilityTuning.BASE_DAMAGE / float(maxi(projectiles, 1))
+
+
+## The module that carries the cast out: the card's own, or the default one of its legacy `delivery`.
+func get_module() -> DeliveryModule:
+	if module == null:
+		module = AbilityTuning.legacy_module(delivery)
+	return module
 
 
 func is_shot() -> bool:

@@ -22,7 +22,7 @@ static var _extra_single_use: Array[StringName] = []
 
 static func is_collection_card(id: String) -> bool:
 	var key := StringName(id)
-	return COLLECTION_IDS.has(key) or _extra_collection.has(key)
+	return COLLECTION_IDS.has(key) or _extra_collection.has(key) or CardCatalog.in_collection(key)
 
 
 static func is_single_use(id: String) -> bool:

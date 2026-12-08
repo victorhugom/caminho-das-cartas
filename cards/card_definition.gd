@@ -1,0 +1,106 @@
+class_name CardDefinition
+extends Resource
+## THE source of truth of one new card (Sprint 03, D-113): one `.tres` per card in `res://cards/defs/`, named
+## `<id>.tres`.
+## The CardCatalog finds it, validates it and registers it; `to_ability_def()` builds the AbilityDef that HUD, deck,
+## ritual and Player already consume (AbilityDef stays the runtime interface). The six original cards still live in
+## AbilityTuning (their migration is F5, after the mana economy); ids are persistent identifiers used by saves.
+## Create cards with `.\tools\new-card.ps1` (docs/card-creation.md): it writes this resource through ResourceSaver.
+
+enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
+
+@export_group("Identity")
+## unique and STABLE (it is the id stored in saves): lower_snake_case, 2-32 chars, same as the file name
+@export var id: StringName = &""
+@export var display_name := ""
+@export_multiline var description := ""
+@export var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
+@export var rarity: Rarity = Rarity.COMMON
+
+@export_group("Numbers")
+## total damage of one cast in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of a volley)
+@export_range(0.0, 20.0, 0.1) var damage_mult := 1.0
+@export_range(0.0, 100.0, 0.5) var mana_cost := 0.0
+@export_range(0.05, 60.0, 0.05) var cooldown := 0.5
+## aiming range from the card in px (0 = the default of the module); ground-point cards use both
+@export_range(0.0, 1000.0, 1.0) var range_min := 0.0
+@export_range(0.0, 1000.0, 1.0) var range_max := 0.0
+## radius of the affected area in px (meteor, area burst, last hit of a sequence)
+@export_range(0.0, 256.0, 1.0) var area_radius := 32.0
+## copies/uses per the current rules: 0 = no per-card limit (units owned in the run define availability). Reserved.
+@export var uses := 0
+
+@export_group("Delivery")
+## how the card reaches its targets, with THIS card's parameters (ProjectileDelivery, SequentialDelivery,
+## MeteorDelivery, AreaBurstDelivery)
+@export var delivery: DeliveryModule
+
+@export_group("Art")
+## card face (background + icon). null = the generic card of the element, ONLY allowed with `placeholder`
+@export var card_bg: Texture2D
+@export var card_icon: Texture2D
+## folder with the cast/travel/impact sheets the delivery needs ("" = the module's default art)
+@export_dir var sheet_dir := ""
+
+@export_group("Sound")
+## references for the audio stage (nothing plays them yet)
+@export var sfx_cast: AudioStream
+@export var sfx_travel: AudioStream
+@export var sfx_impact: AudioStream
+
+@export_group("Availability")
+## experimental cards exist only in debug builds and can never be in the permanent collection
+@export var experimental := false
+## temporary art / sheets (requires `experimental`)
+@export var placeholder := false
+## numbers are provisional until the mana economy exists (informational; the catalog lists them)
+@export var provisional := true
+## joins the permanent profile collection (progression). Default OFF: a card in the catalog is NOT in progression/loot
+@export var in_collection := false
+## is in the reserve of the playtest builds (playtest.ps1 / Globals.playtest_reserve). Default OFF
+@export var playtest_reserve := false
+
+
+## Builds the runtime AbilityDef (the data the rest of the game reads).
+func to_ability_def() -> AbilityDef:
+	var def := AbilityDef.new()
+	def.id = id
+	def.display_name = display_name
+	def.description = description
+	def.element = element
+	def.damage_mult = damage_mult
+	def.mana_cost = mana_cost
+	def.cooldown = cooldown
+	def.area_radius = area_radius
+	if range_max > 0.0:
+		def.target_range = range_max
+	def.target_range_min = range_min
+	def.sheet_dir = sheet_dir
+	def.sfx_cast = sfx_cast
+	def.sfx_travel = sfx_travel
+	def.sfx_impact = sfx_impact
+	def.experimental = experimental
+	def.placeholder = placeholder
+	def.card_art = card_bg if card_bg != null else _element_art("cardbg")
+	def.card_icon = card_icon if card_icon != null else _element_art("shooticon")
+	if delivery != null:
+		delivery.apply_to(def)
+		def.module = delivery
+		def.delivery = delivery.legacy_delivery()
+	return def
+
+
+func _element_art(suffix: String) -> Texture2D:
+	var dir := (
+		(
+			{
+				Enums.ELEMENTS.Water: "water",
+				Enums.ELEMENTS.Earth: "earth",
+				Enums.ELEMENTS.Fire: "fire",
+				Enums.ELEMENTS.Air: "air",
+			}
+			. get(element, "neutral")
+		)
+		as String
+	)
+	return load("res://assets/cards/%s/%s%s.png" % [dir, dir, suffix]) as Texture2D

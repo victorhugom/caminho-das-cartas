@@ -140,10 +140,15 @@ var last_denied_id: StringName = &""
 var denied_serial := 0
 ## total damage of the last cast (the multiplier x BASE_DAMAGE), for probes
 var last_cast_damage := 0.0
-## the last Earth cast (EarthSpikes, freed when its animation ends), for probes
-var last_earth_spikes: EarthSpikes
-## Fire V04: the last meteor cast, and the clicks refused because the point was not a legal impact point
-var last_fire_meteor: FireMeteor
+## the effect node of the last non-projectile cast (freed when its animation ends), and its typed probe views
+var last_delivery: Node
+var last_earth_spikes: EarthSpikes:
+	get:
+		return last_delivery as EarthSpikes if is_instance_valid(last_delivery) else null
+var last_fire_meteor: FireMeteor:
+	get:
+		return last_delivery as FireMeteor if is_instance_valid(last_delivery) else null
+## clicks refused because the aimed ground point was not a legal one (ground-point cards)
 var meteors_refused := 0
 ## state probes (scenarios read plain properties): mana, and the seconds left on each equipped ability
 var mana_now: float:
@@ -277,9 +282,8 @@ func _ready() -> void:
 	if EarthPlaytest.enabled() and abilities_enabled():
 		debug_equip([&"basic", &"earth", &"fire"])  # the hand to compare Earth with the free shot and Fire
 		debug_earth_arena()  # debug-only controlled environment (playtest.ps1 -Earth)
-	if FirePlaytest.enabled() and abilities_enabled():
-		debug_equip([&"basic", &"fire", &"earth"])  # the hand to compare the Fire meteor with the free shot and Earth
-		debug_fire_arena()  # debug-only controlled environment (playtest.ps1 -Fire)
+	if CardPlaytest.enabled() and abilities_enabled():
+		CardPlaytest.setup(self)  # debug-only arena of any card (playtest.ps1 -Fire / -Card <id>)
 
 	ability_hud = AbilityHud.new()
 	ability_hud.name = "AbilityHud"
@@ -542,7 +546,7 @@ func _sync_shot_preview() -> void:
 		return
 	var def := AbilityTuning.get_def(selected_shot)
 	var live := def != null and abilities_enabled() and not _controls_blocked()
-	FireMeteor.sync_preview(card_aim, def if live else null, global_position, live and mana.can_spend(def.mana_cost))
+	DeliveryModule.sync_preview(card_aim, def if live else null, global_position, live and mana.can_spend(def.mana_cost))
 
 
 ## Keeps the preview colour honest: red when the click would be refused.
@@ -647,12 +651,21 @@ func _cast(id: StringName, silent := false) -> bool:
 		if not silent:
 			_deny(id)
 		return false
-	var shot := card_aim.solve_shot()
-	var meteor_point := card_aim.target_point()
-	if def.delivery == AbilityDef.Delivery.METEOR:
-		# the meteor needs a legal ground point, not a free muzzle: an illegal one is refused, nothing spent
-		shot.ok = FireMeteor.target_ok(get_world_2d(), global_position, meteor_point)
-		meteors_refused += 0 if shot.ok else 1
+	var module := def.get_module()
+	var ctx := CastContext.new()
+	ctx.player = self
+	ctx.def = def
+	ctx.aim = card_aim
+	ctx.shot = card_aim.solve_shot()
+	ctx.point = card_aim.target_point()
+	ctx.mask = shooter.projectile_mask()
+	ctx.shooter = shooter
+	ctx.follow_up = _follow_up_origin
+	ctx.feet = global_position
+	var shot := ctx.shot
+	if not module.target_ok(ctx):  # a legal target (ground-point cards need a legal point: refused for free)
+		shot.ok = false
+		meteors_refused += 1 if module.ground_point() else 0
 	if not shot.ok:
 		shots_blocked += 1
 		if is_basic:
@@ -661,24 +674,7 @@ func _cast(id: StringName, silent := false) -> bool:
 			_blocked_retry = BLOCKED_RETRY
 		card_aim.play_fizzle()
 		return false
-	shooter.projectile_config = def.projectile_config
-	shooter.shoot_interval = def.shoot_interval
-	shooter.projectile_speed = def.projectile_speed
-	shooter.projectile_scale = def.projectile_scale
-	shooter.damage_override = def.damage_per_projectile()
-	shooter.projectile_behavior = def.behavior
-	shooter.area_radius = def.area_radius
-	if def.delivery == AbilityDef.Delivery.GROUND_SPIKES:
-		var parent := get_tree().current_scene
-		last_earth_spikes = EarthSpikes.cast(
-			parent, shot.origin, shot.direction, def, self, shooter.projectile_mask(), global_position.y
-		)
-	elif def.delivery == AbilityDef.Delivery.METEOR:
-		last_fire_meteor = FireMeteor.cast(
-			get_tree().current_scene, card_aim, meteor_point, def, self, shooter.projectile_mask()
-		)
-	else:
-		shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)
+	last_delivery = module.cast(ctx)  # the module carries the cast out (projectile, sequence, meteor, area...)
 	card_aim.element = def.element
 	card_aim.play_recoil(CombatFx.element_color(def.element))
 	mana.spend(def.mana_cost)
@@ -760,6 +756,11 @@ var equipped_text: String:
 ## Test hook (playtest.ps1 -Earth, tests): the Earth spikes arena around the player.
 func debug_earth_arena() -> Node2D:
 	return EarthPlaytest.spawn(self)
+
+
+## Test hook (playtest.ps1 -Card, scenarios): equips the card and builds the generic arena around the player.
+func debug_card_arena(id: StringName) -> Node2D:
+	return CardPlaytest.setup(self, id)
 
 
 ## Test hook (playtest.ps1 -Fire, tests): the Fire meteor arena around the player.
