@@ -36,9 +36,13 @@ Sequência visual: `cast` na carta; espigões `small`, `medium`, `large`, `large
 - Cenário `ability_earth_spikes` (janela real, 30 FPS): lançamento no f9, espigões nos f9/11/13/16/18, Eye (3 PV) atingido uma vez no f11 e morto, nó liberado no f38, 0 erros do motor. Determinismo: 3 execuções idênticas (quadros, estado, snapshots).
 - Baseline do cenário: **não criado** (precisa da aprovação humana); por isso G5/G6 acusam NO-BASELINE para ele.
 
+## Sprint 01 (consolidação)
+
+Ver `sprint-01-earth-consolidation.md`: causa dos quadros 21–23 de `drag_real_mouse` (a dica da Terra), mutações dos testes, simulador, 8 direções, paredes e a arena `playtest.ps1 -Earth`.
+
 ## Limitações e pendências
 
 - Sem playtest humano ainda: legibilidade dos espigões (arte 32 px nativa) com a câmera real, sensação de alcance (160 px contra o antigo projétil de alcance longo) e o raio de acerto de 14 px.
-- O simulador de balanceamento (`tools/balance/`) ainda modela Terra como projétil: os números de DPS de Terra nos relatórios M4 ficam desatualizados até ele ser revisto.
+- ~~Simulador de balanceamento~~: atualizado no Sprint 01 (`earth-spikes-balance.md`); os relatórios M4/M4.5 seguem históricos, com a Terra-projétil.
 - Som: continua o som de tiro atual; os sons Terra do ElevenLabs (SFX_043/044) estão no lote de áudio não exportado.
 - Fogo V04 (meteoro) **não** foi implementado: continua projétil voador, aguardando decisão.

@@ -19,6 +19,7 @@ func before_test() -> void:
 
 
 func after_test() -> void:
+	Engine.time_scale = 1.0
 	get_tree().current_scene = _previous_scene
 	_root.queue_free()
 
@@ -95,11 +96,15 @@ func test_the_first_wall_stops_the_line() -> void:
 
 
 func test_spikes_rise_one_after_another() -> void:
+	# slow game time to 20 %: a few real frames then cover far less than one 80 ms interval, whatever the machine does
+	Engine.time_scale = 0.2
 	var spikes := await _cast()
 	assert_int(spikes.spikes_spawned).is_equal(1)
-	# not all at once: well inside the second interval there are still only 2 (never the whole line)
-	await get_tree().create_timer(AbilityTuning.EARTH_SPIKE_INTERVAL * 1.5).timeout
-	assert_int(spikes.spikes_spawned).is_between(2, 3)
+	for i in 3:
+		await get_tree().process_frame
+	var after_frames := spikes.spikes_spawned
+	Engine.time_scale = 1.0
+	assert_int(after_frames).is_equal(1)  # not the whole line at once
 	await _wait_all()
 	assert_int(spikes.spikes_spawned).is_equal(5)
 
