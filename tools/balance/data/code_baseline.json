@@ -18,7 +18,7 @@
 			"name": "Fogo",
 			"damage_mult": 2.5,
 			"mana": 12,
-			"cooldown": 0.5,
+			"cooldown": 0.9,
 			"projectile_speed": 207
 		},
 		"water": {
@@ -50,7 +50,8 @@
 		}
 	},
 	"delivery": {
-		"earth": "ground_spikes"
+		"earth": "ground_spikes",
+		"fire": "meteor"
 	},
 	"earth_spikes": {
 		"count": 5,

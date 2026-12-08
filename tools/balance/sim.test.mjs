@@ -23,6 +23,15 @@ test("committed data files match the repository (re-run the extractors when this
 	assert.deepEqual(savedLevels.levels.map((l) => l.counts), levels.map((l) => l.counts));
 });
 
+test("V22 Fogo V04: the code has the meteor (0.90 s) but the historical cards keep the M4.5 Fire (0.50 s)", () => {
+	assert.equal(code.delivery.fire, "meteor");
+	assert.equal(code.cards.fire.cooldown, 0.9);
+	const hist = H.cardsFromCode(code);
+	assert.equal(hist.fire.cd, H.M45_FIRE_COOLDOWN);
+	assert.equal(hist.fire.cd, 0.5);
+	assert.equal(hist.earth.cd, code.cards.earth.cooldown); // every other card still comes straight from the code
+});
+
 test("code reading reproduces the audited M3 values", () => {
 	assert.deepEqual(code.mana, { max: 30, regen_per_second: 1, per_common_kill: 20, per_boss_kill: 0 }); // M4.5 economy
 	assert.equal(code.player.dash_cooldown_ticks_per_frame, 1); // the dash cooldown is decremented once per frame

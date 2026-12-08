@@ -1,6 +1,6 @@
 # V22 — Terra V04: espigões em linha (D-110)
 
-Data: 2026-12-08 · Branch: `demo/v22-earth-spikes` (a partir de `c06e455`, M4.5, sem push) · Estado: **implementado, aguarda aprovação visual e playtest do Mateos**.
+Data: 2026-12-08 · Branch: `demo/v22-earth-spikes` (a partir de `c06e455`, M4.5, sem push) · Estado: **APROVADA pelo diretor em 2026-12-08, após playtest** (mecânica aprovada, visual aprovado pelo playtest, parâmetros atuais mantidos). **Pendência única: som** (etapa de integração sonora; SFX_043/044 do ElevenLabs, nada gerado). Baselines dos 4 cenários `ability_earth_*` aprovadas na mesma data (commit `cb33717`); as do M4.5 e os 3 cenários antigos que misturam M4.5 + Terra seguem pendentes.
 
 ## Origem e decisão
 
@@ -45,4 +45,4 @@ Ver `sprint-01-earth-consolidation.md`: causa dos quadros 21–23 de `drag_real_
 - Sem playtest humano ainda: legibilidade dos espigões (arte 32 px nativa) com a câmera real, sensação de alcance (160 px contra o antigo projétil de alcance longo) e o raio de acerto de 14 px.
 - ~~Simulador de balanceamento~~: atualizado no Sprint 01 (`earth-spikes-balance.md`); os relatórios M4/M4.5 seguem históricos, com a Terra-projétil.
 - Som: continua o som de tiro atual; os sons Terra do ElevenLabs (SFX_043/044) estão no lote de áudio não exportado.
-- Fogo V04 (meteoro) **não** foi implementado: continua projétil voador, aguardando decisão.
+- Fogo V04 (meteoro): implementado no Sprint 02, ver [fire-meteor.md](fire-meteor.md).

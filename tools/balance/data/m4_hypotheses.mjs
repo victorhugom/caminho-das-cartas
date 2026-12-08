@@ -4,10 +4,16 @@ import { card } from "../lib/sim.mjs";
 
 export const BALANCE_VERSION = "m4.0b-sim-1";
 
-/** M3 cards exactly as the code has them (built from code_baseline.json, see cardsFromCode). */
+/** Fire as the M3..M4.5 code had it: a flying projectile with 0.50 s of cooldown. V22 Fogo V04 (D-112, Sprint 02) turned it
+ *  into a meteor with 0.90 s; the historical reports (M3/M4/M4.5, Earth spikes) describe the card of their date, so the
+ *  cooldown is frozen here and they stay reproducible. The meteor is NOT modelled yet: it waits for the global balance. */
+export const M45_FIRE_COOLDOWN = 0.5;
+
+/** M3 cards as the code had them up to M4.5 (built from code_baseline.json, see cardsFromCode; Fire frozen, see above). */
 export function cardsFromCode(code) {
 	const c = code.cards;
-	const shot = (id) => card(id, { dmg: c[id].damage_mult, mana: c[id].mana, cd: c[id].cooldown, speed: c[id].projectile_speed });
+	const shot = (id) =>
+		card(id, { dmg: c[id].damage_mult, mana: c[id].mana, cd: id === "fire" ? M45_FIRE_COOLDOWN : c[id].cooldown, speed: c[id].projectile_speed });
 	return {
 		basic: shot("basic"),
 		fire: shot("fire"),
