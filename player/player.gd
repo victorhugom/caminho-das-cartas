@@ -272,6 +272,7 @@ func _ready() -> void:
 	if UpgradePlaytest.enabled() and abilities_enabled():
 		UpgradePlaytest.spawn(self)  # debug-only controlled environment (playtest.ps1 -Upgrades)
 	if EarthPlaytest.enabled() and abilities_enabled():
+		debug_equip([&"basic", &"earth", &"fire"])  # the hand to compare Earth with the free shot and Fire
 		debug_earth_arena()  # debug-only controlled environment (playtest.ps1 -Earth)
 
 	ability_hud = AbilityHud.new()
