@@ -36,8 +36,15 @@ func take_projectile(projectile: Projectile) -> void:
 		return
 	var damage := projectile.effective_damage()
 	print_debug("HurtBox: Projectile: Take Damage %s, %s" % [damage, projectile.projectile_config.element])
-	health.apply_damage(damage, projectile.source)
-	_observe(damage, projectile.source)
+	take_hit(damage, projectile.source)
+
+
+## Applies one hit that is not a flying projectile (e.g. the Earth spikes): same health, kill reward and telemetry path.
+func take_hit(damage: float, source: Node) -> void:
+	if can_be_hurt == false:
+		return
+	health.apply_damage(damage, source)
+	_observe(damage, source)
 	damaged.emit()
 
 

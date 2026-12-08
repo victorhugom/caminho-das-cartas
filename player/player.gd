@@ -140,6 +140,8 @@ var last_denied_id: StringName = &""
 var denied_serial := 0
 ## total damage of the last cast (the multiplier x BASE_DAMAGE), for probes
 var last_cast_damage := 0.0
+## the last Earth cast (EarthSpikes, freed when its animation ends), for probes
+var last_earth_spikes: EarthSpikes
 ## state probes (scenarios read plain properties): mana, and the seconds left on each equipped ability
 var mana_now: float:
 	get:
@@ -638,7 +640,11 @@ func _cast(id: StringName, silent := false) -> bool:
 	shooter.damage_override = def.damage_per_projectile()
 	shooter.projectile_behavior = def.behavior
 	shooter.area_radius = def.area_radius
-	shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)
+	if def.delivery == AbilityDef.Delivery.GROUND_SPIKES:
+		var parent := get_tree().current_scene
+		last_earth_spikes = EarthSpikes.cast(parent, shot.origin, shot.direction, def, self, shooter.projectile_mask())
+	else:
+		shooter.shoot_vector(shot.origin, shot.direction, def.projectiles, _follow_up_origin)
 	card_aim.element = def.element
 	card_aim.play_recoil(CombatFx.element_color(def.element))
 	mana.spend(def.mana_cost)

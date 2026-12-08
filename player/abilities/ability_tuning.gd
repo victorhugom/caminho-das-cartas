@@ -61,7 +61,7 @@ const _TEXT := {
 	&"fire": "Tiro de fogo: dano alto, cadência média.",
 	&"water": "Tiro de água: dano baixo, cadência rápida.",
 	&"wind": "Tiro de vento: veloz, cadência lenta.",
-	&"earth": "Tiro de terra: projétil lento e pesado, derruba um Eye com um golpe.",
+	&"earth": "Espigões de terra em linha na direção da mira; o último explode em área.",
 	&"life": "Recupera vida na hora. Não age com a vida cheia.",
 }
 ## Flight speed of the projectiles of the player's shot cards: +15% over the legacy card speeds (experimental).
@@ -72,6 +72,16 @@ const PROJECTILE_SPEED_FACTOR := 1.15
 const HEAL_AMOUNT := 3
 ## Card ids whose projectile is NOT the default CONVENTIONAL one (D-85). Nothing pierces or explodes yet.
 const _BEHAVIOR := {}
+## Shot cards that do not fire a projectile (AbilityDef.Delivery). Earth = ground spikes (V22 Terra V04, D-110).
+const _DELIVERY := {&"earth": AbilityDef.Delivery.GROUND_SPIKES}
+## Earth spikes (numbers approved by Mateos 2026-12-08; review in playtest): spikes in a line along the aim, one every
+## SPACING px, the next one INTERVAL s later, stopped by the first wall. Each target is hurt at most once per cast,
+## by the card's damage; the last spike also bursts over AbilityDef.area_radius (the existing AREA default, 32 px).
+const EARTH_SPIKE_COUNT := 5
+const EARTH_SPIKE_SPACING := 32.0
+const EARTH_SPIKE_INTERVAL := 0.08
+## Radius of the hit area of each spike (the 32x32 art, centred on its base).
+const EARTH_SPIKE_HIT_RADIUS := 14.0
 ## Cards whose key is not "select a shot" (everything else is a SHOT). Experimental, balance = M4.
 const _KIND := {&"life": AbilityDef.Kind.INSTANT}
 ## Abilities a run can hold (the basic attack is not a card).
@@ -116,6 +126,7 @@ static func get_def(id: StringName) -> AbilityDef:
 	def.mana_cost = row[2]
 	def.cooldown = row[3]
 	def.kind = _KIND.get(id, AbilityDef.Kind.SHOT)
+	def.delivery = _DELIVERY.get(id, AbilityDef.Delivery.PROJECTILE)
 	def.description = _TEXT.get(id, "")
 	def.behavior = _BEHAVIOR.get(id, Projectile.Behavior.CONVENTIONAL)
 	def.card_art = load("res://assets/cards/%s.png" % _ART[id][0])

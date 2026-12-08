@@ -1,0 +1,136 @@
+## D-110 (V22 Terra V04): the Earth card raises spikes in a line along the aim instead of firing a projectile.
+## Approved numbers: 5 spikes, 32 px apart, 0.08 s apart, stopped by the first wall, the card's damage (3) at most once
+## per target per cast, the last spike also bursts over the AREA radius (32 px). Mana/cooldown/uses unchanged.
+extends GdUnitTestSuite
+
+const ORIGIN := Vector2(4000, 4000)
+const HURT_LAYER := 256  # enemy_hurtbox
+const MASK := 268  # the player's projectile mask: furniture + wall + enemy hurt box
+
+var _root: Node2D
+var _previous_scene: Node
+
+
+func before_test() -> void:
+	_previous_scene = get_tree().current_scene
+	_root = Node2D.new()
+	get_tree().root.add_child(_root)
+	get_tree().current_scene = _root
+
+
+func after_test() -> void:
+	get_tree().current_scene = _previous_scene
+	_root.queue_free()
+
+
+func _enemy(at: Vector2, size := Vector2(10, 10)) -> HurtBox:
+	var health := Health.new()
+	health.max_health = 50
+	_root.add_child(health)
+	var box := HurtBox.new()
+	box.health = health
+	box.collision_layer = HURT_LAYER
+	box.collision_mask = 0
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = size
+	shape.shape = rect
+	box.add_child(shape)
+	_root.add_child(box)
+	box.global_position = at
+	return box
+
+
+func _wall(at: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.collision_layer = 8  # wall
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(8, 200)
+	shape.shape = rect
+	body.add_child(shape)
+	_root.add_child(body)
+	body.global_position = at
+
+
+func _cast(dir := Vector2.RIGHT) -> EarthSpikes:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var def := AbilityTuning.get_def(AbilityTuning.EARTH)
+	return EarthSpikes.cast(_root, ORIGIN, dir, def, null, MASK)
+
+
+func _wait_all() -> void:
+	await get_tree().create_timer(AbilityTuning.EARTH_SPIKE_INTERVAL * AbilityTuning.EARTH_SPIKE_COUNT + 0.1).timeout
+
+
+func test_earth_is_ground_spikes_and_keeps_its_card_numbers() -> void:
+	var def := AbilityTuning.get_def(AbilityTuning.EARTH)
+	assert_int(def.delivery).is_equal(AbilityDef.Delivery.GROUND_SPIKES)
+	assert_float(def.damage_per_projectile()).is_equal(3.0)
+	assert_float(def.mana_cost).is_equal(10.0)
+	assert_float(def.cooldown).is_equal(1.10)
+
+
+func test_the_other_shot_cards_still_fire_projectiles() -> void:
+	for id in [AbilityTuning.BASIC, AbilityTuning.FIRE, AbilityTuning.WATER, AbilityTuning.WIND]:
+		assert_int(AbilityTuning.get_def(id).delivery).is_equal(AbilityDef.Delivery.PROJECTILE)
+
+
+func test_an_open_line_has_five_spikes_32_px_apart_along_the_aim() -> void:
+	var dir := Vector2(1, 1).normalized()
+	var spikes := await _cast(dir)
+	assert_int(spikes.planned.size()).is_equal(5)
+	for i in 5:
+		var expected := ORIGIN + dir * 32.0 * (i + 1)
+		assert_float(spikes.planned[i].distance_to(expected)).is_less(0.01)
+	assert_bool(spikes.stopped_by_wall).is_false()
+
+
+func test_the_first_wall_stops_the_line() -> void:
+	_wall(ORIGIN + Vector2(80, 0))
+	var spikes := await _cast()
+	assert_bool(spikes.stopped_by_wall).is_true()
+	assert_int(spikes.planned.size()).is_equal(2)  # 32 and 64 px; the wall face is at 76 px
+
+
+func test_spikes_rise_one_after_another() -> void:
+	var spikes := await _cast()
+	assert_int(spikes.spikes_spawned).is_equal(1)
+	await _wait_all()
+	assert_int(spikes.spikes_spawned).is_equal(5)
+
+
+func test_an_enemy_on_the_line_takes_the_card_damage_once() -> void:
+	# a wide enemy covering spikes 2 and 3 is still hurt only once
+	var box := _enemy(ORIGIN + Vector2(80, 0), Vector2(60, 10))
+	var spikes := await _cast()
+	await _wait_all()
+	assert_int(box.health.current_health).is_equal(47)
+	assert_int(spikes.targets_damaged).is_equal(1)
+
+
+func test_the_last_spike_bursts_over_the_area_but_middle_spikes_do_not() -> void:
+	var beside_last := _enemy(ORIGIN + Vector2(160, 25))  # 20 px off the last spike's hit circle, inside 32 px
+	var beside_middle := _enemy(ORIGIN + Vector2(64, 25))  # same offset beside spike 2: outside its 14 px circle
+	var spikes := await _cast()
+	await _wait_all()
+	assert_int(beside_last.health.current_health).is_equal(47)
+	assert_int(beside_middle.health.current_health).is_equal(50)
+	assert_int(spikes.targets_damaged).is_equal(1)
+
+
+func test_an_enemy_that_cannot_be_hurt_is_ignored() -> void:
+	var box := _enemy(ORIGIN + Vector2(32, 0))
+	box.can_be_hurt = false
+	var spikes := await _cast()
+	await _wait_all()
+	assert_int(box.health.current_health).is_equal(50)
+	assert_int(spikes.targets_damaged).is_equal(0)
+
+
+func test_the_cast_frees_itself_after_its_animation() -> void:
+	var spikes := await _cast()
+	var lifetime := AbilityTuning.EARTH_SPIKE_INTERVAL * 4 + EarthSpikes.FRAMES / EarthSpikes.FPS
+	await get_tree().create_timer(lifetime + 0.2).timeout
+	assert_bool(is_instance_valid(spikes)).is_false()

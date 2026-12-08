@@ -48,7 +48,8 @@
         "collection_panel",
         "ritual_send_to_collection",
         "upgrade_activation",
-        "mana_orbs_hud"
+        "mana_orbs_hud",
+        "ability_earth_spikes"
       ]
     },
     {
@@ -75,7 +76,8 @@
         "combat_impacts",
         "card_select_fire",
         "deck_fan_screen",
-        "drag_real_mouse"
+        "drag_real_mouse",
+        "ability_earth_spikes"
       ]
     },
     {

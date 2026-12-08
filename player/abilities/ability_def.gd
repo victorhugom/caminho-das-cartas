@@ -12,9 +12,14 @@ extends RefCounted
 ##             after a successful unlock, the transformation ultimate becomes available and the HUD shows its energy
 ##             bar (refilled by defeating enemies). The Player ignores this kind today (no card of it exists).
 enum Kind { SHOT, INSTANT, TARGETED, UNLOCK }
+## How a SHOT reaches its targets (V22, D-110):
+##  PROJECTILE    - a flying projectile from the card (every shot card so far).
+##  GROUND_SPIKES - Earth V04: spikes emerge one after another in a line along the aim (EarthSpikes), no projectile.
+enum Delivery { PROJECTILE, GROUND_SPIKES }
 
 var id: StringName
 var kind := Kind.SHOT
+var delivery := Delivery.PROJECTILE
 var display_name := ""
 var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
 ## Total damage of one cast, in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of the cast).
