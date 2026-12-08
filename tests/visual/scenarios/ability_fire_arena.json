@@ -1,0 +1,143 @@
+{
+  "name": "ability_fire_arena",
+  "description": "D-112 / Sprint 02: the debug-only Fire arena (playtest.ps1 -Fire) built by Player.debug_fire_arena: 15 dummy Eyes on the stations, 2 walking dummies, 5 walls (1 + a closed room), 3 live Eyes far away. One meteor on the tight group (the cursor point is clamped to the 192 px range) hurts the whole group of 4. The snapshots are the arena as the playtest sees it.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4424,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 130,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_fire_arena"
+    },
+    {
+      "op": "call",
+      "frame": 20,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "mouse_move",
+      "frame": 22,
+      "world": "Vector2(1080, 653)"
+    },
+    {
+      "op": "key",
+      "frame": 24,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 25,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 28,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 29,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "arena_idle"
+    },
+    {
+      "frame": 26,
+      "name": "ring_on_the_group"
+    },
+    {
+      "frame": 50,
+      "name": "group_hit"
+    },
+    {
+      "frame": 100,
+      "name": "later"
+    }
+  ],
+  "probes": [
+    {
+      "name": "built",
+      "node": "FirePlaytestArena",
+      "prop": "dummies_spawned"
+    },
+    {
+      "name": "movers",
+      "node": "FirePlaytestArena",
+      "prop": "movers_spawned"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "hits",
+      "node": "FireMeteor",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the arena builds its 15 dummies and 2 walking dummies",
+      "probe": "built",
+      "eventually": "15",
+      "from": 4,
+      "to": 25
+    },
+    {
+      "name": "one Fire cast",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "name": "the whole tight group (4) is hurt by the one impact",
+      "probe": "hits",
+      "eventually": "4",
+      "from": 46,
+      "to": 52
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

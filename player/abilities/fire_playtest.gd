@@ -1,0 +1,102 @@
+class_name FirePlaytest
+extends RefCounted
+## DEBUG-ONLY controlled environment for the Fire meteor (V22 Sprint 02): `tools\playtest.ps1 -Fire` (or `--fire-test` /
+## OMDC_FIRE_TEST=1 in a debug build) builds stations around the player to judge the card quickly: one target, a tight
+## group (one meteor hurts them all), a dispersed group, targets at and beyond the range limits (rings at 48 and 192 px
+## from the card), moving targets, a wall with a target behind it, a closed room (its interior cannot be hit) and live
+## Eyes. It reuses the Earth arena (dummy Eyes that never chase or shoot and come back 2 s after dying).
+## Exists only in debug builds, spawns nothing in production scenes on disk and touches no .tscn.
+
+## station name -> dummy positions relative to the player
+const DUMMIES := {
+	"1 alvo": [Vector2(-100, 0)],
+	"grupo junto": [Vector2(160, -120), Vector2(182, -112), Vector2(140, -110), Vector2(166, -144)],
+	"grupo disperso": [Vector2(60, -190), Vector2(150, -230), Vector2(250, -170), Vector2(300, -80), Vector2(250, 20)],
+	"limites de alcance": [Vector2(35, 40), Vector2(190, 40), Vector2(230, 90)],
+}
+## movers: the dummy walks back and forth along x (amplitude px, seconds for one way)
+const MOVERS := [[Vector2(120, 110), 70.0, 1.6], [Vector2(-60, -150), 50.0, 1.2]]
+## a wall with one dummy 20 px behind it, inside a meteor radius of a point just in front of it
+const WALL := [Vector2(-210, 110), Vector2(4, 120)]
+const BEHIND_WALL := Vector2(-230, 110)
+## closed room (centre, interior size): the dummy inside cannot be hit from outside
+const ROOM_CENTRE := Vector2(-330, -130)
+const ROOM_SIZE := Vector2(116, 90)
+const ROOM_DUMMY := Vector2(-352, -130)
+const LIVE_EYES := [Vector2(-420, -300), Vector2(-380, -340), Vector2(-460, -340)]
+## the card orbits ~16 px above the feet: the range rings are drawn around the card
+const CARD_CENTRE := Vector2(0, -16)
+
+
+static func enabled() -> bool:
+	if not OS.is_debug_build():
+		return false
+	return OS.get_environment("OMDC_FIRE_TEST") == "1" or OS.get_cmdline_user_args().has("--fire-test")
+
+
+## Builds the arena under the player's parent. Returns the arena node.
+static func spawn(player: Node2D) -> Node2D:
+	var arena := FireArena.new()
+	arena.name = "FirePlaytestArena"
+	player.get_parent().add_child.call_deferred(arena)
+	arena.global_position = player.global_position
+	arena.build.call_deferred()
+	return arena
+
+
+class FireArena:
+	extends EarthPlaytest.EarthArena
+
+	var movers_spawned := 0
+
+	func build() -> void:
+		for station in FirePlaytest.DUMMIES:
+			for offset: Vector2 in FirePlaytest.DUMMIES[station]:
+				_dummy(offset)
+			_label(station, FirePlaytest.DUMMIES[station][0] + Vector2(-40, 20))
+		for mover: Array in FirePlaytest.MOVERS:
+			_mover(mover[0], mover[1], mover[2])
+		_label("alvos moveis", FirePlaytest.MOVERS[0][0] + Vector2(-30, 24))
+		_wall(FirePlaytest.WALL[0], FirePlaytest.WALL[1])
+		_dummy(FirePlaytest.BEHIND_WALL)
+		_label("parede protege o alvo de tras", Vector2(-300, 40))
+		_room()
+		_label("sala fechada: ponto dentro e recusado", FirePlaytest.ROOM_CENTRE + Vector2(-60, 56))
+		for offset: Vector2 in FirePlaytest.LIVE_EYES:
+			_live_eye(offset)
+		_label("Eyes vivos (cacar em movimento)", Vector2(-480, -270))
+		queue_redraw()
+
+	func _draw() -> void:
+		# the legal range of the meteor around the card: 48 px (nearest) and 192 px (farthest), dotted
+		var ink := Color(1.0, 0.6, 0.25, 0.35)
+		FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, 48.0, ink, 3)
+		FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, 192.0, ink, 3)
+
+	func _room() -> void:
+		var half := FirePlaytest.ROOM_SIZE / 2.0
+		var c := FirePlaytest.ROOM_CENTRE
+		_wall(c + Vector2(-half.x - 2, 0), Vector2(4, FirePlaytest.ROOM_SIZE.y + 8))
+		_wall(c + Vector2(half.x + 2, 0), Vector2(4, FirePlaytest.ROOM_SIZE.y + 8))
+		_wall(c + Vector2(0, -half.y - 2), Vector2(FirePlaytest.ROOM_SIZE.x + 8, 4))
+		_wall(c + Vector2(0, half.y + 2), Vector2(FirePlaytest.ROOM_SIZE.x + 8, 4))
+		_dummy(FirePlaytest.ROOM_DUMMY)
+
+	## A dummy that walks back and forth along x and comes back 2 s after dying.
+	func _mover(offset: Vector2, amplitude: float, seconds: float) -> void:
+		var eye := EarthPlaytest.EYE_SCENE.instantiate() as EnemyEye
+		eye.speed = 0
+		eye.tracking_distance = 0
+		eye.position = offset
+		add_child(eye)
+		movers_spawned += 1
+		var tween := eye.create_tween().set_loops()
+		tween.tween_property(eye, "position:x", offset.x + amplitude, seconds).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(eye, "position:x", offset.x - amplitude, seconds * 2.0).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(eye, "position:x", offset.x, seconds).set_trans(Tween.TRANS_SINE)
+		eye.tree_exited.connect(_respawn_mover.bind(offset, amplitude, seconds))
+
+	func _respawn_mover(offset: Vector2, amplitude: float, seconds: float) -> void:
+		if not is_inside_tree():
+			return
+		get_tree().create_timer(EarthPlaytest.RESPAWN_SECONDS).timeout.connect(_mover.bind(offset, amplitude, seconds))

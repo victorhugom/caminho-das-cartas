@@ -1,0 +1,275 @@
+{
+  "name": "ability_fire_wall",
+  "description": "D-112: walls protect. A wall (4x160) at x=1018. Case 1: the cursor point (1000, 775) is on the player's side of the wall; Eye Front (same side) and Eye Behind (12 px beyond the wall, inside the 32 px area) -> only Front is hurt, Behind is shielded. Case 2: a click at (1060, 775), beyond the wall (a point not reachable in a straight line): refused, no mana, no cooldown, no meteor. Case 3: a click inside the wall itself: refused too.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4422,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 110,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "spawn_wall",
+      "frame": 2,
+      "name": "Wall",
+      "pos": "Vector2(1018, 790)",
+      "size": "Vector2(4, 160)"
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "Front",
+      "pos": "Vector2(985, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Front",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Front",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "Behind",
+      "pos": "Vector2(1030, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Behind",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Behind",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "world": "Vector2(1000, 775)"
+    },
+    {
+      "op": "key",
+      "frame": 6,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 7,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 44,
+      "world": "Vector2(1060, 775)"
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 54,
+      "world": "Vector2(1018, 775)"
+    },
+    {
+      "op": "action",
+      "frame": 60,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 61,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "ring_before_click"
+    },
+    {
+      "frame": 30,
+      "name": "impact_wall_protects"
+    },
+    {
+      "frame": 52,
+      "name": "click_behind_wall_refused"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "phase",
+      "node": "FireMeteor",
+      "prop": "phase"
+    },
+    {
+      "name": "impacted",
+      "node": "FireMeteor",
+      "prop": "has_impacted"
+    },
+    {
+      "name": "hits",
+      "node": "FireMeteor",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "shielded",
+      "node": "FireMeteor",
+      "prop": "targets_shielded"
+    },
+    {
+      "name": "point",
+      "node": "FireMeteor",
+      "prop": "impact_rounded"
+    },
+    {
+      "name": "hp_Front",
+      "node": "Front/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "hp_Behind",
+      "node": "Behind/Health",
+      "prop": "current_health"
+    }
+  ],
+  "expect": [
+    {
+      "name": "one meteor",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "name": "the impact happens",
+      "probe": "impacted",
+      "eventually": "true",
+      "from": 26,
+      "to": 34
+    },
+    {
+      "name": "the Eye on the same side is hurt (3 -> 1)",
+      "probe": "hp_Front",
+      "final": "1"
+    },
+    {
+      "name": "the Eye behind the wall is shielded (untouched)",
+      "probe": "hp_Behind",
+      "final": "3"
+    },
+    {
+      "name": "the wall shielded one target",
+      "probe": "shielded",
+      "eventually": "1",
+      "from": 26,
+      "to": 34
+    },
+    {
+      "name": "the click beyond the wall and the click inside the wall are both refused",
+      "probe": "refused",
+      "final": "2"
+    },
+    {
+      "name": "the refusals start no cooldown",
+      "probe": "cd1",
+      "never": "0.9",
+      "from": 44,
+      "to": 109
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

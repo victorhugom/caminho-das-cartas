@@ -1,0 +1,229 @@
+{
+  "name": "ability_fire_dodge",
+  "description": "D-112: the point is fixed and the damage is decided at the impact. Eye Leaver stands on the point when the click confirms it and walks out of the area at frame 22 (before the impact at ~28): it is not hurt. Eye Arriver stands far away at the click and steps into the area at frame 22: it is hurt.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4423,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 80,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "Leaver",
+      "pos": "Vector2(1028, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Leaver",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Leaver",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "Arriver",
+      "pos": "Vector2(1120, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Arriver",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "Arriver",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "world": "Vector2(1028, 775)"
+    },
+    {
+      "op": "key",
+      "frame": 6,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 7,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "set",
+      "frame": 22,
+      "node": "Leaver",
+      "prop": "position",
+      "value": "Vector2(1120, 900)"
+    },
+    {
+      "op": "set",
+      "frame": 22,
+      "node": "Arriver",
+      "prop": "position",
+      "value": "Vector2(1030, 790)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 21,
+      "name": "before_the_swap"
+    },
+    {
+      "frame": 24,
+      "name": "swapped_in_the_air"
+    },
+    {
+      "frame": 32,
+      "name": "impact"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "phase",
+      "node": "FireMeteor",
+      "prop": "phase"
+    },
+    {
+      "name": "impacted",
+      "node": "FireMeteor",
+      "prop": "has_impacted"
+    },
+    {
+      "name": "hits",
+      "node": "FireMeteor",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "shielded",
+      "node": "FireMeteor",
+      "prop": "targets_shielded"
+    },
+    {
+      "name": "point",
+      "node": "FireMeteor",
+      "prop": "impact_rounded"
+    },
+    {
+      "name": "hp_Leaver",
+      "node": "Leaver/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "hp_Arriver",
+      "node": "Arriver/Health",
+      "prop": "current_health"
+    }
+  ],
+  "expect": [
+    {
+      "name": "one meteor",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "name": "the one that walked out is not hurt",
+      "probe": "hp_Leaver",
+      "final": "3"
+    },
+    {
+      "name": "the one that walked in is hurt (3 -> 1)",
+      "probe": "hp_Arriver",
+      "final": "1"
+    },
+    {
+      "name": "the point never followed anybody",
+      "probe": "point",
+      "eventually": "Vector2(1028, 775)",
+      "from": 10,
+      "to": 30
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

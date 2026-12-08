@@ -277,6 +277,9 @@ func _ready() -> void:
 	if EarthPlaytest.enabled() and abilities_enabled():
 		debug_equip([&"basic", &"earth", &"fire"])  # the hand to compare Earth with the free shot and Fire
 		debug_earth_arena()  # debug-only controlled environment (playtest.ps1 -Earth)
+	if FirePlaytest.enabled() and abilities_enabled():
+		debug_equip([&"basic", &"fire", &"earth"])  # the hand to compare the Fire meteor with the free shot and Earth
+		debug_fire_arena()  # debug-only controlled environment (playtest.ps1 -Fire)
 
 	ability_hud = AbilityHud.new()
 	ability_hud.name = "AbilityHud"
@@ -757,6 +760,11 @@ var equipped_text: String:
 ## Test hook (playtest.ps1 -Earth, tests): the Earth spikes arena around the player.
 func debug_earth_arena() -> Node2D:
 	return EarthPlaytest.spawn(self)
+
+
+## Test hook (playtest.ps1 -Fire, tests): the Fire meteor arena around the player.
+func debug_fire_arena() -> Node2D:
+	return FirePlaytest.spawn(self)
 
 
 func debug_set_hp(value: int) -> void:

@@ -1,0 +1,331 @@
+{
+  "name": "ability_fire_meteor",
+  "description": "D-112 (V22 Fogo V04): the Fire card marks a ground point and a meteor falls on it. Eyes (3 HP, dummies) A and B stand inside the 32 px area around the cursor point, C 72 px away outside it. Key 1 selects Fire (the aim shows the pixel ring), the click at frame 10 confirms the point. Expected: one cast (12 MP, cooldown 0.90 s, no projectile), conjuration then fall (0.33 s + 0.25 s), NO damage before the impact (~frame 28), then one hit each on A and B (2.5 -> 2 HP of 3), C untouched, the effect frees itself.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4420,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 90,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "A",
+      "pos": "Vector2(1028, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "A",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "A",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "B",
+      "pos": "Vector2(1048, 800)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "B",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "B",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://enemies/enemyEye.tscn",
+      "parent": ".",
+      "name": "C",
+      "pos": "Vector2(1100, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "C",
+      "prop": "speed",
+      "value": 0
+    },
+    {
+      "op": "set",
+      "frame": 1,
+      "node": "C",
+      "prop": "tracking_distance",
+      "value": 0
+    },
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "world": "Vector2(1028, 775)"
+    },
+    {
+      "op": "key",
+      "frame": 6,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 7,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "ring_before_click"
+    },
+    {
+      "frame": 13,
+      "name": "conjuring"
+    },
+    {
+      "frame": 22,
+      "name": "falling"
+    },
+    {
+      "frame": 27,
+      "name": "last_frame_before_impact"
+    },
+    {
+      "frame": 30,
+      "name": "impact"
+    },
+    {
+      "frame": 36,
+      "name": "impact_fading"
+    },
+    {
+      "frame": 70,
+      "name": "after"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "phase",
+      "node": "FireMeteor",
+      "prop": "phase"
+    },
+    {
+      "name": "impacted",
+      "node": "FireMeteor",
+      "prop": "has_impacted"
+    },
+    {
+      "name": "hits",
+      "node": "FireMeteor",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "shielded",
+      "node": "FireMeteor",
+      "prop": "targets_shielded"
+    },
+    {
+      "name": "point",
+      "node": "FireMeteor",
+      "prop": "impact_rounded"
+    },
+    {
+      "name": "hp_A",
+      "node": "A/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "hp_B",
+      "node": "B/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "hp_C",
+      "node": "C/Health",
+      "prop": "current_health"
+    }
+  ],
+  "expect": [
+    {
+      "name": "one Fire cast (a meteor, not a projectile)",
+      "probe": "casts",
+      "eventually": "1",
+      "from": 10,
+      "to": 12
+    },
+    {
+      "name": "no projectile volley besides the cast count of the meteor card",
+      "probe": "shots",
+      "final": "1"
+    },
+    {
+      "name": "the 0.90 s cooldown starts at the click (0.87 s left one frame later)",
+      "probe": "cd1",
+      "eventually": "0.87",
+      "from": 10,
+      "to": 12
+    },
+    {
+      "name": "12 MP spent at the click (30 -> 18, then regenerating)",
+      "probe": "mana",
+      "eventually": "18.03",
+      "from": 10,
+      "to": 12
+    },
+    {
+      "name": "the click marks the point (1028, 775): fixed, never retargeted",
+      "probe": "point",
+      "eventually": "Vector2(1028, 775)",
+      "from": 10,
+      "to": 30
+    },
+    {
+      "name": "the card conjures first",
+      "probe": "phase",
+      "eventually": "conjuring",
+      "from": 10,
+      "to": 14
+    },
+    {
+      "name": "then the meteor falls",
+      "probe": "phase",
+      "eventually": "falling",
+      "from": 14,
+      "to": 26
+    },
+    {
+      "name": "no impact before ~0.58 s",
+      "probe": "impacted",
+      "never": "true",
+      "from": 10,
+      "to": 25
+    },
+    {
+      "name": "A takes no damage before the impact",
+      "probe": "hp_A",
+      "never": "1",
+      "from": 1,
+      "to": 25
+    },
+    {
+      "name": "the impact happens",
+      "probe": "impacted",
+      "eventually": "true",
+      "from": 26,
+      "to": 34
+    },
+    {
+      "name": "A is hurt once (3 -> 1 HP)",
+      "probe": "hp_A",
+      "final": "1"
+    },
+    {
+      "name": "B is hurt once (3 -> 1 HP)",
+      "probe": "hp_B",
+      "final": "1"
+    },
+    {
+      "name": "C, outside the 32 px area, is untouched",
+      "probe": "hp_C",
+      "final": "3"
+    },
+    {
+      "name": "two enemies hurt by the one impact",
+      "probe": "hits",
+      "eventually": "2",
+      "from": 26,
+      "to": 34
+    },
+    {
+      "name": "the effect frees itself after the impact animation",
+      "probe": "phase",
+      "final": "<missing>"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

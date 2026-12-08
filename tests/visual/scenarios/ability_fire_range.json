@@ -1,0 +1,231 @@
+{
+  "name": "ability_fire_range",
+  "description": "D-112: the range limits of the meteor (48-192 px from the card, whose orbit centre is (918, 774)). Three casts 40 frames apart: the cursor 400 px away (the point is clamped to 192 px), the cursor 7 px away (clamped to 48 px) and a cursor in range 100 px to the left (taken as is). Each cast spends 12 MP and starts the cooldown; nothing is refused.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4421,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 150,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 24,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 64,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 104,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "key",
+      "frame": 6,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 7,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 4,
+      "world": "Vector2(1318, 774)"
+    },
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 44,
+      "world": "Vector2(925, 774)"
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 84,
+      "world": "Vector2(818, 774)"
+    },
+    {
+      "op": "action",
+      "frame": 90,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 91,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 12,
+      "name": "far_cursor_clamped_192"
+    },
+    {
+      "frame": 52,
+      "name": "near_cursor_clamped_48"
+    },
+    {
+      "frame": 92,
+      "name": "in_range_taken_as_is"
+    }
+  ],
+  "probes": [
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    },
+    {
+      "name": "mana",
+      "node": "Player",
+      "prop": "mana_now"
+    },
+    {
+      "name": "cd1",
+      "node": "Player",
+      "prop": "cooldown_slot_1"
+    },
+    {
+      "name": "phase",
+      "node": "FireMeteor",
+      "prop": "phase"
+    },
+    {
+      "name": "impacted",
+      "node": "FireMeteor",
+      "prop": "has_impacted"
+    },
+    {
+      "name": "hits",
+      "node": "FireMeteor",
+      "prop": "targets_damaged"
+    },
+    {
+      "name": "shielded",
+      "node": "FireMeteor",
+      "prop": "targets_shielded"
+    },
+    {
+      "name": "point",
+      "node": "FireMeteor",
+      "prop": "impact_rounded"
+    }
+  ],
+  "expect": [
+    {
+      "name": "far cursor: the point is clamped to 192 px from the card",
+      "probe": "point",
+      "eventually": "Vector2(1110, 774)",
+      "from": 10,
+      "to": 20
+    },
+    {
+      "name": "near cursor: the point is pushed out to 48 px",
+      "probe": "point",
+      "eventually": "Vector2(966, 774)",
+      "from": 50,
+      "to": 60
+    },
+    {
+      "name": "in-range cursor: the point is the cursor",
+      "probe": "point",
+      "eventually": "Vector2(818, 774)",
+      "from": 90,
+      "to": 100
+    },
+    {
+      "name": "three casts, none refused",
+      "probe": "casts",
+      "final": "3"
+    },
+    {
+      "name": "no click refused",
+      "probe": "refused",
+      "final": "0"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

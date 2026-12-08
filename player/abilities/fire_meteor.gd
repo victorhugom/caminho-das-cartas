@@ -21,6 +21,8 @@ const IMPACT_FPS := 12.0
 ## obstacles that stop a line of sight: furniture (layer 3) + wall (layer 4), the same as CardAim.obstacle_mask
 const WALL_LAYERS := 12
 const HEAT := Color(1.0, 0.5, 0.12)
+## the project's soft light texture (the Eyes' glow): a warm light travels with the meteor and flashes at the impact
+const LIGHT_TEXTURE := "res://assets/lights/light.png"
 
 static var _frames_cache := {}
 
@@ -36,6 +38,9 @@ var follow: CardAim  # the orbiting card the conjuration sprite stays on
 
 ## state probes (tests and scenarios)
 var impact_point := Vector2.ZERO
+var impact_rounded: Vector2:  # the point in whole pixels (stable text for scenario probes)
+	get:
+		return impact_point.round()
 var elapsed := 0.0
 var phase := &"conjuring"  # conjuring -> falling -> impact -> done
 var has_impacted := false
@@ -143,6 +148,7 @@ func _begin_fall() -> void:
 	_meteor.rotation = PI / 2.0  # the art flies towards +X: turned so the head points down
 	_meteor.z_index = 2
 	_meteor.position = Vector2(0.0, -fall_height)
+	_light(_meteor, 0.45, 0.9)
 
 
 ## The one moment of damage: everything inside `radius` of the point that no wall protects.
@@ -161,6 +167,8 @@ func _impact() -> void:
 	blast.z_index = 1
 	blast.animation_finished.connect(_finish)
 	CombatFx.burst(get_parent(), impact_point, HEAT, Vector2.UP, 12, 90.0, 0.4, 170.0)
+	var flash := _light(self, 0.9, 1.6)
+	flash.create_tween().tween_property(flash, "energy", 0.0, FRAMES / IMPACT_FPS)
 	_hurt_area()
 	impacted.emit()
 
@@ -197,6 +205,16 @@ func _finish() -> void:
 	phase = &"done"
 	finished.emit()
 	queue_free()
+
+
+func _light(host: Node2D, light_scale: float, energy: float) -> PointLight2D:
+	var light := PointLight2D.new()
+	light.texture = load(LIGHT_TEXTURE) as Texture2D
+	light.color = HEAT
+	light.energy = energy
+	light.scale = Vector2(light_scale, light_scale)
+	host.add_child(light)
+	return light
 
 
 func _sprite(sheet: String, fps: float, looped: bool) -> AnimatedSprite2D:

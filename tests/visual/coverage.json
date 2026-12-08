@@ -52,7 +52,12 @@
         "ability_earth_spikes",
         "ability_earth_directions",
         "ability_earth_wall",
-        "ability_earth_arena"
+        "ability_earth_arena",
+        "ability_fire_meteor",
+        "ability_fire_range",
+        "ability_fire_wall",
+        "ability_fire_dodge",
+        "ability_fire_arena"
       ]
     },
     {
@@ -83,7 +88,12 @@
         "ability_earth_spikes",
         "ability_earth_directions",
         "ability_earth_wall",
-        "ability_earth_arena"
+        "ability_earth_arena",
+        "ability_fire_meteor",
+        "ability_fire_range",
+        "ability_fire_wall",
+        "ability_fire_dodge",
+        "ability_fire_arena"
       ]
     },
     {

@@ -10,6 +10,10 @@
   -Earth     debug-only controlled environment for the Earth spikes (V22 Sprint 01): stations around the player (one target,
              aligned group, dispersed group, walls with a target behind, maximum reach with a 32 px ruler, live Eyes). Dummy
              Eyes never shoot and come back 2 s after dying.
+  -Fire      debug-only controlled environment for the Fire meteor (V22 Sprint 02): stations around the player (one target,
+             a tight group, a dispersed group, targets at the 48/192 px range limits with dotted range rings, walking
+             targets, a wall with a target behind it, a closed room, live Eyes). Same dummy Eyes as -Earth; the hand is
+             Basic, Fire and Earth (keys 1-3).
   -InPlace   run straight from the project folder (needs the editor's class cache to be fresh: with new scripts and the
              editor closed Godot fails with 'Identifier not declared'). Default: a mirrored, freshly imported copy
              (<TOOLS>\omdc-playtest) so the editor and its cache are never touched; the user data folder is the same.
@@ -25,6 +29,7 @@ param(
     [switch]$Main,
     [switch]$Upgrades,
     [switch]$Earth,
+    [switch]$Fire,
     [switch]$InPlace,
     [switch]$DryRun
 )
@@ -38,6 +43,7 @@ if (-not $InPlace) { $runPath = Join-Path $OMDC.Tools "omdc-playtest" }
 $godotArgs = @("--path", $runPath, "--", "--real-collection")
 if ($Upgrades) { $godotArgs += "--upgrade-test" }
 if ($Earth) { $godotArgs += "--earth-test" }
+if ($Fire) { $godotArgs += "--fire-test" }
 if ($Main) {
     $where = Join-Path $userRoot "profile.json"
     Write-Host "Profile: the REAL one ($where) - progress made now is kept."
