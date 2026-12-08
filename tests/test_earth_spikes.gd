@@ -97,8 +97,22 @@ func test_the_first_wall_stops_the_line() -> void:
 func test_spikes_rise_one_after_another() -> void:
 	var spikes := await _cast()
 	assert_int(spikes.spikes_spawned).is_equal(1)
+	# not all at once: well inside the second interval there are still only 2 (never the whole line)
+	await get_tree().create_timer(AbilityTuning.EARTH_SPIKE_INTERVAL * 1.5).timeout
+	assert_int(spikes.spikes_spawned).is_between(2, 3)
 	await _wait_all()
 	assert_int(spikes.spikes_spawned).is_equal(5)
+
+
+func test_the_hit_radius_of_a_spike_is_14_px() -> void:
+	# 10x10 enemies beside the 2nd spike (64 px): the nearest edge is 11 px away (inside 14) or 19 px away (outside)
+	var inside := _enemy(ORIGIN + Vector2(64, 16))
+	var outside := _enemy(ORIGIN + Vector2(64, 24))
+	var spikes := await _cast()
+	await _wait_all()
+	assert_int(inside.health.current_health).is_equal(47)
+	assert_int(outside.health.current_health).is_equal(50)
+	assert_int(spikes.targets_damaged).is_equal(1)
 
 
 func test_an_enemy_on_the_line_takes_the_card_damage_once() -> void:
