@@ -58,6 +58,16 @@ export function readCode() {
 			per_boss_kill: 0, // player.gd on_enemy_killed: `enemy is VoidBoss` returns before paying
 		},
 		cards: table,
+		// V22 Earth spikes (D-110): the delivery table and the line numbers of AbilityTuning
+		delivery: Object.fromEntries(
+			[...tuning.match(/const _DELIVERY := \{([^}]*)\}/)[1].matchAll(/&"(\w+)":\s*AbilityDef\.Delivery\.(\w+)/g)].map((m) => [m[1], m[2].toLowerCase()]),
+		),
+		earth_spikes: {
+			count: constNum(tuning, "EARTH_SPIKE_COUNT"),
+			spacing: constNum(tuning, "EARTH_SPIKE_SPACING"),
+			interval: constNum(tuning, "EARTH_SPIKE_INTERVAL"),
+			hit_radius: constNum(tuning, "EARTH_SPIKE_HIT_RADIUS"),
+		},
 		heal_amount: constNum(tuning, "HEAL_AMOUNT"),
 		inventory_capacity: constNum(tuning, "INVENTORY_CAPACITY"),
 		equipped_slots: constNum(tuning, "EQUIPPED_SLOTS"),

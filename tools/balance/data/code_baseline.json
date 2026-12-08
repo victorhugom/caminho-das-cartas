@@ -49,6 +49,15 @@
 			"cooldown": 8
 		}
 	},
+	"delivery": {
+		"earth": "ground_spikes"
+	},
+	"earth_spikes": {
+		"count": 5,
+		"spacing": 32,
+		"interval": 0.08,
+		"hit_radius": 14
+	},
 	"heal_amount": 3,
 	"inventory_capacity": 12,
 	"equipped_slots": 3,

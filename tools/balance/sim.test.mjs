@@ -114,3 +114,66 @@ test("global cadence lock removes the free-shot switching gain", () => {
 	};
 	assert.ok(fireAll(true) > fireAll(false), "with the lock the boss takes longer to fall");
 });
+
+// ---- V22 Earth spikes (Sprint 01-C)
+const spikesCard = H.earthSpikesCard(code);
+const quietEcon = { maxMana: 100, regen: 0, killMana: 0, eliteMana: 0, bossMana: 0 };
+
+test("the spike card is built from the code numbers (damage, mana, cooldown, line)", () => {
+	assert.equal(code.delivery.earth, "ground_spikes");
+	assert.equal(spikesCard.behavior, "spikes");
+	assert.deepEqual([spikesCard.dmg, spikesCard.mana, spikesCard.cd], [code.cards.earth.damage_mult, code.cards.earth.mana, code.cards.earth.cooldown]);
+	assert.deepEqual(spikesCard.spikes, { count: code.earth_spikes.count, spacing: code.earth_spikes.spacing, interval: code.earth_spikes.interval });
+});
+
+test("a spike cast hurts each enemy at most once, never before the first spike, and still costs mana on a miss", () => {
+	ASSUMPTIONS.accuracy.value = 1;
+	const saved = [ASSUMPTIONS.spikes_reach_chance.value, ASSUMPTIONS.spikes_wall_cut_chance.value, ASSUMPTIONS.spikes_extra_chance.value];
+	ASSUMPTIONS.spikes_reach_chance.value = 1;
+	ASSUMPTIONS.spikes_wall_cut_chance.value = 0;
+	ASSUMPTIONS.spikes_extra_chance.value = 1; // every other engaged enemy is on the line
+	try {
+		const p = makePlayer({ econ: quietEcon, stats: { hp: 999 }, hand: [spikesCard], accuracy: 1 });
+		const res = fight(p, { eye: 3 }, rng(7), { weave: false, maxTime: 30 });
+		// 3 HP enemies, damage 3: one cast kills each enemy once; 3 enemies die with ONE paid cast, not three
+		assert.equal(p.log.kills, 3);
+		assert.equal(p.log.shots, 1);
+		assert.equal(p.log.manaSpent, spikesCard.mana);
+		assert.ok(res.time >= spikesCard.spikes.interval - 1e-9 && res.time <= spikesCard.spikes.interval * spikesCard.spikes.count + 0.1, `time ${res.time}`);
+		// reach 0: the cast always misses but the mana is still paid
+		ASSUMPTIONS.spikes_reach_chance.value = 0;
+		const q = makePlayer({ econ: quietEcon, stats: { hp: 999 }, hand: [spikesCard], accuracy: 1 });
+		fight(q, { eye: 1 }, rng(7), { weave: false, maxTime: 5 });
+		assert.equal(q.log.kills, 0);
+		assert.ok(q.log.manaSpent >= spikesCard.mana);
+	} finally {
+		[ASSUMPTIONS.spikes_reach_chance.value, ASSUMPTIONS.spikes_wall_cut_chance.value, ASSUMPTIONS.spikes_extra_chance.value] = saved;
+		ASSUMPTIONS.accuracy.value = 0.75;
+	}
+});
+
+test("the spike assumptions do not touch any flying card (historical reports stay valid)", () => {
+	const run = () => {
+		const p = makePlayer({ econ: H.ECON_HYPOTHESIS, stats: { hp: 999 }, hand: [m4.basic, m4.fire, m4.water, m4.wind] });
+		const res = fight(p, { eye: 3, trieye: 1 }, rng(11), { weave: true, maxTime: 120 });
+		return JSON.stringify([res.time, p.log]);
+	};
+	const before = run();
+	const saved = ASSUMPTIONS.spikes_reach_chance.value;
+	ASSUMPTIONS.spikes_reach_chance.value = 0.01;
+	ASSUMPTIONS.spikes_extra_chance.value = 0.99;
+	try {
+		assert.equal(run(), before);
+	} finally {
+		ASSUMPTIONS.spikes_reach_chance.value = saved;
+		ASSUMPTIONS.spikes_extra_chance.value = 0.3;
+	}
+});
+
+test("the spike model is deterministic for a seed", () => {
+	const run = () => {
+		const p = makePlayer({ econ: H.ECON_HYPOTHESIS, stats: { hp: 999 }, hand: [spikesCard, m4.basic] });
+		return JSON.stringify([fight(p, { eye: 2, trieye: 2 }, rng(21), { weave: true }).time, p.log]);
+	};
+	assert.equal(run(), run());
+});

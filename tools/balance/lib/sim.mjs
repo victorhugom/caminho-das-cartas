@@ -43,6 +43,19 @@ export const ASSUMPTIONS = {
 	max_simultaneous: { value: 4, why: "chained clusters are fought in waves of at most 4 enemies (calibrated, report §0)" },
 	pierce_extra_chance: { value: 0.3, why: "each other alive enemy is on the line of a piercing shot with this chance" },
 	area_extra_chance: { value: 0.35, why: "each other alive enemy is inside a 32 px burst with this chance" },
+	// --- V22 Earth spikes (D-110, Sprint 01-C). Used ONLY by cards with behavior "spikes"; every other card ignores them.
+	spikes_reach_chance: {
+		value: 0.8,
+		why: "chance the aimed enemy stands within the 160 px line when the card is cast (the old projectile had no such limit); no playtest data yet, see the sensitivity table in the report",
+	},
+	spikes_wall_cut_chance: {
+		value: 0.1,
+		why: "chance a wall/furniture between caster and target cuts the line before it (the line stops at the first wall); levels are open, so low",
+	},
+	spikes_extra_chance: {
+		value: 0.3,
+		why: "each other engaged enemy is on the 160 px line or inside the final 32 px burst with this chance (pierce_extra_chance of a flying shot, kept equal: a shorter line is offset by the burst)",
+	},
 	boss: {
 		value: { hp: 50, cycle: [["spin", 0.3, 1.9], ["super", 0.2, 3.0], ["melee", 0.5, 1.4]], contact: 2, hit_chance_per_s: 0.08 },
 		why: "VoidBoss: spin/super are invulnerable (code), melee window 1.4 s (assumed); contact damage 2 (scene); 0.08 contacts/s (calibrated)",
@@ -72,6 +85,9 @@ export function card(id, o) {
 		slow: o.slow ?? null, // {factor, duration}: enemy speed and attack rate x factor
 		heal: o.heal ?? 0,
 		area: o.area ?? false,
+		// V22 ground spikes: {count, spacing (px), interval (s)}. The damage of the cast lands on each enemy AT MOST ONCE,
+		// `interval * k` seconds after the cast, where k is the spike that reaches it (1..count)
+		spikes: o.spikes ?? null,
 		// global cadence lock this cast imposes on the OTHER shots (proposal): a shot locks for its cadence; a targeted
 		// skill only for its cast time
 		lock: o.lock ?? o.cd ?? 0.5,
@@ -254,6 +270,7 @@ export function fight(p, group, r, opts = {}) {
 	for (let i = 0; i < (group.elite ?? 0); i++) enemies.push(makeEnemy("elite", r));
 	if (group.boss) enemies.push(makeEnemy("boss", r));
 	const reserve = opts.reserveForHeal && p.heal ? p.heal.mana : 0;
+	const pending = [];
 	let t = 0;
 	const dodge = dodgeMult(p);
 	const maxT = opts.maxTime ?? 240;
@@ -281,6 +298,12 @@ export function fight(p, group, r, opts = {}) {
 				}
 				e.invulnerable = e.phase === "spin" || e.phase === "super";
 			}
+		// ---- spike hits whose time has come (V22 Earth: the line rises one spike every `interval` s)
+		for (let i = pending.length - 1; i >= 0; i--)
+			if (pending[i].at <= t + 1e-9) {
+				damageEnemy(p, pending[i].victim, pending[i].amount);
+				pending.splice(i, 1);
+			}
 		// ---- burn ticks
 		for (const e of alive)
 			if (e.burn > 0) {
@@ -305,7 +328,9 @@ export function fight(p, group, r, opts = {}) {
 				const tSpeed = target.type === "trieye" ? target.speed * target.slowFactor : target.speed;
 				const ph = hitChance(c, tSpeed, p.accuracy, 1 + (p.stats.precisionPct ?? 0) / 100);
 				const per = c.dmg / c.projectiles;
-				for (let k = 0; k < c.projectiles; k++) {
+				if (c.behavior === "spikes") castSpikes(c, target, engaged, ph, r, pending, t, p);
+				// flying shots only: a spike cast is resolved by castSpikes (the loop below would roll hits again)
+				for (let k = 0; k < (c.behavior === "spikes" ? 0 : c.projectiles); k++) {
 					if (r() >= ph) continue;
 					p.log.hits++;
 					const victims = [target];
@@ -359,6 +384,21 @@ export function fight(p, group, r, opts = {}) {
 		t += dt;
 	}
 	return { died: false, time: t, timeout: t >= maxT };
+}
+
+/** V22 Earth spikes: one roll for the aimed target (accuracy, with the line front's speed as "projectile speed"), then
+ *  the line must reach it (within 160 px, not cut by a wall); other engaged enemies may be on the line/burst. Each victim
+ *  is hurt once, after `interval * k` seconds. The mana was already paid by the caller (a miss still costs it). */
+function castSpikes(c, target, engaged, ph, r, pending, t, p) {
+	if (r() >= ph) return;
+	if (r() >= A("spikes_reach_chance") * (1 - A("spikes_wall_cut_chance"))) return;
+	p.log.hits++;
+	const victims = [target];
+	for (const o of engaged) if (o !== target && !o.dead && r() < A("spikes_extra_chance")) victims.push(o);
+	for (const v of victims) {
+		const k = 1 + Math.floor(r() * c.spikes.count);
+		pending.push({ at: t + k * c.spikes.interval, victim: v, amount: c.dmg });
+	}
 }
 
 function hurt(p, amount) {

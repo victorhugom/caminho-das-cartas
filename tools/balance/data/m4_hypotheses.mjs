@@ -18,6 +18,22 @@ export function cardsFromCode(code) {
 	};
 }
 
+/** V22 Earth (D-110): the same card numbers as the code (damage, mana, cooldown) delivered as a line of ground spikes. The
+ *  "projectile speed" is the speed of the line front (spacing / interval), used only for the moving-target penalty. The
+ *  historical cardsFromCode() keeps Earth as the flying projectile on purpose (M3/M4/M4.5 reports stay reproducible). */
+export function earthSpikesCard(code) {
+	const c = code.cards.earth;
+	const sp = code.earth_spikes;
+	return card("earth", {
+		dmg: c.damage_mult,
+		mana: c.mana,
+		cd: c.cooldown,
+		speed: sp.spacing / sp.interval,
+		behavior: "spikes",
+		spikes: { count: sp.count, spacing: sp.spacing, interval: sp.interval },
+	});
+}
+
 /** M4 hypothesis cards. Free shots per the brief (§8); elemental identities per the brief (§8); variants marked. */
 export function m4Cards(code) {
 	const base = code.cards.basic.projectile_speed; // 207 = 180 x 1.15
