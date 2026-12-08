@@ -24,6 +24,7 @@ param(
     [string]$BaseRef = "",
     [string[]]$Tests = @(),
     [string[]]$AllowedPaths = @(),
+    [switch]$NoCheck,   # skip parse/lint/format (e.g. new-card.ps1: the change is data, no script changed because of it)
     [int]$TimeoutSec = 300
 )
 $ErrorActionPreference = "Continue"
@@ -35,8 +36,10 @@ $report = New-Object System.Collections.Generic.List[string]
 $worst = 0   # 0 ok, 1 functional, 2 infra
 function Note([string]$s) { $report.Add($s); Write-Host $s }
 function Raise([int]$c) { if ($c -gt $script:worst) { $script:worst = $c } }
+$lap = [Diagnostics.Stopwatch]::StartNew()
 function Step([string]$name, [string]$status, [string]$detail = "") {
-    Note ("[{0,-11}] {1,-8} {2}" -f $name, $status, $detail)
+    Note ("[{0,-11}] {1,-8} {2} ({3:N0} s)" -f $name, $status, $detail, $lap.Elapsed.TotalSeconds)
+    $lap.Restart()
 }
 
 # ---- lock: one validation per testbed at a time (concurrent runs corrupted results in the past) ----
@@ -70,7 +73,8 @@ try {
     }
     else {
         # ---- 1. parse / lint / format of the changed scripts ----
-        if ($gd.Count) {
+        if ($NoCheck) { Step "check" "SKIP" "-NoCheck requested" }
+        elseif ($gd.Count) {
             & "$PSScriptRoot\check.ps1" -Files $gd | ForEach-Object { Write-Host $_ }
             if ($LASTEXITCODE -eq 0) { Step "check" "PASS" "$($gd.Count) script(s)" } else { Step "check" "FAIL" "parse/lint/format"; Raise 1 }
         } else { Step "check" "SKIP" "no .gd changed" }

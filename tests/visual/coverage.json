@@ -57,7 +57,9 @@
         "ability_fire_range",
         "ability_fire_wall",
         "ability_fire_dodge",
-        "ability_fire_arena"
+        "ability_fire_arena",
+        "card_demo_ember",
+        "card_demo_water_lance"
       ]
     },
     {
@@ -93,7 +95,9 @@
         "ability_fire_range",
         "ability_fire_wall",
         "ability_fire_dodge",
-        "ability_fire_arena"
+        "ability_fire_arena",
+        "card_demo_ember",
+        "card_demo_water_lance"
       ]
     },
     {

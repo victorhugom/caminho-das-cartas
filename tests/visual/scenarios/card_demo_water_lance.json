@@ -1,0 +1,126 @@
+{
+  "name": "card_demo_water_lance",
+  "description": "Sprint 03 demo card A (experimental projectile variation of Water made by new-card.ps1: 2 projectiles per cast): the generic arena with the card in slot 2, one cast at the single target 100 px to the left.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4424,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 100,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_card_arena",
+      "args": [
+        "water_lance"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 20,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "mouse_move",
+      "frame": 22,
+      "world": "Vector2(818, 790)"
+    },
+    {
+      "op": "key",
+      "frame": 24,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 25,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 28,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 29,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "arena_idle"
+    },
+    {
+      "frame": 27,
+      "name": "aimed"
+    },
+    {
+      "frame": 36,
+      "name": "cast"
+    },
+    {
+      "frame": 60,
+      "name": "after"
+    }
+  ],
+  "probes": [
+    {
+      "name": "built",
+      "node": "FirePlaytestArena",
+      "prop": "dummies_spawned"
+    },
+    {
+      "name": "movers",
+      "node": "FirePlaytestArena",
+      "prop": "movers_spawned"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "refused",
+      "node": "Player",
+      "prop": "meteors_refused"
+    },
+    {
+      "name": "ability",
+      "node": "Player",
+      "prop": "last_ability"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the generic arena builds its dummies",
+      "probe": "built",
+      "eventually": "15",
+      "from": 4,
+      "to": 25
+    },
+    {
+      "name": "one cast of the card",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

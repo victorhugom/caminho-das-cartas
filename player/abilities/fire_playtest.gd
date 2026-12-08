@@ -35,8 +35,9 @@ static func enabled() -> bool:
 
 
 ## Builds the arena under the player's parent. Returns the arena node.
-static func spawn(player: Node2D) -> Node2D:
+static func spawn(player: Node2D, def: AbilityDef = null) -> Node2D:
 	var arena := FireArena.new()
+	arena.set_card(def)
 	arena.name = "FirePlaytestArena"
 	player.get_parent().add_child.call_deferred(arena)
 	arena.global_position = player.global_position
@@ -48,8 +49,27 @@ class FireArena:
 	extends EarthPlaytest.EarthArena
 
 	var movers_spawned := 0
+	var ring_min := 48.0  # the legal range of the card around it (dotted rings); 0 = no ring
+	var ring_max := 192.0
+	var card_line := ""
+
+	## Shows the ranges and the numbers of the card under test (null = the Fire meteor defaults, the -Fire arena).
+	func set_card(def: AbilityDef) -> void:
+		if def == null:
+			return
+		var module := def.get_module()
+		ring_min = def.target_range_min if module.ground_point() else 0.0
+		ring_max = def.target_range if module.ground_point() else 0.0
+		if module is SequentialDelivery:
+			ring_max = (module as SequentialDelivery).count * (module as SequentialDelivery).spacing
+		card_line = "carta %s: dano %s, %s MP, recarga %s s, entrega %s%s" % [
+			def.id, def.damage_mult * AbilityTuning.BASE_DAMAGE, def.mana_cost, def.cooldown, module.kind_name(),
+			" (EXPERIMENTAL)" if def.experimental else "",
+		]
 
 	func build() -> void:
+		if card_line != "":
+			_label(card_line, Vector2(-120, 150))
 		for station in FirePlaytest.DUMMIES:
 			for offset: Vector2 in FirePlaytest.DUMMIES[station]:
 				_dummy(offset)
@@ -70,8 +90,10 @@ class FireArena:
 	func _draw() -> void:
 		# the legal range of the meteor around the card: 48 px (nearest) and 192 px (farthest), dotted
 		var ink := Color(1.0, 0.6, 0.25, 0.35)
-		FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, 48.0, ink, 3)
-		FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, 192.0, ink, 3)
+		if ring_min > 0.0:
+			FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, ring_min, ink, 3)
+		if ring_max > 0.0:
+			FireMeteor.draw_ring(self, FirePlaytest.CARD_CENTRE, ring_max, ink, 3)
 
 	func _room() -> void:
 		var half := FirePlaytest.ROOM_SIZE / 2.0

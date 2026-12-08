@@ -14,6 +14,9 @@
              a tight group, a dispersed group, targets at the 48/192 px range limits with dotted range rings, walking
              targets, a wall with a target behind it, a closed room, live Eyes). Same dummy Eyes as -Earth; the hand is
              Basic, Fire and Earth (keys 1-3).
+  -Card <id>  debug-only arena for ANY card (Sprint 03): the Fire stations with the card's own range rings and numbers on
+             screen; hand = Basic, the card, Fire (Earth when the card is Fire). Works for original and catalog cards
+             (cards/defs, see docs/card-creation.md). Nothing puts the card in progression or loot.
   -InPlace   run straight from the project folder (needs the editor's class cache to be fresh: with new scripts and the
              editor closed Godot fails with 'Identifier not declared'). Default: a mirrored, freshly imported copy
              (<TOOLS>\omdc-playtest) so the editor and its cache are never touched; the user data folder is the same.
@@ -30,6 +33,7 @@ param(
     [switch]$Upgrades,
     [switch]$Earth,
     [switch]$Fire,
+    [string]$Card = "",
     [switch]$InPlace,
     [switch]$DryRun
 )
@@ -44,6 +48,10 @@ $godotArgs = @("--path", $runPath, "--", "--real-collection")
 if ($Upgrades) { $godotArgs += "--upgrade-test" }
 if ($Earth) { $godotArgs += "--earth-test" }
 if ($Fire) { $godotArgs += "--fire-test" }
+if ($Card) {
+    if ($Card -notmatch '^[a-z][a-z0-9_]{1,31}$') { throw "Invalid card id '$Card' (lower_snake_case, 2-32 chars)." }
+    $godotArgs += "--card-test=$Card"
+}
 if ($Main) {
     $where = Join-Path $userRoot "profile.json"
     Write-Host "Profile: the REAL one ($where) - progress made now is kept."
