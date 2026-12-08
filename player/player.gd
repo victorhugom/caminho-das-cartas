@@ -271,6 +271,8 @@ func _ready() -> void:
 	_ready_done = true
 	if UpgradePlaytest.enabled() and abilities_enabled():
 		UpgradePlaytest.spawn(self)  # debug-only controlled environment (playtest.ps1 -Upgrades)
+	if EarthPlaytest.enabled() and abilities_enabled():
+		debug_earth_arena()  # debug-only controlled environment (playtest.ps1 -Earth)
 
 	ability_hud = AbilityHud.new()
 	ability_hud.name = "AbilityHud"
@@ -723,6 +725,11 @@ var equipped_text: String:
 
 
 ## Test hook (scenarios/tests): puts the current health at a known value.
+## Test hook (playtest.ps1 -Earth, tests): the Earth spikes arena around the player.
+func debug_earth_arena() -> Node2D:
+	return EarthPlaytest.spawn(self)
+
+
 func debug_set_hp(value: int) -> void:
 	health.current_health = clampi(value, 1, health.max_health)
 	health.health_changed.emit(health.current_health)

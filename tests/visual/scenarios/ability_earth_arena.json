@@ -1,0 +1,136 @@
+{
+  "name": "ability_earth_arena",
+  "description": "Sprint 01-E (D-110): the debug-only Earth spikes arena (playtest.ps1 -Earth) built by Player.debug_earth_arena: 14 dummy Eyes on the stations (1 target, aligned group of 4, dispersed group of 5, 2 maximum-reach targets, 2 behind walls) and 3 live Eyes far away. One Earth cast north hits the aligned group: its 4 dummies die and come back 2 s later (4 respawns), the walls and their targets stay untouched. The snapshots are the arena as the playtest sees it.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4413,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 200,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "earth",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_earth_arena"
+    },
+    {
+      "op": "call",
+      "frame": 24,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 25,
+      "angle_deg": 270
+    },
+    {
+      "op": "key",
+      "frame": 28,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 28,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 29,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 29,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "arena_idle"
+    },
+    {
+      "frame": 38,
+      "name": "aligned_group_hit"
+    },
+    {
+      "frame": 50,
+      "name": "aligned_group_dead"
+    },
+    {
+      "frame": 150,
+      "name": "aligned_group_back"
+    }
+  ],
+  "probes": [
+    {
+      "name": "built",
+      "node": "EarthPlaytestArena",
+      "prop": "dummies_spawned"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the arena builds its 14 dummies",
+      "probe": "built",
+      "eventually": "14",
+      "from": 4,
+      "to": 25
+    },
+    {
+      "name": "one Earth cast",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "name": "no projectile besides the spikes",
+      "probe": "shots",
+      "final": "1"
+    },
+    {
+      "name": "exactly the 4 dummies of the aligned group come back (4 respawns, nobody else died)",
+      "probe": "built",
+      "final": "18"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

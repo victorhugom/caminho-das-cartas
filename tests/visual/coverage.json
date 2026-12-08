@@ -49,7 +49,10 @@
         "ritual_send_to_collection",
         "upgrade_activation",
         "mana_orbs_hud",
-        "ability_earth_spikes"
+        "ability_earth_spikes",
+        "ability_earth_directions",
+        "ability_earth_wall",
+        "ability_earth_arena"
       ]
     },
     {
@@ -77,7 +80,10 @@
         "card_select_fire",
         "deck_fan_screen",
         "drag_real_mouse",
-        "ability_earth_spikes"
+        "ability_earth_spikes",
+        "ability_earth_directions",
+        "ability_earth_wall",
+        "ability_earth_arena"
       ]
     },
     {
