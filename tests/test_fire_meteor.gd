@@ -154,6 +154,17 @@ func test_a_wall_between_the_centre_and_an_enemy_protects_it() -> void:
 	assert_int(meteor.targets_damaged).is_equal(1)
 
 
+func test_the_wall_is_judged_on_the_ground_plane_where_the_feet_are() -> void:
+	# a low wall on the feet row (y 8..24 below the point): the hurt box, 15 px above the feet, is level with the point
+	# and above the wall, but the enemy stands behind it, so the ground path to its feet is blocked
+	_wall(POINT + Vector2(14, 16), Vector2(4, 16))
+	var behind := _enemy(POINT + Vector2(22, 15))
+	var meteor := await _cast()
+	_step(meteor, 0.6)
+	assert_int(_hp(behind)).is_equal(50)
+	assert_int(meteor.targets_shielded).is_equal(1)
+
+
 func test_a_wall_beside_the_area_does_not_protect_anyone() -> void:
 	_wall(POINT + Vector2(80, 0))  # beyond the enemy, not between it and the centre
 	var box := _enemy(POINT + Vector2(22, 15))
