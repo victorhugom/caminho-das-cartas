@@ -55,9 +55,15 @@ Limite conhecido: se os pés do jogador estiverem dentro de um colisor de parede
 
 - **Arena de playtest:** `ability_earth_arena` passa (14 dummies, 1 lançamento mata exatamente o grupo alinhado, 4 renascimentos) com a linha no chão.
 
-## 4. Gate
+## 4. Gate (`gate.ps1 -BaseRef c06e455`, lista estrita de 21 caminhos; log `<TOOLS>/gate-v22-sprint01b.txt`)
 
-Ver o relatório de entrega e `<TOOLS>\gate-v22-sprint01b.txt`. G1 corrigido com a lista **estrita** de arquivos da Terra V04, sem curingas genéricos. Baselines: nenhum atualizado.
+| Gate | Estado |
+|---|---|
+| G1 escopo | **PASS** (44 mudanças, todas dentro da lista estrita; nenhum curinga genérico; nada preexistente de terceiros) |
+| G2, G3 (422/422), G3-recolor, G4, G7, G8 | PASS |
+| G3-infra, G5, G6 | FAIL só por baselines aguardando aprovação humana: 10 diferenças e 8 cenários sem baseline (4 do M4.5 + 4 da Terra) |
+
+Nos 10 cenários que reprovam o estado do jogo é idêntico ao do M4.5 (`probe_digest`) e a diferença de pixels é a mesma da Sprint 01 (0 quadros em 7 deles; `card_select_fire` 9, `deck_fan_screen` 30, `drag_real_mouse` 3 = texto da dica e lançamento da Terra). Nenhum baseline foi atualizado nem exceção de `scenario_policy` criada.
 
 ## 5. Fogo V04
 
