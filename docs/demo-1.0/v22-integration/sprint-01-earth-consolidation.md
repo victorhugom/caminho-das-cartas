@@ -93,3 +93,20 @@ Debug apenas (`OS.is_debug_build()`), nenhum `.tscn` tocado, segue o padrão do 
 Estações em torno do jogador (rótulos no chão): **1 alvo** (esquerda), **grupo alinhado** (4 alvos ao norte), **grupo disperso** (5 alvos a leste/nordeste), **alcance máximo** (régua de 32 px a leste, marca de 160 px mais clara, alvos a 150 e 215 px), **paredes** (2 paredes brancas, cada uma com um alvo atrás que **não** deve morrer) e **3 Eyes vivos** a noroeste/oeste para combate em movimento. Os dummies não perseguem nem atiram e voltam 2 s depois de morrer; com `-Earth` a mão do jogador é Básico, Terra e Fogo (teclas 1, 2 e 3), para comparar a Terra com o tiro livre e com um projétil.
 
 Iniciar: `.\tools\playtest.ps1 -Fresh -Earth` (slot "playtest" novo; o perfil real não é tocado). Teclas 1–3 escolhem a carta, botão esquerdo/Espaço dispara. Sem `-Earth` o jogo se comporta como antes.
+
+Comparação final (gate com `-BaseRef c06e455`, última rodada completa da suíte × a do M4.5 `suite-20261206-223528`): nos **10 cenários que reprovam, o estado do jogo é idêntico (`probe_digest`)**; 7 deles são **idênticos também em pixels** (reprovam só contra o baseline antigo, como no M4.5); os 3 com diferença de pixels são os esperados: `card_select_fire` (9 quadros), `deck_fan_screen` (30 quadros, texto da dica) e `drag_real_mouse` (3 quadros: f21–23).
+
+## Estado dos gates (`gate.ps1 -BaseRef c06e455`, log `<TOOLS>\gate-v22-sprint01.txt`)
+
+| Gate | Estado | Observação |
+|---|---|---|
+| G1 escopo | FAIL (artefato do comando) | só listou os PNG/`.import` de `assets/props/projectile/earth_v04/`, que a minha lista de caminhos desta rodada não cobria; no gate anterior da Terra (que os cobria) deu PASS |
+| G2 estático | PASS | `check.ps1` OK |
+| G3 gdUnit | PASS | 419/419 (10 da Terra + 4 da arena); 9 execuções completas seguidas sem falha após o ajuste do teste de intervalo (1 falha única e não reproduzida numa rodada logo após copiar arquivos) |
+| G3 infra | FAIL | `test_policy.mjs` #11: cenários sem baseline e sem exceção documentada (os 4 do M4.5 + os 4 da Terra); **não** foi criada exceção em `scenario_policy` para não mascarar o gate |
+| G3 recolor | PASS | |
+| G4 parse | PASS | |
+| G5 comportamento | FAIL | só por baselines (10 diferenças + 8 sem baseline); estado idêntico ao M4.5 |
+| G6 visual | FAIL | idem: 10 comparações reprovadas, 8 cenários sem baseline; aprovação humana pendente |
+| G7 exportação | PASS | pck 48,4 MB, sem arquivos de desenvolvimento |
+| G8 limitações | PASS | |
