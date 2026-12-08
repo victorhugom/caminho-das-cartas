@@ -8,6 +8,7 @@ const FEET := Vector2(6000, 6000)
 var _holder: Node2D
 var _previous_scene: Node
 var _player: Player
+var _last_wall := Vector2.ZERO
 
 
 func before_test() -> void:
@@ -49,11 +50,18 @@ func _wall(at: Vector2, size := Vector2(8, 300)) -> void:
 	body.add_child(shape)
 	_holder.add_child(body)
 	body.global_position = at
+	_last_wall = at
 
 
+## Waits until the last wall is really in the physics space (a fixed frame count is flaky on a loaded machine).
 func _physics() -> void:
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = _last_wall
+	query.collision_mask = FireMeteor.WALL_LAYERS
+	for i in 60:
+		await get_tree().physics_frame
+		if i >= 1 and not _holder.get_world_2d().direct_space_state.intersect_point(query, 1).is_empty():
+			return
 
 
 func test_a_cast_spends_12_mana_and_starts_the_090_s_cooldown_and_fires_no_projectile() -> void:
