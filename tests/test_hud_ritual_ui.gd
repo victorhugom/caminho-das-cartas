@@ -209,6 +209,22 @@ func test_the_shuffle_button_follows_life_and_blocks_at_one_hp() -> void:
 	assert_int(_player.health.current_health).is_equal(1)  # nothing was spent by looking at it
 
 
+func test_every_shuffle_button_line_fits_inside_the_button_in_both_states() -> void:
+	var button := ShuffleButton.new()
+	add_child(button)
+	for current_life: int in [5, 1]:
+		button.refresh(current_life, false)
+		for node_name: String in ["Title", "Note", "Cost"]:
+			var label := button.get_node(node_name) as Label
+			var font := label.get_theme_font("font")
+			var px := label.get_theme_font_size("font_size")
+			var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			assert_bool(width <= label.size.x).override_failure_message(
+				"%s (%s) mede %.0f px > %.0f" % [node_name, label.text, width, label.size.x]
+			).is_true()
+	button.free()
+
+
 func test_the_comparison_panel_shows_the_hovered_card_against_the_target_space() -> void:
 	var ritual := _player.ritual
 	ritual.open()

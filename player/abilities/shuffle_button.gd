@@ -6,6 +6,7 @@ extends Button
 ## Costs are not decided here: the caller passes the cost (RunCardState.SHUFFLE_HP_COST) and the current life.
 
 const SIZE := Vector2(140, 96)
+const MARGIN := 4.0
 
 var cost := 1
 var life := 0
@@ -64,6 +65,20 @@ func refresh(current_life: int, is_busy: bool) -> void:
 		tooltip_text = "Bloqueado: resta %d de vida" % current_life
 	_cross.visible = not allowed and not busy
 	_cross.queue_redraw()
+	_fit(_title)
+	_fit(_note)
+	_fit(_cost_label)
+
+
+## Keeps a line inside the button: shrinks the font (never below 12) until the text fits in SIZE.x - 2 * MARGIN.
+func _fit(label: Label) -> void:
+	var base := UiTokens.FONT_BODY
+	var font := label.get_theme_font("font")
+	var room := label.size.x - 2.0 * MARGIN
+	var px := base
+	while px > 12 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room:
+		px -= 1
+	label.add_theme_font_size_override("font_size", px)
 
 
 ## The rule's side of the button: the life must stay above the cost, and nothing may be running.
