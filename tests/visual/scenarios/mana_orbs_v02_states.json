@@ -1,0 +1,253 @@
+{
+  "name": "mana_orbs_v02_states",
+  "description": "SPRINT 09B: mana orbs V02 (atlas of 11 frames read from the real balance). Regeneration frozen (0) so the balances are exact: 0, 0.1, 0.5, 0.9, 1.0 / mixed 2.45 / full 3 / capacity 6 and 10 with a partial last orb.",
+  "seed": 4505,
+  "frames": 130,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 10,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 24,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        0.1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 38,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        0.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 52,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        0.9
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 66,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        1.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 80,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        2.45
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 94,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        3.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 104,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        6.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 105,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        4.7
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 116,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        10.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 117,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        7.3
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 14,
+      "name": "v_0"
+    },
+    {
+      "frame": 28,
+      "name": "v_01"
+    },
+    {
+      "frame": 42,
+      "name": "v_05"
+    },
+    {
+      "frame": 56,
+      "name": "v_09"
+    },
+    {
+      "frame": 70,
+      "name": "v_10"
+    },
+    {
+      "frame": 84,
+      "name": "v_245"
+    },
+    {
+      "frame": 98,
+      "name": "v_30"
+    },
+    {
+      "frame": 112,
+      "name": "v_cap6_47"
+    },
+    {
+      "frame": 126,
+      "name": "v_cap10_73"
+    }
+  ],
+  "probes": [],
+  "expect": [
+    {
+      "name": "30 MP start as 3 spheres",
+      "probe": "spheres",
+      "eventually": "3",
+      "from": 2,
+      "to": 10
+    },
+    {
+      "name": "Fogo spends 12 (30 -> 18)",
+      "probe": "mana",
+      "eventually": "18",
+      "from": 16,
+      "to": 24
+    },
+    {
+      "name": "Agua spends 8 (-> 10)",
+      "probe": "mana",
+      "eventually": "10",
+      "from": 31,
+      "to": 44
+    },
+    {
+      "name": "two casts flashed the spheres",
+      "probe": "spend_flashes",
+      "final": "2"
+    },
+    {
+      "name": "mana set to 3",
+      "probe": "mana",
+      "eventually": "3",
+      "from": 45,
+      "to": 50
+    },
+    {
+      "name": "natural regeneration is 1 MP/s: ~3 MP in 3 s",
+      "probe": "mana",
+      "eventually": "6",
+      "from": 115,
+      "to": 139
+    },
+    {
+      "name": "a kill pays +20 (6 -> 26)",
+      "probe": "mana",
+      "eventually": "26",
+      "from": 141,
+      "to": 165
+    },
+    {
+      "name": "the kill pulsed the spheres once, natural regeneration never",
+      "probe": "kill_pulses",
+      "final": "1"
+    },
+    {
+      "name": "max mana 40 after the upgrade",
+      "probe": "mana_max",
+      "final": "40.0"
+    },
+    {
+      "name": "4 spheres after the upgrade",
+      "probe": "spheres",
+      "final": "4"
+    },
+    {
+      "name": "the new sphere materialised once",
+      "probe": "materialized",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

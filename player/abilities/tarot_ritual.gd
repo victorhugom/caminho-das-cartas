@@ -302,7 +302,7 @@ func _layout() -> void:
 	_deck_count.size = Vector2(ReserveStack.FACE.x + 56, 44)
 	_compare.position = _panel_position()
 	_compare.size = Vector2(PANEL_WIDTH, 0)
-	_hand_title.position = Vector2(c.x - ROW_WIDTH / 2.0, c.y + 70.0)
+	_hand_title.position = Vector2(c.x - ROW_WIDTH / 2.0, c.y + 46.0)  # entre as reveladas e os numeros das teclas
 	_hand_title.size = Vector2(ROW_WIDTH, 22)
 	_hand_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_drop_note.position = c + Vector2(-340, 232)
