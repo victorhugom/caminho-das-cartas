@@ -141,6 +141,6 @@ func test_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_n
 func test_the_message_and_the_catalog_of_outcomes_name_the_orb() -> void:
 	var item := InventoryItem.new()
 	item.display_name = "Orbe de mana"
-	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB, item)).is_equal("+3 MP")
+	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB, item)).is_equal("+3 de mana")
 	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB_FULL, item)).contains("Mana cheia")
 	assert_float(AbilityTuning.MANA_ORB_AMOUNT).is_equal(3.0)

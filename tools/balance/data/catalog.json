@@ -5,6 +5,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/neutral/neutralcardbg.png",
 				"card_icon": "res://assets/cards/neutral/neutralshooticon.png",
+				"face_art": "res://assets/cards/face_v03/art/basico.png",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -33,6 +34,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "Básico",
 			"sort_order": 0,
 			"sounds": {
 				"cast": "",
@@ -46,6 +48,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/fire/firecardbg.png",
 				"card_icon": "res://assets/cards/fire/fireshooticon.png",
+				"face_art": "res://assets/cards/face_v03/art/fogo.png",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -72,6 +75,7 @@
 			"range_max": 192.0,
 			"range_min": 48.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 1,
 			"sounds": {
 				"cast": "",
@@ -85,6 +89,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/water/watercardbg.png",
 				"card_icon": "res://assets/cards/water/watershooticon.png",
+				"face_art": "res://assets/cards/face_v03/art/agua.png",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -113,6 +118,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 2,
 			"sounds": {
 				"cast": "",
@@ -126,6 +132,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/air/aircardbg.png",
 				"card_icon": "res://assets/cards/air/airshooticon.png",
+				"face_art": "res://assets/cards/face_v03/art/ar.png",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -154,6 +161,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 3,
 			"sounds": {
 				"cast": "",
@@ -167,6 +175,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/earth/earthcardbg.png",
 				"card_icon": "res://assets/cards/earth/earthshooticon.png",
+				"face_art": "res://assets/cards/face_v03/art/terra.png",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -193,6 +202,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 4,
 			"sounds": {
 				"cast": "",
@@ -206,6 +216,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/neutral/neutralcardbg.png",
 				"card_icon": "res://assets/cards/neutral/hpicon.png",
+				"face_art": "",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -229,6 +240,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 5,
 			"sounds": {
 				"cast": "",
@@ -242,6 +254,7 @@
 			"art": {
 				"card_bg": "",
 				"card_icon": "",
+				"face_art": "",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -268,6 +281,7 @@
 			"range_max": 150.0,
 			"range_min": 40.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 100,
 			"sounds": {
 				"cast": "",
@@ -281,6 +295,7 @@
 			"art": {
 				"card_bg": "res://assets/cards/water/watercardbg.png",
 				"card_icon": "res://assets/cards/water/watershooticon.png",
+				"face_art": "",
 				"orbit_key": "",
 				"sheet_dir": ""
 			},
@@ -309,6 +324,7 @@
 			"range_max": 0.0,
 			"range_min": 0.0,
 			"rarity": "COMMON",
+			"short_name": "",
 			"sort_order": 100,
 			"sounds": {
 				"cast": "",

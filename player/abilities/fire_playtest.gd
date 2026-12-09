@@ -69,11 +69,11 @@ class FireArena:
 		if module is SequentialDelivery:
 			ring_max = (module as SequentialDelivery).count * (module as SequentialDelivery).spacing
 		card_line = (
-			"carta %s: dano %s, %s MP, recarga %s s, entrega %s%s, raridade %s"
+			"carta %s: dano %s, custo %d, recarga %s s, entrega %s%s, raridade %s"
 			% [
 				def.id,
 				def.damage_mult * AbilityTuning.BASE_DAMAGE,
-				def.mana_cost,
+				roundi(def.mana_cost),
 				def.cooldown,
 				module.kind_name(),
 				" (EXPERIMENTAL)" if def.experimental else "",

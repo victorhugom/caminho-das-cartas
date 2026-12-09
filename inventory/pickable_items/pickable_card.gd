@@ -25,7 +25,12 @@ func _ready() -> void:
 	card._ready()
 
 	inventory_item.display_name = card.card_config.Name
-	inventory_item.description = "Carta %s" %card.card_config.Name
+	inventory_item.description = "Carta %s" % card.card_config.Name
+	var def := AbilityTuning.get_def(PickupResolver.ability_id_of_config(card_config))
+	if def != null:  # what is shown is what the card really is (its CardDefinition), not the legacy numbers
+		PickupCardView.bind(card, def)
+		inventory_item.display_name = def.display_name
+		inventory_item.description = "%s: mana %d, recarga %s s" % [def.display_name, roundi(def.mana_cost), def.cooldown]
 	inventory_item.item_type = Enums.ITEM_TYPE.Card
 	inventory_item.resouce = card_config
 	
@@ -43,7 +48,7 @@ func _setup_upgrade() -> void:
 	if PickupResolver.is_orb_spot(inventory_item, item_id, Globals.current_profile()):
 		# the permanent card was already taken: the spot pays a mana orb (placeholder: the card sprite, blue, smaller)
 		inventory_item.display_name = "Orbe de mana"
-		inventory_item.description = "Recupera %d MP" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
+		inventory_item.description = "Recupera %d de mana" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
 		card.modulate = Color(0.45, 0.7, 1.0)
 		card.scale = Vector2(0.6, 0.6)
 	super._ready()

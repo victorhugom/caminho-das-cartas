@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://player/projectile/playerProjectile/air_projectile.tres" id="3_0p0ik"]
 [ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_bwhnx"]
 [ext_resource type="Script" path="res://cards/card_definition.gd" id="5_4ct7i"]
+[ext_resource type="Texture2D" path="res://assets/cards/face_v03/art/ar.png" id="5_ji0af"]
 
 [sub_resource type="Resource" id="Resource_gyck3"]
 script = ExtResource("4_bwhnx")
@@ -15,13 +16,27 @@ projectile_config = ExtResource("3_0p0ik")
 script = ExtResource("5_4ct7i")
 id = &"wind"
 display_name = "Vento"
+short_name = ""
 description = "Tiro de vento: veloz, cadência lenta."
 element = 4
+rarity = 0
+kind = 0
 sort_order = 3
 damage_mult = 2.0
 mana_cost = 5.0
 cooldown = 0.75
+range_min = 0.0
+range_max = 0.0
+area_radius = 32.0
+uses = 0
 delivery = SubResource("Resource_gyck3")
 card_bg = ExtResource("1_0vhup")
 card_icon = ExtResource("2_ji0af")
+face_art = ExtResource("5_ji0af")
+sheet_dir = ""
+orbit_key = &""
+experimental = false
+placeholder = false
+provisional = true
 in_collection = true
+playtest_reserve = false

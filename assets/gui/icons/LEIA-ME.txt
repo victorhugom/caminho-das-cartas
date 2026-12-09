@@ -1,0 +1,3 @@
+Icones do atlas de atributos aprovado (omdc_atributos_v05_completo, 64 px) e as copias <nome>_16.png / <nome>_24.png:
+reducao BOX para 16 e 24 px (derivadas, nao redesenhadas), exibidas 1:1 com filtro nearest. Os de 64 px ficam para usos grandes.
+Faces de carta: assets/cards/face_v03 (base, molduras por raridade, arte 76x76, verso ornamental V04), pacote V2.2.

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/cards/neutral/neutralshooticon.png" id="2_miw6t"]
 [ext_resource type="Resource" path="res://player/projectile/playerProjectile/basic_projectile.tres" id="3_dmn5p"]
 [ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_osmy1"]
+[ext_resource type="Texture2D" path="res://assets/cards/face_v03/art/basico.png" id="5_miw6t"]
 [ext_resource type="Script" path="res://cards/card_definition.gd" id="5_uw54n"]
 
 [sub_resource type="Resource" id="Resource_hr3pb"]
@@ -15,11 +16,27 @@ projectile_config = ExtResource("3_dmn5p")
 script = ExtResource("5_uw54n")
 id = &"basic"
 display_name = "Ataque Básico"
+short_name = "Básico"
 description = "Tiro mágico gratuito e infinito. Fica sempre na mão."
+element = 0
+rarity = 0
+kind = 0
 sort_order = 0
+damage_mult = 1.0
 mana_cost = 1.0
 cooldown = 0.45
+range_min = 0.0
+range_max = 0.0
+area_radius = 32.0
+uses = 0
 delivery = SubResource("Resource_hr3pb")
 card_bg = ExtResource("1_v005r")
 card_icon = ExtResource("2_miw6t")
+face_art = ExtResource("5_miw6t")
+sheet_dir = ""
+orbit_key = &""
+experimental = false
+placeholder = false
+provisional = true
 in_collection = true
+playtest_reserve = false

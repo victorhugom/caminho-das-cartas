@@ -15,6 +15,8 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 ## unique and STABLE (it is the id stored in saves): lower_snake_case, 2-32 chars, same as the file name
 @export var id: StringName = &""
 @export var display_name := ""
+## shown on the card face when the name is too long for it (<= ~10 characters); "" = `display_name`
+@export var short_name := ""
 @export_multiline var description := ""
 @export var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
 @export var rarity: Rarity = Rarity.COMMON
@@ -48,6 +50,9 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 ## card face (background + icon). null = the generic card of the element, ONLY allowed with `placeholder`
 @export var card_bg: Texture2D
 @export var card_icon: Texture2D
+## 76x76 art of the V03 card face shown in the HUD / ritual (assets/cards/face_v03/art). null = the HUD falls back to
+## the legacy `card_bg` + `card_icon` scaled into the same frame, so a new card always shows something correct.
+@export var face_art: Texture2D
 ## folder with the cast/travel/impact sheets the delivery needs ("" = the module's default art)
 @export_dir var sheet_dir := ""
 ## orbiting card of the V03 pack ("basico" "rajada" "pesado" "fogo" "agua" "terra" "ar"); "" = follows the element.
@@ -78,6 +83,9 @@ func to_ability_def() -> AbilityDef:
 	var def := AbilityDef.new()
 	def.id = id
 	def.display_name = display_name
+	def.short_name = short_name
+	def.uses = uses
+	def.face_art = face_art
 	def.description = description
 	def.element = element
 	def.kind = kind

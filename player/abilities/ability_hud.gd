@@ -1,200 +1,152 @@
 class_name AbilityHud
 extends CanvasLayer
-## M3.5 HUD (first slice): mana spheres (M4.5, ManaOrbs; 10 MP each), the 3 equipped abilities with key, mana cost,
-## cooldown fill and an "unavailable" dimming, plus a reserved empty slot for the future transformation bar (no M5
-## ultimate yet).
-## Built in code (no scene), every control ignores the mouse so a click on it never swallows an attack.
+## Gameplay HUD "Altar de tarô" (Sprint 07): mana units under the hearts (top-left), the inventory badge (top-right) and
+## the hand of 3 CardWidgets (bottom centre). Nothing else is permanent: no "cards x/12", no "shot: ..." line, no
+## control legend (the HUD scene shows those for the first minute only, or while H is held).
+##
+## Everything shown is read from the player's runtime state and from each card's AbilityDef (= its CardDefinition): a
+## new card appears here with no code. Built in code (no scene); every control ignores the mouse so a click on the HUD
+## never swallows an attack. The hand states are shapes, not just colours (see CardWidget).
 
-const SLOT_SIZE := Vector2(74, 92)
-const BAR_SIZE := Vector2(236, 14)
-const COL_PANEL := Color(0.07, 0.07, 0.16, 0.86)
-const COL_BORDER := Color(0.45, 0.38, 0.85, 0.9)
-const COL_MANA := Color(0.36, 0.56, 1.0)
-const COL_TEXT := Color(0.92, 0.9, 1.0)
-const COL_READY := Color(0.55, 1.0, 0.8)
-const COL_DENIED := Color(1.0, 0.25, 0.3)
-const COL_DIM := Color(0.0, 0.0, 0.05, 0.62)
+const MANA_POS := Vector2(22, 72)
+const HAND_BOTTOM := 12.0
+const SLOT_HEIGHT := 148.0  # 16 px of room above the card (key tag) + the card
+const CRITICAL_UNITS := 2  # vitality <= this many thirds of a heart = critical
 
 var player: Player
 
 ## nodes other code (tests, scenarios) can read
-## the mana spheres (radial fill, 10 MP each) and the exact value next to them
+## the mana units (the approved orb art) and the exact value next to them
 var mana_orbs: ManaOrbs
 var mana_label: Label
-## "cards owned / capacity" (e.g. 8/12)
+## "Inventário owned/capacity" (the badge, top-right)
 var capacity_label: Label
-## "Tiro: <card>": the shot card the left button fires (red when the hand has none)
-var basic_label: Label
+## the 3 cards of the hand
+var cards: Array[CardWidget] = []
 ## the empty, reserved area for the future transformation bar
 var transformation_slot: Control
-var _slots: Array[Dictionary] = []
+var critical := false
+var _slots: Array[Control] = []
 var _was_ready: Array[bool] = []
+var _was_selected: Array[bool] = []
 var _seen_denials := 0
+var _health_bound := false
+var _last_health := -1
+var _vignette: TextureRect
+var _critical_tween: Tween
 
 
 func _ready() -> void:
 	layer = 2
 	var root := Control.new()
 	root.name = "Root"
+	root.theme = UiTokens.theme()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-	var column := VBoxContainer.new()
-	column.name = "Column"
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.alignment = BoxContainer.ALIGNMENT_END
-	column.add_theme_constant_override("separation", 6)
-	column.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	column.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	column.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	column.offset_bottom = -10.0
-	root.add_child(column)
-	column.add_child(_build_resource_row())
-	column.add_child(_build_slot_row())
+	_vignette = _build_vignette()
+	root.add_child(_vignette)
+	root.add_child(_build_mana_block())
+	root.add_child(_build_badge())
+	root.add_child(_build_hand())
+	transformation_slot = Control.new()
+	transformation_slot.name = "TransformationSlot"
+	transformation_slot.custom_minimum_size = Vector2(88, 132)
+	transformation_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	transformation_slot.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	transformation_slot.position = Vector2(-112, -144)
+	root.add_child(transformation_slot)
 
 
-func _build_resource_row() -> Control:
+func _build_vignette() -> TextureRect:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
+	gradient.colors = PackedColorArray(
+		[Color(0.8, 0.05, 0.12, 0.0), Color(0.8, 0.05, 0.12, 0.0), Color(0.8, 0.05, 0.12, 0.9)]
+	)
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	texture.width = 128
+	texture.height = 72
+	var rect := TextureRect.new()
+	rect.name = "CriticalVignette"
+	rect.texture = texture
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.modulate.a = 0.0
+	rect.visible = false
+	return rect
+
+
+func _build_mana_block() -> Control:
 	var row := HBoxContainer.new()
-	row.name = "ResourceRow"
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.name = "ManaRow"
+	row.position = MANA_POS
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 8)
 	mana_orbs = ManaOrbs.new()
 	mana_orbs.name = "ManaOrbs"
 	mana_orbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(mana_orbs)
-	mana_label = _label("", 12)
+	mana_label = UiTokens.label("")
 	mana_label.name = "Value"
-	mana_label.custom_minimum_size = Vector2(56, BAR_SIZE.y)
+	mana_label.custom_minimum_size = Vector2(56, UiTokens.ORB)
 	mana_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(mana_label)
-	capacity_label = _label("", 12)
-	capacity_label.name = "Capacity"
-	capacity_label.custom_minimum_size = Vector2(64, BAR_SIZE.y)
-	capacity_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(capacity_label)
-	basic_label = _label("", 12)
-	basic_label.name = "Basic"
-	basic_label.custom_minimum_size = Vector2(112, BAR_SIZE.y)
-	basic_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(basic_label)
-	# reserved: the transformation bar of a later milestone
-	transformation_slot = Control.new()
-	transformation_slot.name = "TransformationSlot"
-	transformation_slot.custom_minimum_size = Vector2(60, BAR_SIZE.y)
-	transformation_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(transformation_slot)
 	return row
 
 
-func _build_slot_row() -> Control:
+func _build_badge() -> Control:
+	var panel := PanelContainer.new()
+	panel.name = "InventoryBadge"
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.offset_right = -UiTokens.MARGIN
+	panel.offset_top = 20.0
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 8)
+	var key := UiTokens.label("Q", UiTokens.FONT_BODY, UiTokens.GOLD)
+	row.add_child(key)
+	capacity_label = UiTokens.label("")
+	capacity_label.name = "Capacity"
+	row.add_child(capacity_label)
+	panel.add_child(row)
+	return panel
+
+
+func _build_hand() -> Control:
 	var row := HBoxContainer.new()
 	row.name = "Slots"
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 14)
+	row.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	row.offset_bottom = -HAND_BOTTOM
 	for i in AbilityTuning.EQUIPPED_SLOTS:
-		var panel := Panel.new()
-		panel.name = "Slot%d" % (i + 1)
-		panel.custom_minimum_size = SLOT_SIZE
-		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		panel.add_theme_stylebox_override("panel", _box(COL_PANEL, COL_BORDER))
-		var key := _label(str(i + 1), 12)
-		key.position = Vector2(6, 3)
-		var title := _label("", 11)
-		title.position = Vector2(0, 38)
-		title.size = Vector2(SLOT_SIZE.x, 18)
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var art := TextureRect.new()  # the original card art of the equipped card
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_SCALE
-		art.position = Vector2(1, 1)
-		art.size = SLOT_SIZE - Vector2(2, 2)
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var icon := TextureRect.new()
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.size = Vector2(30, 30)
-		icon.position = Vector2(SLOT_SIZE.x / 2.0 - 15.0, 14)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var mode := _label("", 9)  # SELECIONADA / PREPARANDO / ATIVA
-		mode.position = Vector2(0, 52)
-		mode.size = Vector2(SLOT_SIZE.x, 14)
-		mode.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var ring := Panel.new()  # highlights the selected shot / the card in preparation
-		ring.position = Vector2.ZERO
-		ring.size = SLOT_SIZE
-		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ring.add_theme_stylebox_override("panel", _ring_box(false))
-		var cost := _label("", 12)
-		cost.position = Vector2(0, 68)
-		cost.size = Vector2(SLOT_SIZE.x, 18)
-		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cost.add_theme_color_override("font_color", COL_MANA.lightened(0.25))
-		var dim := ColorRect.new()
-		dim.color = COL_DIM
-		dim.position = Vector2(1, 1)
-		dim.size = SLOT_SIZE - Vector2(2, 2)
-		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var flash := ColorRect.new()  # feedback overlay: green pulse = ready again, red pulse = not enough mana
-		flash.color = Color(1, 1, 1, 0)
-		flash.position = Vector2(1, 1)
-		flash.size = SLOT_SIZE - Vector2(2, 2)
-		flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sweep := ColorRect.new()  # the cooldown: drains from the top as the ability comes back
-		sweep.color = Color(0.8, 0.8, 1.0, 0.28)
-		sweep.position = Vector2(1, 1)
-		sweep.size = Vector2(SLOT_SIZE.x - 2.0, 0.0)
-		sweep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		for n: Control in [art, icon, key, title, mode, cost, dim, sweep, flash, ring]:
-			panel.add_child(n)
-		row.add_child(panel)
-		(
-			_slots
-			. append(
-				{
-					"panel": panel,
-					"title": title,
-					"art": art,
-					"icon": icon,
-					"mode": mode,
-					"ring": ring,
-					"cost": cost,
-					"dim": dim,
-					"sweep": sweep,
-					"flash": flash,
-				}
-			)
-		)
+		var slot := Control.new()
+		slot.name = "Slot%d" % (i + 1)
+		slot.custom_minimum_size = Vector2(88, SLOT_HEIGHT)
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var card := CardWidget.new()
+		card.name = "Card"
+		card.position = Vector2(0, SLOT_HEIGHT - 132.0)
+		card.set_key_text(str(i + 1))
+		slot.add_child(card)
+		row.add_child(slot)
+		_slots.append(slot)
+		cards.append(card)
 		_was_ready.append(true)
+		_was_selected.append(false)
 	return row
-
-
-func _box(fill: Color, border: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.border_color = border
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(4)
-	return box
-
-
-func _ring_box(on: bool, preparing := false) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0, 0, 0, 0)
-	box.border_color = (COL_DENIED.lightened(0.3) if preparing else Color(1.0, 0.85, 0.45)) if on else Color(0, 0, 0, 0)
-	box.set_border_width_all(3)
-	box.set_corner_radius_all(4)
-	return box
-
-
-func _label(text: String, size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", COL_TEXT)
-	return label
 
 
 func _process(_delta: float) -> void:
@@ -203,70 +155,109 @@ func _process(_delta: float) -> void:
 	_refresh()
 
 
-## Pulls the state from the player (cheap: 3 slots). Public so a test can refresh without waiting a frame.
+## Pulls the state from the player (cheap: 3 cards). Public so a test can refresh without waiting a frame.
 func _refresh() -> void:
 	var mana := player.mana
+	var slots_row := get_node_or_null("Root/Slots") as Control
+	if slots_row == null:
+		slots_row = cards[0].get_parent().get_parent() as Control
+	slots_row.visible = not player.is_menu_open()  # the draw table shows the hand itself; no duplicate behind it
 	if mana_orbs.pool != mana:
 		mana_orbs.bind(mana)
-	mana_label.text = "%d / %d" % [floori(mana.current), roundi(mana.maximum)]
-	capacity_label.text = "Cartas %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
-	var shot_def := AbilityTuning.get_def(player.selected_shot)
-	basic_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45) if shot_def else COL_DENIED)
-	basic_label.text = "Tiro: %s" % shot_def.display_name if shot_def else "Sem carta de tiro"
-	for i in _slots.size():
+	mana_label.text = "%d/%d" % [floori(mana.current + 1e-6), roundi(mana.maximum)]
+	capacity_label.text = "Inventário %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
+	_bind_health()
+	for i in cards.size():
 		var id := player.loadout.ability_at(i)
-		var s := _slots[i]
 		var def := AbilityTuning.get_def(id) if id != &"" else null
+		var card := cards[i]
+		if card.def != def:
+			card.bind(def)
+		if def == null:
+			card.set_state(0.0, 0.0, 0, -1, false)
+			card.cost_text_override = ""
+			continue
 		var holding_here := player.upgrade_activator.is_holding and player.upgrade_activator.slot == i
-		(s["title"] as Label).text = def.display_name if def else "—"
-		(s["cost"] as Label).text = _cost_text(def)
-		(s["art"] as TextureRect).texture = def.card_art if def else null
-		(s["icon"] as TextureRect).texture = def.card_icon if def else null
-		var mode_text := ""
-		if def:
-			mode_text = "ativa" if def.kind == AbilityDef.Kind.INSTANT else "tiro"
-			if def.kind == AbilityDef.Kind.UNLOCK:
-				mode_text = "ATIVANDO" if holding_here else "SEGURE"
-			if id == player.preparing:
-				mode_text = "PREPARANDO"
-			elif id == player.selected_shot:
-				mode_text = "SELECIONADA"
-		(s["mode"] as Label).text = mode_text
-		var highlighted := def != null and (id == player.preparing or id == player.selected_shot)
-		(s["ring"] as Panel).add_theme_stylebox_override("panel", _ring_box(highlighted, id == player.preparing))
-		var cd_fraction := player.cooldowns.fraction(id) if def else 0.0
-		if def and def.kind == AbilityDef.Kind.UNLOCK:
-			cd_fraction = player.upgrade_activator.progress() if holding_here else 0.0  # the 0.5 s hold fills the slot
-		(s["sweep"] as ColorRect).size.y = (SLOT_SIZE.y - 2.0) * cd_fraction
-		var usable := def != null and player.cooldowns.is_ready(id) and mana.can_spend(def.mana_cost)
-		if def and def.kind == AbilityDef.Kind.UNLOCK:
-			usable = true  # a power card costs no mana
-		(s["dim"] as ColorRect).visible = not usable
-		var is_ready := def != null and player.cooldowns.is_ready(id)
+		var left := player.cooldowns.remaining(id)
+		var fraction := player.cooldowns.fraction(id)
+		card.cost_text_override = ""
+		if def.kind == AbilityDef.Kind.UNLOCK:  # a power card costs no mana: the 0.5 s hold fills the card instead
+			card.cost_text_override = "poder"
+			left = 0.5 * (1.0 - player.upgrade_activator.progress()) if holding_here else 0.0
+			fraction = 1.0 - player.upgrade_activator.progress() if holding_here else 0.0
+		var missing := (
+			0
+			if mana.can_spend(def.mana_cost) or def.kind == AbilityDef.Kind.UNLOCK
+			else ceili(def.mana_cost - mana.current - 1e-4)
+		)
+		var selected := id == player.selected_shot and def.kind != AbilityDef.Kind.UNLOCK
+		card.preparing = id == player.preparing
+		card.set_state(left, fraction, missing, -1, selected)
+		if selected != _was_selected[i]:
+			_was_selected[i] = selected
+			card.lift_to(-UiTokens.LIFT if selected else 0.0)
+		var is_ready := player.cooldowns.is_ready(id)
 		if is_ready and not _was_ready[i]:
-			_pulse(s["flash"], COL_READY)  # the ability is back
+			card.pulse_ready()  # the ability is back
 		_was_ready[i] = is_ready
 	if player.denied_serial != _seen_denials:
 		_seen_denials = player.denied_serial
-		mana_orbs.flash_denied()  # not enough mana: the spheres blink red ...
-		for i in _slots.size():
+		mana_orbs.flash_denied()  # not enough mana: the units blink red ...
+		for i in cards.size():
 			if player.loadout.ability_at(i) == player.last_denied_id:
-				_pulse(_slots[i]["flash"], COL_DENIED)  # ... and so does the slot that was refused
+				cards[i].deny()  # ... and the refused card shakes
 
 
-func _cost_text(def: AbilityDef) -> String:
-	if def == null:
-		return ""
-	return "poder" if def.kind == AbilityDef.Kind.UNLOCK else "%d MP" % roundi(def.mana_cost)
-
-
-## A quick colour pulse over `rect` (a ColorRect) that fades out.
-func _pulse(rect: ColorRect, color: Color, strength := 0.5) -> void:
-	var tween := create_tween()
-	rect.color = Color(color.r, color.g, color.b, strength)
-	tween.tween_property(rect, "color:a", 0.0, 0.35)
-
-
-## Probe for tests/scenarios: is the ability in `slot` shown as unavailable?
+## Probe for tests/scenarios: is the card in `slot` shown as unavailable (cooldown, no mana, exhausted or empty)?
 func slot_unavailable(slot: int) -> bool:
-	return (_slots[slot]["dim"] as ColorRect).visible
+	var card := cards[slot]
+	return card.def == null or not card.is_available()
+
+
+# ---- life: critical state, damage and heal feedback --------------------------------------------------------------
+
+
+func _bind_health() -> void:
+	if _health_bound or player.health == null:
+		return
+	_health_bound = true
+	_last_health = player.health.current_health
+	player.health.health_changed.connect(_on_health_changed)
+	_on_health_changed(player.health.current_health)
+
+
+func _on_health_changed(current: int) -> void:
+	var was := _last_health
+	_last_health = current
+	_set_critical(current > 0 and current <= CRITICAL_UNITS)
+	var bar: HealthBar = Hud.health_bar
+	if bar == null or was < 0 or not UiTokens.motion_on():
+		return
+	if current < was:  # damage: a short shake and a white flash
+		var origin := bar.position.x
+		var tween := bar.create_tween()
+		for dx: float in [6.0, -6.0, 3.0, 0.0]:
+			tween.tween_property(bar, "position:x", origin + dx, UiTokens.T_SHAKE)
+		bar.modulate = Color(2.0, 2.0, 2.0)
+		tween.parallel().tween_property(bar, "modulate", Color.WHITE, UiTokens.T_MED)
+	elif current > was:  # heal: a soft glow that settles
+		bar.modulate = Color(1.5, 1.7, 1.5)
+		bar.create_tween().tween_property(bar, "modulate", Color.WHITE, UiTokens.T_SLOW)
+
+
+func _set_critical(on: bool) -> void:
+	if on == critical:
+		return
+	critical = on
+	if _critical_tween != null and _critical_tween.is_valid():
+		_critical_tween.kill()
+	_vignette.visible = on
+	if not on:
+		_vignette.modulate.a = 0.0
+		return
+	if not UiTokens.motion_on():
+		_vignette.modulate.a = 0.14
+		return
+	_critical_tween = create_tween().set_loops()  # slow pulse: 1.2 s per cycle
+	_critical_tween.tween_property(_vignette, "modulate:a", 0.2, 0.6).set_trans(Tween.TRANS_SINE)
+	_critical_tween.tween_property(_vignette, "modulate:a", 0.08, 0.6).set_trans(Tween.TRANS_SINE)

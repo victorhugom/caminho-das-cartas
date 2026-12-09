@@ -14,12 +14,10 @@ signal draw_played(paid: bool)
 
 enum Mode { DRAW, REPLACE }
 
-const CARD_SIZE := Vector2(84, 118)
-const BACK_COLOR := Color(0.16, 0.1, 0.38)
-const PANEL := Color(0.07, 0.07, 0.16, 0.96)
-const BORDER := Color(0.45, 0.38, 0.85)
-const TEXT := Color(0.92, 0.9, 1.0)
-const GOLD := Color(1.0, 0.85, 0.45)
+const CARD_SIZE := UiTokens.CARD
+const BORDER := UiTokens.LINE
+const TEXT := UiTokens.PAPER
+const GOLD := UiTokens.GOLD
 const SOUND_SHUFFLE := preload("res://assets/sounds/vanishing.mp3")
 const SOUND_DEAL := preload("res://assets/sounds/pulling-a-lever.mp3")
 const SOUND_REVEAL := preload("res://assets/sounds/powerupupgrade.mp3")
@@ -45,11 +43,17 @@ var _dim: ColorRect
 var _flash: ColorRect
 var _title: Label
 var _message: Label
-var _shuffle_button: Button
+var _shuffle_button: ShuffleButton
 var _close_button: Button
 var _refuse_button: Button
 var _collect_button: Button
-var _deck: Control
+var _deck: ReserveStack
+var _deck_count: Label
+var _compare: CardCompare
+var _hand_title: Label
+var _drop_note: Label
+var _hover_option := -1
+var _hot_slot := -1
 var _option_nodes: Array[Control] = []
 var _slot_frames: Array[Control] = []
 var _hand_nodes: Array[Control] = []
@@ -83,31 +87,48 @@ func _ready() -> void:
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_dim)
-	_title = _label("", 18)
+	_root.theme = UiTokens.theme()
+	_title = _label("", UiTokens.FONT_TITLE)
+	_title.add_theme_color_override("font_color", UiTokens.GOLD)
 	_title.name = "Title"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_title)
-	_message = _label("", 13)
+	_message = _label("", UiTokens.FONT_BODY)
 	_message.name = "Message"
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_message)
-	_deck = _make_back()
+	_deck = ReserveStack.new()
 	_deck.name = "Deck"
 	_root.add_child(_deck)
+	_deck_count = _label("", UiTokens.FONT_BODY)
+	_deck_count.name = "DeckCount"
+	_deck_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_root.add_child(_deck_count)
+	_compare = CardCompare.new()
+	_compare.name = "Compare"
+	_root.add_child(_compare)
+	_hand_title = _label("MÃO DE COMBATE", UiTokens.FONT_BODY)
+	_hand_title.name = "HandTitle"
+	_hand_title.add_theme_color_override("font_color", UiTokens.GOLD)
+	_root.add_child(_hand_title)
+	_drop_note = _label("", UiTokens.FONT_BODY)
+	_drop_note.name = "DropNote"
+	_drop_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_drop_note.add_theme_color_override("font_color", UiTokens.GOLD)
+	_root.add_child(_drop_note)
 	for i in AbilityTuning.EQUIPPED_SLOTS:
-		var frame := Panel.new()
+		var frame := DropFrame.new()
 		frame.name = "Slot%d" % (i + 1)
 		frame.size = CARD_SIZE + Vector2(8, 8)
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.add_theme_stylebox_override("panel", _box(Color(0.03, 0.03, 0.1, 0.8), BORDER.darkened(0.2), 2))
-		var key := _label(str(i + 1), 12)
-		key.position = Vector2(5, 2)
-		frame.add_child(key)
 		_root.add_child(frame)
 		_slot_frames.append(frame)
-	_shuffle_button = _button("Embaralhar  (−1 vida)", _on_shuffle_pressed)
+	_shuffle_button = ShuffleButton.new()
 	_shuffle_button.name = "ShuffleButton"
-	_close_button = _button("Fechar  (Q)", close)
+	_shuffle_button.cost = RunCardState.SHUFFLE_HP_COST
+	_shuffle_button.pressed.connect(_on_shuffle_pressed)
+	_root.add_child(_shuffle_button)
+	_close_button = _button("Fechar (Q)", close)
 	_close_button.name = "CloseButton"
 	_refuse_button = _button("Recusar carta", _on_refuse_pressed)
 	_refuse_button.name = "RefuseButton"
@@ -227,44 +248,55 @@ func _ui_tween() -> Tween:
 
 
 func _center() -> Vector2:
-	return get_viewport().get_visible_rect().size / 2.0 + Vector2(0, -30)  # clear of the bottom HUD
+	return get_viewport().get_visible_rect().size / 2.0
 
 
+## Revealed cards: three in a row, right of the pile.
 func option_position(i: int) -> Vector2:
-	return _center() + Vector2(-100 + 100 * i, -52) - CARD_SIZE / 2.0 + Vector2(40, 0)
+	return _center() + Vector2(-316 + 112 * i, -184)
 
 
+## Hand positions: three, under the revealed cards.
 func hand_position(i: int) -> Vector2:
-	return _center() + Vector2(-100 + 100 * i, 96) - CARD_SIZE / 2.0 + Vector2(40, 0)
+	return _center() + Vector2(-244 + 112 * i, 96)
 
 
+## The pile node sits at the left of the revealed cards; its BOTTOM card is fixed (the top one rises with the reserve).
+func _pile_position() -> Vector2:
+	return _center() + Vector2(-490, -190)
+
+
+## Where a card dealt from the pile starts: the TOP card of the pile (top-left corner, root coordinates).
 func deck_position() -> Vector2:
-	return _center() + Vector2(-210, -52) - CARD_SIZE / 2.0
+	return _deck.position + _deck.top_offset() + Vector2(roundf(ReserveStack.MAX_LAYERS / 2.0), 0.0)
 
 
 func _layout() -> void:
 	if _root == null:
 		return
 	var c := _center()
-	_title.position = Vector2(c.x - 200, c.y - 150)
-	_title.size = Vector2(400, 24)
-	_message.position = Vector2(c.x - 340, c.y - 124)
-	_message.size = Vector2(680, 36)
-	_deck.position = deck_position()
+	_title.position = Vector2(c.x - 300, 28)
+	_title.size = Vector2(600, 32)
+	_message.position = Vector2(c.x - 300, 104)
+	_message.size = Vector2(600, 24)
+	_deck.position = _pile_position()
+	_deck_count.position = _pile_position() + Vector2(-20, 168)
+	_deck_count.size = Vector2(ReserveStack.FACE.x + 56, 44)
+	_compare.position = c + Vector2(34, -208)
+	_compare.size = Vector2(364, 0)
+	_hand_title.position = c + Vector2(-490, 100)
+	_drop_note.position = c + Vector2(-340, 232)
+	_drop_note.size = Vector2(680, 24)
 	for i in _slot_frames.size():
 		_slot_frames[i].position = hand_position(i) - Vector2(4, 4)
-	_shuffle_button.position = Vector2(c.x - 165, c.y + 170)
-	_close_button.position = Vector2(c.x + 25, c.y + 170)
-	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 170)
-	_collect_button.position = Vector2(c.x - 165, c.y + 170)
+	_shuffle_button.position = c + Vector2(404, -190)
+	_close_button.position = Vector2(c.x * 2.0 - 48.0 - 140.0, 24)
+	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
+	_collect_button.position = Vector2(c.x - 165, c.y + 220)
 
 
 func _label(text: String, size: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", TEXT)
+	var label := UiTokens.label(text, size, UiTokens.PAPER)
 	return label
 
 
@@ -278,31 +310,19 @@ func _button(text: String, callback: Callable) -> Button:
 
 
 func _box(fill: Color, border: Color, width := 2) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.border_color = border
-	box.set_border_width_all(width)
-	box.set_corner_radius_all(5)
-	return box
+	return UiTokens.box(fill, border, width)
 
 
+## A face-down card (the approved ornamental back, nearest); pivots on its centre so it can flip.
 func _make_back() -> Control:
-	var card := Control.new()
-	card.size = CARD_SIZE
-	card.pivot_offset = CARD_SIZE / 2.0
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var panel := Panel.new()
-	panel.size = CARD_SIZE
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", _box(BACK_COLOR, GOLD.darkened(0.2), 2))
-	card.add_child(panel)
-	var star := _label("✦", 30)
-	star.position = Vector2(0, 38)
-	star.size = Vector2(CARD_SIZE.x, 40)
-	star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	star.add_theme_color_override("font_color", GOLD)
-	card.add_child(star)
-	return card
+	var back := TextureRect.new()
+	back.texture = UiTokens.face_back()
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_SCALE
+	back.size = CARD_SIZE
+	back.pivot_offset = CARD_SIZE / 2.0
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return back
 
 
 func _make_card(id: StringName, click := Callable()) -> Control:
@@ -319,6 +339,9 @@ func _clear(nodes: Array[Control]) -> void:
 
 func _set_glow(card: Control, on: bool) -> void:
 	CardView.set_glow(card, on)
+	var widget := card as CardWidget
+	if widget != null:
+		widget.lift_to(-UiTokens.LIFT if on else 0.0)
 
 
 # ---- the table (options + hand) ----------------------------------------------------------------------------
@@ -327,13 +350,15 @@ func _set_glow(card: Control, on: bool) -> void:
 func _draw_mode_ui() -> void:
 	_clear(_grid_nodes)
 	_deck.visible = true
+	_deck_count.visible = true
+	_hand_title.visible = true
 	for f in _slot_frames:
 		f.visible = true
 	_shuffle_button.visible = true
 	_close_button.visible = true
 	_refuse_button.visible = false
 	_collect_button.visible = false
-	_title.text = "Tiragem de tarô"
+	_title.text = "TIRAGEM DE TARÔ"
 
 
 func _refresh_hand() -> void:
@@ -345,6 +370,7 @@ func _refresh_hand() -> void:
 			continue
 		var card := _make_card(ids[i])  # pointer input is routed by the table (_on_root_input)
 		card.position = hand_position(i)
+		(card as CardWidget).set_key_text(str(i + 1))
 		_root.add_child(card)
 		_hand_nodes.append(card)
 		_hand_by_slot[i] = card
@@ -374,16 +400,50 @@ func _show_table(animate: bool) -> void:
 
 func _update_state_text() -> void:
 	var rc := player.run_cards
-	var hp := player.health.current_health
-	_shuffle_button.disabled = busy or hp <= RunCardState.SHUFFLE_HP_COST
-	_shuffle_button.tooltip_text = "Bloqueado: resta 1 de vida" if hp <= RunCardState.SHUFFLE_HP_COST else ""
+	_shuffle_button.refresh(player.health.current_health, busy)
+	_update_pile()
 	if mode == Mode.DRAW:
-		var tail := "  ·  cartas %d/%d" % [rc.owned.size(), rc.capacity]
-		var hint := "Escolha uma carta e depois a posição da mão que ela substitui"
+		var tail := ""  # the inventory count lives in the HUD badge
+		var hint := "Arraste uma carta para a mão (ou clique na carta e no espaço)"
 		if rc.option_ids().is_empty():
 			hint = "Sem cartas na reserva para tirar"
 		_message.text = hint + tail
-	_title.text = "Tiragem de tarô" if mode == Mode.DRAW else "Inventário cheio"
+	_title.text = "TIRAGEM DE TARÔ" if mode == Mode.DRAW else "INVENTÁRIO CHEIO"
+
+
+## The pile and its exact count: the thickness follows the reserve (capped), the number below it is always exact.
+func _update_pile() -> void:
+	var n := player.run_cards.reserve_units().size()
+	_deck.count = n
+	if n == 0:
+		_deck_count.text = "Reserva vazia"
+	else:
+		_deck_count.text = "%d %s\nna reserva" % [n, "carta" if n == 1 else "cartas"]
+	_deck_count.add_theme_color_override("font_color", UiTokens.MUTED if n == 0 else UiTokens.PAPER)
+
+
+## The comparison panel follows the pointer: the card in hand/selected/hovered vs the hand card under the pointer.
+func _update_compare() -> void:
+	var option := drag_option if drag_option >= 0 else (selected_option if selected_option >= 0 else _hover_option)
+	if mode != Mode.DRAW or busy or option < 0 or option >= player.run_cards.draw.options.size():
+		_compare.visible = false
+		_drop_note.text = ""
+		return
+	var ids := player.run_cards.option_ids()
+	var def := AbilityTuning.get_def(ids[option])
+	var versus: AbilityDef = null
+	var slot_label := ""
+	_drop_note.text = ""
+	if _hot_slot >= 0:
+		var hand := player.run_cards.equipped_ids()
+		slot_label = "espaço %d" % (_hot_slot + 1)
+		if hand[_hot_slot] != &"":
+			versus = AbilityTuning.get_def(hand[_hot_slot])
+			_drop_note.text = "soltar: %s volta à reserva" % versus.display_name
+		else:
+			slot_label += " (vazio)"
+			_drop_note.text = "soltar: ocupa o espaço livre"
+	_compare.show_card(def, versus, slot_label)
 
 
 func _on_option_clicked(i: int) -> void:
@@ -394,7 +454,8 @@ func _on_option_clicked(i: int) -> void:
 	selected_option = i if selected_option != i else -1
 	if selected_option >= 0:
 		_set_glow(_option_nodes[i], true)
-		_message.text = "Agora clique na posição da mão (1, 2 ou 3) que ela vai substituir"
+		_message.text = "Agora clique no espaço da mão (1, 2 ou 3) que ela vai ocupar"
+	_update_compare()
 
 
 func _on_slot_clicked(slot: int) -> void:
@@ -433,10 +494,13 @@ func _swap_into(option: int, slot: int) -> bool:
 	tween.finished.connect(
 		func() -> void:
 			busy = false
+			_hot_slot = -1
+			_hover_option = -1
 			_burst(target + CARD_SIZE / 2.0, GOLD, 10)
 			_play("reveal")
 			_refresh_hand()
 			_refresh_options(true)
+			_update_compare()
 	)
 	return true
 
@@ -486,21 +550,54 @@ func on_pointer_pressed(point: Vector2) -> void:
 func on_pointer_moved(point: Vector2) -> void:
 	if drag_option >= 0:
 		_option_nodes[drag_option].position = point + _drag_offset - CARD_SIZE / 2.0
-		_highlight_slot(slot_at(point))
+		_hot_slot = slot_at(point)
+		_highlight_slot(_hot_slot)
+		_update_compare()
 	elif _press_option >= 0 and point.distance_to(_press_pos) > 6.0:
 		drag_option = _press_option
 		var card := _option_nodes[drag_option]
 		card.z_index = 60
+		_set_hover(-1)
 		_play("deal")
 		var tween := _ui_tween()  # anticipation: a short squash, then the card lifts
 		tween.tween_property(card, "scale", Vector2.ONE * 0.94, 0.05)
-		tween.tween_property(card, "scale", Vector2.ONE * 1.18, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(card, "scale", Vector2.ONE * 1.18, 0.1).set_trans(Tween.TRANS_BACK).set_ease(
+			Tween.EASE_OUT
+		)
+
+	else:
+		_update_hover(point)
+
+
+## Hover: the revealed card under the pointer rises and shows its numbers; with a card selected, the hand space under
+## the pointer becomes the comparison target.
+func _update_hover(point: Vector2) -> void:
+	if busy or mode != Mode.DRAW:
+		return
+	_set_hover(option_at(point))
+	var slot := slot_at(point) if selected_option >= 0 else -1
+	if slot != _hot_slot:
+		_hot_slot = slot
+		_highlight_slot(slot)
+	_update_compare()
+
+
+func _set_hover(option: int) -> void:
+	if option == _hover_option:
+		return
+	var old := _hover_option
+	_hover_option = option
+	if old >= 0 and old < _option_nodes.size() and old != selected_option and old != drag_option:
+		(_option_nodes[old] as CardWidget).lift_to(0.0)
+	if option >= 0 and option < _option_nodes.size() and option != selected_option:
+		(_option_nodes[option] as CardWidget).lift_to(-CardWidget.HOVER_LIFT)
 
 
 func on_pointer_released(point: Vector2) -> void:
 	if drag_option >= 0:
 		var option := drag_option
 		drag_option = -1
+		_hot_slot = -1
 		_highlight_slot(-1)
 		var slot := slot_at(point)
 		var ok := slot >= 0 and _swap_into(option, slot)
@@ -530,19 +627,14 @@ func _return_option(option: int, refused: bool) -> void:
 	if selected_option >= 0 and selected_option < _option_nodes.size():
 		_set_glow(_option_nodes[selected_option], false)
 	selected_option = -1
+	_hot_slot = -1
+	_update_compare()
 
 
+## The hand space a card would land on: a dashed gold frame (a shape, not only a colour).
 func _highlight_slot(hot: int) -> void:
 	for i in _slot_frames.size():
-		var on := i == hot
-		(_slot_frames[i] as Panel).add_theme_stylebox_override(
-			"panel",
-			_box(
-				Color(0.2, 0.17, 0.05, 0.85) if on else Color(0.03, 0.03, 0.1, 0.8),
-				GOLD if on else BORDER.darkened(0.2),
-				3 if on else 2
-			)
-		)
+		(_slot_frames[i] as DropFrame).hot = i == hot
 
 
 # ---- shuffle / the ritual -----------------------------------------------------------------------------------
@@ -600,22 +692,15 @@ func _play_ritual(paid: bool) -> void:
 	var t_reveal := AbilityTuning.RITUAL_REVEAL
 	_play("shuffle")
 	var tween := _ui_tween()
-	# 1. SHUFFLE: anticipation (the deck gathers), quick riffles side to side, small overshoot
-	tween.tween_property(_deck, "scale", Vector2(0.92, 0.92), t_shuffle * 0.2).set_ease(Tween.EASE_OUT)
-	for step in 3:
-		var dx := 14.0 if step % 2 == 0 else -14.0
-		tween.tween_property(_deck, "position:x", deck_position().x + dx, t_shuffle * 0.2).set_trans(Tween.TRANS_SINE)
-		tween.parallel().tween_property(_deck, "rotation_degrees", dx * 0.5, t_shuffle * 0.2)
-	tween.tween_property(_deck, "position:x", deck_position().x, t_shuffle * 0.1)
-	tween.parallel().tween_property(_deck, "rotation_degrees", 0.0, t_shuffle * 0.1)
-	tween.parallel().tween_property(_deck, "scale", Vector2.ONE * 1.06, t_shuffle * 0.1)
+	# 1. SHUFFLE: the pile riffles (layers slide apart and interleave), no scaling of pixel art
+	_deck.agitate(t_shuffle)
+	tween.tween_interval(t_shuffle)
 	tween.tween_callback(_play.bind("deal"))
 	tween.tween_callback(_burst.bind(deck_position() + CARD_SIZE / 2.0, BORDER, 8))
 	# 2. DEAL: each card flies out with overshoot, staggered inside the 350 ms
 	var fly := t_deal * 0.6
 	var stagger := (t_deal - fly) / maxf(float(ids.size() - 1), 1.0)
 	var deal := tween.chain().set_parallel(true)
-	deal.tween_property(_deck, "scale", Vector2.ONE, t_deal * 0.3)
 	for i in backs.size():
 		(
 			deal
@@ -674,6 +759,10 @@ func _show_replace() -> void:
 	_clear(_option_nodes)
 	_clear(_grid_nodes)
 	_deck.visible = false
+	_deck_count.visible = false
+	_hand_title.visible = false
+	_compare.visible = false
+	_drop_note.text = ""
 	for f in _slot_frames:
 		f.visible = false
 	_shuffle_button.visible = false
@@ -682,7 +771,7 @@ func _show_replace() -> void:
 	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())
 	_collect_button.visible = can_collect
 	_refuse_button.position.x = _center().x + (25.0 if can_collect else -70.0)
-	_title.text = "Inventário cheio"
+	_title.text = "INVENTÁRIO CHEIO"
 	var incoming := AbilityTuning.get_def(player.pending_card)
 	var choices := "Clique numa carta para SUBSTITUÍ-LA (ela sai desta jornada)"
 	if can_collect:
@@ -695,11 +784,9 @@ func _show_replace() -> void:
 	for unit in rc.owned.size():
 		var card := _make_card(rc.owned[unit], _on_replace_clicked.bind(unit))
 		var cell := Vector2(unit % cols, unit / cols)
-		card.position = _center() + Vector2(-270 + cell.x * 92, -92 + cell.y * 126)
-		card.scale = Vector2.ONE * 0.94
+		card.position = _center() + Vector2(-300 + cell.x * 100, -170 + cell.y * 160)
 		if rc.equipped.has(unit):
-			_set_glow(card, true)
-			card.scale = Vector2.ONE * 0.94
+			(card as CardWidget).set_selected(true)  # in the hand: gold brackets (no lift in the grid)
 		_root.add_child(card)
 		_grid_nodes.append(card)
 
@@ -756,3 +843,26 @@ func _play(key: String) -> void:
 	var sound := _sounds.get(key) as AudioStreamPlayer
 	if sound:
 		sound.play()
+
+
+## A hand space on the table: a dark inset with a resting border; `hot` (a card is about to land here) = dashed gold.
+class DropFrame:
+	extends Control
+
+	var hot := false:
+		set(value):
+			if value != hot:
+				hot = value
+				queue_redraw()
+
+	func _draw() -> void:
+		var rect := Rect2(Vector2.ZERO, size)
+		draw_rect(rect, Color(UiTokens.INK, 0.55))
+		if not hot:
+			draw_rect(rect, UiTokens.LINE, false, 2.0)
+			return
+		var corners := [
+			rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)
+		]
+		for k in 4:
+			draw_dashed_line(corners[k], corners[(k + 1) % 4], UiTokens.GOLD, 3.0, 8.0)

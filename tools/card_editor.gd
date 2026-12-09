@@ -27,6 +27,7 @@ static func describe(card: CardDefinition) -> Dictionary:
 	var out := {
 		"id": String(card.id),
 		"name": card.display_name,
+		"short_name": card.short_name,
 		"description": card.description,
 		"kind": AbilityDef.Kind.keys()[card.kind],
 		"element": String(Enums.ELEMENTS.keys()[card.element]),
@@ -43,6 +44,7 @@ static func describe(card: CardDefinition) -> Dictionary:
 		{
 			"card_bg": _path(card.card_bg),
 			"card_icon": _path(card.card_icon),
+			"face_art": _path(card.face_art),
 			"sheet_dir": card.sheet_dir,
 			"orbit_key": String(card.orbit_key),
 		},
@@ -63,6 +65,8 @@ static func describe(card: CardDefinition) -> Dictionary:
 static func apply(card: CardDefinition, cfg: Dictionary, errors: PackedStringArray) -> void:
 	if cfg.has("name"):
 		card.display_name = str(cfg["name"])
+	if cfg.has("short_name"):
+		card.short_name = str(cfg["short_name"])
 	if cfg.has("description"):
 		card.description = str(cfg["description"])
 	_enum(card, "element", "element", cfg, errors)
@@ -209,11 +213,11 @@ static func _art(card: CardDefinition, art: Dictionary, errors: PackedStringArra
 			card.sheet_dir = value
 		elif key == "orbit_key":
 			card.orbit_key = StringName(value)
-		elif key in ["card_bg", "card_icon"]:
+		elif key in ["card_bg", "card_icon", "face_art"]:
 			var texture := load(value) as Texture2D if value != "" else null
 			if texture == null and value != "":
 				errors.append("texture not found: %s" % value)
 			else:
 				card.set(key, texture)
 		else:
-			errors.append("unknown art key '%s' (card_bg, card_icon, sheet_dir, orbit_key)" % key)
+			errors.append("unknown art key '%s' (card_bg, card_icon, face_art, sheet_dir, orbit_key)" % key)

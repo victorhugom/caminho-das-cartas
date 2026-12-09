@@ -92,6 +92,13 @@ static func is_one_time_spot(item: InventoryItem) -> bool:
 	return is_reserved_unlock(item) or (item != null and item.single_use_id != &"")
 
 
+## Card id behind a legacy CardConfig resource ("" = none).
+static func ability_id_of_config(config: Resource) -> StringName:
+	if config == null:
+		return &""
+	return AbilityTuning.LEGACY_CARD_TO_ABILITY.get(config.resource_path, &"")
+
+
 static func ability_id(item: InventoryItem) -> StringName:
 	if item == null or item.resouce == null:
 		return &""
@@ -128,7 +135,7 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 		Outcome.NO_ROOM:
 			return "Baralho cheio: libere espaço para pegar %s" % shown
 		Outcome.MANA_ORB:
-			return "+%d MP" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
+			return "+%d de mana" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
 		Outcome.MANA_ORB_FULL:
 			return "Mana cheia: guarde o orbe para depois"
 	return "%s: item mal configurado" % shown

@@ -13,7 +13,7 @@ extends Control
 ## clock (_process delta), so the ritual's slow motion slows it too and a paused game freezes it.
 
 const MP_PER_ORB := 1.0
-## one cell = one native pixel (nearest filter): a sphere is 18 px wide, ten of them fit in ~220 px
+## cell grid of the geometry probes (the area law); the drawing itself is the approved 24 px orb (UiTokens.ORB)
 const CELL := 1.0
 ## outline radius / interior radius in cells; the halo extends HALO cells beyond the outline
 const R_OUT := 8.0
@@ -177,8 +177,8 @@ func _resize(total: int, animate: bool) -> void:
 		_pulse.pop_back()
 		_spend.pop_back()
 	count = total
-	var width := maxf(total * (2.0 * GRID * CELL) + maxf(total - 1.0, 0.0) * GAP, 0.0)
-	custom_minimum_size = Vector2(width, 2.0 * GRID * CELL)
+	var width := maxf(total * float(UiTokens.ORB) + maxf(total - 1.0, 0.0) * GAP, 0.0)
+	custom_minimum_size = Vector2(width, float(UiTokens.ORB))
 	queue_redraw()
 
 
@@ -202,39 +202,41 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var cells := _grid()
-	var side := 2.0 * GRID * CELL
+	var side := float(UiTokens.ORB)
+	var tex := UiTokens.icon("mana", UiTokens.ORB)
 	for i in count:
 		var centre := Vector2(i * (side + GAP) + side / 2.0, side / 2.0)
 		var grow := _appear[i]
 		var scale_now := 1.0 if grow >= 1.0 else clampf(1.0 - pow(1.0 - grow, 3.0), 0.0, 1.0)
 		draw_set_transform(centre, 0.0, Vector2(scale_now, scale_now))
-		_draw_orb(cells, shown_fraction(i), _pulse[i] / PULSE_SECONDS, _spend[i] / SPEND_SECONDS)
+		_draw_orb(tex, shown_fraction(i), _pulse[i] / PULSE_SECONDS, _spend[i] / SPEND_SECONDS)
+		if grow < 1.0:  # a new unit: a ring expands around it while it materialises
+			draw_arc(Vector2.ZERO, side / 2.0 + 2.0 + grow * 9.0, 0.0, TAU, 28, Color(COL_PULSE, 1.0 - grow), 2.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-func _draw_orb(cells: Array[Vector3], fraction: float, pulse: float, spend: float) -> void:
-	var radius := core_radius(fraction)
-	var full := fraction >= 0.999
+## One unit = the approved mana orb art (24 px, nearest). Empty = the dark orb; the lit orb is revealed through a disc
+## from the centre outwards whose AREA is proportional to the fraction (the same law as before, now textured).
+func _draw_orb(tex: Texture2D, fraction: float, pulse: float, spend: float) -> void:
+	var half := UiTokens.ORB / 2.0
+	var box := Rect2(-half, -half, UiTokens.ORB, UiTokens.ORB)
 	var denied := _denied / DENIED_SECONDS
-	for cell in cells:
-		var d := cell.z
-		var color: Color
-		if d > R_OUT:  # halo: only a full sphere (discreet) or a pulsing one shows it
-			var strength := (0.3 if full else 0.0) + pulse * 0.7
-			if strength <= 0.0:
-				continue
-			var tint := COL_EDGE.lerp(COL_PULSE, minf(pulse * 1.5, 1.0))  # a blue halo, whitening while it pulses
-			color = Color(tint.r, tint.g, tint.b, strength * (1.0 - (d - R_OUT) / HALO * 0.5))
-		elif d > R_IN:  # outline
-			color = COL_EDGE_FULL if full else COL_EDGE
-			color = color.lerp(COL_SPEND, spend * 0.8).lerp(COL_PULSE, pulse * 0.7).lerp(COL_DENIED, denied * 0.9)
-		elif fraction > 0.0 and d <= radius:  # lit core: bright centre, three bands (pixel art, no smooth gradient)
-			var t := d / maxf(radius, 0.001)
-			color = COL_CORE if t < 0.34 else (COL_BRIGHT if t < 0.72 else COL_MID)
-			if full and cell.x == -3.0 and cell.y == -4.0:
-				color = Color.WHITE  # one specular pixel on a full sphere
-			color = color.lerp(COL_PULSE, pulse * 0.55)
-		else:
-			color = COL_EMPTY.lerp(COL_DENIED, denied * 0.35)
-		draw_rect(Rect2(Vector2(cell.x, cell.y) * CELL, Vector2(CELL, CELL)), color)
+	draw_texture_rect(tex, box, false, Color(0.2, 0.22, 0.3).lerp(Color(0.5, 0.2, 0.25), denied * 0.6))
+	if fraction >= 0.999:
+		draw_texture_rect(tex, box, false, Color.WHITE)
+	elif fraction > 0.0:
+		var r := maxf(half * sqrt(fraction), 1.0)
+		var points := PackedVector2Array()
+		var uvs := PackedVector2Array()
+		for k in 24:
+			var a := TAU * k / 24.0
+			var pt := Vector2(cos(a), sin(a)) * r
+			points.append(pt)
+			uvs.append((pt + Vector2(half, half)) / UiTokens.ORB)
+		draw_polygon(points, PackedColorArray([Color.WHITE]), uvs, tex)
+	if pulse > 0.0:
+		draw_arc(Vector2.ZERO, half + 1.0, 0.0, TAU, 28, Color(COL_PULSE, pulse), 2.0)
+	if spend > 0.0:
+		draw_arc(Vector2.ZERO, half, 0.0, TAU, 28, Color(COL_SPEND, spend), 2.0)
+	if denied > 0.0:  # refused: a red ring (the cards shake and show how many units are missing)
+		draw_arc(Vector2.ZERO, half, 0.0, TAU, 28, Color(COL_DENIED, minf(denied * 1.5, 1.0)), 3.0)

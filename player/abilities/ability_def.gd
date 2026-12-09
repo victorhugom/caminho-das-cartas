@@ -15,7 +15,7 @@ enum Kind { SHOT, INSTANT, TARGETED, UNLOCK }
 ## How a SHOT reaches its targets (V22, D-110):
 ##  PROJECTILE    - a flying projectile from the card (every shot card so far).
 ##  GROUND_SPIKES - Earth V04: spikes emerge one after another in a line along the aim (EarthSpikes), no projectile.
-##  METEOR        - Fire V04 (D-112): the click confirms a ground point; a meteor falls on it after a delay (FireMeteor).
+##  METEOR        - Fire V04 (D-112): the click confirms a ground point; a meteor falls on it after a delay.
 ##  AREA_BURST    - Sprint 03: an area hit on a ground point with no falling object (AreaBurstDelivery).
 ## The behaviour itself lives in a DeliveryModule (`module`); this enum is the legacy classification kept for probes.
 enum Delivery { PROJECTILE, GROUND_SPIKES, METEOR, AREA_BURST }
@@ -38,6 +38,12 @@ var sfx_cast: AudioStream
 var sfx_travel: AudioStream
 var sfx_impact: AudioStream
 var display_name := ""
+## short label for the card face (""= display_name); see label()
+var short_name := ""
+## per-card use limit shown on the card (0 = unlimited; reserved, see CardDefinition.uses)
+var uses := 0
+## 76x76 art of the V03 card face (null = the HUD scales card_art + card_icon into the frame)
+var face_art: Texture2D
 var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
 ## Total damage of one cast, in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of the cast).
 var damage_mult := 1.0
@@ -69,6 +75,11 @@ var shoot_interval := 0.1
 
 
 ## Damage each projectile carries: the cast total split evenly.
+## The name for a card face: the short one when the card defines it.
+func label() -> String:
+	return short_name if short_name != "" else display_name
+
+
 func damage_per_projectile() -> float:
 	return damage_mult * AbilityTuning.BASE_DAMAGE / float(maxi(projectiles, 1))
 

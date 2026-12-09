@@ -179,7 +179,7 @@ func test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit() -> void:
 	# 2 + the natural regeneration of the ~0.67 s hold (0.5 unit/s); nothing is granted, never above the capacity
 	assert_float(player.mana.current).is_between(2.0, 2.6)
 	player.ability_hud._refresh()
-	assert_str(player.ability_hud.mana_label.text).contains("/ 4")
+	assert_str(player.ability_hud.mana_label.text).contains("/4")
 
 
 func test_agility_speeds_the_walk_5_percent_and_never_touches_the_dash() -> void:
