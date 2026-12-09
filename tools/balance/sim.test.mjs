@@ -16,9 +16,8 @@ const levels = extractAll().levels;
 const m4 = H.m4Cards(code);
 const cards = { ...m4, earth: m4.earth_15 };
 
-test("committed data files match the repository (re-run the extractors when this fails)", () => {
-	const saved = JSON.parse(readFileSync(join(here, "data", "code_baseline.json"), "utf8"));
-	assert.deepEqual(saved, JSON.parse(JSON.stringify(code)));
+test("the historical snapshot is frozen and the level data still matches the scenes", () => {
+	assert.equal(readCode().mana.max, 30); // the M4.5 economy: reports of that era are reproduced from this snapshot
 	const savedLevels = JSON.parse(readFileSync(join(here, "data", "levels.json"), "utf8"));
 	assert.deepEqual(savedLevels.levels.map((l) => l.counts), levels.map((l) => l.counts));
 });

@@ -1,6 +1,18 @@
 # Criação de cartas (guia para agentes e humanos)
 
+**Fonte única (Sprint 06):** os atributos de TODA carta — as 6 originais (`basic water earth fire wind life`) e as novas — vivem em um `CardDefinition` (`cards/defs/<id>.tres`). Não existe mais tabela paralela em `AbilityTuning` (dano, custo, recarga, alcance, arte, números dos módulos, texto). `AbilityTuning.get_def(id)` devolve o `AbilityDef` de runtime construído a partir dele. Os ids são identificadores persistentes dos saves: nunca mude um.
+
 Uma carta nova feita de **módulos existentes** é só um arquivo `cards/defs/<id>.tres`. Nenhum código do Player, HUD, inventário ou combate muda.
+
+**Receita para agentes (sem investigar a arquitetura):**
+```powershell
+.\tools\edit-card.ps1 -Id water -Show                          # 1. consultar a configuração atual (JSON)
+.\tools\new-card.ps1 -Id minha -From water -Name "Minha" ...    # 2. duplicar (nasce experimental) ou criar do zero (§1/§2)
+.\tools\edit-card.ps1 -Id minha -Mana 3 -Cooldown 0.5 -DryRun  # 3. editar: primeiro DryRun...
+.\tools\edit-card.ps1 -Id minha -Mana 3 -Cooldown 0.5          # ...depois de verdade (valida e roda a suíte do catálogo)
+.\tools\playtest.ps1 -Fresh -Card minha                        # 4. jogar na arena universal
+```
+Regras: custo **inteiro 1–10**; carta nova é `experimental` (só debug, fora de progressão/loot); **não edite as 6 originais para experimentar** (use uma cópia com `-From`); nunca edite `.tres`/`.tscn` como texto; nenhum teste novo por carta.
 Arquitetura e decisões: `docs/demo-1.0/v22-integration/card-system-architecture.md` (D-113). Metodologia de testes: `docs/ai-dev-environment/validation.md`.
 
 ## 1. Criar (um comando, ~1 min)
@@ -13,18 +25,32 @@ Arquitetura e decisões: `docs/demo-1.0/v22-integration/card-system-architecture
 A ferramenta valida id/parâmetros/assets, **recusa sobrescrever** carta existente, gera o `.tres` pelo Godot headless (`ResourceSaver`; nunca edite `.tres` como texto), roda o Quick com a suíte genérica e imprime o comando do playtest e o tempo. Códigos de saída: 0 ok · 1 config inválida/conflito/validação falhou · 2 infraestrutura · 3 outra validação em curso.
 
 ## 2. Duplicar uma carta existente
-`-From <id>` copia uma carta do catálogo **ou uma original** (`fire`, `water`, `wind`, `earth`) e aplica por cima o que você informar:
+`-From <id>` copia qualquer carta do catálogo (as 6 originais incluídas) e aplica por cima o que você informar:
 ```powershell
 .\tools\new-card.ps1 -Id water_lance -From water -Name "Lança d'água" -Damage 2 -Mana 10 -Cooldown 0.6 -Params @{ count = 2; interval = 0.12 }
 ```
 A cópia sempre nasce `experimental`, fora da coleção e de qualquer reserva.
+
+## 2b. Editar uma carta existente (`edit-card.ps1`, ~30 s + validação)
+A carta é **carregada, alterada e salva de volta** pelo `ResourceSaver`: o que você não citar fica como estava (inclusive os valores do módulo) e o uid do arquivo é preservado; o `id` não muda. A edição é validada pelas regras do catálogo **antes** de gravar (uma edição inválida não altera nada).
+```powershell
+.\tools\edit-card.ps1 -Id ember -Show                                   # consulta (JSON, mesmas chaves do new-card)
+.\tools\edit-card.ps1 -Id ember -Mana 3 -Cooldown 0.8 -Damage 2 -DryRun # lista as mudanças, não grava
+.\tools\edit-card.ps1 -Id ember -Params @{ impact_scale = 1.8 }         # parâmetro do módulo de entrega
+.\tools\edit-card.ps1 -Id ember -Set @{ "delivery.height" = 140; "mana_cost" = 4 }  # qualquer propriedade (delivery.<campo>, effect.<campo>)
+.\tools\edit-card.ps1 -Id ember -Rarity RARE -CardIcon res://assets/cards/fire/fireshooticon.png -SheetDir res://assets/props/projectile/fire_v04
+.\tools\edit-card.ps1 -Id life -Json '{"effect_params":{"amount":4}}'    # carta de suporte (INSTANT): parâmetros do efeito
+.\tools\edit-card.ps1 -Id ember -Config minhas_mudancas.json            # ou arquivo JSON
+```
+Chaves JSON: `name description element rarity kind sort_order damage mana cooldown range_min range_max area_radius uses delivery params effect_params art{card_bg card_icon sheet_dir orbit_key} sounds{cast travel impact} experimental placeholder playtest_reserve in_collection provisional set{...}`. `-Set`/`set` aceita o nome de qualquer propriedade da carta e `delivery.<campo>` / `effect.<campo>`. `delivery` com outro tipo troca o módulo (começa dos padrões do novo); o mesmo tipo mantém os valores. Saída: 0 ok · 1 edição inválida/carta inexistente/validação falhou · 2 infraestrutura · 3 outra validação em curso. Dica: de um `powershell -File`, passe hashtables via `-Json`/`-Config` (a sintaxe `@{}` só vale numa sessão PowerShell).
+Lógica compartilhada com o `new-card` em `tools/card_editor.gd` (`CardEditor.describe/apply`); nada disso vai para a build.
 
 ## 3. Playtest
 ```powershell
 .\tools\playtest.ps1 -Fresh -Card ember     # arena genérica: 1 alvo, grupos, alvos móveis, parede, sala fechada, Eyes vivos,
                                             # anéis de alcance da carta, números dela na tela; mão = Básico, a carta (tecla 2), Fogo
 ```
-Dentro da arena (só debug): **F6/F7** troca para a carta anterior/próxima (as 5 originais + o catálogo) sem reiniciar; **F8** percorre as raridades da carta orbital; mana (Sprint 05): **F9** / **Shift+F9** capacidade +1 / −1 (3..10), **F10** velocidade de regeneração (0,25 · 0,5 · 1 · 2 /s), **F11** encher, **F12** regeneração ×3 por 8 s; a linha de mana na arena mostra saldo, capacidade e taxa. Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
+Dentro da arena (só debug): **F6/F7** troca para a carta anterior/próxima (as 6 originais, de combate e de suporte, + o catálogo) sem reiniciar (carta de suporte: use a tecla 2); **F8** percorre as raridades da carta orbital; mana (Sprint 05): **F9** / **Shift+F9** capacidade +1 / −1 (3..10), **F10** velocidade de regeneração (0,25 · 0,5 · 1 · 2 /s), **F11** encher, **F12** regeneração ×3 por 8 s; a linha de mana na arena mostra saldo, capacidade e taxa. Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
 
 ## 4. Campos (`CardDefinition`, JSON do `new-card`)
 | Grupo | Campo (JSON) | Notas |
@@ -69,7 +95,12 @@ Não ponha números de uma carta dentro do módulo: eles vêm do módulo/def da 
 ```
 `tests/test_card_catalog.gd` valida **todas** as cartas do catálogo (integridade, ids, assets, módulo, registro, mana/recarga/execução num Player real) e detecta configurações inválidas: **não escreva suíte por carta**. Sem mutação para variações de carta.
 
-## 9. Limites conhecidos
-- As 6 cartas originais ainda vivem em `AbilityTuning` (migração = F5, após a economia de mana); o simulador de balanceamento **não** representa as cartas do catálogo.
-- Cartas `experimental` só existem em builds de debug. O catálogo lista `cards/defs/` com `ResourceLoader.list_directory` (feito para builds exportadas); a exportação real com cartas não-experimentais ainda não foi exercitada.
+## 9. Simulador de balanceamento e exportação
+- `.\tools\export-catalog.ps1` grava `tools/balance/data/catalog.json` com as cartas **reais** (lidas pelo Godot); `node tools/balance/run_catalog.mjs` gera `docs/demo-1.0/v22-integration/simulation-catalog.md` (dano por mana, DPS sustentado, intervalo entre casts, potencial em grupo, dependência da capacidade 3–10, eficiência por taxa de regeneração). Rode o export depois de mexer em qualquer carta: `tests/test_card_tools.gd` falha se o JSON estiver desatualizado. O simulador **descreve**, não rebalanceia. Relatórios históricos (M4.x) reproduzem-se de `tools/balance/data/legacy/`.
+- `.\tools\check_export.ps1 -Boot` prova que o pacote exportado carrega as 6 cartas de produção pelo catálogo (`cards/catalog_smoke.gd`) e que nenhuma carta experimental entra no release.
+
+## 10. Limites conhecidos
+- Cartas `experimental` só existem em builds de debug (`CardCatalog.scan(true)` mostra o que um release teria). O catálogo lista `cards/defs/` com `ResourceLoader.list_directory` (funciona no pacote exportado, exercitado pelo smoke test).
+- Fogo e Terra não disparam projétil: o `AbilityDef` delas não tem velocidade/`projectile_config` (só cartas de módulo `projectile` têm).
+- Cada módulo grava só valores diferentes do padrão do script no `.tres`; mudar o padrão de um módulo muda as cartas que não o citam (o teste `test_original_cards_migration.gd` guarda as 6 originais contra o arquivo de referência `tests/data/original_cards_golden.json`).
 - Sons e arte de carta não têm reprodução/seleção por carta além das referências guardadas.

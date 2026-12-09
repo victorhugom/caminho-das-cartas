@@ -1,0 +1,336 @@
+{
+	"cards": [
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/neutral/neutralcardbg.png",
+				"card_icon": "res://assets/cards/neutral/neutralshooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 0.45,
+			"damage": 1.0,
+			"delivery": "projectile",
+			"description": "Tiro mágico gratuito e infinito. Fica sempre na mão.",
+			"element": "Neutral",
+			"experimental": false,
+			"id": "basic",
+			"in_collection": true,
+			"kind": "SHOT",
+			"mana": 1.0,
+			"name": "Ataque Básico",
+			"params": {
+				"behavior": 0,
+				"count": 1,
+				"interval": 0.1,
+				"projectile_config": "res://player/projectile/playerProjectile/basic_projectile.tres",
+				"scale": 1.0,
+				"speed": 207.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 0,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/fire/firecardbg.png",
+				"card_icon": "res://assets/cards/fire/fireshooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 0.9,
+			"damage": 2.5,
+			"delivery": "meteor",
+			"description": "Meteoro no ponto marcado: cai em 0,6 s e explode em área. Paredes protegem.",
+			"element": "Fire",
+			"experimental": false,
+			"id": "fire",
+			"in_collection": true,
+			"kind": "SHOT",
+			"mana": 4.0,
+			"name": "Fogo",
+			"params": {
+				"conjure": 0.33,
+				"fall": 0.25,
+				"height": 160.0,
+				"impact_scale": 2.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 192.0,
+			"range_min": 48.0,
+			"rarity": "COMMON",
+			"sort_order": 1,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/water/watercardbg.png",
+				"card_icon": "res://assets/cards/water/watershooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 0.35,
+			"damage": 1.5,
+			"delivery": "projectile",
+			"description": "Tiro de água: dano baixo, cadência rápida.",
+			"element": "Water",
+			"experimental": false,
+			"id": "water",
+			"in_collection": true,
+			"kind": "SHOT",
+			"mana": 2.0,
+			"name": "Água",
+			"params": {
+				"behavior": 0,
+				"count": 1,
+				"interval": 0.1,
+				"projectile_config": "res://player/projectile/playerProjectile/water_projectile.tres",
+				"scale": 1.0,
+				"speed": 230.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 2,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/air/aircardbg.png",
+				"card_icon": "res://assets/cards/air/airshooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 0.75,
+			"damage": 2.0,
+			"delivery": "projectile",
+			"description": "Tiro de vento: veloz, cadência lenta.",
+			"element": "Air",
+			"experimental": false,
+			"id": "wind",
+			"in_collection": true,
+			"kind": "SHOT",
+			"mana": 5.0,
+			"name": "Vento",
+			"params": {
+				"behavior": 0,
+				"count": 1,
+				"interval": 0.1,
+				"projectile_config": "res://player/projectile/playerProjectile/air_projectile.tres",
+				"scale": 1.0,
+				"speed": 345.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 3,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/earth/earthcardbg.png",
+				"card_icon": "res://assets/cards/earth/earthshooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 1.1,
+			"damage": 3.0,
+			"delivery": "sequential",
+			"description": "Espigões de terra em linha na direção da mira; o último explode em área.",
+			"element": "Earth",
+			"experimental": false,
+			"id": "earth",
+			"in_collection": true,
+			"kind": "SHOT",
+			"mana": 3.0,
+			"name": "Terra",
+			"params": {
+				"count": 5,
+				"hit_radius": 14.0,
+				"interval": 0.08,
+				"spacing": 32.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 4,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/neutral/neutralcardbg.png",
+				"card_icon": "res://assets/cards/neutral/hpicon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 8.0,
+			"damage": 0.0,
+			"description": "Recupera vida na hora. Não age com a vida cheia.",
+			"effect": "heal_effect",
+			"effect_params": {
+				"amount": 3
+			},
+			"element": "Neutral",
+			"experimental": false,
+			"id": "life",
+			"in_collection": true,
+			"kind": "INSTANT",
+			"mana": 6.0,
+			"name": "Vidinha",
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 5,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 24.0,
+			"art": {
+				"card_bg": "",
+				"card_icon": "",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 1.2,
+			"damage": 1.5,
+			"delivery": "meteor",
+			"description": "Experimental: meteoro pequeno e rapido.",
+			"element": "Fire",
+			"experimental": true,
+			"id": "ember",
+			"in_collection": false,
+			"kind": "SHOT",
+			"mana": 8.0,
+			"name": "Brasa",
+			"params": {
+				"conjure": 0.2,
+				"fall": 0.2,
+				"height": 120.0,
+				"impact_scale": 1.5
+			},
+			"placeholder": true,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 150.0,
+			"range_min": 40.0,
+			"rarity": "COMMON",
+			"sort_order": 100,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		},
+		{
+			"area_radius": 32.0,
+			"art": {
+				"card_bg": "res://assets/cards/water/watercardbg.png",
+				"card_icon": "res://assets/cards/water/watershooticon.png",
+				"orbit_key": "",
+				"sheet_dir": ""
+			},
+			"cooldown": 0.6,
+			"damage": 2.0,
+			"delivery": "projectile",
+			"description": "Experimental: duas lancas de agua em rajada.",
+			"element": "Water",
+			"experimental": true,
+			"id": "water_lance",
+			"in_collection": false,
+			"kind": "SHOT",
+			"mana": 10.0,
+			"name": "Lanca dagua",
+			"params": {
+				"behavior": 0,
+				"count": 2,
+				"interval": 0.12,
+				"projectile_config": "res://player/projectile/playerProjectile/water_projectile.tres",
+				"scale": 1.0,
+				"speed": 230.0
+			},
+			"placeholder": false,
+			"playtest_reserve": false,
+			"provisional": true,
+			"range_max": 0.0,
+			"range_min": 0.0,
+			"rarity": "COMMON",
+			"sort_order": 100,
+			"sounds": {
+				"cast": "",
+				"impact": "",
+				"travel": ""
+			},
+			"uses": 0
+		}
+	],
+	"game": {
+		"base_damage": 1.0,
+		"equipped_slots": 3,
+		"mana": {
+			"cost_max": 10,
+			"cost_min": 1,
+			"max_capacity": 10.0,
+			"orb_amount": 3.0,
+			"per_common_kill": 0.0,
+			"regen_per_second": 0.5,
+			"start_capacity": 3.0
+		}
+	},
+	"schema": 1,
+	"source": "cards/defs/*.tres through CardEditor.describe (tools/export_catalog.gd); never typed by hand"
+}

@@ -35,4 +35,18 @@ if ($code -eq 0 -and $Boot) {
     if ($bad) { Write-Host "[check_export] packaged game logged errors:"; $bad | Select-Object -First 5 | ForEach-Object { "  $_" }; $code = 1 }
     else { Write-Host "[check_export] packaged game boots without script/parse errors" }
 }
+if ($code -eq 0 -and $Boot) {
+    # Sprint 06: the production cards must load through the CardCatalog INSIDE the packaged game
+    $smoke = Start-Process $Godot -ArgumentList @("--headless", "--main-pack", "`"$pck`"", "-s", "res://cards/catalog_smoke.gd") `
+        -WorkingDirectory $OutDir -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $OutDir "smoke.out") -RedirectStandardError (Join-Path $OutDir "smoke.err")
+    if (-not $smoke.WaitForExit(90000)) { Stop-Process -Id $smoke.Id -Force }
+    $lines = @(Get-Content (Join-Path $OutDir "smoke.out") -ErrorAction SilentlyContinue)
+    $fails = @($lines | Where-Object { $_ -like "CATALOG_SMOKE_FAIL*" })
+    $okLine = @($lines | Where-Object { $_ -like "CATALOG_SMOKE_OK*" })
+    if ($fails.Count -or -not $okLine.Count) {
+        Write-Host "[check_export] catalog smoke test FAILED (packaged game):"
+        if ($fails.Count) { $fails | Select-Object -First 8 | ForEach-Object { "  $_" } } else { "  no result line (see $(Join-Path $OutDir 'smoke.out') / smoke.err)" }
+        $code = 1
+    } else { Write-Host "[check_export] packaged game loads the production cards through the catalog ($($okLine[0]))" }
+}
 exit $code
