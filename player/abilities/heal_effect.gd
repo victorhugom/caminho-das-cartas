@@ -3,7 +3,7 @@ extends AbilityEffect
 ## The original "Vidinha" life card (CardDataHealth) under the mana economy: restores `amount` health, capped at the
 ## maximum. Refused (nothing spent) at full health, as the original card was not consumed when it could not heal.
 
-var amount := 1
+@export var amount := 1
 
 
 func can_use(player: Node, _target: Vector2, _direction: Vector2) -> bool:

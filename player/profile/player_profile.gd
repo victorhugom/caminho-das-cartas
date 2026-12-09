@@ -93,7 +93,7 @@ func mark_examined(card: StringName) -> Result:
 ## Unlocked card ids in the catalog order (stable for the UI).
 func collection_ids() -> Array[StringName]:
 	var out: Array[StringName] = []
-	for id in ProfileCatalog.COLLECTION_IDS:
+	for id in ProfileCatalog.collection_ids():
 		if has_card(id):
 			out.append(id)
 	for id in ProfileCatalog._extra_collection:

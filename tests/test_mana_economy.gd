@@ -156,8 +156,7 @@ func test_kills_do_not_feed_mana_so_nothing_forces_farming() -> void:
 
 
 func test_every_card_costs_a_whole_number_of_units_from_1_to_10() -> void:
-	var ids := AbilityTuning.shot_ids()
-	ids.append(AbilityTuning.LIFE)
+	var ids := CardCatalog.ordered_ids()
 	var cheapest := 99.0
 	for id in ids:
 		var cost := AbilityTuning.get_def(id).mana_cost

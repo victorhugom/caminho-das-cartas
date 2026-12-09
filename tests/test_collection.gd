@@ -89,7 +89,7 @@ func _fill_deck(player: Player) -> void:
 
 
 func _unlock_all() -> void:
-	for id in ProfileCatalog.COLLECTION_IDS:
+	for id in ProfileCatalog.collection_ids():
 		Globals.profile.unlock_card(id)
 
 

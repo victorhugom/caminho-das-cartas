@@ -1,9 +1,9 @@
 class_name CardCatalog
 extends RefCounted
-## Registry of the CardDefinitions in `res://cards/defs/` (Sprint 03, D-113). Scans the folder once, validates every
-## card and
-## registers the valid ones where the game already looks: AbilityTuning.get_def / is_card, ProfileCatalog (collection)
-## and the playtest reserve. A card in the catalog is NOT in progression, loot or any reserve unless its flags say so.
+## Registry of the CardDefinitions in `res://cards/defs/` (Sprint 03, D-113; the six original cards since Sprint 06).
+## Scans the folder once, validates every card and registers the valid ones where the game looks:
+## AbilityTuning.get_def / is_card, ProfileCatalog (collection) and the playtest reserve. A NEW card is NOT in
+## progression, loot or any reserve unless its flags say so.
 ## Works in exports: the folder is listed with ResourceLoader.list_directory (handles the .remap files of a build).
 ## Invalid cards are skipped with a warning and listed in `errors()`; the generic test fails on any of them.
 
@@ -21,11 +21,22 @@ static func ensure() -> void:
 		reload()
 
 
-static func reload() -> void:
-	_loaded = true
-	_cards.clear()
-	_defs.clear()
-	_errors.clear()
+## `as_release` makes a debug binary behave like a release build (experimental cards excluded).
+static func reload(as_release := false) -> void:
+	var scanned := scan(as_release)
+	CardCatalog._commit(scanned["cards"], scanned["errors"])
+	for message: String in scanned["errors"]:
+		push_warning("[CardCatalog] " + message)
+
+
+## Reads and validates every card of the folder WITHOUT touching the registry: {"cards": {id: CardDefinition},
+## "errors": Array[String]}. Everything is collected in locals and stored at the end through `CardCatalog._commit`
+## (loading the card scripts reloads this script through cyclic references, so the statics of the running copy of a
+## function are stale by then). Tests and the smoke test use it to check what a release build would hold.
+static func scan(as_release := false) -> Dictionary:
+	var skip_experimental := as_release or not OS.is_debug_build()
+	var found := {}
+	var problems: Array[String] = []
 	var names := ResourceLoader.list_directory(DIR)
 	names.sort()
 	for file in names:
@@ -33,12 +44,25 @@ static func reload() -> void:
 			continue
 		var card := ResourceLoader.load(DIR + file) as CardDefinition
 		if card == null:
-			_fail("%s: not a CardDefinition" % file)
+			problems.append("%s: not a CardDefinition" % file)
 			continue
-		if card.experimental and not OS.is_debug_build():
+		if card.experimental and skip_experimental:
 			continue  # experimental cards never ship in a release build
-		for problem in try_add(card, file.get_basename()):
-			_fail("%s: %s" % [file, problem])
+		var issues := validate(card, file.get_basename())
+		if found.has(card.id):
+			issues.append("duplicate id '%s' (already registered by another file)" % card.id)
+		if issues.is_empty():
+			found[card.id] = card
+		for issue in issues:
+			problems.append("%s: %s" % [file, issue])
+	return {"cards": found, "errors": problems}
+
+
+static func _commit(found: Dictionary, problems: Array[String]) -> void:
+	_cards = found
+	_defs = {}
+	_errors = problems
+	_loaded = true
 
 
 ## Validates a card and registers it when valid; returns its problems (a second card with the same id is a problem).
@@ -49,11 +73,6 @@ static func try_add(card: CardDefinition, file_id: String) -> PackedStringArray:
 	if problems.is_empty():
 		_cards[card.id] = card
 	return problems
-
-
-static func _fail(message: String) -> void:
-	_errors.append(message)
-	push_warning("[CardCatalog] " + message)
 
 
 static func has(id: StringName) -> bool:
@@ -94,6 +113,38 @@ static func in_collection(id: StringName) -> bool:
 	return _cards.has(id) and (_cards[id] as CardDefinition).in_collection
 
 
+## cards of the permanent collection (flag `in_collection`), in the stable UI order (`sort_order`, then id)
+static func collection_ids() -> Array[StringName]:
+	ensure()
+	var out: Array[StringName] = []
+	for id in ordered_ids():
+		if (_cards[id] as CardDefinition).in_collection:
+			out.append(id)
+	return out
+
+
+## every card of the catalog in the stable order (`sort_order`, then id): what the playtest arena cycles through
+static func ordered_ids() -> Array[StringName]:
+	ensure()
+	var out := ids()
+	out.sort_custom(
+		func(a: StringName, b: StringName) -> bool:
+			var ca := _cards[a] as CardDefinition
+			var cb := _cards[b] as CardDefinition
+			return ca.sort_order < cb.sort_order if ca.sort_order != cb.sort_order else String(a) < String(b)
+	)
+	return out
+
+
+## the cards fired with the attack button (SHOT), in the stable order
+static func shot_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in ordered_ids():
+		if (_cards[id] as CardDefinition).kind == AbilityDef.Kind.SHOT:
+			out.append(id)
+	return out
+
+
 ## cards flagged for the reserve of the playtest builds
 static func playtest_ids() -> Array[StringName]:
 	ensure()
@@ -111,9 +162,7 @@ static func validate(card: CardDefinition, file_id := "") -> PackedStringArray:
 	if regex.search(String(card.id)) == null:
 		errors.append("id '%s' must match %s" % [card.id, ID_PATTERN])
 	elif AbilityTuning.is_legacy_id(card.id):
-		errors.append(
-			"id '%s' belongs to an original card or upgrade (persistent identifiers cannot be reused)" % card.id
-		)
+		errors.append("id '%s' belongs to an upgrade or unlock card (persistent identifiers cannot be reused)" % card.id)
 	if file_id != "" and String(card.id) != file_id:
 		errors.append("file name '%s.tres' must equal the id '%s'" % [file_id, card.id])
 	if card.display_name.strip_edges() == "":
@@ -147,7 +196,12 @@ static func validate(card: CardDefinition, file_id := "") -> PackedStringArray:
 		errors.append("sheet_dir '%s' does not exist" % card.sheet_dir)
 	if card.orbit_key != &"" and OrbitalArt.layers(card.orbit_key, 0).is_empty():
 		errors.append("orbit_key '%s' is not a weapon of the orbital pack" % card.orbit_key)
-	if card.delivery == null:
+	if card.kind == AbilityDef.Kind.INSTANT:
+		if card.effect == null:
+			errors.append("an INSTANT card needs an effect")
+	elif card.kind != AbilityDef.Kind.SHOT:
+		errors.append("kind must be SHOT or INSTANT")
+	elif card.delivery == null:
 		errors.append("delivery module missing")
 	else:
 		errors.append_array(card.delivery.validate(card.to_ability_def()))

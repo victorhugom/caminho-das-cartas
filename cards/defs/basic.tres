@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/neutral/neutralcardbg.png" id="1_v005r"]
+[ext_resource type="Texture2D" path="res://assets/cards/neutral/neutralshooticon.png" id="2_miw6t"]
+[ext_resource type="Resource" path="res://player/projectile/playerProjectile/basic_projectile.tres" id="3_dmn5p"]
+[ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_osmy1"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="5_uw54n"]
+
+[sub_resource type="Resource" id="Resource_hr3pb"]
+script = ExtResource("4_osmy1")
+speed = 206.99999999999997
+projectile_config = ExtResource("3_dmn5p")
+
+[resource]
+script = ExtResource("5_uw54n")
+id = &"basic"
+display_name = "Ataque Básico"
+description = "Tiro mágico gratuito e infinito. Fica sempre na mão."
+sort_order = 0
+mana_cost = 1.0
+cooldown = 0.45
+delivery = SubResource("Resource_hr3pb")
+card_bg = ExtResource("1_v005r")
+card_icon = ExtResource("2_miw6t")
+in_collection = true

@@ -23,7 +23,8 @@ func test_tuning_table_matches_the_spec() -> void:
 		assert_float(def.damage_mult).is_equal(table[id][0])
 		assert_float(def.mana_cost).is_equal(table[id][1])
 		assert_float(def.cooldown).is_equal(table[id][2])
-		assert_object(def.projectile_config).is_not_null()
+		if def.get_module() is ProjectileDelivery:  # Fire is a meteor: it carries no projectile
+			assert_object(def.projectile_config).is_not_null()
 	assert_float(AbilityTuning.MANA_START_CAPACITY).is_equal(3.0)
 	assert_float(AbilityTuning.MANA_MAX_CAPACITY).is_equal(10.0)
 	assert_float(AbilityTuning.MANA_REGEN_PER_SECOND).is_equal(0.5)

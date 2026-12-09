@@ -38,7 +38,7 @@ func _target(at: Vector2, hp: int) -> HurtBox:
 
 func _projectile(at: Vector2, damage: float, behavior: Projectile.Behavior) -> Projectile:
 	var p := PROJECTILE.instantiate() as Projectile
-	p.set_config(AbilityTuning.get_def(&"fire").projectile_config)
+	p.set_config(AbilityTuning.get_def(&"water").projectile_config)
 	p.collision_layer = 64
 	p.collision_mask = 128
 	p.damage_override = damage
@@ -131,16 +131,14 @@ func test_the_experimental_card_numbers_of_the_final_refinement() -> void:
 	assert_int((life.effect as HealEffect).amount).is_equal(3)
 
 
-func test_projectile_speed_grew_15_percent_and_earth_stays_the_slowest() -> void:
-	var legacy := {&"fire": 180.0, &"water": 200.0, &"wind": 300.0, &"earth": 150.0}
+func test_projectile_speed_grew_15_percent_over_the_legacy_card_speeds() -> void:
+	# Fire (meteor) and Earth (ground spikes) fire no projectile: only the shot cards carry a flight speed
+	var legacy := {&"basic": 180.0, &"water": 200.0, &"wind": 300.0}
 	for id: StringName in legacy:
 		assert_float(AbilityTuning.get_def(id).projectile_speed).is_equal_approx(legacy[id] * 1.15, 0.01)
-	var earth := AbilityTuning.get_def(&"earth").projectile_speed
-	for id: StringName in [&"basic", &"fire", &"water", &"wind"]:
-		assert_float(earth).is_less(AbilityTuning.get_def(id).projectile_speed)
 
 
 func test_speed_and_cadence_are_independent_numbers() -> void:
-	var earth := AbilityTuning.get_def(&"earth")
+	var wind := AbilityTuning.get_def(&"wind")
 	var water := AbilityTuning.get_def(&"water")
-	assert_bool(earth.projectile_speed < water.projectile_speed and earth.cooldown > water.cooldown).is_true()
+	assert_bool(wind.projectile_speed > water.projectile_speed and wind.cooldown > water.cooldown).is_true()

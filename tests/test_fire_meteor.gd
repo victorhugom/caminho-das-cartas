@@ -86,8 +86,8 @@ func test_fire_is_a_meteor_and_keeps_its_card_numbers() -> void:
 	assert_float(def.target_range_min).is_equal(48.0)
 	assert_float(def.target_range).is_equal(192.0)
 	assert_float(def.area_radius).is_equal(32.0)
-	assert_float(AbilityTuning.FIRE_METEOR_CONJURE + AbilityTuning.FIRE_METEOR_FALL).is_equal_approx(0.58, 1e-6)
-	assert_float(AbilityTuning.FIRE_METEOR_IMPACT_SCALE).is_equal(2.0)
+	assert_float(_fire().conjure + _fire().fall).is_equal_approx(0.58, 1e-6)
+	assert_float(_fire().impact_scale).is_equal(2.0)
 
 
 func test_nothing_is_hurt_before_the_impact_and_the_impact_is_at_058_s() -> void:
@@ -194,10 +194,10 @@ func test_the_point_is_fixed_and_the_meteor_falls_straight_down_onto_it() -> voi
 	_step(meteor, 0.34)
 	var sprite := meteor.get_node("Meteor") as AnimatedSprite2D
 	assert_float(sprite.position.x).is_equal(0.0)  # no sideways drift
-	assert_float(sprite.position.y).is_equal_approx(-AbilityTuning.FIRE_METEOR_FALL_HEIGHT, 3.0)  # starts high above
+	assert_float(sprite.position.y).is_equal_approx(-_fire().height, 3.0)  # starts high above
 	assert_float(sprite.rotation).is_equal_approx(PI / 2.0, 1e-4)  # the +X art turned: the head points down
 	_step(meteor, 0.2)
-	assert_float(sprite.position.y).is_between(-AbilityTuning.FIRE_METEOR_FALL_HEIGHT, 0.0)
+	assert_float(sprite.position.y).is_between(-_fire().height, 0.0)
 	assert_float(sprite.position.x).is_equal(0.0)
 	assert_vector(meteor.global_position).is_equal(POINT)  # the point never moved
 
@@ -212,12 +212,15 @@ func test_the_impact_art_is_2x_and_matches_the_damage_area() -> void:
 	assert_float(FireMeteor.FRAME_SIZE.x * blast.scale.x).is_equal(meteor.radius * 2.0)
 
 
+## the fire card's own meteor parameters (they live in cards/defs/fire.tres)
+func _fire() -> MeteorDelivery:
+	return CardCatalog.card(&"fire").delivery as MeteorDelivery
+
+
 func test_the_cast_frees_itself_after_the_impact_animation() -> void:
 	var meteor := await _cast()
 	meteor.set_process(true)
-	var lifetime := (
-		AbilityTuning.FIRE_METEOR_CONJURE + AbilityTuning.FIRE_METEOR_FALL + FireMeteor.FRAMES / FireMeteor.IMPACT_FPS
-	)
+	var lifetime: float = _fire().conjure + _fire().fall + FireMeteor.FRAMES / FireMeteor.IMPACT_FPS
 	await get_tree().create_timer(lifetime + 0.5).timeout
 	assert_bool(is_instance_valid(meteor)).is_false()
 	await get_tree().process_frame

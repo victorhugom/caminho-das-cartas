@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/water/watercardbg.png" id="1_kv0mw"]
+[ext_resource type="Texture2D" path="res://assets/cards/water/watershooticon.png" id="2_mubqg"]
+[ext_resource type="Resource" path="res://player/projectile/playerProjectile/water_projectile.tres" id="3_xfx2j"]
+[ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_gb6g5"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="5_6f84n"]
+
+[sub_resource type="Resource" id="Resource_i6rr7"]
+script = ExtResource("4_gb6g5")
+speed = 229.99999999999997
+projectile_config = ExtResource("3_xfx2j")
+
+[resource]
+script = ExtResource("5_6f84n")
+id = &"water"
+display_name = "Água"
+description = "Tiro de água: dano baixo, cadência rápida."
+element = 1
+sort_order = 2
+damage_mult = 1.5
+mana_cost = 2.0
+cooldown = 0.35
+delivery = SubResource("Resource_i6rr7")
+card_bg = ExtResource("1_kv0mw")
+card_icon = ExtResource("2_mubqg")
+in_collection = true

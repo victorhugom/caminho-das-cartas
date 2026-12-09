@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/air/aircardbg.png" id="1_0vhup"]
+[ext_resource type="Texture2D" path="res://assets/cards/air/airshooticon.png" id="2_ji0af"]
+[ext_resource type="Resource" path="res://player/projectile/playerProjectile/air_projectile.tres" id="3_0p0ik"]
+[ext_resource type="Script" path="res://player/abilities/delivery/projectile_delivery.gd" id="4_bwhnx"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="5_4ct7i"]
+
+[sub_resource type="Resource" id="Resource_gyck3"]
+script = ExtResource("4_bwhnx")
+speed = 345.0
+projectile_config = ExtResource("3_0p0ik")
+
+[resource]
+script = ExtResource("5_4ct7i")
+id = &"wind"
+display_name = "Vento"
+description = "Tiro de vento: veloz, cadência lenta."
+element = 4
+sort_order = 3
+damage_mult = 2.0
+mana_cost = 5.0
+cooldown = 0.75
+delivery = SubResource("Resource_gyck3")
+card_bg = ExtResource("1_0vhup")
+card_icon = ExtResource("2_ji0af")
+in_collection = true

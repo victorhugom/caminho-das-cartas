@@ -27,10 +27,13 @@ func before_test() -> void:
 	_player.card_aim.aim_override = Vector2.RIGHT  # forced: the facing hint would turn it down
 	# the cursor is pinned too: other suites leave scripted/real mouse state behind and the aim point follows the cursor
 	CardAim.deterministic_input = true
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	# the cursor is pinned AFTER the camera settled: the view->world conversion uses the canvas transform of the moment,
+	# and a transform still moving left the aim point short of 192 px (the root of the old "flaky" meteor tests)
 	var aim := _player.card_aim
 	aim.set_mouse_view_position(aim.get_viewport().get_canvas_transform() * (aim.orbit_center() + Vector2.RIGHT * 192.0))
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	await get_tree().process_frame
 
 
 func after_test() -> void:

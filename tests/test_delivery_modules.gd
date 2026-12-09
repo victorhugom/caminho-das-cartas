@@ -66,13 +66,13 @@ func test_the_registry_knows_every_module_and_builds_independent_instances() -> 
 	assert_object(DeliveryModule.create(&"nope")).is_null()
 
 
-func test_original_cards_run_through_modules_carrying_their_own_constants() -> void:
+func test_original_cards_run_through_modules_carrying_their_own_numbers() -> void:
 	var fire := AbilityTuning.get_def(&"fire").get_module() as MeteorDelivery
-	assert_float(fire.conjure).is_equal(AbilityTuning.FIRE_METEOR_CONJURE)
-	assert_float(fire.fall).is_equal(AbilityTuning.FIRE_METEOR_FALL)
+	assert_float(fire.conjure).is_equal(0.33)
+	assert_float(fire.fall).is_equal(0.25)
 	var earth := AbilityTuning.get_def(&"earth").get_module() as SequentialDelivery
-	assert_int(earth.count).is_equal(AbilityTuning.EARTH_SPIKE_COUNT)
-	assert_float(earth.spacing).is_equal(AbilityTuning.EARTH_SPIKE_SPACING)
+	assert_int(earth.count).is_equal(5)
+	assert_float(earth.spacing).is_equal(32.0)
 	assert_object(AbilityTuning.get_def(&"water").get_module()).is_instanceof(ProjectileDelivery)
 
 

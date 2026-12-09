@@ -61,8 +61,14 @@ func _cast(dir := Vector2.RIGHT, ground_y := NAN) -> EarthSpikes:
 	return EarthSpikes.cast(_root, ORIGIN, dir, def, null, MASK, ground_y)
 
 
+## the earth card's own spike parameters (they live in cards/defs/earth.tres)
+func _earth() -> SequentialDelivery:
+	return CardCatalog.card(&"earth").delivery as SequentialDelivery
+
+
 func _wait_all() -> void:
-	await get_tree().create_timer(AbilityTuning.EARTH_SPIKE_INTERVAL * AbilityTuning.EARTH_SPIKE_COUNT + 0.1).timeout
+	var spikes := _earth()
+	await get_tree().create_timer(spikes.interval * spikes.count + 0.1).timeout
 
 
 func test_earth_is_ground_spikes_and_keeps_its_card_numbers() -> void:
@@ -152,7 +158,7 @@ func test_an_enemy_that_cannot_be_hurt_is_ignored() -> void:
 
 func test_the_cast_frees_itself_after_its_animation() -> void:
 	var spikes := await _cast()
-	var lifetime := AbilityTuning.EARTH_SPIKE_INTERVAL * 4 + EarthSpikes.FRAMES / EarthSpikes.FPS
+	var lifetime: float = _earth().interval * 4 + EarthSpikes.FRAMES / EarthSpikes.FPS
 	await get_tree().create_timer(lifetime + 0.2).timeout
 	assert_bool(is_instance_valid(spikes)).is_false()
 	await get_tree().process_frame

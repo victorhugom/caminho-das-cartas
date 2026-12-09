@@ -139,16 +139,21 @@ class FireArena:
 
 	func _switch_card(step: int) -> void:
 		if card_ids.is_empty():
-			card_ids.append_array(AbilityTuning.shot_ids())
+			card_ids.append_array(CardCatalog.ordered_ids())  # every card: combat AND support (INSTANT) ones
 		card_index = posmod(card_index + step, card_ids.size())
 		var id := card_ids[card_index]
 		var player := Globals.player
 		if player == null or AbilityTuning.get_def(id) == null:
 			return
 		var other := &"earth" if id == &"fire" else &"fire"
-		player.debug_equip([&"basic", id, other])
-		player.select_shot(id)
-		_show(AbilityTuning.get_def(id))
+		var def := AbilityTuning.get_def(id)
+		if id == AbilityTuning.BASIC:
+			player.debug_equip([&"basic", &"fire", &"earth"])
+		else:
+			player.debug_equip([&"basic", id, other])
+		if def.is_shot():
+			player.select_shot(id)  # a support card is used with its own key (slot 1)
+		_show(def)
 
 	func _show(def: AbilityDef) -> void:
 		set_card(def)
@@ -161,7 +166,7 @@ class FireArena:
 			_card_label = _label(card_line, Vector2(-120, 150))
 		_mana_label = _label("", Vector2(-120, 160))
 		if card_ids.is_empty():
-			card_ids.append_array(AbilityTuning.shot_ids())
+			card_ids.append_array(CardCatalog.ordered_ids())
 			card_index = maxi(card_ids.find(_current_id), 0)
 		for station in FirePlaytest.DUMMIES:
 			for offset: Vector2 in FirePlaytest.DUMMIES[station]:

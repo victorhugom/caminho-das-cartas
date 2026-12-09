@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 const PLAYER_SCENE := "res://player/player.tscn"
 const FEET := Vector2(6000, 6000)
 const ORIGINAL_SHOTS: Array[StringName] = [&"fire", &"water", &"wind", &"earth"]
+const ORIGINALS: Array[StringName] = [&"basic", &"fire", &"water", &"wind", &"earth", &"life"]
 
 var _holder: Node2D
 var _previous_scene: Node
@@ -99,6 +100,9 @@ func test_every_card_references_assets_that_exist() -> void:
 func test_every_delivery_module_is_registered_and_compatible() -> void:
 	for id in CardCatalog.ids():
 		var module := CardCatalog.card(id).delivery
+		if module == null:  # a support (INSTANT) card carries an effect instead
+			assert_object(CardCatalog.card(id).effect).is_not_null()
+			continue
 		assert_bool(DeliveryModule.KINDS.has(module.kind_name())).is_true()
 		assert_array(Array(module.validate(CardCatalog.ability_def(id)))).is_empty()
 		assert_int(CardCatalog.ability_def(id).delivery).is_equal(module.legacy_delivery())
@@ -110,6 +114,8 @@ func test_every_delivery_module_is_registered_and_compatible() -> void:
 func test_catalog_cards_reach_the_consumers_and_only_through_their_flags() -> void:
 	for id in CardCatalog.ids():
 		var card := CardCatalog.card(id)
+		if ORIGINALS.has(id):
+			continue  # the six originals are in progression on purpose (checked below)
 		assert_object(AbilityTuning.get_def(id)).is_same(CardCatalog.ability_def(id))
 		assert_bool(AbilityTuning.is_card(id)).is_true()
 		assert_bool(ProfileCatalog.is_collection_card(String(id))).is_equal(card.in_collection)
@@ -123,10 +129,16 @@ func test_catalog_cards_reach_the_consumers_and_only_through_their_flags() -> vo
 			assert_bool(card.in_collection).is_false()
 
 
-func test_the_original_cards_are_not_in_the_catalog_and_keep_their_ids() -> void:
-	for id in ORIGINAL_SHOTS + [AbilityTuning.BASIC, AbilityTuning.LIFE]:
-		assert_bool(CardCatalog.has(id)).is_false()
+func test_the_original_cards_are_ordinary_catalog_cards_that_keep_their_ids_and_progression() -> void:
+	for i in ORIGINALS.size():
+		var id := ORIGINALS[i]
+		var card := CardCatalog.card(id)
+		assert_object(card).is_not_null()
 		assert_bool(AbilityTuning.is_card(id)).is_true()
+		assert_bool(card.experimental or card.placeholder).is_false()  # they ship in the release
+		assert_bool(card.in_collection).is_true()
+		assert_int(card.sort_order).is_equal(i)  # the stable collection / UI order
+	assert_array(CardCatalog.collection_ids().slice(0, 6)).is_equal(ORIGINALS)
 	assert_array(AbilityTuning.CARD_IDS).is_equal([&"fire", &"water", &"wind", &"earth", &"life"])
 
 
@@ -153,7 +165,7 @@ func test_mana_costs_must_be_whole_units_from_1_to_10() -> void:
 func test_invalid_configurations_are_detected() -> void:
 	var cases := {
 		"must match": func(c: CardDefinition): c.id = &"Bad Id",
-		"persistent identifiers": func(c: CardDefinition): c.id = &"fire",
+		"persistent identifiers": func(c: CardDefinition): c.id = &"upg_vitality_1",
 		"must equal the id": func(c: CardDefinition): c.display_name = "ok",  # file name check below
 		"display_name is empty": func(c: CardDefinition): c.display_name = "",
 		"damage_mult": func(c: CardDefinition): c.damage_mult = 99.0,
@@ -210,8 +222,10 @@ func _cast_and_check(id: StringName) -> void:
 	assert_float(100.0 - _player.mana.current).is_equal_approx(def.mana_cost, 1e-4)
 
 
-func test_every_catalog_card_casts_through_the_player_and_costs_what_it_says() -> void:
-	for id in CardCatalog.ids():
+func test_every_catalog_shot_casts_through_the_player_and_costs_what_it_says() -> void:
+	for id in CardCatalog.shot_ids():
+		if id == AbilityTuning.BASIC:
+			continue  # the free-slot basic attack has its own cooldown path (test_original_cards_migration)
 		await _spawn_player()
 		_cast_and_check(id)
 		get_tree().current_scene = _previous_scene

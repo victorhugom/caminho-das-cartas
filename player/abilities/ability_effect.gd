@@ -1,5 +1,5 @@
 class_name AbilityEffect
-extends RefCounted
+extends Resource
 ## What a NON-shot card does when it is used (instant or targeted). The player controller knows nothing about
 ## concrete cards: it checks mana/cooldown, asks `can_use`, spends, then calls `execute`. A new support card is one
 ## subclass + one AbilityDef row, never an edit of Player (M3 revision, D-80).

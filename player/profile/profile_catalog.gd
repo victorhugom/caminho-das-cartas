@@ -6,8 +6,6 @@ extends RefCounted
 ## Units: nothing here is a gameplay number. The profile stores WHAT the player achieved (ids), never HP, hearts or
 ## mana. (1 heart = 3 HP everywhere in the game; any future attribute upgrade states its unit in its own definition.)
 
-## Cards that go to the permanent collection (shots and skills). Every id the game knows today.
-const COLLECTION_IDS: Array[StringName] = [&"basic", &"fire", &"water", &"wind", &"earth", &"life"]
 ## Single-use cards (permanent unlocks and, later, attribute upgrades): found once, consumed once.
 ## The Salsicha (D-99; behaviour in M5) and the 3 upgrades of batch 1 (UpgradeCatalog; a test keeps both lists in
 ## step). The other 14 upgrade cards of the conceptual catalog (metaprogression.md section 5) are NOT registered.
@@ -20,9 +18,15 @@ static var _extra_collection: Array[StringName] = []
 static var _extra_single_use: Array[StringName] = []
 
 
+## Cards that go to the permanent collection (shots and skills): the catalog cards flagged `in_collection` (the six
+## originals; ids are persistent) in the stable UI order.
+static func collection_ids() -> Array[StringName]:
+	return CardCatalog.collection_ids()
+
+
 static func is_collection_card(id: String) -> bool:
 	var key := StringName(id)
-	return COLLECTION_IDS.has(key) or _extra_collection.has(key) or CardCatalog.in_collection(key)
+	return _extra_collection.has(key) or CardCatalog.in_collection(key)
 
 
 static func is_single_use(id: String) -> bool:

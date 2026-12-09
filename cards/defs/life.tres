@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/neutral/neutralcardbg.png" id="1_qktlw"]
+[ext_resource type="Texture2D" path="res://assets/cards/neutral/hpicon.png" id="2_xvw7q"]
+[ext_resource type="Script" path="res://player/abilities/heal_effect.gd" id="3_ach51"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="4_q8idq"]
+
+[sub_resource type="Resource" id="Resource_72qtt"]
+script = ExtResource("3_ach51")
+amount = 3
+
+[resource]
+script = ExtResource("4_q8idq")
+id = &"life"
+display_name = "Vidinha"
+description = "Recupera vida na hora. Não age com a vida cheia."
+kind = 1
+sort_order = 5
+damage_mult = 0.0
+mana_cost = 6.0
+cooldown = 8.0
+effect = SubResource("Resource_72qtt")
+card_bg = ExtResource("1_qktlw")
+card_icon = ExtResource("2_xvw7q")
+in_collection = true

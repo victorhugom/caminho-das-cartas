@@ -4,7 +4,7 @@ extends GdUnitTestSuite
 
 
 func test_every_shot_card_has_orbital_layers_at_native_size() -> void:
-	for id in AbilityTuning.shot_ids():
+	for id in CardCatalog.shot_ids():
 		var def := AbilityTuning.get_def(id)
 		var layers := OrbitalArt.layers(OrbitalArt.key_for(def), def.rarity)
 		assert_int(layers.size()).override_failure_message("card '%s' has no orbital art" % id).is_equal(3)
@@ -34,7 +34,7 @@ func test_an_out_of_range_rarity_is_clamped_not_an_error() -> void:
 
 
 func test_projectile_cards_point_at_complete_strips() -> void:
-	for id in AbilityTuning.shot_ids():
+	for id in CardCatalog.shot_ids():
 		var def := AbilityTuning.get_def(id)
 		if def.get_module().kind_name() != &"projectile" or def.projectile_config.art_dir == "":
 			continue

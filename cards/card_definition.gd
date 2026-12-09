@@ -3,9 +3,11 @@ extends Resource
 ## THE source of truth of one new card (Sprint 03, D-113): one `.tres` per card in `res://cards/defs/`, named
 ## `<id>.tres`.
 ## The CardCatalog finds it, validates it and registers it; `to_ability_def()` builds the AbilityDef that HUD, deck,
-## ritual and Player already consume (AbilityDef stays the runtime interface). The six original cards still live in
-## AbilityTuning (their migration is F5, after the mana economy); ids are persistent identifiers used by saves.
-## Create cards with `.\tools\new-card.ps1` (docs/card-creation.md): it writes this resource through ResourceSaver.
+## ritual and Player already consume (AbilityDef stays the runtime interface). Since Sprint 06 (F5) the six original
+## cards (basic, fire, water, wind, earth, life) are CardDefinitions too: there is NO other table of card attributes.
+## Ids are persistent identifiers used by saves.
+## Create cards with `.\tools\new-card.ps1`, change them with `.\tools\edit-card.ps1` (docs/card-creation.md): both
+## write this resource through ResourceSaver.
 
 enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 
@@ -16,6 +18,11 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 @export_multiline var description := ""
 @export var element: Enums.ELEMENTS = Enums.ELEMENTS.Neutral
 @export var rarity: Rarity = Rarity.COMMON
+## SHOT = selected by its key and fired with the attack button (needs a `delivery`); INSTANT = the key uses it at once
+## (needs an `effect`, e.g. a heal)
+@export var kind: AbilityDef.Kind = AbilityDef.Kind.SHOT
+## position in the collection / UI lists (the six originals are 0..5; new cards come after, by id)
+@export var sort_order := 100
 
 @export_group("Numbers")
 ## total damage of one cast in multiples of AbilityTuning.BASE_DAMAGE (split across the projectiles of a volley)
@@ -34,6 +41,8 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 ## how the card reaches its targets, with THIS card's parameters (ProjectileDelivery, SequentialDelivery,
 ## MeteorDelivery, AreaBurstDelivery)
 @export var delivery: DeliveryModule
+## what an INSTANT card does (HealEffect...), with its own parameters; null for shots
+@export var effect: AbilityEffect
 
 @export_group("Art")
 ## card face (background + icon). null = the generic card of the element, ONLY allowed with `placeholder`
@@ -71,6 +80,8 @@ func to_ability_def() -> AbilityDef:
 	def.display_name = display_name
 	def.description = description
 	def.element = element
+	def.kind = kind
+	def.effect = effect
 	def.damage_mult = damage_mult
 	def.mana_cost = mana_cost
 	def.cooldown = cooldown

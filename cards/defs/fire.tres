@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/fire/firecardbg.png" id="1_7pipc"]
+[ext_resource type="Texture2D" path="res://assets/cards/fire/fireshooticon.png" id="2_cf2nc"]
+[ext_resource type="Script" path="res://player/abilities/delivery/meteor_delivery.gd" id="3_8xxcn"]
+[ext_resource type="Script" path="res://cards/card_definition.gd" id="4_lpyej"]
+
+[sub_resource type="Resource" id="Resource_iqsty"]
+script = ExtResource("3_8xxcn")
+
+[resource]
+script = ExtResource("4_lpyej")
+id = &"fire"
+display_name = "Fogo"
+description = "Meteoro no ponto marcado: cai em 0,6 s e explode em área. Paredes protegem."
+element = 3
+sort_order = 1
+damage_mult = 2.5
+mana_cost = 4.0
+cooldown = 0.9
+range_min = 48.0
+range_max = 192.0
+delivery = SubResource("Resource_iqsty")
+card_bg = ExtResource("1_7pipc")
+card_icon = ExtResource("2_cf2nc")
+in_collection = true
