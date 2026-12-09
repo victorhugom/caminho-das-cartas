@@ -105,6 +105,8 @@ func _physics_process(delta: float) -> void:
 	if _think_left <= 0.0:
 		_think_left = THINK_SECONDS
 		_think()
+	if state == State.CAST:
+		return  # _think acabou de iniciar a conjuracao: nao deixar o "idle" abaixo sobrescrever a animacao de ataque
 	if state == State.MOVE:
 		_move(delta)
 	else:

@@ -219,6 +219,21 @@
       "name": "hp",
       "node": "Player/Health",
       "prop": "current_health"
+    },
+    {
+      "name": "anim",
+      "node": "Xama/AnimatedSprite2D",
+      "prop": "animation"
+    },
+    {
+      "name": "sprite_frame",
+      "node": "Xama/AnimatedSprite2D",
+      "prop": "frame"
+    },
+    {
+      "name": "sprite_playing",
+      "node": "Xama/AnimatedSprite2D",
+      "prop": "speed_scale"
     }
   ]
 }

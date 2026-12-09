@@ -192,6 +192,20 @@ func test_xama_never_buffs_xamas_or_itself_and_respects_the_radius() -> void:
 	assert_bool(eligible.has(far)).is_false()
 
 
+func test_a_real_physics_tick_starts_the_cast_and_keeps_the_attack_animation() -> void:
+	# regressao captada pelo cenario real: o idle do mesmo tick sobrescrevia "attack_*" e a conjuracao nunca terminava
+	var xama := _spawn(&"xama_t1") as EnemyXama
+	_spawn(&"melee_t1", Vector2(90, 0))
+	xama.target = _spawn(&"eye_t1", Vector2(-120, 0))
+	xama.cooldown_left = 0.0
+	xama._think_left = 0.0
+	xama._physics_process(0.016)
+	assert_int(xama.state).is_equal(EnemyXama.State.CAST)
+	assert_str(String(xama.animated.animation)).starts_with("attack_")
+	xama._physics_process(0.016)
+	assert_str(String(xama.animated.animation)).starts_with("attack_")
+
+
 func test_xama_releases_once_per_cast_at_the_configured_frame() -> void:
 	var xama := _spawn(&"xama_t1") as EnemyXama
 	var ally := _spawn(&"melee_t1", Vector2(90, 0))
