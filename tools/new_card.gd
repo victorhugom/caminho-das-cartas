@@ -163,10 +163,12 @@ func _apply(card: CardDefinition, cfg: Dictionary, errors: PackedStringArray) ->
 		var value := str(art[key])
 		if key == "sheet_dir":
 			card.sheet_dir = value
+		elif key == "orbit_key":
+			card.orbit_key = StringName(value)
 		elif key in ["card_bg", "card_icon"]:
 			card.set(key, _texture(value, errors))
 		else:
-			errors.append("unknown art key '%s' (card_bg, card_icon, sheet_dir)" % key)
+			errors.append("unknown art key '%s' (card_bg, card_icon, sheet_dir, orbit_key)" % key)
 	var sounds: Dictionary = cfg.get("sounds", {})
 	for key: String in sounds:
 		if key in ["cast", "travel", "impact"]:

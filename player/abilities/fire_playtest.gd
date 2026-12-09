@@ -52,24 +52,78 @@ class FireArena:
 	var ring_min := 48.0  # the legal range of the card around it (dotted rings); 0 = no ring
 	var ring_max := 192.0
 	var card_line := ""
+	var card_ids: Array[StringName] = []
+	var card_index := 0
+	var _card_label: Label
+	var _current_id: StringName = &""
 
 	## Shows the ranges and the numbers of the card under test (null = the Fire meteor defaults, the -Fire arena).
 	func set_card(def: AbilityDef) -> void:
 		if def == null:
 			return
+		_current_id = def.id
 		var module := def.get_module()
 		ring_min = def.target_range_min if module.ground_point() else 0.0
 		ring_max = def.target_range if module.ground_point() else 0.0
 		if module is SequentialDelivery:
 			ring_max = (module as SequentialDelivery).count * (module as SequentialDelivery).spacing
-		card_line = "carta %s: dano %s, %s MP, recarga %s s, entrega %s%s" % [
-			def.id, def.damage_mult * AbilityTuning.BASE_DAMAGE, def.mana_cost, def.cooldown, module.kind_name(),
-			" (EXPERIMENTAL)" if def.experimental else "",
-		]
+		card_line = (
+			"carta %s: dano %s, %s MP, recarga %s s, entrega %s%s, raridade %s"
+			% [
+				def.id,
+				def.damage_mult * AbilityTuning.BASE_DAMAGE,
+				def.mana_cost,
+				def.cooldown,
+				module.kind_name(),
+				" (EXPERIMENTAL)" if def.experimental else "",
+				OrbitalArt.rarity_name(def.rarity),
+			]
+		)
+		card_line += "   [F6/F7 troca de carta, F8 raridade]"
+		if _card_label != null:
+			_card_label.text = card_line
+		queue_redraw()
+
+	## DEBUG: F6/F7 = previous/next card, F8 = next rarity of the orbiting card. One session shows every ability.
+	func _unhandled_input(event: InputEvent) -> void:
+		if not OS.is_debug_build() or not (event is InputEventKey) or not event.pressed or event.echo:
+			return
+		match (event as InputEventKey).keycode:
+			KEY_F6:
+				_switch_card(-1)
+			KEY_F7:
+				_switch_card(1)
+			KEY_F8:
+				var def := AbilityTuning.get_def(card_ids[card_index]) if not card_ids.is_empty() else null
+				if def != null:
+					def.rarity = (def.rarity + 1) % OrbitalArt.RARITIES.size()
+					_show(def)
+
+	func _switch_card(step: int) -> void:
+		if card_ids.is_empty():
+			card_ids.append_array(AbilityTuning.shot_ids())
+		card_index = posmod(card_index + step, card_ids.size())
+		var id := card_ids[card_index]
+		var player := Globals.player
+		if player == null or AbilityTuning.get_def(id) == null:
+			return
+		var other := &"earth" if id == &"fire" else &"fire"
+		player.debug_equip([&"basic", id, other])
+		player.select_shot(id)
+		_show(AbilityTuning.get_def(id))
+
+	func _show(def: AbilityDef) -> void:
+		set_card(def)
+		var player := Globals.player
+		if player != null and player.card_aim != null:
+			player.card_aim.set_card(def, false)
 
 	func build() -> void:
 		if card_line != "":
-			_label(card_line, Vector2(-120, 150))
+			_card_label = _label(card_line, Vector2(-120, 150))
+		if card_ids.is_empty():
+			card_ids.append_array(AbilityTuning.shot_ids())
+			card_index = maxi(card_ids.find(_current_id), 0)
 		for station in FirePlaytest.DUMMIES:
 			for offset: Vector2 in FirePlaytest.DUMMIES[station]:
 				_dummy(offset)

@@ -1,12 +1,9 @@
-[gd_resource type="Resource" script_class="ProjectileConfig" load_steps=3 format=3 uid="uid://dco0xkbrahs5v"]
+[gd_resource type="Resource" script_class="ProjectileConfig" format=3 uid="uid://dco0xkbrahs5v"]
 
-[ext_resource type="Texture2D" uid="uid://dsw8s4ii3365p" path="res://assets/props/projectile/basic_projectile-Sheet.png" id="1_yq4yj"]
+[ext_resource type="Texture2D" path="res://assets/props/projectile/basic_projectile-Sheet.png" id="1_yq4yj"]
 [ext_resource type="Script" path="res://player/projectile/projectileConfig/projectile_config.gd" id="2_00tda"]
 
 [resource]
 script = ExtResource("2_00tda")
-name = ""
-damage = 1
-element = 0
-target = 0
 projectileTexture = ExtResource("1_yq4yj")
+art_dir = "res://assets/props/projectile/basic_v02"

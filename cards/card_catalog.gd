@@ -136,6 +136,8 @@ static func validate(card: CardDefinition, file_id := "") -> PackedStringArray:
 		errors.append("card art missing (card_bg/card_icon): provide it or mark the card placeholder + experimental")
 	if card.sheet_dir != "" and not DirAccess.dir_exists_absolute(card.sheet_dir):
 		errors.append("sheet_dir '%s' does not exist" % card.sheet_dir)
+	if card.orbit_key != &"" and OrbitalArt.layers(card.orbit_key, 0).is_empty():
+		errors.append("orbit_key '%s' is not a weapon of the orbital pack" % card.orbit_key)
 	if card.delivery == null:
 		errors.append("delivery module missing")
 	else:

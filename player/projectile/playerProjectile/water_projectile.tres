@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="ProjectileConfig" load_steps=3 format=3 uid="uid://odr68qjpxkcd"]
+[gd_resource type="Resource" script_class="ProjectileConfig" format=3 uid="uid://odr68qjpxkcd"]
 
-[ext_resource type="Texture2D" uid="uid://ctao817wlh2hn" path="res://assets/props/projectile/water_projectile-Sheet.png" id="1_y18hg"]
+[ext_resource type="Texture2D" path="res://assets/props/projectile/water_projectile-Sheet.png" id="1_y18hg"]
 [ext_resource type="Script" path="res://player/projectile/projectileConfig/projectile_config.gd" id="2_2yd7k"]
 
 [resource]
 script = ExtResource("2_2yd7k")
-name = ""
 damage = 2
 element = 1
-target = 0
 projectileTexture = ExtResource("1_y18hg")
+art_dir = "res://assets/props/projectile/water_v02"

@@ -24,7 +24,7 @@ A cópia sempre nasce `experimental`, fora da coleção e de qualquer reserva.
 .\tools\playtest.ps1 -Fresh -Card ember     # arena genérica: 1 alvo, grupos, alvos móveis, parede, sala fechada, Eyes vivos,
                                             # anéis de alcance da carta, números dela na tela; mão = Básico, a carta (tecla 2), Fogo
 ```
-Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
+Dentro da arena (só debug): **F6/F7** troca para a carta anterior/próxima (as 5 originais + o catálogo) sem reiniciar; **F8** percorre as raridades da carta orbital. Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
 
 ## 4. Campos (`CardDefinition`, JSON do `new-card`)
 | Grupo | Campo (JSON) | Notas |
@@ -33,7 +33,7 @@ Mana, recarga e conjuração são os reais. Funciona para cartas originais e do 
 | | `name`, `description`, `element` (Neutral Water Earth Fire Air SUPER), `rarity` (COMMON UNCOMMON RARE EPIC) | |
 | Números | `damage` (× dano base 1,0), `mana`, `cooldown` (0,05–60 s), `range_min`, `range_max`, `area_radius` | faixas validadas; `provisional=true` até a nova economia de mana |
 | Entrega | `delivery` + `params` | ver §5; `from` herda de outra carta |
-| Arte | `art.card_bg`, `art.card_icon`, `art.sheet_dir` | sem arte ⇒ `placeholder` automático (só em carta `experimental`) |
+| Arte | `art.card_bg`, `art.card_icon`, `art.sheet_dir`, `art.orbit_key` (carta orbital: basico rajada pesado fogo agua terra ar; vazio = pelo elemento; a raridade da carta escolhe borda e aura) | sem arte ⇒ `placeholder` automático (só em carta `experimental`) |
 | Som | `sounds.cast/travel/impact` | só referência; nada toca ainda (etapa de áudio) |
 | Disponibilidade | `experimental` (padrão **true**; só em build de debug), `placeholder`, `in_collection`, `playtest_reserve`, `provisional` | padrões **false**: estar no catálogo **não** põe a carta em progressão, loot nem reserva inicial |
 
@@ -51,6 +51,7 @@ Exemplos de JSON: `{"id":"spark","from":"water","name":"Faísca","damage":1,"man
 
 ## 6. Convenções de assets
 - Folhas de sprite: PNG em faixa horizontal, 8 quadros 32×32 (12 FPS), em `assets/props/projectile/<nome>/`; a pasta vai em `art.sheet_dir`. Pivôs/ordem como em `fire_v04` e `earth_v04`.
+- Carta orbital (V2.2, Sprint 04): `assets/cards/orbital_v03/` = camadas 16×24 (base, símbolo) + borda por raridade + aura 12×40×40; composição e escala nativas em `OrbitalArt`. Projétil: pasta com `conjuracao/percurso/impacto.png` (8×32×32, 12 FPS) apontada por `ProjectileConfig.art_dir` (já há `basic_v02 water_v02 air_v02 burst_v02 heavy_v02`). Mapeamento e auditoria: `docs/demo-1.0/v22-integration/sprint-04-visual-integration.md`.
 - Face da carta: `assets/cards/<elemento>/<elemento>cardbg.png` e `...shooticon.png` (usados como placeholder pelo elemento quando faltam).
 - Placeholders são **explícitos** (`placeholder=true`, `experimental=true`); arte definitiva só com aprovação do diretor. Nunca gerar áudio/arte nova aqui.
 

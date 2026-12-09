@@ -1,0 +1,116 @@
+{
+  "name": "art_basic",
+  "description": "Sprint 04: V2.2 art of the basic card (orbital card layers, muzzle flash, travel strip, impact strip) through the generic arena; one cast at the single target 100 px to the left.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4424,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 100,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_card_arena",
+      "args": [
+        "basic"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 20,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        30
+      ]
+    },
+    {
+      "op": "mouse_move",
+      "frame": 22,
+      "world": "Vector2(818, 790)"
+    },
+    {
+      "op": "key",
+      "frame": 24,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 25,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 28,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 29,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 27,
+      "name": "f27"
+    },
+    {
+      "frame": 30,
+      "name": "f30"
+    },
+    {
+      "frame": 33,
+      "name": "f33"
+    },
+    {
+      "frame": 36,
+      "name": "f36"
+    },
+    {
+      "frame": 40,
+      "name": "f40"
+    },
+    {
+      "frame": 46,
+      "name": "f46"
+    },
+    {
+      "frame": 56,
+      "name": "f56"
+    }
+  ],
+  "probes": [
+    {
+      "name": "built",
+      "node": "FirePlaytestArena",
+      "prop": "dummies_spawned"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    }
+  ],
+  "expect": [
+    {
+      "name": "one cast",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

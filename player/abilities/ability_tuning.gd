@@ -122,6 +122,13 @@ static var _cache := {}
 static var _extra := {}  # id -> AbilityDef registered from outside (future cards, tests)
 
 
+## Every shot card there is (the original ones + the catalog): what the debug playtest cycles through.
+static func shot_ids() -> Array[StringName]:
+	var ids: Array[StringName] = [BASIC, FIRE, WATER, WIND, EARTH]
+	ids.append_array(CardCatalog.ids())
+	return ids
+
+
 static func get_def(id: StringName) -> AbilityDef:
 	if _extra.has(id):
 		return _extra[id]

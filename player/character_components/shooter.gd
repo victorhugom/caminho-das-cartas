@@ -37,6 +37,8 @@ var last_spawn_position := Vector2.ZERO
 var last_spawn_direction := Vector2.ZERO
 var last_projectile: Projectile
 var _has_spawned := false
+## the conjuration strip is a muzzle flash here: a little faster than the pack's 12 FPS, so it ends within the cadence
+const MUZZLE_FPS := 16.0
 var _last_hit_kind := ""
 ## what ended the last projectile of the vector API: "enemy", "wall", "expired" or "" (state probe)
 var last_hit_kind: String:
@@ -95,6 +97,10 @@ func _spawn_vector(origin: Vector2, dir: Vector2) -> void:
 	(first_node as Node2D).add_sibling(projectile)
 	projectile.global_position = origin
 	projectile.launch(dir)
+	if spawn_impact_fx:
+		# muzzle flash of the card's own art (V2.2 conjuration strip); purely visual, the shot leaves at once
+		var flash := projectile_config.sheet("conjuracao")
+		SheetFx.play(first_node.get_parent(), flash, origin, MUZZLE_FPS, 0.0, projectile_scale)
 	last_spawn_position = projectile.global_position
 	last_spawn_direction = projectile.direction
 	last_projectile = projectile

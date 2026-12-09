@@ -30,6 +30,9 @@ var sheet_dir := ""
 ## experimental / placeholder cards (Sprint 03): never in the normal progression; placeholder = temporary art
 var experimental := false
 var placeholder := false
+## orbiting card art (OrbitalArt): the pack weapon ("" = by id / element) and the rarity border/aura (0 = common)
+var orbit_key: StringName = &""
+var rarity := 0
 ## sound references (stored for the audio stage; nothing plays them yet)
 var sfx_cast: AudioStream
 var sfx_travel: AudioStream

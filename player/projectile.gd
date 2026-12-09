@@ -21,6 +21,12 @@ var area_radius := 32.0
 ## state probes: how many targets this projectile damaged in total
 var targets_damaged := 0
 var _spent := false
+## V2.2 strip art (ProjectileConfig.art_dir): travel loops, the impact strip plays once when the projectile ends
+const STRIP_FRAMES := 8
+const STRIP_FPS := 12.0
+var _strip := false
+var _strip_clock := 0.0
+var _impact_sheet: Texture2D
 var _damaged: Array[Node] = []
 
 
@@ -95,12 +101,31 @@ func launch(dir: Vector2) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var travel := projectile_config.sheet("percurso")
+	if travel != null:
+		# V2.2 art (Sprint 04): an 8-frame strip drives the sprite from code; the scene's 6x2 animation stays for old cards
+		_strip = true
+		_impact_sheet = projectile_config.sheet("impacto")
+		basic_projectile.set_texture(travel)
+		basic_projectile.hframes = STRIP_FRAMES
+		basic_projectile.vframes = 1
+		basic_projectile.frame = 0
+		return
 	animation_player.play("projectile_anim")
 	basic_projectile.set_texture(projectile_config.projectileTexture)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if hit: 
+	if _strip:
+		_strip_clock += delta
+		if hit:
+			if _impact_sheet == null or int(_strip_clock * STRIP_FPS) >= STRIP_FRAMES:
+				queue_free()
+			else:
+				basic_projectile.frame = int(_strip_clock * STRIP_FPS)
+		else:
+			basic_projectile.frame = int(_strip_clock * STRIP_FPS) % STRIP_FRAMES
+	if hit:
 		return
 	
 	position += direction.normalized() * speed * delta
@@ -169,4 +194,10 @@ func show_hit(kind := "other"):
 		else:
 			CombatFx.impact_enemy(get_parent(), global_position, CombatFx.element_color(projectile_config.element), direction)
 	hit = true
+	if _strip:
+		_strip_clock = 0.0
+		if _impact_sheet != null:
+			basic_projectile.set_texture(_impact_sheet)
+			basic_projectile.frame = 0
+		return
 	animation_player.play("projectile_dismiss")

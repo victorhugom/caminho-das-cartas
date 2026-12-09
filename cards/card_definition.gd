@@ -41,6 +41,9 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 @export var card_icon: Texture2D
 ## folder with the cast/travel/impact sheets the delivery needs ("" = the module's default art)
 @export_dir var sheet_dir := ""
+## orbiting card of the V03 pack ("basico" "rajada" "pesado" "fogo" "agua" "terra" "ar"); "" = follows the element.
+## `rarity` (above) picks its border and aura.
+@export var orbit_key: StringName = &""
 
 @export_group("Sound")
 ## references for the audio stage (nothing plays them yet)
@@ -80,6 +83,8 @@ func to_ability_def() -> AbilityDef:
 	def.sfx_travel = sfx_travel
 	def.sfx_impact = sfx_impact
 	def.experimental = experimental
+	def.orbit_key = orbit_key
+	def.rarity = int(rarity)
 	def.placeholder = placeholder
 	def.card_art = card_bg if card_bg != null else _element_art("cardbg")
 	def.card_icon = card_icon if card_icon != null else _element_art("shooticon")

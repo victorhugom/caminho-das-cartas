@@ -81,6 +81,8 @@ var _stick := Vector2.ZERO
 var _mouse_view_pos := Vector2.ZERO
 var _pivot: Node2D
 var _glyph: _CardGlyph
+## what the orbiting card currently shows (card art, orbital key, rarity): a change plays the swap
+var _look: Array = []
 var _muzzle: Marker2D
 var _sparks_anchor: Node2D
 ## how far _update_depth has moved position.y away from where the node was put (and the y it left it at)
@@ -437,12 +439,38 @@ class _CardGlyph:
 	var flash := 0.0
 	var art: Texture2D
 	var icon: Texture2D
+	## Sprint 04: the orbital pack art (base, symbol, border: native 16x24, nearest) and the rarity aura behind it
+	var layers: Array[Texture2D] = []
+	var aura: Texture2D
+	var aura_tint := Color.WHITE
+	var _clock := 0.0
 
 	func _init() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
+	## Shows the orbital art of `def` (layers empty = the old glyph made of the original card art).
+	func show_def(def: AbilityDef) -> void:
+		art = def.card_art
+		icon = def.card_icon
+		layers = OrbitalArt.layers(OrbitalArt.key_for(def), def.rarity)
+		aura = OrbitalArt.aura(def.rarity) if not layers.is_empty() else null
+		aura_tint = OrbitalArt.aura_tint(def.rarity)
+		texture_filter = (
+			CanvasItem.TEXTURE_FILTER_NEAREST if not layers.is_empty() else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		)
+		queue_redraw()
+
 	func _draw() -> void:
 		var tint := Color.WHITE.lerp(Color(2, 2, 2), flash * 0.5)
+		if not layers.is_empty():
+			if aura != null:
+				var frame := int(_clock * OrbitalArt.AURA_FPS) % OrbitalArt.AURA_FRAMES
+				var size := Vector2(OrbitalArt.AURA_FRAME)
+				var src := Rect2(Vector2(frame * size.x, 0.0), size)
+				draw_texture_rect_region(aura, Rect2(-size / 2.0, size), src, aura_tint)
+			for layer in layers:
+				draw_texture(layer, -Vector2(layer.get_size()) / 2.0, tint)
+			return
 		draw_circle(Vector2.ZERO, 9.0, Color(color.r, color.g, color.b, 0.16 + 0.2 * flash))
 		if art == null:
 			draw_rect(Rect2(-5, -8, 10, 16), color.lerp(Color.WHITE, flash))
@@ -452,8 +480,9 @@ class _CardGlyph:
 			var at := Vector2(-ICON_SIZE.x / 2.0, CARD_SIZE.y / 2.0 - ICON_SIZE.y - 1.0)
 			draw_texture_rect(icon, Rect2(at, ICON_SIZE), false, tint)
 
-	func _process(_delta: float) -> void:
-		if flash > 0.0:
+	func _process(delta: float) -> void:
+		_clock += delta
+		if flash > 0.0 or aura != null:
 			queue_redraw()
 
 
@@ -462,7 +491,9 @@ class _CardGlyph:
 func set_card(def: AbilityDef, animate := true) -> void:
 	if _glyph == null or def == null:
 		return
-	var changed := _glyph.art != def.card_art
+	var look := [def.card_art, OrbitalArt.key_for(def), def.rarity]
+	var changed := _look != look
+	_look = look
 	card_id = def.id
 	element = def.element
 	if not changed:
@@ -470,18 +501,14 @@ func set_card(def: AbilityDef, animate := true) -> void:
 	if _swap_tween:
 		_swap_tween.kill()
 	if not animate or not is_inside_tree():
-		_glyph.art = def.card_art
-		_glyph.icon = def.card_icon
+		_glyph.show_def(def)
 		_glyph.scale = Vector2.ONE
-		_glyph.queue_redraw()
 		return
 	_swap_tween = create_tween().set_speed_scale(1.0 / maxf(Engine.time_scale, 0.05))
 	_swap_tween.tween_property(_glyph, "scale:x", 0.0, 0.05)
 	_swap_tween.tween_callback(
 		func() -> void:
-			_glyph.art = def.card_art
-			_glyph.icon = def.card_icon
-			_glyph.queue_redraw()
+			_glyph.show_def(def)
 	)
 	_swap_tween.tween_property(_glyph, "scale", Vector2(1.25, 1.25), 0.08).set_trans(Tween.TRANS_BACK)
 	_swap_tween.tween_property(_glyph, "scale", Vector2.ONE, 0.05)

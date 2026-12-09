@@ -101,10 +101,11 @@ class EarthArena:
 		mark.position = -size / 2.0
 		body.add_child(mark)
 
-	func _label(text: String, at: Vector2) -> void:
+	func _label(text: String, at: Vector2) -> Label:
 		var label := Label.new()
 		label.text = text
 		label.position = at
 		label.scale = Vector2(0.5, 0.5)
 		label.modulate = Color(1, 1, 1, 0.7)
 		add_child(label)
+		return label

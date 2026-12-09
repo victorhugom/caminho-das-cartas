@@ -59,7 +59,10 @@
         "ability_fire_dodge",
         "ability_fire_arena",
         "card_demo_ember",
-        "card_demo_water_lance"
+        "card_demo_water_lance",
+        "art_basic",
+        "art_water",
+        "art_wind"
       ]
     },
     {
@@ -97,7 +100,10 @@
         "ability_fire_dodge",
         "ability_fire_arena",
         "card_demo_ember",
-        "card_demo_water_lance"
+        "card_demo_water_lance",
+        "art_basic",
+        "art_water",
+        "art_wind"
       ]
     },
     {
