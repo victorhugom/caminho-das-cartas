@@ -259,3 +259,16 @@ func test_the_layout_fits_the_native_ui_space() -> void:
 		assert_bool(space.encloses(Rect2(ritual.option_position(i), UiTokens.CARD))).is_true()
 		assert_bool(space.encloses(Rect2(ritual.hand_position(i), UiTokens.CARD))).is_true()
 	assert_bool(space.encloses(Rect2(ritual._shuffle_button.position, ShuffleButton.SIZE))).is_true()
+
+
+func test_the_unified_playtest_resizes_the_reserve_without_touching_the_hand() -> void:
+	var probe := UiPlaytest.new()
+	probe.player = _player
+	for step in UiPlaytest.RESERVE_STEPS.size():
+		probe._reserve_step = step
+		probe._apply_reserve()
+		var want: int = UiPlaytest.RESERVE_STEPS[step]
+		if want >= 0:
+			assert_int(_player.run_cards.reserve_units().size()).is_equal(want)
+		assert_array(_player.run_cards.equipped_ids()).is_equal([&"fire", &"water", &"wind"])
+	probe.free()

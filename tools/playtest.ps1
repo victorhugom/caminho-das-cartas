@@ -14,6 +14,9 @@
              a tight group, a dispersed group, targets at the 48/192 px range limits with dotted range rings, walking
              targets, a wall with a target behind it, a closed room, live Eyes). Same dummy Eyes as -Earth; the hand is
              Basic, Fire and Earth (keys 1-3).
+  -Ui        debug-only unified playtest of the Sprint 07 UI: HUD (mana under the hearts, 3-card hand), inventory badge and the
+             tarot draw (Q). Hand = Fire, Water, Wind; reserve = the rest of the catalog. F1/Shift+F1 damage, F2 heal,
+             F3 cooldowns, F4 reserve size 0/1/3/7/9/all, F5 control legend, F9-F12 mana. Rules are the real ones.
   -Card <id>  debug-only arena for ANY card (Sprint 03): the Fire stations with the card's own range rings and numbers on
              screen; hand = Basic, the card, Fire (Earth when the card is Fire). Works for original and catalog cards
              (cards/defs, see docs/card-creation.md). Nothing puts the card in progression or loot.
@@ -33,6 +36,7 @@ param(
     [switch]$Upgrades,
     [switch]$Earth,
     [switch]$Fire,
+    [switch]$Ui,
     [string]$Card = "",
     [switch]$InPlace,
     [switch]$DryRun
@@ -48,6 +52,7 @@ $godotArgs = @("--path", $runPath, "--", "--real-collection")
 if ($Upgrades) { $godotArgs += "--upgrade-test" }
 if ($Earth) { $godotArgs += "--earth-test" }
 if ($Fire) { $godotArgs += "--fire-test" }
+if ($Ui) { $godotArgs += "--ui-test" }
 if ($Card) {
     if ($Card -notmatch '^[a-z][a-z0-9_]{1,31}$') { throw "Invalid card id '$Card' (lower_snake_case, 2-32 chars)." }
     $godotArgs += "--card-test=$Card"
