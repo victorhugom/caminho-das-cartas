@@ -35,7 +35,7 @@ vermelho. Projétil teleguiado: arte laranja/vermelha própria, escala 1,3 e bri
 
 ## Leitura no terreno vermelho (revisão)
 O chão das regiões quentes ficava tão saturado quanto o inimigo. Agora `tools/enemy_variants/desaturate_regions.py` dessatura os atlas
-04/05/06 (×0,80 / ×0,50 / ×0,42, idempotente a partir do HEAD) e os perfis 05/06 tiveram ambiente, luz e névoa menos saturados
+04/05/06 (×0,80 / ×0,50 / ×0,42, idempotente a partir do commit 9e2b1ef9) e os perfis 05/06 tiveram ambiente, luz e névoa menos saturados
 (`ambient_color` 05 = 0,58/0,50/0,54; 06 = 0,56/0,48/0,49). O terreno vira um vinho/terra apagado e os inimigos são os pontos de
 saturação: `lineup_boss.png`, `terreno_05_dessaturado.png`, `terreno_06_dessaturado.png`.
 
