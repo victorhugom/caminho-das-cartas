@@ -22,6 +22,10 @@ func _on_area_entered(area: Area2D) -> void:
 			
 	if area is MeleeCollisionBox:
 		var melee = area as MeleeCollisionBox
+		if melee.damage_amount >= 0.0:
+			# variante de inimigo (Sprint 09A): dano fracionario pelo mesmo caminho de Health.apply_damage das cartas
+			take_hit(melee.damage_amount, melee.owner if melee.owner != null else melee)
+			return
 		var damage = melee.damage
 		
 		print_debug("HurtBox: Melee: Take Damage %s" %damage )

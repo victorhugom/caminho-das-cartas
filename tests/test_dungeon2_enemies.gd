@@ -38,7 +38,8 @@ func test_dungeon_2_progression_does_not_depend_on_the_removed_enemy() -> void:
 	assert_object(root.get_node_or_null("InteractableSwitch")).is_not_null()
 	for node in root.find_children("*", "Node", true, false):
 		var script: Script = node.get_script()
-		if script != null:
+		# the Sprint 08 atmosphere reads the enemy group ONLY to relieve the fog during combat (purely visual, no progression)
+		if script != null and not node is EnvironmentController:
 			assert_bool("enemies" in script.source_code and "get_nodes_in_group" in script.source_code).is_false()
 	root.queue_free()
 

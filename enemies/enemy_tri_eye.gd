@@ -10,6 +10,8 @@ class_name EnemyTriEye extends CharacterBody2D
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 
 @export var target: Node
+## Sprint 09A: variante de dados (null = o Porradeirinho original, intocado). Ver enemies/enemy_definition.gd.
+@export var definition: EnemyDefinition
 @export var speed: int
 ## Minimum distance where the enemy starts to track the player (in pixels), ie: only tracks the player if they are less than 200px far
 @export var tracking_distance:= 250
@@ -25,6 +27,8 @@ var direction = "left"
 var target_position: Vector2
 
 func _ready() -> void:
+	if definition != null:
+		definition.apply(self)
 	
 	#health setup
 	health.health_empty.connect(_on_health_empty)

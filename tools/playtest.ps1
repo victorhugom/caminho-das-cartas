@@ -21,6 +21,9 @@
              boss) with fog/light/corruption/particles on and off, while walking and fighting. Works in any scene with an
              atmosphere (lobby, main map, dungeons): leave the lobby by the door to see the outdoor map. F1/F2 profile, F3 fog,
              F4 light, F5 corruption, F6 particles, F7/F8 six live Eyes / remove, F9 refill, F10 combat relief, F11 panel.
+  -Enemy     debug-only enemy arena (Sprint 09A): spawn the Eye / melee variants (tiers 1-3, enemies/defs) one by one, in
+             groups, mixed or as a speed race; walls to test the homing shots; clear/restart; compare under any environment
+             profile. F1 family, F2 tier, F3 one, F4 x4, F5 mixed, F6 race, F7 walls, F8 clear, F9 refill, F10 profile, F11 panel.
   -Card <id>  debug-only arena for ANY card (Sprint 03): the Fire stations with the card's own range rings and numbers on
              screen; hand = Basic, the card, Fire (Earth when the card is Fire). Works for original and catalog cards
              (cards/defs, see docs/card-creation.md). Nothing puts the card in progression or loot.
@@ -42,6 +45,7 @@ param(
     [switch]$Fire,
     [switch]$Ui,
     [switch]$Environment,
+    [switch]$Enemy,
     [string]$Card = "",
     [switch]$InPlace,
     [switch]$DryRun
@@ -59,6 +63,7 @@ if ($Earth) { $godotArgs += "--earth-test" }
 if ($Fire) { $godotArgs += "--fire-test" }
 if ($Ui) { $godotArgs += "--ui-test" }
 if ($Environment) { $godotArgs += "--environment-test" }
+if ($Enemy) { $godotArgs += "--enemy-test" }
 if ($Card) {
     if ($Card -notmatch '^[a-z][a-z0-9_]{1,31}$') { throw "Invalid card id '$Card' (lower_snake_case, 2-32 chars)." }
     $godotArgs += "--card-test=$Card"

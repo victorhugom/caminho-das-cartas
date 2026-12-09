@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="1_t3pms"]
+
+[resource]
+script = ExtResource("1_t3pms")
+id = &"melee_t1"
+display_name = "Porradeirinho Comum"
+family = &"melee"
+scene_path = "res://enemies/enemyTriEye.tscn"
+attack_behavior = 2
+note = "Original preservado: arte, vida 3, velocidade 64 (128 px/s medidos) e dano 1."

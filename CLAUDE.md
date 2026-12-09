@@ -54,6 +54,15 @@ A expansão do catálogo de cartas é prioridade central. **Uma carta nova feita
 
 **Criar/consultar/editar cartas: leia `docs/card-creation.md` (receita completa para agentes)** e use `.\tools\new-card.ps1` (cria ou duplica com `-From <id>`; carta nova nasce `experimental`), `.\tools\edit-card.ps1` (`-Show` consulta, `-DryRun`, `-Mana/-Cooldown/-Damage/-Params/-Set/-Json/-Config`, troca de assets, raridade; carrega→altera→salva pelo `ResourceSaver`, valida antes de gravar, preserva uid/id) e `.\tools\playtest.ps1 -Fresh -Card <id>` (arena universal; F6/F7 trocam de carta, F9–F12 mexem na mana). Carta nova com módulos existentes = **só** um `.tres`: não edite Player/HUD/inventário/combate/testes por carta; a suíte genérica `tests/test_card_catalog.gd` valida todo o catálogo e `tests/test_original_cards_migration.gd` guarda as 6 originais contra `tests/data/original_cards_golden.json`. Comportamento inédito = um `DeliveryModule` novo (guia §7). Cartas `experimental` ficam fora de progressão/loot e de builds de release; não use as 6 originais para experimentar (duplique com `-From`). Simulador: `.\tools\export-catalog.ps1` + `node tools/balance/run_catalog.mjs` leem as cartas reais (descrevem, não rebalanceiam); `.\tools\check_export.ps1 -Boot` prova que o pacote carrega as 6 cartas pelo catálogo. Proposta e auditoria: `docs/demo-1.0/v22-integration/card-system-architecture.md`.
 
+## Inimigos modulares (Sprint 09A)
+
+Variante de inimigo básico = **um dado**: `EnemyDefinition` (`enemies/defs/<id>.tres`, ids `eye_t1..3`, `melee_t1..3`), registrado por `EnemyCatalog`
+(`EnemyCatalog.spawn(id, parent, pos)`). Os scripts `EnemyEye`/`EnemyTriEye` têm `@export var definition` (null = original intacto). **Variante nova
+sobre comportamento existente não muda código de IA**: `.\tools\edit-enemy.ps1 -Id <novo> -From <base> -Json '{"set":{...}}'` (`-List`, `-Show`).
+Teleguiado/vida útil/brilho vivem em `Projectile`/`Shooter`, desligados por padrão. Arte = recolor 1-para-1 (`tools/enemy_variants/recolor.py`), nunca
+imagem gerada. Playtest: `.\tools\playtest.ps1 -Fresh -Enemy`. Teste genérico: `tests/test_enemy_variants.gd`. Valores provisórios; distribuição no mapa = 09B.
+Guia: `docs/enemy-variants.md`.
+
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 
 **Os 9 passos** valem para toda implementação, na profundidade do protocolo acima (Quick por padrão); o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.

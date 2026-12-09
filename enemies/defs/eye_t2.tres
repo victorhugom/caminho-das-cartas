@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/variants/eye_projectile_t2.png" id="1_n4kd0"]
+[ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="2_01a5b"]
+[ext_resource type="Texture2D" path="res://assets/enemies/variants/eye_t2.png" id="3_rslbx"]
+
+[resource]
+script = ExtResource("2_01a5b")
+id = &"eye_t2"
+display_name = "Olhinho Incandescente"
+tier = 2
+scene_path = "res://enemies/enemyEye.tscn"
+max_health = 5
+attack_behavior = 1
+damage = 1.3
+damage_reference_percent = 130
+attack_cooldown = 0.6
+telegraph_seconds = 0.4
+projectile_speed = 140.0
+projectile_scale = 1.3
+homing_turn_degrees = 90.0
+projectile_lifetime = 3.5
+homing_delay = 0.3
+sprite_sheet = ExtResource("3_rslbx")
+projectile_sheet = ExtResource("1_n4kd0")
+light_color = Color(1, 0.6039216, 0.16470589, 1)
+projectile_glow = Color(1, 0.6039216, 0.16470589, 1)
+note = "Provisorio. Um projetil teleguiado (curva limitada 90 graus/s, 3.5 s de vida), 0.4 s de carga com 1 pulso."

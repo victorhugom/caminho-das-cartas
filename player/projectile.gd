@@ -28,6 +28,17 @@ var _strip := false
 var _strip_clock := 0.0
 var _impact_sheet: Texture2D
 var _damaged: Array[Node] = []
+## Sprint 09A: teleguiado (so projeteis de inimigos o ligam). Curva em direcao a `homing_target` com velocidade angular
+## LIMITADA (nunca vira de uma vez), so depois de `homing_delay` s de voo reto, e para de curvar perto do alvo.
+## O tempo de vida limitado vem de `lifetime` (DestructionTimer). Sem alvo = projetil comum.
+var homing_target: Node2D
+var homing_turn_rate := 0.0  # rad/s
+var homing_delay := 0.0
+var homing_offset := Vector2.ZERO
+var lifetime := 0.0
+var glow_color := Color(0, 0, 0, 0)
+var _age := 0.0
+const HOMING_RELEASE_DISTANCE := 28.0
 
 
 ## Called by a HurtBox the projectile touches BEFORE it takes damage. true = that box takes the damage now.
@@ -91,6 +102,10 @@ var _impact_fx_done := false
 ## "left" did) and rotates the mirrored sprite, so the art is never upside down.
 func launch(dir: Vector2) -> void:
 	direction = dir.normalized()
+	_orient()
+
+
+func _orient() -> void:
 	if direction.x < 0.0:
 		basic_projectile.flip_h = true
 		rotation = (-direction).angle()
@@ -101,6 +116,10 @@ func launch(dir: Vector2) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if lifetime > 0.0:
+		($DestructionTimer as Timer).start(lifetime)
+	if glow_color.a > 0.0:
+		($PointLight2D as PointLight2D).color = Color(glow_color, 1.0)
 	var travel := projectile_config.sheet("percurso")
 	if travel != null:
 		# V2.2 art (Sprint 04): an 8-frame strip drives the sprite from code; the scene's 6x2 animation stays for old cards
@@ -127,8 +146,23 @@ func _process(delta: float) -> void:
 			basic_projectile.frame = int(_strip_clock * STRIP_FPS) % STRIP_FRAMES
 	if hit:
 		return
-	
+	_steer(delta)
 	position += direction.normalized() * speed * delta
+
+## Teleguiamento com curva limitada: gira `direction` no maximo `homing_turn_rate * delta` por quadro.
+func _steer(delta: float) -> void:
+	if homing_turn_rate <= 0.0 or not is_instance_valid(homing_target):
+		return
+	_age += delta
+	if _age < homing_delay:
+		return
+	var to_target := homing_target.global_position + homing_offset - global_position
+	if to_target.length() < HOMING_RELEASE_DISTANCE:
+		return
+	var limit := homing_turn_rate * delta
+	direction = direction.rotated(clampf(direction.angle_to(to_target), -limit, limit))
+	_orient()
+
 
 func set_config(config: ProjectileConfig):
 	projectile_config = config

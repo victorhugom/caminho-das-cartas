@@ -31,6 +31,13 @@ var damage_override := -1.0
 var source: Node
 ## behaviour of the spawned projectiles on contact (Projectile.Behavior) and the radius of an AREA burst
 var projectile_behavior := Projectile.Behavior.CONVENTIONAL
+## Sprint 09A: teleguiado dos inimigos (ver Projectile). Sem `homing_target` (padrao) os projeteis sao os de sempre.
+var homing_target: Node2D
+var homing_turn_rate := 0.0  # rad/s
+var homing_delay := 0.0
+var homing_offset := Vector2.ZERO
+var projectile_lifetime := 0.0
+var projectile_glow := Color(0, 0, 0, 0)
 var area_radius := 32.0
 ## where / which way the last projectile of the vector API was really spawned (state probes for scenarios and tests)
 var last_spawn_position := Vector2.ZERO
@@ -93,6 +100,12 @@ func _spawn_vector(origin: Vector2, dir: Vector2) -> void:
 	projectile.source = source
 	projectile.behavior = projectile_behavior
 	projectile.area_radius = area_radius
+	projectile.homing_target = homing_target
+	projectile.homing_turn_rate = homing_turn_rate
+	projectile.homing_delay = homing_delay
+	projectile.homing_offset = homing_offset
+	projectile.lifetime = projectile_lifetime
+	projectile.glow_color = projectile_glow
 	var first_node := get_tree().current_scene.get_child(0)
 	(first_node as Node2D).add_sibling(projectile)
 	projectile.global_position = origin

@@ -304,6 +304,18 @@ func _apply_op(op: Dictionary) -> void:
 					(inst as Node2D).global_position = _expr(op["pos"])
 			else:
 				ok = false
+		"clear_enemies":  # Sprint 09A: frees every node of the "enemies" group (an empty arena for variant scenarios)
+			for old in get_tree().get_nodes_in_group("enemies"):
+				old.queue_free()
+		"spawn_enemy":  # Sprint 09A: {"id": "eye_t2", "pos": "Vector2(x, y)", "name": "...", "chase": 0 (optional range)}
+			var enemy := EnemyCatalog.spawn(StringName(str(op["id"])), _node(str(op.get("parent", "."))), _expr(op["pos"]))
+			if enemy == null:
+				ok = false
+			else:
+				if op.has("name"):
+					enemy.name = str(op["name"])
+				if op.has("chase"):
+					enemy.set(&"tracking_distance", int(op["chase"]))
 		"spawn_wall":  # test-only wall obstacle (layer 4): {"pos": "Vector2(x, y)", "size": "Vector2(w, h)", "name": "..."}
 			var wall := StaticBody2D.new()
 			wall.collision_layer = 8

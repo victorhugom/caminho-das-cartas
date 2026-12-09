@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="1_flowx"]
+[ext_resource type="Texture2D" path="res://assets/enemies/variants/melee_t3.png" id="2_oe5xw"]
+
+[resource]
+script = ExtResource("1_flowx")
+id = &"melee_t3"
+display_name = "Porradeirinho Frenetico"
+family = &"melee"
+tier = 3
+scene_path = "res://enemies/enemyTriEye.tscn"
+max_health = 9
+speed_scale = 1.4
+attack_behavior = 2
+damage = 1.6
+damage_reference_percent = 160
+sprite_sheet = ExtResource("2_oe5xw")
+light_color = Color(1, 0.2901961, 0.10980392, 1)
+note = "Provisorio. 140% da velocidade, 160% do dano (1.6 PV acumulados), vida 9."
