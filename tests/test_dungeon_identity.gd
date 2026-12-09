@@ -50,6 +50,17 @@ func _textures_changed() -> Array:
 	return changed
 
 
+## Fontes do TileSet cuja textura NAO e a original do projeto (assets/world/<arquivo>.png): independe do baseline de
+## before_test, que um vazamento de outra suite poderia contaminar.
+func _leaked_sources() -> Array:
+	var leaked := []
+	for id: int in _textures:
+		var texture := (_tile_set.get_source(id) as TileSetAtlasSource).texture
+		if texture == null or texture.resource_path.get_base_dir() != "res://assets/world":
+			leaked.append(id)
+	return leaked
+
+
 func _scene_with_tiles(path: String) -> Node2D:
 	var scene := Node2D.new()
 	scene.scene_file_path = path
@@ -153,7 +164,7 @@ func test_a_dungeon_scene_gets_its_own_identity_atlas_and_gives_the_original_bac
 			found = true
 	assert_bool(found).is_true()
 	scene.free()
-	assert_array(_textures_changed()).is_empty()
+	assert_array(_leaked_sources()).is_empty()
 
 
 func test_each_dungeon_scene_uses_the_atlas_of_its_identity() -> void:
@@ -162,7 +173,7 @@ func test_each_dungeon_scene_uses_the_atlas_of_its_identity() -> void:
 		var skin := VoidChromatic.attach(scene)
 		assert_str(skin.identity).is_equal(DungeonIdentity.SCENES[scene_path])
 		scene.free()
-		assert_array(_textures_changed()).is_empty()
+		assert_array(_leaked_sources()).is_empty()
 
 
 func test_a_region_or_the_lobby_has_no_identity_atlas() -> void:
@@ -177,14 +188,14 @@ func test_overlapping_skins_never_leak_a_swapped_texture_when_they_leave_in_any_
 	VoidChromatic.attach(second)
 	first.free()
 	second.free()
-	assert_array(_textures_changed()).is_empty()
+	assert_array(_leaked_sources()).is_empty()
 	var third := _scene_with_tiles("res://levels/dungeons/dungeon_2.tscn")
 	VoidChromatic.attach(third)
 	var fourth := _scene_with_tiles("res://levels/dungeons/dungeon_3.tscn")
 	VoidChromatic.attach(fourth)
 	fourth.free()
 	third.free()
-	assert_array(_textures_changed()).is_empty()
+	assert_array(_leaked_sources()).is_empty()
 
 
 # ---------- entradas nas regioes ----------
@@ -254,3 +265,14 @@ func test_collision_blocks_the_base_and_leaves_the_south_door_free() -> void:
 		open.position = entrance.door_front()
 		for hit in space.intersect_point(open, 8):
 			assert_bool(hit["collider"] == entrance.body).is_false()  # o acesso ao sul nunca e bloqueado
+
+
+func test_region_06_stays_reserved_for_the_final_encounter_without_entrance_or_encounter() -> void:
+	var layout := RegionLayout.load_file("res://world/layouts/06_encontro.txt")
+	assert_int(layout.entrances.size()).is_equal(0)
+	assert_int(layout.cells_of("#").size()).is_equal(0)  # arena monumental sem obstaculos centrais
+	assert_int(layout.cells_of("B").size()).is_equal(1)  # centro sugerido do chefe (Sprint 10)
+	assert_int(layout.cells_of("U").size()).is_equal(1)  # marcador de purificacao (Sprint 10)
+	assert_str(WorldMap.region("06_encontro")["encounter"]).is_equal("")
+	assert_str(WorldMap.region("06_encontro")["profile"]).is_equal("06_encontro")
+	assert_array(WorldMap.MAIN.slice(-1)).is_equal(["06_encontro"])

@@ -256,7 +256,10 @@
         "world_region_06_encontro",
         "world_region_d_desafio",
         "world_region_s_santuario",
-        "world_region_x_segredo"
+        "world_region_x_segredo",
+        "world_entrance_castelinho",
+        "world_entrance_alcapao",
+        "world_entrance_fortaleza"
       ]
     },
     {
@@ -271,6 +274,30 @@
         "world_region_d_desafio",
         "world_region_s_santuario",
         "world_region_x_segredo"
+      ]
+    },
+    {
+      "glob": "assets/dungeons/**",
+      "scenarios": [
+        "world_entrance_castelinho",
+        "world_entrance_alcapao",
+        "world_entrance_fortaleza",
+        "dungeon_identity_1_castelinho",
+        "dungeon_identity_2_castelinho",
+        "dungeon_identity_3_alcapao",
+        "dungeon_identity_4_fortaleza"
+      ]
+    },
+    {
+      "glob": "utils/void_chromatic.gd",
+      "scenarios": [
+        "world_entrance_castelinho",
+        "world_entrance_alcapao",
+        "world_entrance_fortaleza",
+        "dungeon_identity_1_castelinho",
+        "dungeon_identity_2_castelinho",
+        "dungeon_identity_3_alcapao",
+        "dungeon_identity_4_fortaleza"
       ]
     },
     {

@@ -1,0 +1,99 @@
+{
+  "name": "world_entrance_fortaleza",
+  "description": "SPRINT 09D: entrada fortaleza na regiao 05_corrupcao, em camera de jogo (zoom 2): aproximacao pelas 4 direcoes, caminhada contra a base (colisao manual) e vista da ilha.",
+  "seed": 9410,
+  "frames": 126,
+  "scene": "res://levels/world/region_05_corrupcao.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(740, 410)"
+    },
+    {
+      "op": "set",
+      "frame": 22,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(736, 36)"
+    },
+    {
+      "op": "set",
+      "frame": 38,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(560, 330)"
+    },
+    {
+      "op": "set",
+      "frame": 54,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(912, 330)"
+    },
+    {
+      "op": "set",
+      "frame": 70,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(560, 330)"
+    },
+    {
+      "op": "hold",
+      "frame": 72,
+      "until": 110,
+      "action": "ui_right"
+    },
+    {
+      "op": "set",
+      "frame": 114,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "0.5"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 16,
+      "name": "approach_south"
+    },
+    {
+      "frame": 32,
+      "name": "approach_north"
+    },
+    {
+      "frame": 48,
+      "name": "approach_west"
+    },
+    {
+      "frame": 64,
+      "name": "approach_east"
+    },
+    {
+      "frame": 112,
+      "name": "walk_into_base"
+    },
+    {
+      "frame": 122,
+      "name": "island_view"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": []
+}

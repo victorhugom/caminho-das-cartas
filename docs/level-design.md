@@ -88,3 +88,20 @@ Nada disso existe em release (`OS.is_debug_build()`).
 ## Intensidade ambiental
 
 Ao concluir o encontro, a região permanece limpa durante toda a run e o perfil ambiental usa o alívio de combate já existente (Sprint 08). Não há áudio nesta sprint.
+
+## Identidades arquitetônicas das dungeons (Sprint 09D)
+
+Três identidades (Castelinho, Alçapão Abissal, Fortaleza Arruinada V02) para **quatro** dungeons reais; a tabela única é `world/dungeon_identity.gd`
+(`IDENTITIES`: arte, colisão da base, vão de acesso; `SCENES`: cena de dungeon → identidade). Assets em `assets/dungeons/<id>/` (gerados por `tools/dungeons/build_identity_assets.py`).
+
+| Identidade | Entrada na região | Interior |
+|---|---|---|
+| `castelinho` | 02 Primeiro Contato (layout: `entrance C castelinho`, no lugar do obstáculo 3×3) | `dungeon_1`, `dungeon_2` |
+| `alcapao` | 04 A Travessia (`entrance P alcapao`) | `dungeon_3` |
+| `fortaleza` | 05 A Corrupção (`entrance K fortaleza`, 4 obstáculos preservados) | `dungeon_4` |
+
+* Layout: diretiva de cabeçalho `entrance <char> <identidade>`; a célula marcada é o **meio da base** da fachada (chão onde ela pousa). A célula é piso, mas não entra no teste de alcance a pé.
+* `DungeonEntrance` (nó criado pela `Region`): sprite 1:1 nearest, colisão manual na camada `wall`, y-sort na base. **Não liga cenas** (`dungeon_scene` vazio): é marco visual/físico; a conectividade continua a do `WorldMap` e das portas com chave de `levels/main.tscn`.
+* Interior: `VoidChromatic.identity` troca só o `Tilesets.png` (paredes DGwall + piso) pelo atlas da identidade, em memória, e restaura o original **imutável** (`_pristine`) ao sair; nunca edita `.tres`/`.tscn`.
+* Nova entrada/identidade: adicionar o PNG em `assets/dungeons/<id>/`, uma entrada em `IDENTITIES` (colisão/`base_y`/`door` à mão, em px do PNG), a linha em `SCENES` se houver interior, o marcador na planta; `DungeonIdentity.problems()` valida.
+* Relatório, capturas e limitações: `docs/demo-1.0/v22-integration/sprint-09d-dungeons.md`.

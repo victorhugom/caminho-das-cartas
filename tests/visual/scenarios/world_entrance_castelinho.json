@@ -1,0 +1,99 @@
+{
+  "name": "world_entrance_castelinho",
+  "description": "SPRINT 09D: entrada castelinho na regiao 02_primeiro_contato, em camera de jogo (zoom 2): aproximacao pelas 4 direcoes, caminhada contra a base (colisao manual) e vista da ilha.",
+  "seed": 9410,
+  "frames": 126,
+  "scene": "res://levels/world/region_02_primeiro_contato.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(418, 478)"
+    },
+    {
+      "op": "set",
+      "frame": 22,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(416, 100)"
+    },
+    {
+      "op": "set",
+      "frame": 38,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(250, 400)"
+    },
+    {
+      "op": "set",
+      "frame": 54,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(586, 400)"
+    },
+    {
+      "op": "set",
+      "frame": 70,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(250, 400)"
+    },
+    {
+      "op": "hold",
+      "frame": 72,
+      "until": 110,
+      "action": "ui_right"
+    },
+    {
+      "op": "set",
+      "frame": 114,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "0.5"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 16,
+      "name": "approach_south"
+    },
+    {
+      "frame": 32,
+      "name": "approach_north"
+    },
+    {
+      "frame": 48,
+      "name": "approach_west"
+    },
+    {
+      "frame": 64,
+      "name": "approach_east"
+    },
+    {
+      "frame": 112,
+      "name": "walk_into_base"
+    },
+    {
+      "frame": 122,
+      "name": "island_view"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": []
+}

@@ -75,6 +75,10 @@ Editar encontros: `.\tools\edit-encounter.ps1` (`-List/-Show/-Json/-Config/-Regi
 Guia completo: `docs/level-design.md`; relatório e análise de economia: `docs/demo-1.0/v22-integration/sprint-09c-level-design.md`. Região 06 = só estrutura (chefe = Sprint 10).
 Achado aberto: capacidade de mana na rota = 4, então vento (5) e vida (6) não são conjuráveis (proposta no relatório; nada mudou).
 
+**Identidades das dungeons (Sprint 09D):** `world/dungeon_identity.gd` é a tabela única (3 identidades × 4 dungeons reais: 1,2 Castelinho · 3 Alçapão · 4 Fortaleza V02). Entrada exterior = `DungeonEntrance` (diretiva `entrance` do layout; colisão **manual**, nunca do alfa;
+não liga cenas). Interior = `VoidChromatic.identity` troca só o `Tilesets.png`; a textura original do TileSet compartilhado é guardada em `_pristine` (não volte a gravar "o que estiver lá" como original). Assets via `tools/dungeons/build_identity_assets.py`
+(a Fortaleza V02 vale sempre por último; hash em `tests/test_dungeon_identity.gd`). Relatório: `docs/demo-1.0/v22-integration/sprint-09d-dungeons.md`.
+
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 
 **Os 9 passos** valem para toda implementação, na profundidade do protocolo acima (Quick por padrão); o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
