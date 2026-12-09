@@ -62,6 +62,9 @@ sobre comportamento existente não muda código de IA**: `.\tools\edit-enemy.ps1
 Teleguiado/vida útil/brilho vivem em `Projectile`/`Shooter`, desligados por padrão. Arte = recolor 1-para-1 (`tools/enemy_variants/recolor.py`), nunca
 imagem gerada. Playtest: `.\tools\playtest.ps1 -Fresh -Enemy`. Teste genérico: `tests/test_enemy_variants.gd`. Valores provisórios; distribuição no mapa = 09B.
 Guia: `docs/enemy-variants.md`.
+**Sprint 09B:** arte dos tiers = pacote `OMDC_Enemy_Tiers_V01` em `assets/enemies/tiers/` (os recolors por colormap da 09A foram **rejeitados e removidos**; `tools/enemy_variants/recolor.py` está
+descontinuado: **nunca recolorir/dessaturar os sprites novos**). Xamã = `xama_t1` (suporte; `EnemyBuffs` modular, sem acúmulo, nunca altera atributos originais).
+Mana: `ManaOrbs` usa o atlas V02 de 11 quadros lido do saldo real (nada de máscara/escurecimento).
 
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 

@@ -35,3 +35,8 @@ comparação, tokens) e `tests/test_hud_ritual_ui.gd` (HUD e tiragem em um Playe
 
 ## Pendências
 Arte V03 da Vidinha; baselines visuais; smoke com template real de release; ajuste fino da legenda (H) em mobile (não testado em aparelho).
+
+## Atualização Sprint 09B (HUD)
+- **Mana V02**: cada unidade é uma célula do atlas `assets/ui/mana_v02/mana_carga_11frames.png` (24x24, 11 quadros, nearest). Quadro = `frame_for(mana, i)`: `f = clamp(mana - i, 0, 1)`; quadro 10 só quando a unidade é gastável (regra do `ManaPool`), senão `floor(f*10)` limitado a 9. Lido direto de `pool.current`: sem timer, shader, máscara radial ou escurecimento (o preenchimento V01 foi rejeitado e removido; não restaurar). Mantidos: pulso, flash de gasto, anel vermelho de recusa, materialização da unidade nova, 3→10 unidades.
+- **Tiragem**: fileira das três cartas centralizada na tela (`TarotRitual.option_position`), pilha + botão Embaralhar à esquerda, painel à direita (`_panel_position`), mão centralizada; abrir o painel não move a fileira.
+- **Carta orbital**: arte V03 16x24 desenhada a 12x18 (`_CardGlyph.CARD_SIZE`/`ORBIT_SCALE` 0,75); raio orbital 14/10 inalterado.
