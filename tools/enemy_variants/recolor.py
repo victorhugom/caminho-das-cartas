@@ -1,4 +1,9 @@
-"""Recolor controlado dos inimigos basicos (Sprint 09A): troca de paleta 1-para-1 sobre os sprites ORIGINAIS.
+"""DESCONTINUADO (Sprint 09B): os recolors de inimigo gerados por este script (09A) NAO foram aprovados pela direcao de arte.
+A arte de Basic/Medium/Advanced vem do pacote OMDC_Enemy_Tiers_V01 (assets/enemies/tiers/..., docs/enemy-variants.md).
+NAO rodar para regravar assets/enemies/variants/*: isso restauraria os recolors rejeitados. Mantido so como historico;
+os projeteis (eye_projectile_t2/t3) continuam sendo os desta ferramenta.
+
+Recolor controlado dos inimigos basicos (Sprint 09A): troca de paleta 1-para-1 sobre os sprites ORIGINAIS.
 Colormap por luminancia no corpo + acentos saturados. Nenhum pixel muda de posicao, alfa ou contorno
 (o contorno escuro so esquenta um pouco para nao "sumir" em cenarios vermelhos). Sem geracao de imagem.
 Uso:  python -I tools/enemy_variants/recolor.py            (regrava assets/enemies/variants/*.png)
@@ -85,6 +90,8 @@ def recolor(src: Path, table: dict, tier_index: int) -> Image.Image:
 
 
 def main() -> None:
+    if "--i-know-this-is-rejected-art" not in sys.argv:
+        sys.exit("recolor.py esta descontinuado (arte rejeitada). Veja o cabecalho do arquivo.")
     OUT.mkdir(parents=True, exist_ok=True)
     for file, name, table in JOBS:
         for tier_index, tier in enumerate((2, 3)):

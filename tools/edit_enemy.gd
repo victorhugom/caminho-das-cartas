@@ -114,11 +114,13 @@ func _apply_one(entry: Dictionary) -> bool:
 			value = EnemyDefinition.Attack[String(value)]
 		elif old is Color:
 			value = Color(String(value))
-		elif old is Texture2D or (old == null and key.ends_with("_sheet")):
-			value = load(String(value)) as Texture2D
-			if value == null:
+		elif old is Texture2D or (old == null and (key.ends_with("_sheet") or key.begins_with("aura_"))):
+			value = null if String(value) == "" else (load(String(value)) as Texture2D)
+			if value == null and String(settings[key]) != "":
 				print("ENEMY_ERROR texture not found for ", key)
 				return false
+		elif old is Vector2:
+			value = Vector2(float(value[0]), float(value[1]))  # [x, y]
 		elif old is StringName:
 			value = StringName(String(value))
 		elif old is int:

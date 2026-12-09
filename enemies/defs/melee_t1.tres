@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3]
 
 [ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="1_t3pms"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tiers/trieye/basic/melee-Sheet.png" id="2_dml71"]
 
 [resource]
 script = ExtResource("1_t3pms")
@@ -9,4 +10,5 @@ display_name = "Porradeirinho Comum"
 family = &"melee"
 scene_path = "res://enemies/enemyTriEye.tscn"
 attack_behavior = 2
+sprite_sheet = ExtResource("2_dml71")
 note = "Original preservado: arte, vida 3, velocidade 64 (128 px/s medidos) e dano 1."

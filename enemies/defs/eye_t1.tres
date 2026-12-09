@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3]
 
 [ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="1_pkwwb"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tiers/eye/basic/enemy1-Sheet.png" id="2_ekyok"]
 
 [resource]
 script = ExtResource("1_pkwwb")
 id = &"eye_t1"
 display_name = "Olhinho Comum"
 scene_path = "res://enemies/enemyEye.tscn"
+sprite_sheet = ExtResource("2_ekyok")
 note = "Original preservado: mesma arte, vida 3, tiro reto convencional."

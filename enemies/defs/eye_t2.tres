@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/enemies/variants/eye_projectile_t2.png" id="1_n4kd0"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tiers/vfx/medium_back.png" id="1_rslbx"]
 [ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="2_01a5b"]
-[ext_resource type="Texture2D" path="res://assets/enemies/variants/eye_t2.png" id="3_rslbx"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tiers/vfx/medium_front.png" id="2_scd1e"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tiers/eye/medium/enemy1-Sheet.png" id="5_qqllr"]
 
 [resource]
 script = ExtResource("2_01a5b")
@@ -21,8 +23,11 @@ projectile_scale = 1.3
 homing_turn_degrees = 90.0
 projectile_lifetime = 3.5
 homing_delay = 0.3
-sprite_sheet = ExtResource("3_rslbx")
+sprite_sheet = ExtResource("5_qqllr")
 projectile_sheet = ExtResource("1_n4kd0")
+aura_back = ExtResource("1_rslbx")
+aura_front = ExtResource("2_scd1e")
+aura_offset = Vector2(0, -16)
 light_color = Color(1, 0.6039216, 0.16470589, 1)
 projectile_glow = Color(1, 0.6039216, 0.16470589, 1)
 note = "Provisorio. Um projetil teleguiado (curva limitada 90 graus/s, 3.5 s de vida), 0.4 s de carga com 1 pulso."

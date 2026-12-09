@@ -71,11 +71,11 @@ func _homing_shot(
 # ---- catalogo (dados) -----------------------------------------------------------------------------------------------
 
 
-func test_there_are_exactly_two_families_with_three_tiers_each() -> void:
-	assert_int(EnemyCatalog.all().size()).is_equal(6)
+func test_eye_and_melee_have_three_tiers_and_the_xama_only_the_basic() -> void:
+	assert_int(EnemyCatalog.all().size()).is_equal(7)  # Sprint 09B: Medium/Advanced do Xama sao so arte futura
 	for family: StringName in EnemyDefinition.FAMILIES:
 		var tiers := EnemyCatalog.family(family).map(func(d: EnemyDefinition) -> int: return d.tier)
-		assert_array(tiers).is_equal([1, 2, 3])
+		assert_array(tiers).is_equal([1] if family == &"xama" else [1, 2, 3])
 
 
 func test_every_definition_is_valid_and_its_assets_exist() -> void:
@@ -90,7 +90,7 @@ func test_every_definition_is_valid_and_its_assets_exist() -> void:
 
 
 func test_tier_one_reproduces_the_original_scenes() -> void:
-	for family: StringName in EnemyDefinition.FAMILIES:
+	for family: StringName in [&"eye", &"melee"]:
 		var def := EnemyCatalog.family(family)[0]
 		assert_bool(def.is_original()).is_true()
 		var original := (load(def.scene_path) as PackedScene).instantiate()
@@ -100,8 +100,11 @@ func test_tier_one_reproduces_the_original_scenes() -> void:
 		)
 		assert_int(variant.get(&"speed")).is_equal(original.get(&"speed"))
 		assert_int(variant.get(&"tracking_distance")).is_equal(original.get(&"tracking_distance"))
-		assert_object((variant.get_node("Sprite2D") as Sprite2D).texture).is_same(
-			(original.get_node("Sprite2D") as Sprite2D).texture
+		# Sprint 09B: o Basic usa o atlas Coral aprovado (pacote Enemy Tiers); mesmo layout e tamanho da cena original
+		var shown := (variant.get_node("Sprite2D") as Sprite2D).texture
+		assert_object(shown).is_same(def.sprite_sheet)
+		assert_vector(Vector2(shown.get_size())).is_equal(
+			Vector2((original.get_node("Sprite2D") as Sprite2D).texture.get_size())
 		)
 		original.free()
 

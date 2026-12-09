@@ -1,0 +1,305 @@
+{
+  "cell_px": [
+    64,
+    64
+  ],
+  "records": [
+    {
+      "family": "eye",
+      "tier": "basic",
+      "file": "sprites/eye/basic/enemy1-Sheet.png",
+      "size": [
+        1280,
+        1088
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "eye",
+      "tier": "medium",
+      "file": "sprites/eye/medium/enemy1-Sheet.png",
+      "size": [
+        1280,
+        1088
+      ],
+      "changed_pixels": 47233,
+      "emission": "emission/eye/medium/enemy1-Sheet.png"
+    },
+    {
+      "family": "eye",
+      "tier": "advanced",
+      "file": "sprites/eye/advanced/enemy1-Sheet.png",
+      "size": [
+        1280,
+        1088
+      ],
+      "changed_pixels": 47233,
+      "emission": "emission/eye/advanced/enemy1-Sheet.png"
+    },
+    {
+      "family": "trieye",
+      "tier": "basic",
+      "file": "sprites/trieye/basic/melee-Sheet.png",
+      "size": [
+        768,
+        1088
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "trieye",
+      "tier": "medium",
+      "file": "sprites/trieye/medium/melee-Sheet.png",
+      "size": [
+        768,
+        1088
+      ],
+      "changed_pixels": 70016,
+      "emission": "emission/trieye/medium/melee-Sheet.png"
+    },
+    {
+      "family": "trieye",
+      "tier": "advanced",
+      "file": "sprites/trieye/advanced/melee-Sheet.png",
+      "size": [
+        768,
+        1088
+      ],
+      "changed_pixels": 70016,
+      "emission": "emission/trieye/advanced/melee-Sheet.png"
+    },
+    {
+      "family": "xama",
+      "tier": "basic",
+      "file": "sprites/xama/basic/attack.png",
+      "size": [
+        640,
+        256
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "xama",
+      "tier": "medium",
+      "file": "sprites/xama/medium/attack.png",
+      "size": [
+        640,
+        256
+      ],
+      "changed_pixels": 25851,
+      "emission": "emission/xama/medium/attack.png"
+    },
+    {
+      "family": "xama",
+      "tier": "advanced",
+      "file": "sprites/xama/advanced/attack.png",
+      "size": [
+        640,
+        256
+      ],
+      "changed_pixels": 25851,
+      "emission": "emission/xama/advanced/attack.png"
+    },
+    {
+      "family": "xama",
+      "tier": "basic",
+      "file": "sprites/xama/basic/death.png",
+      "size": [
+        1216,
+        64
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "xama",
+      "tier": "medium",
+      "file": "sprites/xama/medium/death.png",
+      "size": [
+        1216,
+        64
+      ],
+      "changed_pixels": 9541,
+      "emission": "emission/xama/medium/death.png"
+    },
+    {
+      "family": "xama",
+      "tier": "advanced",
+      "file": "sprites/xama/advanced/death.png",
+      "size": [
+        1216,
+        64
+      ],
+      "changed_pixels": 9541,
+      "emission": "emission/xama/advanced/death.png"
+    },
+    {
+      "family": "xama",
+      "tier": "basic",
+      "file": "sprites/xama/basic/hit.png",
+      "size": [
+        256,
+        256
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "xama",
+      "tier": "medium",
+      "file": "sprites/xama/medium/hit.png",
+      "size": [
+        256,
+        256
+      ],
+      "changed_pixels": 9449,
+      "emission": "emission/xama/medium/hit.png"
+    },
+    {
+      "family": "xama",
+      "tier": "advanced",
+      "file": "sprites/xama/advanced/hit.png",
+      "size": [
+        256,
+        256
+      ],
+      "changed_pixels": 9449,
+      "emission": "emission/xama/advanced/hit.png"
+    },
+    {
+      "family": "xama",
+      "tier": "basic",
+      "file": "sprites/xama/basic/idle.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "xama",
+      "tier": "medium",
+      "file": "sprites/xama/medium/idle.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 15959,
+      "emission": "emission/xama/medium/idle.png"
+    },
+    {
+      "family": "xama",
+      "tier": "advanced",
+      "file": "sprites/xama/advanced/idle.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 15959,
+      "emission": "emission/xama/advanced/idle.png"
+    },
+    {
+      "family": "xama",
+      "tier": "basic",
+      "file": "sprites/xama/basic/walk.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 0,
+      "emission": null
+    },
+    {
+      "family": "xama",
+      "tier": "medium",
+      "file": "sprites/xama/medium/walk.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 14914,
+      "emission": "emission/xama/medium/walk.png"
+    },
+    {
+      "family": "xama",
+      "tier": "advanced",
+      "file": "sprites/xama/advanced/walk.png",
+      "size": [
+        384,
+        256
+      ],
+      "changed_pixels": 14914,
+      "emission": "emission/xama/advanced/walk.png"
+    }
+  ],
+  "palette": {
+    "medium": {
+      "88,30,67": [
+        112,
+        31,
+        67
+      ],
+      "160,80,115": [
+        190,
+        76,
+        105
+      ],
+      "237,158,177": [
+        247,
+        149,
+        159
+      ],
+      "148,53,79": [
+        185,
+        48,
+        71
+      ],
+      "188,52,83": [
+        226,
+        62,
+        65
+      ],
+      "255,109,107": [
+        255,
+        126,
+        90
+      ]
+    },
+    "advanced": {
+      "88,30,67": [
+        117,
+        25,
+        46
+      ],
+      "160,80,115": [
+        209,
+        58,
+        65
+      ],
+      "237,158,177": [
+        255,
+        143,
+        110
+      ],
+      "148,53,79": [
+        199,
+        50,
+        47
+      ],
+      "188,52,83": [
+        239,
+        73,
+        43
+      ],
+      "255,109,107": [
+        255,
+        166,
+        63
+      ]
+    }
+  }
+}
