@@ -33,7 +33,7 @@ originais; mesmas dimensões, alfa, contornos, silhueta e quadros. Contorno escu
 vermelho. Projétil teleguiado: arte laranja/vermelha própria, escala 1,3 e brilho próprio. `prancha_variantes.png`.
 
 ## Resultados
-Quick: lint/format limpos nos arquivos novos; `tests/test_enemy_variants.gd` 20/20. Integration: ver `PROGRESSO_V22.md`.
+Quick: lint/format limpos nos arquivos novos; `tests/test_enemy_variants.gd` 20/20. Integration (base Sprint 08): testes 241/241 (relacionados), lint e motor limpos, 51 cenários sem erro novo (32 reprovam só por diferença visual esperada ou falta de baseline).
 Capturas: `lineup_cold.png`, `lineup_boss.png` (6 variantes no perfil frio e no perfil do boss), `race_mid.png` (T2/T3 chegam antes
 do T1: x = 1023/1025 × 1069 aos 50 quadros), `rajada_t3_sequencia.png` (carga com 2 pulsos, rajada de 3 em leque, curvando).
 Baselines dos 4 cenários novos: **não aprovados**.
