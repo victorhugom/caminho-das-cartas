@@ -66,6 +66,15 @@ Guia: `docs/enemy-variants.md`.
 descontinuado: **nunca recolorir/dessaturar os sprites novos**). Xamã = `xama_t1` (suporte; `EnemyBuffs` modular, sem acúmulo, nunca altera atributos originais).
 Mana: `ManaOrbs` usa o atlas V02 de 11 quadros lido do saldo real (nada de máscara/escurecimento).
 
+## Mundo do Vazio — regiões e encontros (Sprint 09C)
+
+Rota 01→06 + opcionais D/S/X, **tudo dado**: `WorldMap` (tabela única de regiões/portais) · `Region` (cena = raiz + `region_id`) · layouts ASCII
+`world/layouts/*.txt` · `EncounterDefinition` (`encounters/defs/*.tres`, estados READY→ACTIVE→CLEARED em `RunState.world`, orçamento finito, recompensa única).
+Editar encontros: `.\tools\edit-encounter.ps1` (`-List/-Show/-Json/-Config/-Regions`); playtest: `.\tools\playtest.ps1 -Fresh -World` (debug; F1–F6 saltam, nunca limpam encontros).
+**Regra:** região/encontro novo = layout + registro no `WorldMap` + `.tres`; não mude Player/HUD/combate. Recompensa = mecanismos existentes (`EncounterRewards`), nunca regra de economia nova.
+Guia completo: `docs/level-design.md`; relatório e análise de economia: `docs/demo-1.0/v22-integration/sprint-09c-level-design.md`. Região 06 = só estrutura (chefe = Sprint 10).
+Achado aberto: capacidade de mana na rota = 4, então vento (5) e vida (6) não são conjuráveis (proposta no relatório; nada mudou).
+
 ## Fluxo de desenvolvimento (obrigatório — a profundidade depende do risco)
 
 **Os 9 passos** valem para toda implementação, na profundidade do protocolo acima (Quick por padrão); o que muda é *quanto* se faz em cada um. Não transforme tarefa simples em burocracia.
