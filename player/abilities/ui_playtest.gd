@@ -19,13 +19,13 @@ static func enabled() -> bool:
 	return OS.get_environment("OMDC_UI_TEST") == "1" or OS.get_cmdline_user_args().has("--ui-test")
 
 
-static func setup(target: Player) -> Node2D:
+static func setup(target: Player) -> void:
 	var probe := UiPlaytest.new()
 	probe.name = "UiPlaytest"
 	probe.player = target
 	target.add_child(probe)
 	probe._apply_reserve()
-	return FirePlaytest.spawn(target)
+	FirePlaytest.spawn(target)
 
 
 func _unhandled_input(event: InputEvent) -> void:

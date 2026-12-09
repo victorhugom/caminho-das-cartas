@@ -8,6 +8,7 @@ var pause_screen: PauseScreen
 func _ready() -> void:
 		Globals.camera_zoom = camera_zoom
 		VoidChromatic.attach(self)
+		EnvironmentController.attach(self)  # Sprint 08: perfil ambiental da cena (EnvironmentRegistry)
 
 func _input(event):
 	if event is InputEventKey && event.keycode == KEY_M:

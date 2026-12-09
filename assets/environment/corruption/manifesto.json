@@ -1,0 +1,929 @@
+{
+  "assets": [
+    {
+      "region": "01",
+      "id": "arvore_original",
+      "file": "01/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "arvore_folhagem_nova",
+      "file": "01/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "planta_original_4frames",
+      "file": "01/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "01",
+      "id": "fissura_a",
+      "file": "01/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "fissura_b",
+      "file": "01/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "raizes_baixas",
+      "file": "01/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "arco_raizes",
+      "file": "01/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "flor_corrompida",
+      "file": "01/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "flor_grande",
+      "file": "01/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "nodulos",
+      "file": "01/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "01",
+      "id": "membrana",
+      "file": "01/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "arvore_original",
+      "file": "02/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "arvore_folhagem_nova",
+      "file": "02/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "planta_original_4frames",
+      "file": "02/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "02",
+      "id": "fissura_a",
+      "file": "02/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "fissura_b",
+      "file": "02/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "raizes_baixas",
+      "file": "02/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "arco_raizes",
+      "file": "02/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "flor_corrompida",
+      "file": "02/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "flor_grande",
+      "file": "02/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "nodulos",
+      "file": "02/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "02",
+      "id": "membrana",
+      "file": "02/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "arvore_original",
+      "file": "03/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "arvore_folhagem_nova",
+      "file": "03/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "planta_original_4frames",
+      "file": "03/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "03",
+      "id": "fissura_a",
+      "file": "03/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "fissura_b",
+      "file": "03/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "raizes_baixas",
+      "file": "03/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "arco_raizes",
+      "file": "03/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "flor_corrompida",
+      "file": "03/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "flor_grande",
+      "file": "03/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "nodulos",
+      "file": "03/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "03",
+      "id": "membrana",
+      "file": "03/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "arvore_original",
+      "file": "04/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "arvore_folhagem_nova",
+      "file": "04/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "planta_original_4frames",
+      "file": "04/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "04",
+      "id": "fissura_a",
+      "file": "04/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "fissura_b",
+      "file": "04/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "raizes_baixas",
+      "file": "04/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "arco_raizes",
+      "file": "04/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "flor_corrompida",
+      "file": "04/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "flor_grande",
+      "file": "04/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "nodulos",
+      "file": "04/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "04",
+      "id": "membrana",
+      "file": "04/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "arvore_original",
+      "file": "05/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "arvore_folhagem_nova",
+      "file": "05/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "planta_original_4frames",
+      "file": "05/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "05",
+      "id": "fissura_a",
+      "file": "05/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "fissura_b",
+      "file": "05/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "raizes_baixas",
+      "file": "05/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "arco_raizes",
+      "file": "05/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "flor_corrompida",
+      "file": "05/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "flor_grande",
+      "file": "05/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "nodulos",
+      "file": "05/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "05",
+      "id": "membrana",
+      "file": "05/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "arvore_original",
+      "file": "06/arvore_original.png",
+      "size": [
+        90,
+        222
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "arvore_folhagem_nova",
+      "file": "06/arvore_folhagem_nova.png",
+      "size": [
+        128,
+        224
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "planta_original_4frames",
+      "file": "06/planta_original_4frames.png",
+      "size": [
+        128,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": [
+        32,
+        64
+      ]
+    },
+    {
+      "region": "06",
+      "id": "fissura_a",
+      "file": "06/fissura_a.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "fissura_b",
+      "file": "06/fissura_b.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "raizes_baixas",
+      "file": "06/raizes_baixas.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "arco_raizes",
+      "file": "06/arco_raizes.png",
+      "size": [
+        128,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "flor_corrompida",
+      "file": "06/flor_corrompida.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "flor_grande",
+      "file": "06/flor_grande.png",
+      "size": [
+        64,
+        96
+      ],
+      "anchor": "bottom_center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "nodulos",
+      "file": "06/nodulos.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    },
+    {
+      "region": "06",
+      "id": "membrana",
+      "file": "06/membrana.png",
+      "size": [
+        96,
+        64
+      ],
+      "anchor": "center",
+      "decorative": true,
+      "frame_size": null
+    }
+  ],
+  "palette_roles": [
+    "outline",
+    "wood shadow",
+    "wood mid",
+    "wood light",
+    "foliage shadow",
+    "foliage mid",
+    "foliage highlight",
+    "energy shade",
+    "energy base",
+    "energy accent",
+    "stone mid",
+    "stone light"
+  ],
+  "palettes": [
+    [
+      "#16182c",
+      "#292738",
+      "#343040",
+      "#4c454d",
+      "#233c4b",
+      "#315b69",
+      "#49808b",
+      "#2e6674",
+      "#78c9c5",
+      "#b1e1d4",
+      "#334762",
+      "#536c88"
+    ],
+    [
+      "#19192e",
+      "#302a40",
+      "#3e364d",
+      "#575269",
+      "#303b55",
+      "#455676",
+      "#62799a",
+      "#455f90",
+      "#90a7dc",
+      "#c0ceee",
+      "#3b4365",
+      "#656e92"
+    ],
+    [
+      "#21192f",
+      "#392a45",
+      "#4b385a",
+      "#695478",
+      "#423250",
+      "#624772",
+      "#8d6c9b",
+      "#67477e",
+      "#ad83c7",
+      "#d9b5e2",
+      "#493a60",
+      "#76618f"
+    ],
+    [
+      "#241727",
+      "#422943",
+      "#5b3654",
+      "#78506d",
+      "#4b2d4b",
+      "#733e6b",
+      "#9b5a87",
+      "#833d72",
+      "#cb73aa",
+      "#e5a8ca",
+      "#54394f",
+      "#816079"
+    ],
+    [
+      "#281522",
+      "#492538",
+      "#653348",
+      "#895064",
+      "#542637",
+      "#7d3d50",
+      "#a65062",
+      "#963749",
+      "#d56a79",
+      "#f2a19c",
+      "#593240",
+      "#895665"
+    ],
+    [
+      "#28131f",
+      "#4e2432",
+      "#713345",
+      "#94515b",
+      "#592832",
+      "#863943",
+      "#b1555c",
+      "#ab3847",
+      "#e67872",
+      "#f4b098",
+      "#5d343e",
+      "#90606b"
+    ]
+  ],
+  "atlas_cell": [
+    128,
+    96
+  ],
+  "atlas_order": [
+    "fissura_a",
+    "fissura_b",
+    "raizes_baixas",
+    "arco_raizes",
+    "flor_corrompida",
+    "flor_grande",
+    "nodulos",
+    "membrana"
+  ],
+  "note": "No collisions, damage, or lighting baked into assets. 01-02 corruption variants optional and not intended for early gameplay."
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnvironmentProfile" format=3]
+
+[ext_resource type="Script" path="res://environment/environment_profile.gd" id="1_ljo75"]
+
+[resource]
+script = ExtResource("1_ljo75")
+id = &"06_encontro"
+display_name = "O Encontro"
+note = ""
+override_ambient = true
+ambient_color = Color(0.56078434, 0.4, 0.41960785, 1)
+atlas_dir = "res://assets/world/regions/06/"
+outdoor = true
+sky_space = Color(0.08235294, 0.03529412, 0.05490196, 1)
+sky_nebula = Color(0.21176471, 0.09019608, 0.13333334, 1)
+sky_nebula_high = Color(0.3254902, 0.14117648, 0.20392157, 1)
+fog_enabled = true
+fog_strength = 0.95
+fog_density = 0.66
+fog_dark = Color(0.14117648, 0.05882353, 0.09019608, 1)
+fog_light = Color(0.44313726, 0.1882353, 0.2784314, 1)
+fog_clear_radius = 150.0
+fog_outer_radius = 340.0
+light_color = Color(0.9019608, 0.47058824, 0.44705883, 1)
+light_energy = 0.682
+light_scale = 3.5
+corruption = 0.95
+corruption_region = "06"
+props = Array[StringName]([&"fissure", &"roots", &"nodules", &"membrane", &"plant", &"flower_tall", &"arch"])
+decor_density = 1.1
+particle_count = 28
+particle_color = Color(0.9019608, 0.47058824, 0.44705883, 0.5647059)
+particle_speed_min = 3.0
+particle_speed_max = 9.0

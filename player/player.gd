@@ -282,8 +282,7 @@ func _ready() -> void:
 	if EarthPlaytest.enabled() and abilities_enabled():
 		debug_equip([&"basic", &"earth", &"fire"])  # the hand to compare Earth with the free shot and Fire
 		debug_earth_arena()  # debug-only controlled environment (playtest.ps1 -Earth)
-	if abilities_enabled() and (UiPlaytest.enabled() or CardPlaytest.enabled()):  # debug arenas (-Ui, -Fire, -Card)
-		var arena: Node2D = UiPlaytest.setup(self) if UiPlaytest.enabled() else CardPlaytest.setup(self)
+	PlaytestModes.setup(self)  # debug-only arenas: -Environment, -Ui, -Fire, -Card <id>
 
 	ability_hud = AbilityHud.new()
 	ability_hud.name = "AbilityHud"

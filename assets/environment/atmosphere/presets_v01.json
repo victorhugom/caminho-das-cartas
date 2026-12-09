@@ -1,0 +1,142 @@
+{
+  "01": {
+    "name": "Despertar",
+    "light_color": "#78c9c5",
+    "fog_color": "#444c80",
+    "fog_opacity": 0.38,
+    "particle_count_suggested": 18,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.38,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "02": {
+    "name": "Primeiro Contato",
+    "light_color": "#90a7dc",
+    "fog_color": "#4c4884",
+    "fog_opacity": 0.406,
+    "particle_count_suggested": 20,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.395,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "03": {
+    "name": "Descoberta",
+    "light_color": "#ad83c7",
+    "fog_color": "#5e4785",
+    "fog_opacity": 0.432,
+    "particle_count_suggested": 22,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.41000000000000003,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "04": {
+    "name": "Travessia",
+    "light_color": "#cb73aa",
+    "fog_color": "#714975",
+    "fog_opacity": 0.458,
+    "particle_count_suggested": 24,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.425,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "05": {
+    "name": "Corrupcao",
+    "light_color": "#d56a79",
+    "fog_color": "#793b58",
+    "fog_opacity": 0.484,
+    "particle_count_suggested": 26,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.44,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "06": {
+    "name": "O Encontro",
+    "light_color": "#e67872",
+    "fog_color": "#77334b",
+    "fog_opacity": 0.51,
+    "particle_count_suggested": 28,
+    "particle_speed_px_s": [
+      3,
+      9
+    ],
+    "light_energy_initial": 0.455,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  },
+  "purificado": {
+    "light_color": "#e7c887",
+    "fog_color": "#64516f",
+    "fog_opacity": 0.26,
+    "particle_count_suggested": 18,
+    "particle_speed_px_s": [
+      2,
+      6
+    ],
+    "light_energy_initial": 0.42,
+    "transition_seconds": 2.5,
+    "parallax_near": [
+      0.28,
+      0.28
+    ],
+    "parallax_far": [
+      0.1,
+      0.1
+    ]
+  }
+}

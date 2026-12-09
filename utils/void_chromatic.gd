@@ -32,6 +32,8 @@ const LEVELS := {
 }
 
 var enabled := false
+## pasta dos atlas em uso (Sprint 08: um perfil ambiental pode apontar outra, ver EnvironmentProfile.atlas_dir)
+var atlas_dir := ATLAS_DIR
 
 var _level: Node
 var _modulate: CanvasModulate
@@ -60,6 +62,22 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	_restore()
+
+
+## Troca a pasta de atlas (terreno/vegetacao/props) e reaplica; "" volta ao padrao do M2. Reversivel como o resto.
+func set_atlas_dir(dir: String) -> void:
+	var wanted := dir if dir != "" else ATLAS_DIR
+	if wanted == atlas_dir:
+		return
+	atlas_dir = wanted
+	if not enabled:
+		return
+	for r: Dictionary in _tile_restore:  # so troca as texturas (a cor ambiente e o fundo nao sao tocados)
+		var file := (r["texture"] as Texture2D).resource_path.get_file()
+		var tex := load(atlas_dir + file) as Texture2D
+		if tex != null:
+			(r["source"] as TileSetAtlasSource).texture = tex
+	_refresh_tilemaps()
 
 
 ## false = the original look of the scene (used by before/after comparisons and tests).
@@ -108,13 +126,13 @@ func _swap_tiles() -> void:
 			continue
 		var file := src.texture.resource_path.get_file()
 		if file in ATLASES:
-			var tex := load(ATLAS_DIR + file) as Texture2D
+			var tex := load(atlas_dir + file) as Texture2D
 			if tex:
 				_tile_restore.append({"source": src, "texture": src.texture})
 				src.texture = tex
 			else:
 				push_warning(
-					"VoidChromatic: missing %s%s (run tools/m2_chromatic/recolor.py --install)" % [ATLAS_DIR, file]
+					"VoidChromatic: missing %s%s (run tools/m2_chromatic/recolor.py --install)" % [atlas_dir, file]
 				)
 
 
