@@ -1,5 +1,5 @@
-## Radial mana spheres (ManaOrbs; one sphere = one unit since Sprint 05): how many, how full, the area law of the
-## radial fill, the juice that decorates the real value (pulse, spend flash, denied blink, a new sphere materialising)
+## Mana orbs (ManaOrbs; one orb = one unit; atlas V02 in Sprint 09B): how many, which frame of the atlas from the real
+## balance (no mask, no timer), the juice that decorates it (pulse, spend flash, denied blink, a new orb materialising)
 ## and the real HUD around it.
 extends GdUnitTestSuite
 
@@ -33,40 +33,50 @@ func test_spheres_are_empty_partial_or_full() -> void:
 	assert_float(ManaOrbs.orb_fraction(1.8, 1)).is_equal_approx(0.8, 1e-6)  # a fractional balance, never rounded
 
 
-func test_the_radial_fill_grows_from_the_centre_with_area_proportional_to_the_fraction() -> void:
-	assert_int(ManaOrbs.lit_cells(0.0)).is_equal(0)
-	assert_int(ManaOrbs.lit_cells(1.0)).is_equal(ManaOrbs.interior_cells())
-	var total := float(ManaOrbs.interior_cells())
-	var previous := 0
-	for f in [0.1, 0.25, 0.5, 0.75, 0.9]:
-		var lit := ManaOrbs.lit_cells(f)
-		assert_int(lit).is_greater(previous)  # monotonic
-		assert_float(lit / total).is_equal_approx(f, 0.06)  # the lit AREA is the real fraction (radius ~ sqrt)
-		previous = lit
-	assert_float(ManaOrbs.core_radius(0.25)).is_equal_approx(ManaOrbs.core_radius(1.0) * 0.5, 1e-6)  # r ~ sqrt(f)
-	assert_float(ManaOrbs.core_radius(0.0)).is_equal(0.0)
+func test_the_frame_grows_in_ten_levels_from_the_real_balance() -> void:
+	assert_int(ManaOrbs.frame_for_fraction(0.0)).is_equal(0)
+	assert_int(ManaOrbs.frame_for_fraction(0.1)).is_equal(1)
+	assert_int(ManaOrbs.frame_for_fraction(0.5)).is_equal(5)
+	assert_int(ManaOrbs.frame_for_fraction(0.9)).is_equal(9)
+	assert_int(ManaOrbs.frame_for_fraction(0.999)).is_equal(9)  # never full before the unit is spendable
+	assert_int(ManaOrbs.frame_for_fraction(1.0)).is_equal(10)
+	var previous := -1
+	for i in 101:
+		var frame := ManaOrbs.frame_for_fraction(i / 100.0)
+		assert_int(frame).is_greater_equal(previous)  # monotonic
+		previous = frame
+	# f = clamp(mana - i, 0, 1) per unit: 2.5 of 4 = full, full, half, empty
+	assert_array([0, 1, 2, 3].map(func(i: int) -> int: return ManaOrbs.frame_for(2.5, i))).is_equal([10, 10, 5, 0])
 
 
-func test_a_tiny_mana_still_shows_a_visible_core_and_the_screen_is_never_above_the_real_value() -> void:
+func test_a_full_orb_is_only_shown_when_the_unit_is_really_spendable() -> void:
 	var orbs := _orbs(3.0, 0.0)
-	orbs.pool.current = 0.1  # a tenth of the first sphere
-	orbs._process(1.0)
-	assert_float(orbs.shown).is_equal(0.1)
-	assert_int(ManaOrbs.lit_cells(orbs.shown_fraction(0))).is_greater(0)
+	orbs.pool.current = 0.9999999  # inside the pool's own tolerance: spendable, so full
+	assert_bool(orbs.pool.can_spend(1.0)).is_true()
+	assert_int(orbs.frame_of(0)).is_equal(10)
+	orbs.pool.current = 0.99  # not spendable: the 9th level
+	assert_bool(orbs.pool.can_spend(1.0)).is_false()
+	assert_int(orbs.frame_of(0)).is_equal(9)
 
 
-func test_the_displayed_value_chases_the_real_one_fast_and_ends_exact() -> void:
+func test_the_screen_follows_the_real_balance_with_no_timer() -> void:
 	var orbs := _orbs(10.0, 1.0)
-	orbs.pool.add(5.0, &"orb")  # an orb pickup: the spheres fill quickly, not instantly
-	orbs._process(0.05)
-	assert_float(orbs.shown).is_between(1.0, 6.0)
-	assert_bool(orbs.is_settled()).is_false()
-	orbs._process(0.5)
-	assert_bool(orbs.is_settled()).is_true()
+	orbs.pool.add(5.0, &"orb")
+	assert_int(orbs.frame_of(3)).is_equal(10)  # the frame is read from the pool at once, no chasing value
+	orbs._process(0.0)
 	assert_float(orbs.shown).is_equal(6.0)
-	orbs.pool.spend(2.0)  # a cast contracts quickly
-	orbs._process(0.2)
-	assert_float(orbs.shown).is_equal(4.0)
+	assert_bool(orbs.is_settled()).is_true()
+	orbs.pool.spend(2.0)
+	assert_int(orbs.frame_of(5)).is_equal(0)
+	assert_int(orbs.frame_of(3)).is_equal(10)
+	orbs.pool.current = 3.4  # a fractional balance, never rounded
+	assert_array([0, 1, 2, 3, 4].map(func(i: int) -> int: return orbs.frame_of(i))).is_equal([10, 10, 10, 4, 0])
+
+
+func test_the_atlas_is_the_native_v02_sheet() -> void:
+	var atlas := load(ManaOrbs.ATLAS) as Texture2D
+	assert_vector(Vector2(atlas.get_size())).is_equal(Vector2(ManaOrbs.FRAMES * ManaOrbs.FRAME_PX, ManaOrbs.FRAME_PX))
+	assert_int(_orbs().texture_filter).is_equal(CanvasItem.TEXTURE_FILTER_NEAREST)
 
 
 func test_natural_regeneration_grows_the_core_slowly_without_any_pulse() -> void:
@@ -113,7 +123,7 @@ func test_a_new_sphere_materialises_when_the_maximum_grows_and_not_when_it_is_fi
 	assert_float(orbs.appear_of(3)).is_less(1.0)
 	orbs._process(1.0)
 	assert_float(orbs.appear_of(3)).is_equal(1.0)
-	assert_float(orbs.custom_minimum_size.x).is_greater(3 * ManaOrbs.CELL * 2.0 * ManaOrbs.GRID)  # the row got wider
+	assert_float(orbs.custom_minimum_size.x).is_greater(3.0 * UiTokens.ORB)  # the row got wider
 
 
 func test_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_the_value_label() -> void:

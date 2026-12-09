@@ -84,6 +84,11 @@ static func icon(icon_name: String, px := 24) -> Texture2D:
 	return _texture("%s%s_%d.png" % [ICON_DIR, icon_name, px])
 
 
+## Any texture of the project through the same cache (the mana atlas V02 uses it).
+static func texture(path: String) -> Texture2D:
+	return _texture(path)
+
+
 static func _texture(path: String) -> Texture2D:
 	if not _textures.has(path):
 		_textures[path] = load(path) as Texture2D
