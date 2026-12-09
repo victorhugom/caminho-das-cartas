@@ -19,6 +19,10 @@ var _remaining := 0.0
 func _ready() -> void:
 	z_index = 10
 	visible = false
+	# sinal de jogo, nao objeto da cena: fora da escuridao do ambiente (CanvasModulate/luzes), senao some no breu
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = unshaded
 	position = Vector2(0, _head_y())
 	buffs.applied.connect(_on_applied)
 	buffs.renewed.connect(_on_renewed)

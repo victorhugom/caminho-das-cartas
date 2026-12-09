@@ -347,6 +347,9 @@ func _spawn_link(ally: Node2D, color: Color) -> void:
 	line.width = 1.0
 	line.default_color = color
 	line.z_index = 10
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	line.material = unshaded
 	line.add_point(Vector2.ZERO)
 	line.add_point(ally.global_position - (global_position + Vector2(0, -26)))
 	get_parent().add_child(line)

@@ -358,3 +358,17 @@ func test_xama_art_is_the_v02_2_basic_atlas() -> void:
 	assert_bool(ResourceLoader.exists("res://assets/enemies/xama/tiers/advanced/idle.png")).is_true()
 	for def in EnemyCatalog.all():
 		assert_bool(def.id != &"xama_t2" and def.id != &"xama_t3").is_true()
+
+
+func test_the_green_mark_is_shown_above_an_enchanted_ally_and_hidden_when_it_ends() -> void:
+	var ally := _spawn(&"melee_t1", Vector2(100, 100)) as Node2D
+	var buffs := EnemyBuffs.ensure(ally)
+	var mark := buffs.get_node("EnemyBuffMark") if buffs.has_node("EnemyBuffMark") else buffs.get_child(0)
+	assert_bool((mark as Node2D).visible).is_false()  # sem encantamento: nada na tela
+	buffs.apply(_spec(), _spawn(&"xama_t1", Vector2(0, 100)))
+	assert_bool((mark as Node2D).is_visible_in_tree()).is_true()
+	var at := (mark as Node2D).global_position
+	assert_float(at.x).is_equal_approx(ally.global_position.x, 1.0)  # sobre o aliado, nao na origem do mundo
+	assert_float(at.y).is_between(ally.global_position.y - 70.0, ally.global_position.y - 25.0)  # acima da cabeca
+	buffs._process(6.0)
+	assert_bool((mark as Node2D).visible).is_false()

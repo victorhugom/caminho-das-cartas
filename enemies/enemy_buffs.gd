@@ -1,5 +1,6 @@
 class_name EnemyBuffs
-extends Node
+extends Node2D
+## (Node2D, nao Node: a marca verde e filha deste no e so herda a posicao do inimigo se o pai for um CanvasItem)
 ## Sprint 09B: componente de modificadores temporarios de um inimigo (filho "Buffs", criado sob demanda por `ensure`).
 ## Regras: nunca muda o atributo original (os scripts leem `damage_multiplier()`/`speed_multiplier()` na hora de usar);
 ## o mesmo encantamento NAO acumula (varios Xamas ou reaplicacoes = a mesma intensidade; so renova o tempo); cada fonte
