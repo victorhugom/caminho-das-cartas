@@ -272,3 +272,42 @@ func test_the_unified_playtest_resizes_the_reserve_without_touching_the_hand() -
 			assert_int(_player.run_cards.reserve_units().size()).is_equal(want)
 		assert_array(_player.run_cards.equipped_ids()).is_equal([&"fire", &"water", &"wind"])
 	probe.free()
+
+
+## Sprint 09B: the three revealed cards are the visual centre of the screen (feedback of the director).
+func test_the_revealed_cards_are_centred_on_the_whole_screen_with_uniform_gaps() -> void:
+	var ritual := _player.ritual
+	ritual.open()
+	ritual.busy = false
+	var width := get_tree().root.get_visible_rect().size.x
+	var w := UiTokens.CARD.x
+	var left := ritual.option_position(0).x
+	var right := ritual.option_position(2).x + w
+	assert_float((left + right) / 2.0).is_equal_approx(width / 2.0, 0.5)  # centred on the screen, not on the pile
+	var gap_a := ritual.option_position(1).x - (ritual.option_position(0).x + w)
+	var gap_b := ritual.option_position(2).x - (ritual.option_position(1).x + w)
+	assert_float(gap_a).is_equal_approx(gap_b, 0.01)
+	for i in 3:  # the combat hand has the same centring and spacing, right under the revealed row
+		assert_float(ritual.hand_position(i).x).is_equal_approx(ritual.option_position(i).x, 0.01)
+		assert_float(ritual.hand_position(i).y).is_greater(ritual.option_position(i).y + UiTokens.CARD.y)
+
+
+func test_pile_left_panel_right_and_opening_the_panel_does_not_move_the_row() -> void:
+	var ritual := _player.ritual
+	ritual.open()
+	ritual.busy = false
+	var before: Array[Vector2] = [ritual.option_position(0), ritual.option_position(1), ritual.option_position(2)]
+	ritual._compare.visible = true
+	ritual._layout()
+	for i in 3:
+		assert_vector(ritual.option_position(i)).is_equal(before[i])
+	var row := Rect2(before[0], Vector2(before[2].x + UiTokens.CARD.x - before[0].x, UiTokens.CARD.y))
+	assert_float(ritual._deck.position.x + ReserveStack.FACE.x).is_less(row.position.x)  # the pile is left of the row
+	assert_float(ritual._compare.position.x).is_greater(row.end.x)  # the panel is right of the row
+	var screen := get_tree().root.get_visible_rect().size
+	assert_float(ritual._compare.position.x + TarotRitual.PANEL_WIDTH).is_less_equal(screen.x)
+	# the shuffle button belongs to the pile column: clear of the row and inside the screen
+	var button := Rect2(ritual._shuffle_button.position, ShuffleButton.SIZE)
+	assert_bool(button.intersects(row)).is_false()
+	assert_float(button.position.x).is_greater_equal(0.0)
+	assert_float(ritual._title.position.x + ritual._title.size.x / 2.0).is_equal_approx(screen.x / 2.0, 0.5)

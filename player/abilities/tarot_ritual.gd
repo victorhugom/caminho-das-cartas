@@ -251,19 +251,37 @@ func _center() -> Vector2:
 	return get_viewport().get_visible_rect().size / 2.0
 
 
-## Revealed cards: three in a row, right of the pile.
+## Sprint 09B composition: the three revealed cards are the visual centre of the screen: a row of 3 cards and 2 equal
+## gaps centred on the WHOLE viewport. The pile (left) and the compare panel (right) hang off the same centre line
+## and never move the row: opening the panel changes nothing here.
+const ROW_GAP := 24.0
+const ROW_WIDTH := 3.0 * CARD_SIZE.x + 2.0 * ROW_GAP
+## the compare panel width (CardCompare) and the margins used by the side columns
+const PANEL_WIDTH := 364.0
+const SIDE_MARGIN := 16.0
+
+
+## Revealed cards: three in a row, centred horizontally on the screen.
 func option_position(i: int) -> Vector2:
-	return _center() + Vector2(-316 + 112 * i, -184)
+	return _center() + Vector2(-ROW_WIDTH / 2.0 + (CARD_SIZE.x + ROW_GAP) * i, -184)
 
 
-## Hand positions: three, under the revealed cards.
+## Hand positions: three, under the revealed cards, with the same centring and spacing.
 func hand_position(i: int) -> Vector2:
-	return _center() + Vector2(-244 + 112 * i, 96)
+	return _center() + Vector2(-ROW_WIDTH / 2.0 + (CARD_SIZE.x + ROW_GAP) * i, 96)
 
 
-## The pile node sits at the left of the revealed cards; its BOTTOM card is fixed (the top one rises with the reserve).
+## The pile node sits at the left of the row (mirror of the compare panel); its BOTTOM card is fixed (the top one
+## rises with the reserve). It keeps the screen margin on narrow viewports.
 func _pile_position() -> Vector2:
-	return _center() + Vector2(-490, -190)
+	var c := _center()
+	return Vector2(maxf(c.x - 300.0, SIDE_MARGIN + 20.0), c.y - 190.0)
+
+
+## The compare panel: right of the row, mirror of the pile, never past the right margin.
+func _panel_position() -> Vector2:
+	var c := _center()
+	return Vector2(minf(c.x + 200.0, c.x * 2.0 - PANEL_WIDTH - SIDE_MARGIN), c.y - 208.0)
 
 
 ## Where a card dealt from the pile starts: the TOP card of the pile (top-left corner, root coordinates).
@@ -282,14 +300,17 @@ func _layout() -> void:
 	_deck.position = _pile_position()
 	_deck_count.position = _pile_position() + Vector2(-20, 168)
 	_deck_count.size = Vector2(ReserveStack.FACE.x + 56, 44)
-	_compare.position = c + Vector2(34, -208)
-	_compare.size = Vector2(364, 0)
-	_hand_title.position = c + Vector2(-490, 100)
+	_compare.position = _panel_position()
+	_compare.size = Vector2(PANEL_WIDTH, 0)
+	_hand_title.position = Vector2(c.x - ROW_WIDTH / 2.0, c.y + 70.0)
+	_hand_title.size = Vector2(ROW_WIDTH, 22)
+	_hand_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_drop_note.position = c + Vector2(-340, 232)
 	_drop_note.size = Vector2(680, 24)
 	for i in _slot_frames.size():
 		_slot_frames[i].position = hand_position(i) - Vector2(4, 4)
-	_shuffle_button.position = c + Vector2(404, -190)
+	# the shuffle button belongs to the pile column: centred under the pile and its count
+	_shuffle_button.position = Vector2(_pile_position().x + (ReserveStack.FACE.x - ShuffleButton.SIZE.x) / 2.0, c.y + 34.0)
 	_close_button.position = Vector2(c.x * 2.0 - 48.0 - 140.0, 24)
 	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
 	_collect_button.position = Vector2(c.x - 165, c.y + 220)
