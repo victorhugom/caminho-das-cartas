@@ -32,7 +32,7 @@ inexistente...).
 .\tools\edit-enemy.ps1 -Config variantes.json                  # várias: [{"id","from","set":{...}}]
 ```
 Cores `"#rrggbb"`, texturas `"res://...png"`, `attack_behavior` por nome. Valida antes de gravar (~35 s por causa do import).
-**Arte nova:** coloque a paleta do tier em `tools/enemy_variants/recolor.py`, rode `python -I tools/enemy_variants/recolor.py` e aponte
+**Arte nova:** ajuste as rampas e os acentos do tier em `tools/enemy_variants/recolor.py` (colormap por luminância; acentos saturados), rode `python -I tools/enemy_variants/recolor.py` e aponte
 `sprite_sheet`/`projectile_sheet` na definição. Nunca gere imagem para recriar o inimigo.
 
 ## Testar

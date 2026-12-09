@@ -28,9 +28,16 @@ Velocidade do jogador = 160 px/s (esquiva 320): os teleguiados são mais lentos 
 andar em linha reta ou fazer um desvio lateral os escapa (teste `test_the_player_can_dodge_a_homing_shot_by_moving_sideways`).
 
 ## Arte
-`tools/enemy_variants/recolor.py`: troca de paleta 1-para-1 (11 cores no Olhinho, 8 no Porradeirinho, 5 no projétil) sobre os PNG
-originais; mesmas dimensões, alfa, contornos, silhueta e quadros. Contorno escuro levemente aquecido para não sumir em fundo
+`tools/enemy_variants/recolor.py`: **colormap** (gradient map) sobre os PNG originais. As cores de corpo são ordenadas por luminância e lidas
+em uma rampa por tier (mesma relação luz/sombra em todos os tiers, saturação baixa, corpo terroso: âmbar no T2, brasa no T3); os
+**acentos** (pupila, detalhe, brilho do olho) ficam fora da rampa e são os pontos de saturação do inimigo; mesmas dimensões, alfa, contornos, silhueta e quadros. Contorno escuro levemente aquecido para não sumir em fundo
 vermelho. Projétil teleguiado: arte laranja/vermelha própria, escala 1,3 e brilho próprio. `prancha_variantes.png`.
+
+## Leitura no terreno vermelho (revisão)
+O chão das regiões quentes ficava tão saturado quanto o inimigo. Agora `tools/enemy_variants/desaturate_regions.py` dessatura os atlas
+04/05/06 (×0,80 / ×0,50 / ×0,42, idempotente a partir do HEAD) e os perfis 05/06 tiveram ambiente, luz e névoa menos saturados
+(`ambient_color` 05 = 0,58/0,50/0,54; 06 = 0,56/0,48/0,49). O terreno vira um vinho/terra apagado e os inimigos são os pontos de
+saturação: `lineup_boss.png`, `terreno_05_dessaturado.png`, `terreno_06_dessaturado.png`.
 
 ## Resultados
 Quick: lint/format limpos nos arquivos novos; `tests/test_enemy_variants.gd` 20/20. Integration (base Sprint 08): testes 241/241 (relacionados), lint e motor limpos, 51 cenários sem erro novo (32 reprovam só por diferença visual esperada ou falta de baseline).
@@ -39,8 +46,8 @@ do T1: x = 1023/1025 × 1069 aos 50 quadros), `rajada_t3_sequencia.png` (carga c
 Baselines dos 4 cenários novos: **não aprovados**.
 
 ## Limitações reais
-* O T3 (vermelho) tem contraste reduzido sobre o chão do perfil 06 (boss, saturado em vermelho); contorno, brilho, antecipação e a
-  luz do inimigo ajudam, mas vale conferir no playtest humano (`-Enemy`, F10 troca o perfil).
+* A leitura no perfil 06 melhorou com o terreno dessaturado, mas o T3 (brasa) e o chão quente continuam na mesma família de matiz;
+  confira no playtest humano (`-Enemy`, F10 troca o perfil) e ajuste `SAT` em `desaturate_regions.py` ou o `ambient_color` do perfil.
 * Dano fracionário depende do acúmulo de `Health.apply_damage` (padrão 1,1,2...), não de um dano real de 1,3.
 * Os Olhinhos só atiram quando o jogador está alinhado ao seu raio de visão (IA original, não alterada).
 * A arena `-Enemy` aumenta o alcance de perseguição para grupos distantes (só nela). Sem teste em aparelho móvel.

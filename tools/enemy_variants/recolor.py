@@ -1,5 +1,5 @@
 """Recolor controlado dos inimigos basicos (Sprint 09A): troca de paleta 1-para-1 sobre os sprites ORIGINAIS.
-Cada cor da paleta original vira uma cor fixa da rampa do tier. Nenhum pixel muda de posicao, alfa ou contorno
+Colormap por luminancia no corpo + acentos saturados. Nenhum pixel muda de posicao, alfa ou contorno
 (o contorno escuro so esquenta um pouco para nao "sumir" em cenarios vermelhos). Sem geracao de imagem.
 Uso:  python -I tools/enemy_variants/recolor.py            (regrava assets/enemies/variants/*.png)
       python -I tools/enemy_variants/recolor.py --check    (so confere que o mapa cobre todas as cores do original)
@@ -12,20 +12,45 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "assets" / "enemies"
 OUT = SRC / "variants"
 
-# cor original -> (tier 2 ambar/laranja, tier 3 incandescente/avermelhado)
-BODY = {
-    (16, 13, 53): ((42, 16, 22), (36, 8, 14)),  # contorno
-    (101, 22, 63): ((120, 54, 18), (96, 12, 16)),  # corpo escuro
-    (132, 44, 67): ((158, 66, 24), (140, 20, 20)),  # sombra quente
-    (132, 80, 130): ((205, 112, 38), (214, 52, 28)),  # corpo medio
-    (206, 147, 215): ((255, 196, 96), (255, 138, 52)),  # luz
-    (176, 38, 62): ((226, 82, 26), (255, 96, 30)),  # detalhe
-    (242, 53, 53): ((255, 134, 44), (255, 204, 64)),  # brilho do detalhe
-    (255, 255, 255): ((255, 255, 255), (255, 255, 255)),  # branco (olhos/dentes)
-    (235, 255, 164): ((255, 238, 150), (255, 246, 190)),  # iris/brilho do olho
+# COLORMAP (gradient map): as cores de CORPO do original sao ordenadas por luminancia e lidas numa rampa por tier, entao
+# a relacao de luz/sombra e igual em todos os tiers e a saturacao e baixa (corpo "terroso"). Os ACENTOS (pupila, brilho,
+# detalhe) ficam fora da rampa e sao os pontos de saturacao do inimigo.
+BODY_LUMA = {  # cor original -> luminancia (0.2126 R + 0.7152 G + 0.0722 B)
+    (16, 13, 53): 17,  # contorno
+    (101, 22, 63): 42,  # corpo escuro
+    (132, 44, 67): 64,  # sombra quente
+    (132, 80, 130): 95,  # corpo medio
+    (206, 147, 215): 164,  # luz
+}
+RAMPS = {  # luminancia -> cor, por tier (contorno sempre escuro e quente: nao some em fundo vermelho)
+    2: [(0, (36, 18, 10)), (42, (110, 62, 28)), (95, (190, 120, 50)), (164, (240, 190, 100)), (255, (255, 240, 190))],
+    3: [(0, (40, 12, 12)), (42, (122, 36, 28)), (95, (198, 76, 44)), (164, (240, 132, 84)), (255, (255, 214, 170))],
+}
+ACCENT = {  # cor original -> (tier 2, tier 3): saturacao so aqui
+    (176, 38, 62): ((236, 120, 24), (255, 70, 32)),  # detalhe
+    (242, 53, 53): ((255, 190, 50), (255, 214, 60)),  # brilho do detalhe / pupila
+    (255, 255, 255): ((255, 255, 255), (255, 255, 255)),
+    (235, 255, 164): ((255, 238, 160), (255, 246, 196)),  # iris/brilho do olho
     (126, 207, 175): ((255, 214, 120), (255, 230, 150)),
     (237, 215, 62): ((255, 232, 96), (255, 240, 130)),
 }
+
+
+def ramp_color(tier: int, luma: float) -> tuple:
+    stops = RAMPS[tier]
+    for (l0, c0), (l1, c1) in zip(stops, stops[1:]):
+        if luma <= l1:
+            t = (luma - l0) / float(l1 - l0)
+            return tuple(round(c0[i] + (c1[i] - c0[i]) * t) for i in range(3))
+    return stops[-1][1]
+
+
+BODY = {}
+for _color in list(BODY_LUMA) + list(ACCENT):
+    if _color in BODY_LUMA:
+        BODY[_color] = (ramp_color(2, BODY_LUMA[_color]), ramp_color(3, BODY_LUMA[_color]))
+    else:
+        BODY[_color] = ACCENT[_color]
 PROJECTILE = {
     (236, 255, 168): ((255, 224, 150), (255, 232, 170)),
     (222, 229, 86): ((255, 164, 52), (255, 122, 40)),
