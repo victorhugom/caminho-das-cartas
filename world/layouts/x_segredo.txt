@@ -1,0 +1,10 @@
+scale: 2
+portal F x_from_d
+portal G x_to_d
+card C earth
+---
+ ..
+....
+.C.G
+..JF
+ ..

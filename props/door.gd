@@ -37,7 +37,9 @@ func _on_interactable_interact(_body:Node2D) -> void:
 	_leave_scene()
 
 func _leave_scene() -> void:
-	Globals.next_scence_path = target_scene_path
+	# Sprint 09C: a porta do Lobby aponta para o mapa antigo; a rota do mundo a leva para a regiao 01
+	Globals.current_run().world.arrival = ""
+	Globals.next_scence_path = WorldMap.redirect(target_scene_path)
 	Globals.previous_scence_path = get_tree().current_scene.scene_file_path
 	
 	Globals.player.get_parent().remove_child(Globals.player)		

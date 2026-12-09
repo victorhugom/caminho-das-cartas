@@ -429,6 +429,15 @@ func _play(prefix: String) -> void:
 		animated.play(anim)
 
 
+## Encontros (Sprint 09C): sobrou so o Xama (sem aliados nem ataque). Muda a ancora para perto do jogador e sai do
+## recuo/espera, para ele ficar ao alcance em vez de obrigar uma cacada pelo mapa. Nao muda nenhum atributo.
+func rally_to(point: Vector2) -> void:
+	_anchor = point
+	hold_left = 0.0
+	if state == State.HOLD:
+		state = State.IDLE
+
+
 ## cenarios/playtest: libera a recarga para a proxima conjuracao acontecer ja
 func force_cast_ready() -> void:
 	cooldown_left = 0.0

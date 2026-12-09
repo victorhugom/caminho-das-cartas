@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://encounters/encounter_definition.gd" id="1_hv8ar"]
+
+[resource]
+script = ExtResource("1_hv8ar")
+id = &"r01_despertar"
+title = "O Despertar"
+budget = {
+"melee_t1": 3
+}
+max_alive = 1
+spawn_interval = 2.5
+first_wave = 1
+intro_order = Array[String]([])
+intro_after = {}
+max_alive_per_id = {}
+activation = 0
+activation_delay = 1.5
+telegraph_seconds = 0.9
+min_spawn_distance = 150.0
+reward = 1
+reward_value = "water"
+locks_exits = true
+seed_value = 11

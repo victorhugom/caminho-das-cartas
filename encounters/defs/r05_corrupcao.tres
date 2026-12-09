@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://encounters/encounter_definition.gd" id="1_0pbwx"]
+
+[resource]
+script = ExtResource("1_0pbwx")
+id = &"r05_corrupcao"
+title = "A Corrupcao"
+budget = {
+"eye_t1": 4,
+"eye_t2": 6,
+"eye_t3": 4,
+"melee_t1": 8,
+"melee_t2": 10,
+"melee_t3": 4,
+"xama_t1": 4
+}
+max_alive = 12
+spawn_interval = 1.6
+first_wave = 4
+intro_order = Array[String](["melee_t1", "eye_t1", "melee_t2", "xama_t1", "eye_t2", "melee_t3", "eye_t3"])
+intro_after = {
+"eye_t2": 12,
+"eye_t3": 26,
+"melee_t2": 6,
+"melee_t3": 20,
+"xama_t1": 8
+}
+max_alive_per_id = {
+"eye_t2": 3,
+"eye_t3": 2,
+"melee_t3": 2,
+"xama_t1": 2
+}
+activation = 0
+activation_delay = 1.0
+telegraph_seconds = 0.9
+min_spawn_distance = 160.0
+reward = 3
+reward_value = "2"
+locks_exits = true
+seed_value = 66

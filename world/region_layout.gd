@@ -1,0 +1,126 @@
+class_name RegionLayout
+extends RefCounted
+## Planta autoral de uma regiao em texto (world/layouts/<id>.txt) -> celulas por marcador. NAO e geracao procedural:
+## o texto e desenhado a partir da grade do Mapa Mestre V02 e este parser so o le (deterministico).
+## Cabecalho (antes da linha `---`):  scale: 2 | portal <char> <portal_id> | card <char> <card_id> | heal <char> <n>
+## Legenda: espaco = Vazio, `.` piso, `,` trilha de terra, `#` obstaculo (ruina), `s` spawn, `J` inicio,
+## `t` gatilho do combate, `R` recompensa do encontro, `B`/`U` marcadores do boss/purificacao;
+## letras de portal/carta/cura vem do cabecalho.
+
+const FLOOR_CHARS := ".,#sJtRBUX"
+
+var scale := 2
+var width := 0
+var height := 0
+var rows: PackedStringArray = []
+var cells: Dictionary = {}  # char -> Array[Vector2i]
+var portals: Dictionary = {}  # char -> portal id
+var cards: Dictionary = {}  # char -> card id
+var heals: Dictionary = {}  # char -> vida
+
+
+static func load_file(path: String) -> RegionLayout:
+	if not FileAccess.file_exists(path):
+		return null
+	return parse(FileAccess.get_file_as_string(path))
+
+
+static func parse(text: String) -> RegionLayout:
+	var layout := RegionLayout.new()
+	var in_rows := false
+	for raw in text.replace("\r", "").split("\n"):
+		if not in_rows:
+			var line := raw.strip_edges()
+			if line == "---":
+				in_rows = true
+			elif line.begins_with("scale:"):
+				layout.scale = maxi(int(line.substr(6).strip_edges()), 1)
+			elif line.begins_with("portal "):
+				var parts := line.split(" ", false)
+				if parts.size() >= 3:
+					layout.portals[parts[1]] = parts[2]
+			elif line.begins_with("card "):
+				var parts := line.split(" ", false)
+				if parts.size() >= 3:
+					layout.cards[parts[1]] = parts[2]
+			elif line.begins_with("heal "):
+				var parts := line.split(" ", false)
+				if parts.size() >= 3:
+					layout.heals[parts[1]] = int(parts[2])
+			continue
+		layout.rows.append(raw)
+	while not layout.rows.is_empty() and layout.rows[layout.rows.size() - 1].strip_edges() == "":
+		layout.rows.remove_at(layout.rows.size() - 1)
+	layout.height = layout.rows.size()
+	for y in layout.height:
+		layout.width = maxi(layout.width, layout.rows[y].length())
+		for x in layout.rows[y].length():
+			var ch := layout.rows[y][x]
+			if ch != " ":
+				if not layout.cells.has(ch):
+					layout.cells[ch] = []
+				(layout.cells[ch] as Array).append(Vector2i(x, y))
+	return layout
+
+
+func cells_of(ch: String) -> Array:
+	return cells.get(ch, [])
+
+
+func is_floor_char(ch: String) -> bool:
+	return FLOOR_CHARS.contains(ch) or portals.has(ch) or cards.has(ch) or heals.has(ch)
+
+
+func floor_cells() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in height:
+		for x in rows[y].length():
+			if is_floor_char(rows[y][x]):
+				out.append(Vector2i(x, y))
+	return out
+
+
+func char_at(cell: Vector2i) -> String:
+	if cell.y < 0 or cell.y >= height or cell.x < 0 or cell.x >= rows[cell.y].length():
+		return " "
+	return rows[cell.y][cell.x]
+
+
+## Celulas livres para andar (piso que nao e obstaculo), conectadas por 4 vizinhos a partir de `from`.
+func reachable_from(from: Vector2i) -> Dictionary:
+	var seen := {from: true}
+	var queue: Array[Vector2i] = [from]
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_back()
+		for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + step
+			var ch := char_at(next)
+			if seen.has(next) or ch == " " or ch == "#" or not is_floor_char(ch):
+				continue
+			seen[next] = true
+			queue.append(next)
+	return seen
+
+
+## Validacao estrutural usada pelo teste generico: toda celula de interesse tem de ser alcancavel a pe.
+func problems() -> PackedStringArray:
+	var out := PackedStringArray()
+	if width == 0 or height == 0:
+		out.append("planta vazia")
+		return out
+	var start: Array = cells_of("J")
+	if start.is_empty():
+		out.append("sem marcador de inicio J")
+		return out
+	var reach := reachable_from(start[0])
+	for ch: String in cells:
+		if ch == "#" or ch == "." or ch == ",":
+			continue
+		for cell: Vector2i in cells[ch]:
+			if not reach.has(cell) and ch != "t":
+				out.append("marcador '%s' em %s inalcancavel a pe" % [ch, cell])
+	var trigger: Array = cells_of("t")
+	for cell: Vector2i in cells_of("J"):
+		if trigger.has(cell):
+			out.append("o inicio nao pode estar dentro do gatilho de combate")
+	return out

@@ -20,7 +20,10 @@ const SEQUENCE: Array[String] = [
 
 
 static func profile_id_for(scene_path: String) -> String:
-	return SCENES.get(scene_path, "")
+	if SCENES.has(scene_path):
+		return SCENES[scene_path]
+	# Sprint 09C: as regioes do Mundo do Vazio declaram o perfil no WorldMap (a rota e a unica tabela das regioes)
+	return str(WorldMap.region(WorldMap.region_of_scene(scene_path)).get("profile", ""))
 
 
 static func load_profile(profile_name: String) -> EnvironmentProfile:

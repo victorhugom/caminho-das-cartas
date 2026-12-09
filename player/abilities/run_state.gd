@@ -39,6 +39,8 @@ var items: Array[InventoryItem] = []
 ## World pickups already collected in THIS run (key = PickableItem.run_key). A new run starts empty, so the
 ## cards and keys of the dungeons are there again. One-time rewards live in the profile (claimed_spots), not here.
 var collected_spots := {}
+## Sprint 09C: o percurso do Mundo do Vazio (encontros, recompensas unicas, tempos); morre com a run
+var world := WorldState.new()
 
 
 ## `reserve` = cards that start in the reserve. Production: none (cards come from exploration); the playtest value
