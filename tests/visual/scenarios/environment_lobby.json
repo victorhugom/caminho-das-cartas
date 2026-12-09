@@ -1,0 +1,60 @@
+{
+  "name": "environment_lobby",
+  "description": "SPRINT 08: the lobby keeps its approved M2 look under profile 01 (no atlas swap, same cool ambient), now with local light, discrete particles and fog; then fog off for comparison.",
+  "scene": "res://levels/lobby.tscn",
+  "seed": 810,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 60,
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "EnvironmentController",
+      "method": "debug_switches",
+      "args": [
+        true,
+        1.0,
+        true,
+        true
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 30,
+      "node": "EnvironmentController",
+      "method": "debug_switches",
+      "args": [
+        false,
+        1.0,
+        true,
+        true
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "lobby_fog_on"
+    },
+    {
+      "frame": 50,
+      "name": "lobby_fog_off"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "fog_on",
+      "node": "EnvironmentController",
+      "prop": "fog_on"
+    }
+  ]
+}

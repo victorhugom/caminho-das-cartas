@@ -1,0 +1,79 @@
+{
+  "name": "environment_dungeon",
+  "description": "SPRINT 08: dungeon_1 with the interior profile (no sky or outdoor fog, local cold light + particles + discrete corruption), then the same room forced to an outdoor profile to prove the difference.",
+  "scene": "res://levels/dungeons/dungeon_1.tscn",
+  "seed": 809,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 42,
+  "inputs": [
+    {
+      "op": "spawn",
+      "frame": 1,
+      "scene": "res://player/player.tscn",
+      "parent": ".",
+      "name": "Player",
+      "pos": "Vector2(1264, 540)"
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "Player",
+      "method": "debug_equip",
+      "args": [
+        [
+          "fire",
+          "water",
+          "wind"
+        ]
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 3,
+      "node": "EnvironmentController",
+      "method": "debug_switches",
+      "args": [
+        true,
+        1.0,
+        true,
+        true
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 24,
+      "node": "EnvironmentController",
+      "method": "debug_profile",
+      "args": [
+        2,
+        true
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "dungeon_profile"
+    },
+    {
+      "frame": 36,
+      "name": "dungeon_with_outdoor_profile_for_comparison"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "decor_count",
+      "node": "EnvironmentController",
+      "prop": "decor_count"
+    }
+  ]
+}

@@ -8,7 +8,8 @@ extends Node2D
 ## z_index -1 e as camadas de chao sobem para -2 (so em memoria); decoracao em pe (raizes, flores, plantas, arvores)
 ## entra no y-sort da raiz da cena, entao o jogador passa atras/na frente por Y como com qualquer prop.
 ## Legibilidade: fora de caminhos (Paths), de celulas ocupadas por camadas de obstaculos e de 72 px de qualquer
-## ator/prop/porta que ja esteja no mapa; arvores e arcos so se o perfil pedir, e sempre em baixa quantidade.
+## prop/porta fixo do mapa (jogador e inimigos se movem: nao entram na conta, o desenho e estavel);
+## arvores e arcos so se o perfil pedir, e sempre em baixa quantidade.
 
 const DIR := "res://assets/environment/corruption/%s/%s"
 const MAX_DECOR := 480
@@ -143,7 +144,8 @@ func _free_cells(level: Node2D, ground: TileMapLayer) -> Array[Vector2i]:
 	var anchors: Array[Vector2] = []
 	for child in level.get_children():
 		if child is Node2D and not (child is TileMapLayer) and not (child is CorruptionDecor):
-			if child is Player or child.is_in_group("enemies") or not (child is Sprite2D):
+			# so o que NAO se move: jogador e inimigos andam, e a decoracao nao pode mudar de lugar a cada reconstrucao
+			if not (child is CharacterBody2D) and not (child is Sprite2D):
 				_collect_anchors(child, anchors)
 	var occupied := {}
 	for layer in blockers:

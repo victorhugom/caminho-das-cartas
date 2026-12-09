@@ -152,8 +152,16 @@
       "name": "p06_boss"
     },
     {
+      "frame": 79,
+      "name": "p06_boss_next"
+    },
+    {
       "frame": 94,
       "name": "p06_fog_off"
+    },
+    {
+      "frame": 95,
+      "name": "p06_fog_off_next"
     },
     {
       "frame": 110,
