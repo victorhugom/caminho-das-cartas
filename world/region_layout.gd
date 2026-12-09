@@ -3,6 +3,7 @@ extends RefCounted
 ## Planta autoral de uma regiao em texto (world/layouts/<id>.txt) -> celulas por marcador. NAO e geracao procedural:
 ## o texto e desenhado a partir da grade do Mapa Mestre V02 e este parser so o le (deterministico).
 ## Cabecalho (antes da linha `---`):  scale: 2 | portal <char> <portal_id> | card <char> <card_id> | heal <char> <n>
+## | entrance <char> <identidade> (Sprint 09D: a celula marca o MEIO DA BASE da fachada, ver DungeonEntrance)
 ## Legenda: espaco = Vazio, `.` piso, `,` trilha de terra, `#` obstaculo (ruina), `s` spawn, `J` inicio,
 ## `t` gatilho do combate, `R` recompensa do encontro, `B`/`U` marcadores do boss/purificacao;
 ## letras de portal/carta/cura vem do cabecalho.
@@ -17,6 +18,7 @@ var cells: Dictionary = {}  # char -> Array[Vector2i]
 var portals: Dictionary = {}  # char -> portal id
 var cards: Dictionary = {}  # char -> card id
 var heals: Dictionary = {}  # char -> vida
+var entrances: Dictionary = {}  # char -> identidade de dungeon (DungeonIdentity)
 
 
 static func load_file(path: String) -> RegionLayout:
@@ -43,6 +45,10 @@ static func parse(text: String) -> RegionLayout:
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
 					layout.cards[parts[1]] = parts[2]
+			elif line.begins_with("entrance "):
+				var parts := line.split(" ", false)
+				if parts.size() >= 3:
+					layout.entrances[parts[1]] = parts[2]
 			elif line.begins_with("heal "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
@@ -68,7 +74,7 @@ func cells_of(ch: String) -> Array:
 
 
 func is_floor_char(ch: String) -> bool:
-	return FLOOR_CHARS.contains(ch) or portals.has(ch) or cards.has(ch) or heals.has(ch)
+	return FLOOR_CHARS.contains(ch) or portals.has(ch) or cards.has(ch) or heals.has(ch) or entrances.has(ch)
 
 
 func floor_cells() -> Array[Vector2i]:
@@ -95,7 +101,7 @@ func reachable_from(from: Vector2i) -> Dictionary:
 		for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			var next: Vector2i = cell + step
 			var ch := char_at(next)
-			if seen.has(next) or ch == " " or ch == "#" or not is_floor_char(ch):
+			if seen.has(next) or ch == " " or ch == "#" or entrances.has(ch) or not is_floor_char(ch):
 				continue
 			seen[next] = true
 			queue.append(next)
@@ -114,7 +120,7 @@ func problems() -> PackedStringArray:
 		return out
 	var reach := reachable_from(start[0])
 	for ch: String in cells:
-		if ch == "#" or ch == "." or ch == ",":
+		if ch == "#" or ch == "." or ch == "," or entrances.has(ch):
 			continue
 		for cell: Vector2i in cells[ch]:
 			if not reach.has(cell) and ch != "t":

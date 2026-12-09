@@ -27,6 +27,7 @@ var enemies_root: Node2D
 var encounter: EncounterController
 var portals: Dictionary = {}  # id -> RegionPortal
 var pedestals: Array[RegionPedestal] = []
+var entrances: Array[DungeonEntrance] = []
 var player: Node2D
 var spawn_positions: Array[Vector2] = []
 var arena_rect := Rect2()
@@ -53,6 +54,7 @@ func _ready() -> void:
 	_collect_points()
 	_place_player()
 	_build_portals()
+	_build_entrances()
 	_build_pedestals()
 	_build_encounter()
 	_apply_locks()
@@ -153,6 +155,18 @@ func _build_portals() -> void:
 	# o jogador ja foi posto antes dos portais existirem: reposiciona pela chegada pareada
 	if world.arrival != "" and portals.has(world.arrival):
 		player.global_position = (portals[world.arrival] as RegionPortal).arrival_position()
+
+
+## Entradas de dungeon (Sprint 09D): fachada + colisao da base na celula marcada (`entrance <char> <identidade>`).
+## Marco visual/fisico: nao liga cenas (a conectividade e a do WorldMap e das portas de levels/main.tscn).
+func _build_entrances() -> void:
+	for ch: String in layout.entrances:
+		for cell: Vector2i in layout.cells_of(ch):
+			var node := DungeonEntrance.new()
+			node.setup(layout.entrances[ch])
+			node.position = cell_to_world(cell)
+			add_child(node)
+			entrances.append(node)
 
 
 ## Saidas principais so abrem quando o encontro da regiao termina; as opcionais so fecham enquanto ha combate.

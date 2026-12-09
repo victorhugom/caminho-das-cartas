@@ -1,0 +1,31 @@
+{
+ "fonte": "OMDC_Dungeons_Implementacao_V02",
+ "sha_pacotes": {
+  "OMDC_Dungeons_Identidade_V01.zip": "24300c2db4022a7760584f6e280094118ae72c1ff96fd34a18c2f3d67822e25b",
+  "OMDC_Fortaleza_Perspectiva_V02.zip": "646ded72fc125a9932dd84b0c672eb4a7ed9e0d7a6c837b6e931e67d014d319a",
+  "fortaleza_entrada_v02": "8d5fc7ad73a96dc4f411c19b98fbb2d5526ad68655550611377e2a401fbc3a4e"
+ },
+ "conjuntos": {
+  "castelinho": {
+   "gerado_de": "01_castelinho",
+   "sha256": {
+    "Tilesets.png": "d2c6fab69e8acb004cc3476951aead5cce99a28de58ef0cfa0017f92a7989c41",
+    "entrada.png": "ee5d3d91cf313e0cbbabd35e26d880b43a5df01f878da54ee689d0f40c69f461"
+   }
+  },
+  "alcapao": {
+   "gerado_de": "02_alcapao",
+   "sha256": {
+    "Tilesets.png": "44d9d31b205603ceb9718e23b050d2a4557520c32ae7c551cb55435bedb473c1",
+    "entrada.png": "32e7ad345c8334c013067e6565d10bc7a183dfec0a42a8ad7fd9f66990a0cdf5"
+   }
+  },
+  "fortaleza": {
+   "gerado_de": "03_fortaleza",
+   "sha256": {
+    "Tilesets.png": "b5df3273078414408260967259f7be776a6d73bced1f9135df18043ca23554d2",
+    "entrada.png": "8d5fc7ad73a96dc4f411c19b98fbb2d5526ad68655550611377e2a401fbc3a4e"
+   }
+  }
+ }
+}

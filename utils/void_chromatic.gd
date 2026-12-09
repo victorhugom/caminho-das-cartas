@@ -38,6 +38,14 @@ var atlas_dir := ATLAS_DIR
 var _level: Node
 var _modulate: CanvasModulate
 var _original_modulate := Color.WHITE
+## Sprint 09D: identidade arquitetonica do interior (DungeonIdentity). So o Tilesets.png muda (paredes DGwall + piso
+## mesclados sobre o atlas dessaturado); vegetacao/props seguem a pasta de atlas. "" = sem identidade (regioes, lobby).
+var identity := ""
+## Textura ORIGINAL de cada source do TileSet compartilhado (source -> Texture2D), guardada na primeira troca e nunca
+## sobrescrita. Sem isso, dois skins sobrepostos (cena nova entra antes da antiga sair) gravariam a textura ja trocada
+## como "original" e ela vazaria entre cenas. Fica em memoria (nunca no .tres: nao e metadado do recurso).
+static var _pristine: Dictionary = {}
+
 var _tile_restore: Array = []  # [{source: TileSetAtlasSource, texture: Texture2D}]
 var _bg_restore: Array = []  # [{data: TileData, material: Material}]
 
@@ -55,6 +63,7 @@ static func attach(level: Node) -> VoidChromatic:
 
 func _ready() -> void:
 	_level = get_parent()
+	identity = DungeonIdentity.for_scene(_level.scene_file_path)
 	_modulate = _level.get_node_or_null("CanvasModulate") as CanvasModulate
 	if _modulate:
 		_original_modulate = _modulate.color
@@ -75,7 +84,7 @@ func set_atlas_dir(dir: String) -> void:
 		return
 	for r: Dictionary in _tile_restore:  # so troca as texturas (a cor ambiente e o fundo nao sao tocados)
 		var file := (r["texture"] as Texture2D).resource_path.get_file()
-		var tex := load(atlas_dir + file) as Texture2D
+		var tex := _atlas_for(file)
 		if tex != null:
 			(r["source"] as TileSetAtlasSource).texture = tex
 	_refresh_tilemaps()
@@ -125,16 +134,33 @@ func _swap_tiles() -> void:
 		var src := ts.get_source(ts.get_source_id(i)) as TileSetAtlasSource
 		if src == null or src.texture == null:
 			continue
-		var file := src.texture.resource_path.get_file()
+		var pristine := _pristine_of(src)
+		var file := pristine.resource_path.get_file()
 		if file in ATLASES:
-			var tex := load(atlas_dir + file) as Texture2D
+			var tex := _atlas_for(file)
 			if tex:
-				_tile_restore.append({"source": src, "texture": src.texture})
+				_tile_restore.append({"source": src, "texture": pristine})
 				src.texture = tex
 			else:
 				push_warning(
 					"VoidChromatic: missing %s%s (run tools/m2_chromatic/recolor.py --install)" % [atlas_dir, file]
 				)
+
+
+## Textura original do source (a primeira vista, nunca uma ja trocada por um skin).
+func _pristine_of(src: TileSetAtlasSource) -> Texture2D:
+	if not _pristine.has(src):
+		_pristine[src] = src.texture
+	return _pristine[src] as Texture2D
+
+
+## Atlas a aplicar para o arquivo `file`: identidade (so Tilesets.png) ou a pasta de atlas do perfil.
+func _atlas_for(file: String) -> Texture2D:
+	if identity != "" and file == "Tilesets.png":
+		var identity_atlas := load(DungeonIdentity.atlas_path(identity)) as Texture2D
+		if identity_atlas != null:
+			return identity_atlas
+	return load(atlas_dir + file) as Texture2D
 
 
 func _tint_background(tint: Color) -> void:
