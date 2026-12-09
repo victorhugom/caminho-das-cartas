@@ -235,6 +235,49 @@
       "scenarios": [
         "*"
       ]
+    },
+    {
+      "glob": "encounters/**",
+      "scenarios": [
+        "world_encounter_r01",
+        "world_portal_branch_04_d"
+      ]
+    },
+    {
+      "glob": "world/**",
+      "scenarios": [
+        "world_encounter_r01",
+        "world_portal_branch_04_d",
+        "world_region_01_despertar",
+        "world_region_02_primeiro_contato",
+        "world_region_03_descoberta",
+        "world_region_04_travessia",
+        "world_region_05_corrupcao",
+        "world_region_06_encontro",
+        "world_region_d_desafio",
+        "world_region_s_santuario",
+        "world_region_x_segredo"
+      ]
+    },
+    {
+      "glob": "levels/world/**",
+      "scenarios": [
+        "world_region_01_despertar",
+        "world_region_02_primeiro_contato",
+        "world_region_03_descoberta",
+        "world_region_04_travessia",
+        "world_region_05_corrupcao",
+        "world_region_06_encontro",
+        "world_region_d_desafio",
+        "world_region_s_santuario",
+        "world_region_x_segredo"
+      ]
+    },
+    {
+      "glob": "environment/profiles/01_ilha.tres",
+      "scenarios": [
+        "world_region_01_despertar"
+      ]
     }
   ],
   "non_behavioural": [

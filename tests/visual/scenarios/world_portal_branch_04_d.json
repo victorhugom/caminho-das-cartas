@@ -1,0 +1,127 @@
+{
+  "name": "world_portal_branch_04_d",
+  "description": "SPRINT 09C: viagem REAL entre regioes pelos portais do mapa mestre: 04 -> Desafio (portal opcional aberto porque o encontro do 04 esta READY) e Desafio -> 04. Prova a cena nova, a regiao corrente, a chegada ao lado do portal pareado, o estado do encontro do 04 intacto (READY, nada gerado, nenhuma recompensa) e que nao ha viagem recursiva (carencia). Um aperto de interagir antes do fim da carencia (frame 14, 0,5 s) NAO viaja; o segundo (frame 60) sim.",
+  "seed": 9402,
+  "frames": 480,
+  "scene": "res://levels/world/region_04_travessia.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.2"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(32, 672)"
+    },
+    {
+      "op": "action",
+      "frame": 14,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 16,
+      "action": "ui_interact",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 60,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 62,
+      "action": "ui_interact",
+      "pressed": false
+    },
+    {
+      "op": "set",
+      "frame": 250,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(800, 416)"
+    },
+    {
+      "op": "action",
+      "frame": 260,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 262,
+      "action": "ui_interact",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 10,
+      "name": "a_region_04_at_portal_d"
+    },
+    {
+      "frame": 200,
+      "name": "b_arrived_in_d"
+    },
+    {
+      "frame": 440,
+      "name": "c_back_in_04"
+    }
+  ],
+  "probes": [
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "region_id"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "still 04 right after the early press",
+      "probe": "region",
+      "always": "\"04_travessia\"",
+      "from": 1,
+      "to": 30
+    },
+    {
+      "name": "reaches the Desafio",
+      "probe": "region",
+      "eventually": "\"d_desafio\"",
+      "from": 62,
+      "to": 250
+    },
+    {
+      "name": "back in 04",
+      "probe": "region",
+      "eventually": "\"04_travessia\"",
+      "from": 270,
+      "to": 480
+    },
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

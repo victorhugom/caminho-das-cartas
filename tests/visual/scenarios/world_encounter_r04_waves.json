@@ -1,0 +1,233 @@
+{
+  "name": "world_encounter_r04_waves",
+  "description": "SPRINT 09C: encontro REAL do 04 (25 inimigos, teto 8 simultaneos, Xama a partir do 5o gerado, no maximo 1 vivo). O jogador cruza o gatilho; a cada 7 s os vivos sao derrotados pelo dano normal, forcando ondas. Prova: orcamento exato, nunca mais de 8 vivos, nenhum perdido, Xama so depois do 4o, no maximo 1 Xama vivo, termina uma vez (CLEARED) e libera as saidas.",
+  "seed": 9403,
+  "frames": 2400,
+  "scene": "res://levels/world/region_04_travessia.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "0.9"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(672, 288)"
+    },
+    {
+      "op": "call",
+      "frame": 240,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 450,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 660,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 870,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 1080,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 1290,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 1500,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 1710,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 1920,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 2130,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 200,
+      "name": "a_first_wave"
+    },
+    {
+      "frame": 600,
+      "name": "b_mid"
+    },
+    {
+      "frame": 1500,
+      "name": "c_late"
+    },
+    {
+      "frame": 2380,
+      "name": "d_end"
+    }
+  ],
+  "probes": [
+    {
+      "name": "state",
+      "node": "Encounter",
+      "prop": "state"
+    },
+    {
+      "name": "spawned",
+      "node": "Encounter",
+      "prop": "plan:spawned"
+    },
+    {
+      "name": "alive",
+      "node": "Encounter",
+      "prop": "plan:alive"
+    },
+    {
+      "name": "killed",
+      "node": "Encounter",
+      "prop": "plan:killed"
+    },
+    {
+      "name": "lost",
+      "node": "Encounter",
+      "prop": "plan:lost"
+    },
+    {
+      "name": "by_id",
+      "node": "Encounter",
+      "prop": "plan:alive_by_id"
+    },
+    {
+      "name": "exit_main_locked",
+      "node": "Portal_04_to_05",
+      "prop": "locked"
+    }
+  ],
+  "expect": [
+    {
+      "name": "becomes ACTIVE",
+      "probe": "state",
+      "eventually": "1",
+      "from": 1,
+      "to": 200
+    },
+    {
+      "name": "25 spawned",
+      "probe": "spawned",
+      "eventually": "25",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "25 killed",
+      "probe": "killed",
+      "eventually": "25",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "none lost",
+      "probe": "lost",
+      "always": "0",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "CLEARED",
+      "probe": "state",
+      "eventually": "2",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "main exit locked before",
+      "probe": "exit_main_locked",
+      "eventually": "true",
+      "from": 1,
+      "to": 200
+    },
+    {
+      "name": "main exit open at the end",
+      "probe": "exit_main_locked",
+      "final": "false"
+    },
+    {
+      "name": "never 9 alive",
+      "probe": "alive",
+      "never": "9",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "never 10 alive",
+      "probe": "alive",
+      "never": "10",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "never 11 alive",
+      "probe": "alive",
+      "never": "11",
+      "from": 1,
+      "to": 2400
+    },
+    {
+      "name": "never 12 alive",
+      "probe": "alive",
+      "never": "12",
+      "from": 1,
+      "to": 2400
+    }
+  ]
+}
