@@ -19,12 +19,31 @@ static func grant(
 		EncounterDefinition.Reward.MANA_ORB:
 			var taken: float = player.mana.add(AbilityTuning.MANA_ORB_AMOUNT, &"orb")
 			return "Orbe de mana (+%d)" % int(roundf(taken))
+		EncounterDefinition.Reward.UPGRADE:
+			return _grant_upgrade(player, StringName(value), claim_key)
 		EncounterDefinition.Reward.HEAL:
 			var health := player.get_node_or_null("Health") as Health
 			if health != null:
 				health.increase_health(int(value))
 			return "Recuperacao (+%d vida)" % int(value)
 	return ""
+
+
+## Melhoria de uso unico (p.ex. Expansao Arcana): MESMO caminho do pickup existente (perfil permanente + carta de uso
+## unico na reserva). Se o perfil ja a encontrou/consumiu, paga o orbe de mana alternativo (uma vez por run).
+static func _grant_upgrade(player: Node, upgrade: StringName, claim_key: String) -> String:
+	var profile := Globals.current_profile()
+	var name_text := UpgradeCatalog.display_name(upgrade)
+	if profile.is_found(upgrade) or profile.is_consumed(upgrade) or profile.is_spot_claimed(claim_key):
+		var taken: float = player.mana.add(AbilityTuning.MANA_ORB_AMOUNT, &"orb")
+		return "Orbe de mana (+%d): %s ja obtida" % [int(roundf(taken)), name_text]
+	profile.find_single_use(upgrade, claim_key)
+	if Globals.save_profile() != OK:
+		profile.found.erase(String(upgrade))
+		return "Nao foi possivel salvar o progresso"
+	if player.run_cards != null:
+		player.run_cards.acquire(upgrade)
+	return "Melhoria: %s" % name_text
 
 
 static func _grant_card(player: Node, card: StringName, claim_key: String) -> String:
@@ -47,4 +66,6 @@ static func describe(kind: EncounterDefinition.Reward, value: String) -> String:
 			return "orbe de mana"
 		EncounterDefinition.Reward.HEAL:
 			return "cura %s" % value
+		EncounterDefinition.Reward.UPGRADE:
+			return "melhoria %s" % value
 	return "nenhuma"

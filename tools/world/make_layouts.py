@@ -51,11 +51,11 @@ make("01_despertar", 16, 12, 2, [S, "portal E 01_to_02", "card C water"],
      obstacles=[(4, 3, 2, 2), (11, 3, 2, 2)], spawns=[(6, 4), (10, 6), (13, 8)],
      marks=[(0, 5, "E"), (6, 10, "J"), (8, 7, "C"), (8, 2, "R")], triggers=[(5, 6, 6, 1)])
 # 02 Primeiro Contato (20x15): chegada ao sul (10,14), saida a leste (19,7)
-make("02_primeiro_contato", 20, 15, 2, [S, "portal A 02_from_01", "portal E 02_to_03", "card C earth"],
+make("02_primeiro_contato", 20, 15, 2, [S, "portal A 02_from_01", "portal E 02_to_03"],
      obstacles=[(5, 4, 3, 3), (13, 8, 3, 3)], spawns=[(3, 3), (17, 3), (3, 11), (17, 11)],
      marks=[(10, 14, "A"), (19, 7, "E"), (10, 12, "J"), (10, 2, "R")], triggers=[(7, 9, 6, 1)])
 # 03 A Descoberta (19x17): chegada oeste (0,9), saida oeste (0,3); santuario de cartas ao sul
-make("03_descoberta", 19, 17, 2, [S, "portal A 03_from_02", "portal E 03_to_04", "card C water", "card D earth", "card F wind"],
+make("03_descoberta", 19, 17, 2, [S, "portal A 03_from_02", "portal E 03_to_04", "card C fire", "card D earth", "card F life"],
      obstacles=[(7, 5, 5, 4)], spawns=[(3, 3), (16, 3), (5, 11), (16, 10), (9, 3), (9, 11)],
      marks=[(0, 9, "A"), (0, 3, "E"), (2, 8, "J"), (7, 14, "C"), (9, 14, "D"), (11, 14, "F"), (9, 1, "R")],
      triggers=[(4, 12, 11, 1)])
@@ -81,6 +81,6 @@ make("d_desafio", 13, 10, 2, [S, "portal F d_from_04", "portal G d_to_04", "port
 make("s_santuario", 12, 11, 2, [S, "portal F s_from_04", "portal G s_to_04", "heal H 2"],
      marks=[(0, 6, "G"), (1, 6, "F"), (2, 6, "J"), (7, 4, "H")])
 # ? Segredo (4x5): recompensa oculta
-make("x_segredo", 4, 5, 1, [S, "portal F x_from_d", "portal G x_to_d", "card C earth"],
+make("x_segredo", 4, 5, 1, [S, "portal F x_from_d", "portal G x_to_d", "card C life"],
      marks=[(3, 2, "G"), (3, 3, "F"), (2, 3, "J"), (1, 2, "C")])
 print("ok")

@@ -1,0 +1,173 @@
+{
+  "name": "world_encounter_r01",
+  "description": "SPRINT 09C: encontro REAL da regiao 01 (3 Porradeirinhos, um por vez). O jogador entra no gatilho; o aviso no chao aparece; um inimigo por vez; cada um e abatido pelo caminho normal de dano; ao esgotar o orcamento e zerar os vivos o encontro termina UMA vez, o portal de saida abre e a carta de recompensa surge no pedestal.",
+  "seed": 9401,
+  "frames": 560,
+  "scene": "res://levels/world/region_01_despertar.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.2"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(512, 420)"
+    },
+    {
+      "op": "call",
+      "frame": 150,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 290,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 430,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "a_entry_before_trigger"
+    },
+    {
+      "frame": 75,
+      "name": "b_telegraph"
+    },
+    {
+      "frame": 130,
+      "name": "c_first_enemy"
+    },
+    {
+      "frame": 300,
+      "name": "d_second_enemy"
+    },
+    {
+      "frame": 520,
+      "name": "e_cleared_reward_portal"
+    }
+  ],
+  "probes": [
+    {
+      "name": "state",
+      "node": "Encounter",
+      "prop": "state"
+    },
+    {
+      "name": "spawned",
+      "node": "Encounter",
+      "prop": "plan:spawned"
+    },
+    {
+      "name": "alive",
+      "node": "Encounter",
+      "prop": "plan:alive"
+    },
+    {
+      "name": "killed",
+      "node": "Encounter",
+      "prop": "plan:killed"
+    },
+    {
+      "name": "exit_locked",
+      "node": "Portal_01_to_02",
+      "prop": "locked"
+    }
+  ],
+  "expect": [
+    {
+      "name": "starts READY (0)",
+      "probe": "state",
+      "eventually": "0",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "name": "becomes ACTIVE (1)",
+      "probe": "state",
+      "eventually": "1",
+      "from": 10,
+      "to": 120
+    },
+    {
+      "name": "3 spawned in total",
+      "probe": "spawned",
+      "eventually": "3",
+      "from": 300,
+      "to": 560
+    },
+    {
+      "name": "3 killed",
+      "probe": "killed",
+      "eventually": "3",
+      "from": 400,
+      "to": 560
+    },
+    {
+      "name": "CLEARED (2)",
+      "probe": "state",
+      "eventually": "2",
+      "from": 440,
+      "to": 560
+    },
+    {
+      "name": "exit portal locked before",
+      "probe": "exit_locked",
+      "eventually": "true",
+      "from": 1,
+      "to": 100
+    },
+    {
+      "name": "exit portal open after",
+      "probe": "exit_locked",
+      "eventually": "false",
+      "from": 470,
+      "to": 560
+    },
+    {
+      "name": "never 2 alive at once",
+      "probe": "alive",
+      "never": "2",
+      "from": 1,
+      "to": 560
+    },
+    {
+      "name": "never 3 alive at once",
+      "probe": "alive",
+      "never": "3",
+      "from": 1,
+      "to": 560
+    },
+    {
+      "name": "never 4 alive at once",
+      "probe": "alive",
+      "never": "4",
+      "from": 1,
+      "to": 560
+    }
+  ]
+}

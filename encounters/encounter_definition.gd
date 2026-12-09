@@ -5,7 +5,7 @@ extends Resource
 ## Criar/editar: .\tools\edit-encounter.ps1 (ver docs/level-design.md). Valores provisorios (nao e balanceamento).
 
 enum Activation { ENTER, MANUAL }
-enum Reward { NONE, CARD, MANA_ORB, HEAL }
+enum Reward { NONE, CARD, MANA_ORB, HEAL, UPGRADE }
 
 @export var id: StringName = &""
 @export var title := ""
@@ -76,6 +76,8 @@ func problems() -> PackedStringArray:
 			out.append("max_alive_per_id invalido: %s" % str(key))
 	if reward == Reward.CARD and not CardCatalog.has(StringName(reward_value)):
 		out.append("recompensa de carta desconhecida: %s" % reward_value)
+	if reward == Reward.UPGRADE and not UpgradeCatalog.has(StringName(reward_value)):
+		out.append("recompensa de melhoria desconhecida: %s" % reward_value)
 	if reward == Reward.HEAL and int(reward_value) <= 0:
 		out.append("recompensa de cura precisa de um valor positivo")
 	return out

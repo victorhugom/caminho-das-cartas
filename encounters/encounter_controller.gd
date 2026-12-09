@@ -249,6 +249,17 @@ func claim_reward() -> String:
 	return text
 
 
+## Gancho de cenarios/playtest (DEBUG): mata todos os vivos pelo caminho normal de dano (morte e abate reais).
+func debug_kill_all() -> int:
+	var count := 0
+	for enemy in enemies.duplicate():
+		var health := enemy.get_node_or_null("Health") as Health
+		if health != null and is_instance_valid(enemy):
+			health.apply_damage(float(health.current_health), null)
+			count += 1
+	return count
+
+
 func reward_available() -> bool:
 	return (
 		state == WorldState.Encounter.CLEARED

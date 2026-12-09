@@ -1,7 +1,6 @@
 scale: 2
 portal A 02_from_01
 portal E 02_to_03
-card C earth
 ---
   ................
   ................

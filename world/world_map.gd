@@ -17,7 +17,7 @@ const REGIONS := {
 	{
 		"scene": DIR + "region_01_despertar.tscn",
 		"title": "O Despertar",
-		"profile": "01_despertar",
+		"profile": "01_ilha",
 		"encounter": "r01_despertar",
 		"kind": "main"
 	},

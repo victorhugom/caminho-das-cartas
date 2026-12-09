@@ -10,6 +10,8 @@ static func setup(player: Player) -> void:
 		EnvironmentPlaytest.setup(player)
 	if EnemyPlaytest.enabled():
 		EnemyPlaytest.setup(player)
+	if WorldPlaytest.enabled():
+		WorldPlaytest.setup(player)  # Sprint 09C: percurso do Mundo do Vazio (debug)
 	if not player.abilities_enabled():
 		return
 	if UiPlaytest.enabled():

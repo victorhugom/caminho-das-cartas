@@ -1,0 +1,42 @@
+{
+  "name": "world_region_02_primeiro_contato",
+  "description": "SPRINT 09C: a regiao 02_primeiro_contato construida da planta (terreno, portais, pedestais, perfil ambiental): vista do jogador (zoom do jogo) e vista ampla da ilha inteira.",
+  "seed": 9301,
+  "frames": 60,
+  "scene": "res://levels/world/region_02_primeiro_contato.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 30,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "0.5"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "player_view"
+    },
+    {
+      "frame": 50,
+      "name": "island_view"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": []
+}

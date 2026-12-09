@@ -44,7 +44,8 @@ var _bg_restore: Array = []  # [{data: TileData, material: Material}]
 
 ## Adds the skin to `level` when the level is part of the Void world; returns null for any other scene.
 static func attach(level: Node) -> VoidChromatic:
-	if not LEVELS.has(level.scene_file_path):
+	# Sprint 09C: as regioes do Mundo do Vazio (WorldMap) tambem recebem a pele; o perfil ambiental escolhe o atlas
+	if not LEVELS.has(level.scene_file_path) and WorldMap.region_of_scene(level.scene_file_path) == "":
 		return null
 	var skin := VoidChromatic.new()
 	skin.name = "VoidChromatic"

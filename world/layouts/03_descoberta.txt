@@ -1,9 +1,9 @@
 scale: 2
 portal A 03_from_02
 portal E 03_to_04
-card C water
+card C fire
 card D earth
-card F wind
+card F life
 ---
   ...............
   .......R.......
