@@ -113,11 +113,11 @@ func test_earth_kills_a_three_hp_eye_with_one_hit() -> void:
 
 func test_the_experimental_card_numbers_of_the_final_refinement() -> void:
 	var expected := {
-		&"basic": [1.0, 0.0, 0.45],
-		&"fire": [2.5, 12.0, 0.90],  # V22 Fogo V04 (D-112): 0.50 -> 0.90 s
-		&"water": [1.5, 8.0, 0.35],
-		&"wind": [2.0, 15.0, 0.75],
-		&"earth": [3.0, 10.0, 1.10],
+		&"basic": [1.0, 1.0, 0.45],  # mana in whole units since Sprint 05 (provisional costs)
+		&"fire": [2.5, 4.0, 0.90],  # V22 Fogo V04 (D-112): 0.50 -> 0.90 s
+		&"water": [1.5, 2.0, 0.35],
+		&"wind": [2.0, 5.0, 0.75],
+		&"earth": [3.0, 3.0, 1.10],
 	}
 	for id: StringName in expected:
 		var def := AbilityTuning.get_def(id)
@@ -126,7 +126,7 @@ func test_the_experimental_card_numbers_of_the_final_refinement() -> void:
 		assert_float(def.cooldown).is_equal(expected[id][2])
 		assert_int(def.behavior).is_equal(Projectile.Behavior.CONVENTIONAL)  # nothing pierces or explodes yet
 	var life := AbilityTuning.get_def(&"life")
-	assert_float(life.mana_cost).is_equal(25.0)
+	assert_float(life.mana_cost).is_equal(6.0)
 	assert_float(life.cooldown).is_equal(8.0)
 	assert_int((life.effect as HealEffect).amount).is_equal(3)
 

@@ -198,10 +198,10 @@ func test_hovering_a_card_lifts_scales_straightens_and_fronts_it_with_a_tooltip(
 
 func test_the_tooltip_shows_name_rules_damage_mana_and_cooldown() -> void:
 	var fire := DeckManager.tooltip_text(&"fire")
-	for part in ["Fogo", "Dano 2.5", "Mana 12", "0.9", "Meteoro"]:
+	for part in ["Fogo", "Dano 2.5", "Mana 4", "0.9", "Meteoro"]:
 		assert_str(fire).contains(part)
 	var life := DeckManager.tooltip_text(&"life")
-	for part in ["Vidinha", "Cura 3 HP", "Mana 25", "8"]:
+	for part in ["Vidinha", "Cura 3 HP", "Mana 6", "8"]:
 		assert_str(life).contains(part)
 	assert_str(DeckManager.tooltip_text(&"earth")).contains("Dano 3")
 

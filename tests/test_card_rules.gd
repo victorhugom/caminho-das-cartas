@@ -92,9 +92,10 @@ func test_mana_can_never_block_the_game_every_card_is_affordable_and_regenerates
 	var ids := AbilityTuning.CARD_IDS.duplicate()
 	ids.append(AbilityTuning.BASIC)
 	var pool := ManaPool.new()
+	pool.set_capacity(AbilityTuning.MANA_MAX_CAPACITY)  # a card may cost more than the starting 3: never more than 10
 	for id: StringName in ids:
 		var def := AbilityTuning.get_def(id)
-		assert_float(def.mana_cost).is_less_equal(AbilityTuning.MAX_MANA)
+		assert_float(def.mana_cost).is_less_equal(AbilityTuning.MANA_MAX_CAPACITY)
 		pool.current = 0.0
 		var seconds := def.mana_cost / AbilityTuning.MANA_REGEN_PER_SECOND
 		pool.tick(seconds + 0.01)

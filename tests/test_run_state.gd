@@ -47,7 +47,9 @@ func _enter(scene_path: String) -> Player:
 func test_a_run_survives_the_transition_between_dungeons() -> void:
 	var a := _enter(DUNGEON_1)
 	var run_id := Globals.run.id
-	assert_bool(a.cast_slot(0)).is_true()  # fire: 12 mana, cooldown 0.50
+	Globals.run.mana.set_capacity(10.0)
+	Globals.run.mana.current = 10.0
+	assert_bool(a.cast_slot(0)).is_true()  # fire: 4 mana, cooldown 0.90
 	a.health.decrease_health(3)
 	a.ritual.open()  # free draw
 	var options := a.options_key

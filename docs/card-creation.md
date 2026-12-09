@@ -24,14 +24,14 @@ A cópia sempre nasce `experimental`, fora da coleção e de qualquer reserva.
 .\tools\playtest.ps1 -Fresh -Card ember     # arena genérica: 1 alvo, grupos, alvos móveis, parede, sala fechada, Eyes vivos,
                                             # anéis de alcance da carta, números dela na tela; mão = Básico, a carta (tecla 2), Fogo
 ```
-Dentro da arena (só debug): **F6/F7** troca para a carta anterior/próxima (as 5 originais + o catálogo) sem reiniciar; **F8** percorre as raridades da carta orbital. Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
+Dentro da arena (só debug): **F6/F7** troca para a carta anterior/próxima (as 5 originais + o catálogo) sem reiniciar; **F8** percorre as raridades da carta orbital; mana (Sprint 05): **F9** / **Shift+F9** capacidade +1 / −1 (3..10), **F10** velocidade de regeneração (0,25 · 0,5 · 1 · 2 /s), **F11** encher, **F12** regeneração ×3 por 8 s; a linha de mana na arena mostra saldo, capacidade e taxa. Mana, recarga e conjuração são os reais. Funciona para cartas originais e do catálogo.
 
 ## 4. Campos (`CardDefinition`, JSON do `new-card`)
 | Grupo | Campo (JSON) | Notas |
 |---|---|---|
 | Identidade | `id` | `^[a-z][a-z0-9_]{1,31}$`, **estável** (é o id nos saves), único, = nome do arquivo; ids das cartas originais e upgrades são reservados |
 | | `name`, `description`, `element` (Neutral Water Earth Fire Air SUPER), `rarity` (COMMON UNCOMMON RARE EPIC) | |
-| Números | `damage` (× dano base 1,0), `mana`, `cooldown` (0,05–60 s), `range_min`, `range_max`, `area_radius` | faixas validadas; `provisional=true` até a nova economia de mana |
+| Números | `damage` (× dano base 1,0), `mana` (**inteiro de 1 a 10 unidades**; o `new-card` e o catálogo recusam fracionário, 0 ou >10), `cooldown` (0,05–60 s), `range_min`, `range_max`, `area_radius` | faixas validadas; `provisional=true` até a nova economia de mana |
 | Entrega | `delivery` + `params` | ver §5; `from` herda de outra carta |
 | Arte | `art.card_bg`, `art.card_icon`, `art.sheet_dir`, `art.orbit_key` (carta orbital: basico rajada pesado fogo agua terra ar; vazio = pelo elemento; a raridade da carta escolhe borda e aura) | sem arte ⇒ `placeholder` automático (só em carta `experimental`) |
 | Som | `sounds.cast/travel/impact` | só referência; nada toca ainda (etapa de áudio) |

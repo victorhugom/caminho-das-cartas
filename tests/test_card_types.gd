@@ -27,6 +27,8 @@ class RecordingEffect:
 
 func before_test() -> void:
 	Globals.run = RunState.new_run()  # the legacy test hand: fire, water, wind
+	Globals.run.mana.set_capacity(10.0)  # gameplay test, not an economy one: every card is affordable
+	Globals.run.mana.current = 10.0
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -89,7 +91,7 @@ func test_the_key_of_a_shooting_card_only_selects_it() -> void:
 	_key(KEY_1)
 	assert_str(_player.selected_shot_name).is_equal("fire")
 	assert_int(_player.shots_fired).is_equal(0)
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 	assert_int(_player.abilities_cast).is_equal(0)
 
@@ -98,7 +100,8 @@ func test_the_left_button_fires_the_selected_card_and_spends_its_own_mana_and_co
 	_key(KEY_2)
 	_click()
 	assert_int(_player.shots_fired).is_equal(1)
-	assert_float(AbilityTuning.MAX_MANA - _player.mana.current).is_equal_approx(8.0, 1e-4)
+	var water_cost := AbilityTuning.get_def(&"water").mana_cost
+	assert_float(_player.mana.maximum - _player.mana.current).is_equal_approx(water_cost, 1e-4)
 	assert_float(_player.cooldowns.remaining(&"water")).is_equal_approx(0.35, 1e-4)
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal_approx(1.5, 1e-6)
 
@@ -109,7 +112,8 @@ func test_every_shot_of_a_held_button_pays_mana_at_the_cards_cadence() -> void:
 	_tick(0.91)  # Fogo V04: 0.90 s of cooldown
 	assert_bool(_player._cast(_player.selected_shot, true)).is_true()
 	var regenerated := 0.91 * AbilityTuning.MANA_REGEN_PER_SECOND
-	assert_float(AbilityTuning.MAX_MANA - _player.mana.current + regenerated).is_equal_approx(24.0, 1e-3)
+	# two Fogo casts of 4 units
+	assert_float(_player.mana.maximum - _player.mana.current + regenerated).is_equal_approx(8.0, 1e-3)
 	assert_bool(_player._cast(_player.selected_shot, true)).is_false()  # cooling down: silent, no denial counted
 	assert_int(_player.mana_denied).is_equal(0)
 
@@ -138,11 +142,11 @@ func test_cooldowns_are_kept_when_cards_are_swapped_in_and_out_of_selection() ->
 
 func test_a_selected_card_without_mana_does_not_fire_until_the_mana_regenerates() -> void:
 	_key(KEY_1)
-	_player.mana.current = 5.0
+	_player.mana.current = 3.0
 	_click()
 	assert_int(_player.shots_fired).is_equal(0)
 	assert_int(_player.mana_denied).is_equal(1)
-	_player.mana.tick(7.0)  # +1 per second: no permanent block, any card becomes affordable again
+	_player.mana.tick(2.5)  # +0.5 per second: no permanent block, any card becomes affordable again
 	_click()
 	assert_int(_player.shots_fired).is_equal(1)
 
@@ -186,12 +190,12 @@ func test_an_instant_ability_acts_on_its_key_with_mana_cooldown_and_its_own_cond
 	var ids: Array[StringName] = [&"fire", &"water", &"life"]
 	_equip(ids)
 	_key(KEY_3)  # full health: the heal is refused and nothing is spent
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_int(_player.effects_refused).is_equal(1)
 	_player.health.current_health = _player.health.max_health - 4
 	_key(KEY_3)
 	assert_int(_player.health.current_health).is_equal(_player.health.max_health - 1)
-	assert_float(AbilityTuning.MAX_MANA - _player.mana.current).is_equal_approx(25.0, 1e-4)
+	assert_float(_player.mana.maximum - _player.mana.current).is_equal_approx(6.0, 1e-4)
 	assert_float(_player.cooldowns.remaining(&"life")).is_equal_approx(8.0, 1e-4)
 	_key(KEY_3)  # cooling down
 	assert_int(_player.health.current_health).is_equal(_player.health.max_health - 1)
@@ -212,7 +216,7 @@ func test_an_instant_ability_without_mana_is_refused_with_feedback() -> void:
 	var ids: Array[StringName] = [&"fire", &"water", &"life"]
 	_equip(ids)
 	_player.health.current_health = 1
-	_player.mana.current = 24.0
+	_player.mana.current = 5.0
 	_key(KEY_3)
 	assert_int(_player.health.current_health).is_equal(1)
 	assert_int(_player.mana_denied).is_equal(1)
@@ -253,7 +257,7 @@ func test_vidinha_heals_three_hp_and_never_above_the_maximum() -> void:
 	_key(KEY_3)
 	assert_int(_player.health.current_health).is_equal(max_hp - 2)  # exactly +3
 	_player.cooldowns.tick(8.0)
-	_player.mana.current = AbilityTuning.MAX_MANA
+	_player.mana.current = _player.mana.maximum
 	_key(KEY_3)  # only 2 missing: the heal stops at the maximum
 	assert_int(_player.health.current_health).is_equal(max_hp)
-	assert_int(AbilityTuning.get_def(&"life").mana_cost as int).is_equal(25)
+	assert_int(AbilityTuning.get_def(&"life").mana_cost as int).is_equal(6)

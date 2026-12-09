@@ -81,7 +81,7 @@ func test_fire_is_a_meteor_and_keeps_its_card_numbers() -> void:
 	var def := AbilityTuning.get_def(AbilityTuning.FIRE)
 	assert_int(def.delivery).is_equal(AbilityDef.Delivery.METEOR)
 	assert_float(def.damage_per_projectile()).is_equal(2.5)
-	assert_float(def.mana_cost).is_equal(12.0)
+	assert_float(def.mana_cost).is_equal(4.0)
 	assert_float(def.cooldown).is_equal(0.90)
 	assert_float(def.target_range_min).is_equal(48.0)
 	assert_float(def.target_range).is_equal(192.0)

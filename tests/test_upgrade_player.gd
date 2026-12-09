@@ -170,16 +170,16 @@ func test_releasing_before_half_a_second_cancels_and_uses_nothing() -> void:
 	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 
 
-func test_arcane_expansion_grows_the_mana_bar_and_grants_10() -> void:
+func test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit() -> void:
 	var player := _enter()
 	_find_and_equip(player, UpgradeCatalog.ARCANE, "UP_A")
-	player.mana.current = 10.0
+	player.mana.current = 2.0
 	await _hold(player, 1)
-	assert_float(player.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 10.0)
-	# 10 + the 10 granted + the natural regeneration of the ~0.67 s hold (1 MP/s), never above the new maximum
-	assert_float(player.mana.current).is_between(20.0, 21.5)
+	assert_float(player.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
+	# 2 + the natural regeneration of the ~0.67 s hold (0.5 unit/s); nothing is granted, never above the capacity
+	assert_float(player.mana.current).is_between(2.0, 2.6)
 	player.ability_hud._refresh()
-	assert_str(player.ability_hud.mana_label.text).contains("/ 40")
+	assert_str(player.ability_hud.mana_label.text).contains("/ 4")
 
 
 func test_agility_speeds_the_walk_5_percent_and_never_touches_the_dash() -> void:

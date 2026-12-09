@@ -120,8 +120,17 @@ static func validate(card: CardDefinition, file_id := "") -> PackedStringArray:
 		errors.append("display_name is empty")
 	if card.damage_mult < 0.0 or card.damage_mult > 20.0:
 		errors.append("damage_mult %s outside 0..20" % card.damage_mult)
-	if card.mana_cost < 0.0 or card.mana_cost > 100.0:
-		errors.append("mana_cost %s outside 0..100" % card.mana_cost)
+	if (
+		card.mana_cost != roundf(card.mana_cost)
+		or card.mana_cost < AbilityTuning.MANA_COST_MIN
+		or card.mana_cost > AbilityTuning.MANA_COST_MAX
+	):
+		errors.append(
+			(
+				"mana_cost %s must be a whole number %d..%d"
+				% [card.mana_cost, AbilityTuning.MANA_COST_MIN, AbilityTuning.MANA_COST_MAX]
+			)
+		)
 	if card.cooldown < 0.05 or card.cooldown > 60.0:
 		errors.append("cooldown %s outside 0.05..60" % card.cooldown)
 	if card.range_max > 0.0 and card.range_min > card.range_max:

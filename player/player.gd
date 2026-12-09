@@ -774,7 +774,15 @@ func debug_set_hp(value: int) -> void:
 
 
 ## Test hook (scenarios/tests): puts the mana at a known value.
+func debug_set_mana_capacity(units: float, regen := -1.0) -> void:
+	mana.set_capacity(units)
+	if regen >= 0.0:
+		mana.set_base_regen(regen)  # scenarios freeze the regeneration (0.0) to read exact balances
+
+
 func debug_set_mana(value: float) -> void:
+	if value > mana.maximum:
+		mana.set_capacity(minf(ceilf(value), mana.hard_cap))  # a scenario that asks for plenty gets the room for it
 	mana.current = clampf(value, 0.0, mana.maximum)
 
 

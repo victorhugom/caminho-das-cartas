@@ -12,10 +12,10 @@ class KillWatcher:
 
 func test_tuning_table_matches_the_spec() -> void:
 	var table := {
-		&"basic": [1.0, 0.0, 0.45],
-		&"fire": [2.5, 12.0, 0.90],
-		&"water": [1.5, 8.0, 0.35],
-		&"wind": [2.0, 15.0, 0.75],
+		&"basic": [1.0, 1.0, 0.45],
+		&"fire": [2.5, 4.0, 0.90],
+		&"water": [1.5, 2.0, 0.35],
+		&"wind": [2.0, 5.0, 0.75],
 	}
 	for id: StringName in table:
 		var def := AbilityTuning.get_def(id)
@@ -24,15 +24,16 @@ func test_tuning_table_matches_the_spec() -> void:
 		assert_float(def.mana_cost).is_equal(table[id][1])
 		assert_float(def.cooldown).is_equal(table[id][2])
 		assert_object(def.projectile_config).is_not_null()
-	assert_float(AbilityTuning.MAX_MANA).is_equal(30.0)
-	assert_float(AbilityTuning.MANA_REGEN_PER_SECOND).is_equal(1.0)
-	assert_float(AbilityTuning.MANA_PER_COMMON_KILL).is_equal(20.0)
+	assert_float(AbilityTuning.MANA_START_CAPACITY).is_equal(3.0)
+	assert_float(AbilityTuning.MANA_MAX_CAPACITY).is_equal(10.0)
+	assert_float(AbilityTuning.MANA_REGEN_PER_SECOND).is_equal(0.5)
+	assert_float(AbilityTuning.MANA_PER_COMMON_KILL).is_equal(0.0)  # no mandatory mana farming
 	assert_object(AbilityTuning.get_def(&"nope")).is_null()
 
 
-func test_the_basic_attack_is_free_and_keeps_the_m1_numbers() -> void:
+func test_the_basic_attack_costs_one_unit_and_keeps_the_m1_numbers() -> void:
 	var basic := AbilityTuning.get_def(AbilityTuning.BASIC)
-	assert_float(basic.mana_cost).is_equal(0.0)
+	assert_float(basic.mana_cost).is_equal(1.0)
 	assert_float(basic.cooldown).is_equal(0.45)
 	assert_float(basic.damage_per_projectile()).is_equal(1.0)
 	assert_int(basic.projectiles).is_equal(1)
@@ -49,19 +50,19 @@ func test_a_cast_total_is_split_across_its_projectiles() -> void:
 func test_mana_starts_full_and_spends_all_or_nothing() -> void:
 	var mana := ManaPool.new()
 	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA)
-	assert_bool(mana.spend(12.0)).is_true()
-	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA - 12.0)
-	mana.current = 5.0
-	assert_bool(mana.spend(8.0)).is_false()
-	assert_float(mana.current).is_equal(5.0)  # untouched when it was refused
-	assert_bool(mana.spend(5.0)).is_true()
+	assert_bool(mana.spend(2.0)).is_true()
+	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA - 2.0)
+	mana.current = 2.0
+	assert_bool(mana.spend(3.0)).is_false()
+	assert_float(mana.current).is_equal(2.0)  # untouched when it was refused
+	assert_bool(mana.spend(2.0)).is_true()
 	assert_float(mana.current).is_equal(0.0)
 
 
-func test_mana_regenerates_1_per_second_and_caps() -> void:
+func test_mana_regenerates_half_a_unit_per_second_and_caps() -> void:
 	var mana := ManaPool.new()
 	mana.current = 0.0
-	for i in 60:
+	for i in 120:
 		mana.tick(1.0 / 60.0)
 	assert_float(mana.current).is_equal_approx(1.0, 1e-3)
 	mana.current = AbilityTuning.MAX_MANA - 1.0
@@ -80,10 +81,10 @@ func test_regeneration_follows_the_game_clock() -> void:
 	assert_float(slowed.current).is_equal_approx(normal.current * 0.2, 1e-6)
 
 
-func test_a_kill_reward_is_capped_at_the_maximum() -> void:
+func test_a_reward_is_capped_at_the_unlocked_capacity() -> void:
 	var mana := ManaPool.new()
 	mana.current = AbilityTuning.MAX_MANA - 2.0
-	mana.add(AbilityTuning.MANA_PER_COMMON_KILL)
+	mana.add(5.0, &"orb")
 	assert_float(mana.current).is_equal(AbilityTuning.MAX_MANA)
 
 

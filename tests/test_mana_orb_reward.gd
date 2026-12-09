@@ -84,16 +84,17 @@ func test_a_fresh_spot_still_gives_the_card_not_the_orb() -> void:
 	assert_int(player.collect_pickup(pickable)).is_equal(PickupResolver.Outcome.UPGRADE_FOUND)
 
 
-func test_the_taken_spot_shows_and_pays_an_orb_of_10_mp_without_raising_the_maximum() -> void:
+func test_the_taken_spot_shows_and_pays_an_orb_of_3_units_without_raising_the_capacity() -> void:
 	_take_the_card_in_an_earlier_run()
 	var player := _enter()
 	var pickable := _spot()
 	assert_str(pickable.inventory_item.display_name).is_equal("Orbe de mana")
-	player.mana.current = 12.0
+	player.mana.set_capacity(10.0)
+	player.mana.current = 2.0
 	assert_int(player.collect_pickup(pickable)).is_equal(PickupResolver.Outcome.MANA_ORB)
-	assert_float(player.mana.current).is_equal(22.0)
-	assert_float(player.mana.maximum).is_equal(30.0)  # recovers, never raises the capacity
-	assert_float(player.mana.recovered_orbs).is_equal(10.0)
+	assert_float(player.mana.current).is_equal(5.0)
+	assert_float(player.mana.maximum).is_equal(10.0)  # recovers, never raises the capacity
+	assert_float(player.mana.recovered_orbs).is_equal(3.0)
 	assert_bool(pickable.is_queued_for_deletion()).is_true()
 	assert_int(player.run_cards.owned.count(UpgradeCatalog.VITALITY)).is_equal(0)  # never the card again
 
@@ -101,10 +102,10 @@ func test_the_taken_spot_shows_and_pays_an_orb_of_10_mp_without_raising_the_maxi
 func test_a_nearly_full_pool_takes_only_what_fits() -> void:
 	_take_the_card_in_an_earlier_run()
 	var player := _enter()
-	player.mana.current = 25.0
+	player.mana.current = 1.5
 	player.collect_pickup(_spot())
-	assert_float(player.mana.current).is_equal(30.0)
-	assert_float(player.mana.recovered_orbs).is_equal(5.0)
+	assert_float(player.mana.current).is_equal(3.0)
+	assert_float(player.mana.recovered_orbs).is_equal(1.5)
 
 
 func test_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world() -> void:
@@ -115,9 +116,10 @@ func test_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world() -> voi
 	assert_bool(pickable.is_queued_for_deletion()).is_false()
 	assert_bool(Globals.run.is_spot_collected(pickable.run_key())).is_false()
 	assert_str(pickable.interactable.interact_message).contains("Mana cheia")
+	player.mana.set_capacity(10.0)
 	player.mana.current = 5.0  # later, with room, it can be taken
 	assert_int(player.collect_pickup(pickable)).is_equal(PickupResolver.Outcome.MANA_ORB)
-	assert_float(player.mana.current).is_equal(15.0)
+	assert_float(player.mana.current).is_equal(8.0)
 
 
 func test_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_next_run() -> void:
@@ -139,6 +141,6 @@ func test_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_n
 func test_the_message_and_the_catalog_of_outcomes_name_the_orb() -> void:
 	var item := InventoryItem.new()
 	item.display_name = "Orbe de mana"
-	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB, item)).is_equal("+10 MP")
+	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB, item)).is_equal("+3 MP")
 	assert_str(PickupResolver.message(PickupResolver.Outcome.MANA_ORB_FULL, item)).contains("Mana cheia")
-	assert_float(AbilityTuning.MANA_ORB_AMOUNT).is_equal(10.0)
+	assert_float(AbilityTuning.MANA_ORB_AMOUNT).is_equal(3.0)

@@ -69,7 +69,7 @@ func test_earth_is_ground_spikes_and_keeps_its_card_numbers() -> void:
 	var def := AbilityTuning.get_def(AbilityTuning.EARTH)
 	assert_int(def.delivery).is_equal(AbilityDef.Delivery.GROUND_SPIKES)
 	assert_float(def.damage_per_projectile()).is_equal(3.0)
-	assert_float(def.mana_cost).is_equal(10.0)
+	assert_float(def.mana_cost).is_equal(3.0)
 	assert_float(def.cooldown).is_equal(1.10)
 
 

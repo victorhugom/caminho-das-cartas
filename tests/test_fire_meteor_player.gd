@@ -13,6 +13,8 @@ var _last_wall := Vector2.ZERO
 
 func before_test() -> void:
 	Globals.run = RunState.new_run()  # the legacy test hand: fire, water, wind
+	Globals.run.mana.set_capacity(10.0)  # gameplay test, not an economy one: every card is affordable
+	Globals.run.mana.current = 10.0
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -68,9 +70,9 @@ func _physics() -> void:
 			return
 
 
-func test_a_cast_spends_12_mana_and_starts_the_090_s_cooldown_and_fires_no_projectile() -> void:
+func test_a_cast_spends_its_4_mana_and_starts_the_090_s_cooldown_and_fires_no_projectile() -> void:
 	assert_bool(_player.cast_slot(0)).is_true()
-	assert_float(AbilityTuning.MAX_MANA - _player.mana.current).is_equal_approx(12.0, 1e-4)
+	assert_float(_player.mana.maximum - _player.mana.current).is_equal_approx(4.0, 1e-4)
 	assert_float(_player.cooldowns.remaining(&"fire")).is_equal_approx(0.90, 1e-4)
 	assert_int(_player.abilities_cast).is_equal(1)
 	assert_object(_player.last_fire_meteor).is_not_null()
@@ -101,9 +103,9 @@ func test_pressing_again_during_the_cooldown_does_nothing() -> void:
 
 
 func test_without_mana_nothing_is_cast_and_nothing_starts() -> void:
-	_player.mana.current = 5.0
+	_player.mana.current = 3.0
 	assert_bool(_player.cast_slot(0)).is_false()
-	assert_float(_player.mana.current).is_equal(5.0)
+	assert_float(_player.mana.current).is_equal(3.0)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 	assert_object(_player.last_fire_meteor).is_null()
 
@@ -112,7 +114,7 @@ func test_a_point_behind_a_wall_is_refused_with_no_mana_no_cooldown_and_no_cast(
 	_wall(FEET + Vector2(100, 0))  # between the caster and the point 192 px away
 	await _physics()
 	assert_bool(_player.cast_slot(0)).is_false()
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 	assert_int(_player.abilities_cast).is_equal(0)
 	assert_int(_player.meteors_refused).is_equal(1)
@@ -125,7 +127,7 @@ func test_a_point_inside_a_wall_is_refused_too() -> void:
 	_wall(point, Vector2(80, 80))
 	await _physics()
 	assert_bool(_player.cast_slot(0)).is_false()
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_int(_player.meteors_refused).is_equal(1)
 
 
@@ -169,7 +171,7 @@ func test_the_other_cards_are_left_alone() -> void:
 	_player.mana.current = 100.0
 	assert_bool(_player.cast_slot(1)).is_true()
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal_approx(1.5, 1e-6)
-	assert_float(100.0 - _player.mana.current).is_equal_approx(8.0, 1e-4)
+	assert_float(100.0 - _player.mana.current).is_equal_approx(2.0, 1e-4)
 	assert_object(_player.last_fire_meteor).is_null()
 	assert_bool(_player.cast_slot(2)).is_true()
 	assert_float(_player.shooter.last_projectile.effective_damage()).is_equal_approx(2.0, 1e-6)

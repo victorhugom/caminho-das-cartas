@@ -10,6 +10,8 @@ var _player: Player
 
 func before_test() -> void:
 	Globals.run = RunState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.PLAYTEST_RESERVE, 4242)
+	Globals.run.mana.set_capacity(10.0)  # gameplay test, not an economy one: every card is affordable
+	Globals.run.mana.current = 10.0
 	Globals.run.build_confirmed = true
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()

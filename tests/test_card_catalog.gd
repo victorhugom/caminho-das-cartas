@@ -54,6 +54,7 @@ func _bad_card() -> CardDefinition:
 	card.display_name = "Probe"
 	card.experimental = true
 	card.placeholder = true
+	card.mana_cost = 2.0
 	card.delivery = MeteorDelivery.new()
 	card.range_min = 48.0
 	card.range_max = 160.0
@@ -136,6 +137,19 @@ func test_a_valid_probe_card_passes() -> void:
 	assert_str(_errors_of(_bad_card())).is_empty()
 
 
+func test_mana_costs_must_be_whole_units_from_1_to_10() -> void:
+	for bad in [0.0, -1.0, 0.5, 1.5, 10.5, 11.0, 99.0]:
+		var card := _bad_card()
+		card.mana_cost = bad
+		assert_str("|".join(CardCatalog.validate(card, "zz_probe"))).override_failure_message("cost %s" % bad).contains(
+			"mana_cost"
+		)
+	for good in range(1, 11):
+		var card := _bad_card()
+		card.mana_cost = float(good)
+		assert_array(CardCatalog.validate(card, "zz_probe")).is_empty()
+
+
 func test_invalid_configurations_are_detected() -> void:
 	var cases := {
 		"must match": func(c: CardDefinition): c.id = &"Bad Id",
@@ -143,7 +157,6 @@ func test_invalid_configurations_are_detected() -> void:
 		"must equal the id": func(c: CardDefinition): c.display_name = "ok",  # file name check below
 		"display_name is empty": func(c: CardDefinition): c.display_name = "",
 		"damage_mult": func(c: CardDefinition): c.damage_mult = 99.0,
-		"mana_cost": func(c: CardDefinition): c.mana_cost = -1.0,
 		"cooldown": func(c: CardDefinition): c.cooldown = 0.0,
 		"range_min": func(c: CardDefinition): c.range_min = 300.0,
 		"area_radius": func(c: CardDefinition): c.area_radius = 999.0,

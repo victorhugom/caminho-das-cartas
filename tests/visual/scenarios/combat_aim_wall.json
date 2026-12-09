@@ -11,6 +11,25 @@
   "frames": 100,
   "inputs": [
     {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        10,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        10
+      ]
+    },
+    {
       "op": "spawn_wall",
       "frame": 2,
       "name": "WallA",
@@ -158,11 +177,6 @@
       "to": 14
     },
     {
-      "name": "the basic attack is free: mana is full the whole time (shots that left and blocked ones)",
-      "probe": "mana",
-      "always": "30.0"
-    },
-    {
       "name": "POINT-BLANK wall: the shot is blocked",
       "probe": "blocked",
       "eventually": "1",
@@ -190,6 +204,25 @@
     },
     {
       "no_errors": true
+    },
+    {
+      "name": "economy V01: a volley that leaves pays 1 unit; the balance starts at 10",
+      "probe": "mana",
+      "always": "10.0",
+      "from": 3,
+      "to": 5
+    },
+    {
+      "name": "one volley left (9.0 units) and the blocked basic shot spent nothing",
+      "probe": "mana",
+      "always": "9.0",
+      "from": 9,
+      "to": 62
+    },
+    {
+      "name": "two volleys left: 8.0 units",
+      "probe": "mana",
+      "final": "8.0"
     }
   ],
   "user_data": {

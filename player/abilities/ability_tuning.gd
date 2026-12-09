@@ -3,13 +3,23 @@ extends RefCounted
 ## THE tuning point of M3 (balance happens in M4): every number of mana, regeneration, rewards and abilities.
 ## Experimental values from the M3 spec; edit them here only.
 
-const MAX_MANA := 30.0
-const MANA_REGEN_PER_SECOND := 1.0
-const MANA_PER_COMMON_KILL := 20.0
+## Mana in UNITS (Sprint 05, D-115; the old scale was 30 MP, 1 MP/s, 20 per kill). A card costs a whole number of units.
+## Provisional values for the playtest; the definitive balance comes later.
+const MANA_START_CAPACITY := 3.0
+## legacy name of the capacity every run starts with
+const MAX_MANA := MANA_START_CAPACITY
+const MANA_MAX_CAPACITY := 10.0
+## 1 unit every 2 seconds
+const MANA_REGEN_PER_SECOND := 0.5
+## cost range a card may have
+const MANA_COST_MIN := 1
+const MANA_COST_MAX := 10
+## kills no longer feed mana (no mandatory mana farming); the numbers stay configurable
+const MANA_PER_COMMON_KILL := 0.0
 ## The boss pays no mana at first (balance decision still open); there is no elite category.
 const MANA_PER_BOSS_KILL := 0.0
 ## Mana orb (alternative reward of a spot whose permanent upgrade is already taken): MP restored, never the maximum.
-const MANA_ORB_AMOUNT := 10.0
+const MANA_ORB_AMOUNT := 3.0
 ## Damage of one basic shot (1x). Abilities are multiples of it.
 const BASE_DAMAGE := 1.0
 const EQUIPPED_SLOTS := 3
@@ -46,14 +56,15 @@ const _ART := {
 	&"life": ["neutral/neutralcardbg", "neutral/hpicon"],
 }
 ## id -> [name, damage_mult, mana_cost, cooldown_seconds]. Experimental (M3 final refinement, D-84); balance = M4.
+## mana_cost: WHOLE units 1..10 (Sprint 05), PROVISIONAL: the old MP order is kept.
 ## For the INSTANT card (Vidinha) the damage column is unused: its effect is HEAL_AMOUNT.
 const _TABLE := {
-	&"basic": ["Ataque Básico", 1.0, 0.0, 0.45],
-	&"fire": ["Fogo", 2.5, 12.0, 0.90],
-	&"water": ["Água", 1.5, 8.0, 0.35],
-	&"wind": ["Vento", 2.0, 15.0, 0.75],
-	&"earth": ["Terra", 3.0, 10.0, 1.10],
-	&"life": ["Vidinha", 0.0, 25.0, 8.0],
+	&"basic": ["Ataque Básico", 1.0, 1.0, 0.45],
+	&"fire": ["Fogo", 2.5, 4.0, 0.90],
+	&"water": ["Água", 1.5, 2.0, 0.35],
+	&"wind": ["Vento", 2.0, 5.0, 0.75],
+	&"earth": ["Terra", 3.0, 3.0, 1.10],
+	&"life": ["Vidinha", 0.0, 6.0, 8.0],
 }
 ## id -> rules text of the deck tooltip
 const _TEXT := {

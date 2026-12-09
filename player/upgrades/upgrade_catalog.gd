@@ -4,7 +4,8 @@ extends RefCounted
 ## the collection until used, consumed exactly once, its benefit recorded in the PlayerProfile (`consumed`). The levels
 ## and bonuses are DERIVED from what was consumed (PlayerStats), never stored as separate counters.
 ##
-## Units: HEALTH in PV (1 heart = 3 PV), MANA in MP (1 future orb = 10 MP), SPEED as a fraction of the base walk speed.
+## Units: HEALTH in PV (1 heart = 3 PV), MANA in units (1 sphere = 1 unit; 3 at the start, 10 at most), SPEED as a
+## fraction of the base walk speed.
 ## Every bonus is ADDITIVE over the base and capped by BONUS_CAP (the ceilings of the whole catalog; batch 1 only
 ## reaches a third of them). The card ids are permanent: they are written in save files.
 
@@ -33,8 +34,8 @@ const _ROWS := {
 	[
 		"Expansão Arcana",
 		Stat.MANA,
-		10.0,
-		"+10 MP máximos",
+		1.0,
+		"+1 unidade de mana máxima",
 		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente. [arte provisória]",
 		"especial/specialcardbg",
 		"neutral/neutralshooticon",
@@ -53,7 +54,7 @@ const _ROWS := {
 	],
 }
 ## Highest total bonus per stat once the whole catalog exists: 4 hearts, 5 orbs, 2 speed levels.
-const BONUS_CAP := {Stat.HEALTH: 12.0, Stat.MANA: 50.0, Stat.SPEED: 0.10}
+const BONUS_CAP := {Stat.HEALTH: 12.0, Stat.MANA: 7.0, Stat.SPEED: 0.10}
 
 static var _defs := {}
 

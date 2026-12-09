@@ -169,8 +169,8 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 	var combat := _combat_seconds(total)
 	var record := {
 		"run_id": _run_id,
-		"balance": "m4.5 (mana 30 MP, 1 MP/s, 20 MP per common kill, boss 0; card numbers of M3)",
-		"units": {"health": "HP (1 heart = 3 HP)", "mana": "MP", "time": "seconds (wall clock)"},
+		"balance": "s05 (mana in units: 3 start, 10 max, 0.5/s, no kill reward; provisional integer costs)",
+		"units": {"health": "HP (1 heart = 3 HP)", "mana": "units (MP fields, since s05)", "time": "seconds (wall)"},
 		"cause": cause,
 		"death_cause": _last_damage_source if cause == "death" else "",
 		"duration_s": snappedf(total, 0.01),

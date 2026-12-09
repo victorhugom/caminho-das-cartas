@@ -55,6 +55,7 @@ class FireArena:
 	var card_ids: Array[StringName] = []
 	var card_index := 0
 	var _card_label: Label
+	var _mana_label: Label
 	var _current_id: StringName = &""
 
 	## Shows the ranges and the numbers of the card under test (null = the Fire meteor defaults, the -Fire arena).
@@ -79,7 +80,7 @@ class FireArena:
 				OrbitalArt.rarity_name(def.rarity),
 			]
 		)
-		card_line += "   [F6/F7 troca de carta, F8 raridade]"
+		card_line += "   [F6/F7 carta, F8 raridade]"
 		if _card_label != null:
 			_card_label.text = card_line
 		queue_redraw()
@@ -93,11 +94,48 @@ class FireArena:
 				_switch_card(-1)
 			KEY_F7:
 				_switch_card(1)
+			KEY_F9:
+				_mana_debug(&"capacity", -1.0 if event.shift_pressed else 1.0)
+			KEY_F10:
+				_mana_debug(&"regen", 0.0)
+			KEY_F11:
+				_mana_debug(&"restore", 0.0)
+			KEY_F12:
+				_mana_debug(&"boost", 0.0)
 			KEY_F8:
 				var def := AbilityTuning.get_def(card_ids[card_index]) if not card_ids.is_empty() else null
 				if def != null:
 					def.rarity = (def.rarity + 1) % OrbitalArt.RARITIES.size()
 					_show(def)
+
+	## DEBUG mana controls (no restart): F9 / Shift+F9 capacity +1 / -1, F10 base regeneration x0.5 .. x4, F11 refill,
+	## F12 temporary x3 regeneration for 8 s.
+	func _mana_debug(action: StringName, amount: float) -> void:
+		var player := Globals.player
+		if player == null or player.mana == null:
+			return
+		var pool: ManaPool = player.mana
+		match action:
+			&"capacity":
+				pool.set_capacity(pool.maximum + amount)
+			&"regen":
+				var steps := [0.25, 0.5, 1.0, 2.0]  # units per second; the first is the slow end of the cycle
+				var at := steps.find(pool.regen_per_second)
+				pool.set_base_regen(steps[(at + 1) % steps.size()])
+			&"restore":
+				pool.restore(pool.maximum)
+			&"boost":
+				pool.add_modifier(&"debug_boost", 3.0, 8.0)
+
+	func _process(_delta: float) -> void:
+		var player := Globals.player
+		if _mana_label == null or player == null or player.mana == null:
+			return
+		var pool: ManaPool = player.mana
+		_mana_label.text = (
+			"mana %.1f / %d (max %d)  regen %.2f/s  F9 capacidade  F10 regen  F11 encher  F12 x3 por 8 s"
+			% [pool.current, int(pool.maximum), int(pool.hard_cap), pool.regen_rate()]
+		)
 
 	func _switch_card(step: int) -> void:
 		if card_ids.is_empty():
@@ -121,6 +159,7 @@ class FireArena:
 	func build() -> void:
 		if card_line != "":
 			_card_label = _label(card_line, Vector2(-120, 150))
+		_mana_label = _label("", Vector2(-120, 160))
 		if card_ids.is_empty():
 			card_ids.append_array(AbilityTuning.shot_ids())
 			card_index = maxi(card_ids.find(_current_id), 0)

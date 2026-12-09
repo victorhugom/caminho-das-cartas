@@ -1,6 +1,6 @@
-## M4.5 mana economy with the real pool, run and Player: 30 MP base, +10 with Arcane Expansion (derived, never stored
-## as a base), 1 MP/s regeneration on the game clock, 20 MP per common kill (capped, once, 0 for the boss), costs that
-## are not multiples of 10, persistence between scenes and the reset of a new run.
+## Mana economy V01 (Sprint 05, D-115) with the real pool, run and Player. Mana in UNITS: 3 at the start, 10 at most,
+## 0.5 unit/s on the game clock, whole-number costs, no kill reward, capacity that grows empty and fills by itself.
+## Generic and parametrized: every card and every capacity is checked by the same rules.
 extends GdUnitTestSuite
 
 const PLAYER_SCENE := "res://player/player.tscn"
@@ -72,111 +72,122 @@ func _eye() -> EnemyEye:
 	return eye
 
 
-func test_a_profile_without_upgrades_starts_with_30_mana_and_3_hearts() -> void:
+func test_a_profile_without_upgrades_starts_with_3_units_and_3_hearts() -> void:
 	var player := _enter()
-	assert_float(player.mana.maximum).is_equal(30.0)
-	assert_float(player.mana.current).is_equal(30.0)
+	assert_float(player.mana.maximum).is_equal(3.0)
+	assert_float(player.mana.current).is_equal(3.0)
+	assert_float(player.mana.hard_cap).is_equal(10.0)
 	assert_int(player.health.max_health).is_equal(9)
 	assert_int(ManaOrbs.orb_count(player.mana.maximum)).is_equal(3)
 
 
-func test_arcane_expansion_starts_the_run_with_40_mana_derived_from_the_profile() -> void:
+func test_arcane_expansion_starts_the_run_with_4_units_derived_from_the_profile() -> void:
 	Globals.profile.find_single_use(UpgradeCatalog.ARCANE, "S")
 	Globals.profile.consume(UpgradeCatalog.ARCANE)
 	Globals.start_new_run()
 	var player := _enter()
-	assert_float(player.mana.maximum).is_equal(40.0)
-	assert_float(player.mana.current).is_equal(40.0)
-	# the maximum is a DERIVED value: the base stays 30 and nothing of it is in the saved profile
-	assert_float(PlayerBaseStats.max_mana()).is_equal(30.0)
+	assert_float(player.mana.maximum).is_equal(4.0)
+	assert_float(player.mana.current).is_equal(4.0)
+	# the capacity is a DERIVED value: the base stays 3 and nothing of it is in the saved profile
+	assert_float(PlayerBaseStats.max_mana()).is_equal(3.0)
 	assert_bool(FileAccess.get_file_as_string(DIR + "/profile.json").contains("max_mana")).is_false()
 	Globals.start_new_run()
 	Globals.start_new_run()
-	assert_float(_enter().mana.maximum).is_equal(40.0)  # starting runs again never accumulates
+	assert_float(_enter().mana.maximum).is_equal(4.0)  # starting runs again never accumulates
 
 
-func test_natural_regeneration_is_1_mp_per_second_on_the_game_clock() -> void:
+func test_saves_stay_compatible_the_capacity_never_exceeds_10_whatever_was_consumed() -> void:
+	# a profile that consumed every mana upgrade a save could hold: base 3 + at most the cap of the catalog = 10
+	var profile := PlayerProfile.create_new()
+	for id in UpgradeCatalog.ids():
+		profile.consumed.append(String(id))
+	assert_float(PlayerStats.derive(profile).max_mana).is_less_equal(AbilityTuning.MANA_MAX_CAPACITY)
+	assert_float(PlayerBaseStats.max_mana() + UpgradeCatalog.BONUS_CAP[UpgradeCatalog.Stat.MANA]).is_equal(
+		AbilityTuning.MANA_MAX_CAPACITY
+	)
+	assert_float(PlayerStats.derive(PlayerProfile.create_new()).max_mana).is_equal(3.0)
+
+
+func test_a_new_unit_from_an_upgrade_mid_run_starts_empty_and_fills_by_regeneration() -> void:
+	var player := _enter()
+	var before := player.mana.current
+	Globals.profile.find_single_use(UpgradeCatalog.ARCANE, "S")
+	Globals.profile.consume(UpgradeCatalog.ARCANE)
+	Globals.run.apply_profile_stats(PlayerStats.derive(Globals.profile))
+	assert_float(player.mana.maximum).is_equal(4.0)
+	assert_float(player.mana.current).is_equal(before)  # not filled
+	player.mana.tick(2.0 + 1e-3)
+	assert_float(player.mana.current).is_equal_approx(4.0, 1e-3)
+
+
+func test_natural_regeneration_is_half_a_unit_per_second_on_the_game_clock() -> void:
 	var pool := ManaPool.new()
 	pool.current = 0.0
-	for i in 600:
-		pool.tick(1.0 / 60.0)
-	assert_float(pool.current).is_equal_approx(10.0, 1e-3)
-	assert_float(pool.recovered_natural).is_equal_approx(10.0, 1e-3)
+	for i in 300:
+		pool.tick(1.0 / 60.0)  # 5 s
+	assert_float(pool.current).is_equal_approx(2.5, 1e-3)
+	assert_float(pool.recovered_natural).is_equal_approx(2.5, 1e-3)
 	var slowed := ManaPool.new()
 	slowed.current = 0.0
 	slowed.tick(10.0 * 0.2)  # the ritual's 20% slow motion: the delta already carries it
-	assert_float(slowed.current).is_equal_approx(2.0, 1e-4)
+	assert_float(slowed.current).is_equal_approx(1.0, 1e-4)
 
 
 func test_a_paused_game_does_not_regenerate_mana() -> void:
 	var player := _enter()
-	player.mana.current = 10.0
+	player.mana.current = 1.0
 	get_tree().paused = true
 	for i in 10:
 		await get_tree().physics_frame
+	assert_float(player.mana.current).is_equal(1.0)
 	get_tree().paused = false
-	assert_float(player.mana.current).is_equal(10.0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_float(player.mana.current).is_greater(1.0)  # and it resumes by itself
 
 
-func test_a_common_kill_gives_20_mana_once_capped_at_the_maximum() -> void:
+func test_kills_do_not_feed_mana_so_nothing_forces_farming() -> void:
 	var player := _enter()
-	var eye := _eye()
-	player.mana.current = 4.0
-	eye.health.apply_damage(3.0, player)
-	assert_float(player.mana.current).is_equal(24.0)
-	eye.health.apply_damage(3.0, player)  # the corpse again: no second reward
-	assert_float(player.mana.current).is_equal(24.0)
-	var second := _eye()
-	second.health.apply_damage(3.0, player)  # 24 + 20 would be 44: capped at 30, the rest is wasted
-	assert_float(player.mana.current).is_equal(30.0)
-	assert_float(player.mana.wasted_at_full).is_equal(14.0)
-	assert_float(player.mana.recovered_kills).is_equal(26.0)
-
-
-func test_a_kill_with_arcane_expansion_is_capped_at_40() -> void:
-	Globals.profile.find_single_use(UpgradeCatalog.ARCANE, "S")
-	Globals.profile.consume(UpgradeCatalog.ARCANE)
-	Globals.start_new_run()
-	var player := _enter()
-	player.mana.current = 30.0
+	player.mana.current = 1.0
 	_eye().health.apply_damage(3.0, player)
-	assert_float(player.mana.current).is_equal(40.0)
-
-
-func test_the_boss_pays_no_mana_and_there_is_no_elite_category() -> void:
-	assert_float(AbilityTuning.MANA_PER_BOSS_KILL).is_equal(0.0)
-	var player := _enter()
-	player.mana.current = 5.0
+	assert_float(player.mana.current).is_equal(1.0)
 	player.on_enemy_killed(auto_free(VoidBoss.new()))  # not in the tree: only its type matters
-	assert_float(player.mana.current).is_equal(5.0)
+	assert_float(player.mana.current).is_equal(1.0)
 
 
-func test_card_costs_are_not_multiples_of_10_and_were_not_changed() -> void:
-	var costs := {&"fire": 12.0, &"water": 8.0, &"wind": 15.0, &"earth": 10.0, &"life": 25.0}
-	var not_multiples := 0
-	for id: StringName in costs:
+func test_every_card_costs_a_whole_number_of_units_from_1_to_10() -> void:
+	var ids := AbilityTuning.shot_ids()
+	ids.append(AbilityTuning.LIFE)
+	var cheapest := 99.0
+	for id in ids:
 		var cost := AbilityTuning.get_def(id).mana_cost
-		assert_float(cost).is_equal(costs[id])  # the M3 numbers, untouched by the new economy
-		assert_float(cost).is_less_equal(AbilityTuning.MAX_MANA)  # every card stays castable from a full 30
-		if not is_zero_approx(fmod(cost, ManaOrbs.MP_PER_ORB)):
-			not_multiples += 1
-	assert_int(not_multiples).is_equal(4)
+		assert_float(cost).override_failure_message("%s: %s is not a whole cost" % [id, cost]).is_equal(roundf(cost))
+		assert_float(cost).is_between(float(AbilityTuning.MANA_COST_MIN), float(AbilityTuning.MANA_COST_MAX))
+		cheapest = minf(cheapest, cost)
+	assert_float(cheapest).is_equal(1.0)  # at least one fight option for a single unit
+	assert_float(AbilityTuning.get_def(AbilityTuning.BASIC).mana_cost).is_equal(1.0)
+
+
+func test_a_cast_pays_the_whole_cost_and_leaves_the_fraction_of_the_balance() -> void:
 	var pool := ManaPool.new()
-	pool.spend(12.0)  # a 12 MP cast: 18 MP left = 1 full sphere + 0.8 + 0 ... never rounded to a multiple of 10
-	assert_float(pool.current).is_equal(18.0)
-	assert_float(ManaOrbs.orb_fraction(pool.current, 1)).is_equal_approx(0.8, 1e-6)
+	pool.current = 2.6
+	assert_bool(pool.can_spend(3.0)).is_false()  # 2.6 units do not pay a 3-unit card
+	assert_int(pool.whole_units()).is_equal(2)
+	assert_bool(pool.spend(2.0)).is_true()
+	assert_float(pool.current).is_equal_approx(0.6, 1e-6)
+	assert_float(ManaOrbs.orb_fraction(pool.current, 0)).is_equal_approx(0.6, 1e-6)  # a partly filled sphere
 
 
 func test_mana_survives_scene_changes_and_a_new_run_refills_it() -> void:
 	var a := _enter(DUNGEON_1)
-	a.mana.spend(12.0)
+	a.mana.spend(2.0)
 	var kept := a.mana.current
 	var b := _enter(DUNGEON_2)
 	assert_float(b.mana.current).is_equal(kept)
-	assert_float(b.mana.maximum).is_equal(30.0)
+	assert_float(b.mana.maximum).is_equal(3.0)
 	Globals.end_run("death")
 	Globals.start_new_run()
-	assert_float(_enter(DUNGEON_1).mana.current).is_equal(30.0)
+	assert_float(_enter(DUNGEON_1).mana.current).is_equal(3.0)
 
 
 func test_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only() -> void:
@@ -193,4 +204,4 @@ func test_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only(
 	DirAccess.remove_absolute(DIR + "/telemetry")
 	RunTelemetry.directory = RunTelemetry.DIR
 	assert_int(int(record["mana_denied"])).is_equal(1)
-	assert_float(float(record["mana_max_mp"])).is_equal(30.0)
+	assert_float(float(record["mana_max_mp"])).is_equal(3.0)

@@ -49,7 +49,7 @@ func test_each_consumed_upgrade_adds_its_own_bonus_once() -> void:
 		profile.consume(id)
 	var stats := PlayerStats.derive(profile)
 	assert_int(stats.max_health).is_equal(PlayerBaseStats.max_health() + 3)
-	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 10.0)
+	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 1.0)
 	assert_float(stats.speed_multiplier).is_equal_approx(1.05, 0.0001)
 
 
@@ -65,8 +65,8 @@ func test_deriving_twice_gives_the_same_numbers_nothing_accumulates() -> void:
 func test_arcane_expansion_is_independent_of_the_base_mana() -> void:
 	var profile := _profile_with([UpgradeCatalog.ARCANE])
 	profile.consume(UpgradeCatalog.ARCANE)
-	assert_float(PlayerStats.derive(profile, 9, 30.0).max_mana).is_equal(40.0)  # the future 30 MP base: 40, not 110
-	assert_float(PlayerStats.derive(profile, 9, 100.0).max_mana).is_equal(110.0)
+	assert_float(PlayerStats.derive(profile, 9, 3.0).max_mana).is_equal(4.0)  # the 3-unit base: 4
+	assert_float(PlayerStats.derive(profile, 9, 8.0).max_mana).is_equal(9.0)
 
 
 func test_a_duplicated_or_unknown_id_in_the_file_is_not_counted_twice() -> void:
@@ -135,7 +135,7 @@ func test_an_upgrade_pickup_is_found_once_and_never_again() -> void:
 	profile.find_single_use(UpgradeCatalog.VITALITY, "S1")
 	# the card is never given twice: the spot pays the alternative reward (mana orb) instead (full mana: it waits)
 	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB_FULL)
-	run.mana.current = 5.0
+	run.mana.current = 1.0
 	assert_int(PickupResolver.classify(item, "S1", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB)
 	profile.consume(UpgradeCatalog.VITALITY)  # used: any other spot of the same card pays the orb too, never the card
 	assert_int(PickupResolver.classify(item, "OTHER", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB)

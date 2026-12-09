@@ -62,7 +62,8 @@
         "card_demo_water_lance",
         "art_basic",
         "art_water",
-        "art_wind"
+        "art_wind",
+        "mana_hud_units"
       ]
     },
     {
@@ -103,7 +104,8 @@
         "card_demo_water_lance",
         "art_basic",
         "art_water",
-        "art_wind"
+        "art_wind",
+        "mana_hud_units"
       ]
     },
     {

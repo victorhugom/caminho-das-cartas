@@ -20,6 +20,25 @@
   },
   "inputs": [
     {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        10,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        10
+      ]
+    },
+    {
       "op": "aim",
       "frame": 8,
       "angle_deg": 0

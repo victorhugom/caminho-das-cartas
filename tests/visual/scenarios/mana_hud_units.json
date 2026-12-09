@@ -1,0 +1,145 @@
+{
+  "name": "mana_hud_units",
+  "description": "Sprint 05: the mana HUD shows exactly the unlocked units (3 at the start, 5, then 10), each sphere full / empty / filling; a cast spends whole units and the regeneration refills sphere by sphere.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4424,
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "frames": 150,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_card_arena",
+      "args": [
+        "water"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 40,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 41,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        3.4
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 70,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        10
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 71,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        7.5
+      ]
+    },
+    {
+      "op": "mouse_move",
+      "frame": 100,
+      "world": "Vector2(818, 790)"
+    },
+    {
+      "op": "key",
+      "frame": 102,
+      "keycode": 50,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 103,
+      "keycode": 50,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 105,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 106,
+      "action": "ui_attack",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "u3"
+    },
+    {
+      "frame": 60,
+      "name": "u5_partial"
+    },
+    {
+      "frame": 95,
+      "name": "u10_partial"
+    },
+    {
+      "frame": 125,
+      "name": "after_cast"
+    }
+  ],
+  "probes": [
+    {
+      "name": "cap",
+      "node": "Player",
+      "prop": "mana:maximum"
+    },
+    {
+      "name": "casts",
+      "node": "Player",
+      "prop": "abilities_cast"
+    }
+  ],
+  "expect": [
+    {
+      "name": "capacity 5 after the first expansion",
+      "probe": "cap",
+      "eventually": "5",
+      "from": 42,
+      "to": 60
+    },
+    {
+      "name": "capacity 10 after the second",
+      "probe": "cap",
+      "eventually": "10",
+      "from": 72,
+      "to": 100
+    },
+    {
+      "name": "one cast",
+      "probe": "casts",
+      "final": "1"
+    },
+    {
+      "no_errors": true
+    }
+  ]
+}

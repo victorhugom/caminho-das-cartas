@@ -27,6 +27,8 @@ class RecordingEffect:
 
 func before_test() -> void:
 	Globals.run = RunState.new_run()  # the legacy test hand: fire, water, wind
+	Globals.run.mana.set_capacity(10.0)  # gameplay test, not an economy one: every card is affordable
+	Globals.run.mana.current = 10.0
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -38,7 +40,7 @@ func before_test() -> void:
 	def.id = &"test_blast"
 	def.display_name = "Teste"
 	def.kind = AbilityDef.Kind.TARGETED
-	def.mana_cost = 10.0
+	def.mana_cost = 6.0
 	def.cooldown = 2.0
 	def.effect = _blast
 	def.card_art = AbilityTuning.get_def(&"wind").card_art
@@ -96,7 +98,7 @@ func test_a_targeted_ability_opens_a_preparation_that_spends_nothing() -> void:
 	_key(KEY_3)
 	assert_str(_player.preparing_name).is_equal("test_blast")
 	assert_bool(_player.card_aim.preview_active).is_true()
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_bool(_player.cooldowns.is_ready(&"test_blast")).is_true()
 	assert_str(_player.orbit_card_name).is_equal("test_blast")
 	assert_int(_blast.executed).is_equal(0)
@@ -107,7 +109,7 @@ func test_confirming_executes_spends_and_returns_to_the_previous_shooting_card()
 	_key(KEY_3)
 	_click()
 	assert_int(_blast.executed).is_equal(1)
-	assert_float(AbilityTuning.MAX_MANA - _player.mana.current).is_equal_approx(10.0, 1e-4)
+	assert_float(_player.mana.maximum - _player.mana.current).is_equal_approx(6.0, 1e-4)
 	assert_float(_player.cooldowns.remaining(&"test_blast")).is_equal_approx(2.0, 1e-4)
 	assert_str(_player.preparing_name).is_equal("")
 	assert_str(_player.selected_shot_name).is_equal("fire")
@@ -143,7 +145,7 @@ func test_cancelling_by_the_key_escape_or_right_button_costs_nothing() -> void:
 	_player._input(dash)
 	assert_str(_player.preparing_name).is_equal("")
 	assert_bool(_player.is_dashing).is_false()  # the right button cancelled, it did not dash
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_bool(_player.cooldowns.is_ready(&"test_blast")).is_true()
 	assert_int(_blast.executed).is_equal(0)
 	assert_str(_player.orbit_card_name).is_equal("fire")
@@ -156,7 +158,7 @@ func test_an_invalid_target_keeps_the_preparation_and_spends_nothing() -> void:
 	_key(KEY_3)
 	_click()
 	assert_int(_blast.executed).is_equal(0)
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_str(_player.preparing_name).is_equal("test_blast")
 	_player._refresh_preparation()
 	assert_bool(_player.card_aim.preview_valid).is_false()
@@ -167,11 +169,11 @@ func test_an_invalid_target_keeps_the_preparation_and_spends_nothing() -> void:
 
 func test_a_targeted_ability_cannot_be_prepared_without_mana_or_during_its_cooldown() -> void:
 	_equip_blast()
-	_player.mana.current = 9.0
+	_player.mana.current = 5.0
 	_key(KEY_3)
 	assert_str(_player.preparing_name).is_equal("")
 	assert_int(_player.mana_denied).is_equal(1)
-	_player.mana.current = AbilityTuning.MAX_MANA
+	_player.mana.current = _player.mana.maximum
 	_key(KEY_3)
 	_click()
 	_key(KEY_3)  # cooling down

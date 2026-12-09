@@ -1,26 +1,30 @@
 class_name ManaOrbs
 extends Control
-## Mana as a row of blue spheres (M4.5, the functional start of phase 4.10): each sphere is 10 MP, the number of
-## spheres follows the maximum (30 MP = 3, 40 MP = 4, 100 MP = 10) and a sphere fills RADIALLY, from the centre
-## outwards, with an area proportional to the real fraction (the core radius grows with sqrt(fraction)).
+## Mana as a row of blue spheres (M4.5; Sprint 05, D-115): each sphere is ONE unit of mana, and there are exactly as
+## many
+## spheres as UNLOCKED units (3 at the start ... 10 at most): no locked slots, no placeholders. A sphere is empty,
+## full or
+## filling RADIALLY, from the centre outwards, with an area proportional to the real fraction (the core radius grows
+## with sqrt(fraction)); they fill one after the other, so the row is always the true balance.
 ##
 ## Pixel art drawn in code on a coarse grid (CELL px per cell), placeholder look: the final art is M8. The displayed
 ## value (`shown`) chases the real one (`pool.current`) fast, so the picture is always the true mana within a
 ## fraction of a second; the juice (pulses, new sphere) only decorates it. Animation runs on the game
 ## clock (_process delta), so the ritual's slow motion slows it too and a paused game freezes it.
 
-const MP_PER_ORB := 10.0
-const CELL := 2.0
+const MP_PER_ORB := 1.0
+## one cell = one native pixel (nearest filter): a sphere is 18 px wide, ten of them fit in ~220 px
+const CELL := 1.0
 ## outline radius / interior radius in cells; the halo extends HALO cells beyond the outline
 const R_OUT := 8.0
 const R_IN := 7.0
 const HALO := 1.2
 const GRID := 9  # cells from the centre to the edge of the grid (covers R_OUT + HALO)
 const GAP := 4.0
-## MP per second the displayed value moves: up (kill rewards expand quickly, 1 MP/s regeneration is followed 1:1)
-## and down (a cast contracts quickly)
-const RATE_UP := 160.0
-const RATE_DOWN := 280.0
+## units per second the displayed value moves: up (an orb pickup fills quickly, the 0.5 unit/s regeneration is
+## followed 1:1) and down (a cast contracts quickly)
+const RATE_UP := 16.0
+const RATE_DOWN := 28.0
 const PULSE_SECONDS := 0.4
 const SPEND_SECONDS := 0.18
 const DENIED_SECONDS := 0.4

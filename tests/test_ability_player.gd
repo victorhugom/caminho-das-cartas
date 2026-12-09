@@ -11,6 +11,8 @@ var _player: Player
 
 func before_test() -> void:
 	Globals.run = RunState.new_run()  # the legacy test hand: fire, water, wind  # every test starts a fresh run
+	Globals.run.mana.set_capacity(10.0)  # these tests are about casting, not capacity: every card is affordable
+	Globals.run.mana.current = 10.0
 	_previous_scene = get_tree().current_scene
 	_holder = Node2D.new()
 	_holder.scene_file_path = "res://levels/_test/playgroundMapPres.tscn"
@@ -38,13 +40,15 @@ func _tick(seconds: float) -> void:
 
 ## Test isolation: a pool big enough that the economy (30 MP) is not what a cooldown test measures.
 func _roomy_mana() -> void:
-	_player.mana.maximum = 100.0
+	_player.mana.maximum = 100.0  # beyond the cap on purpose: the casts of these tests cost 11 units together
 	_player.mana.current = 100.0
 
 
 func test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown() -> void:
-	_roomy_mana()  # the three casts cost 35 MP: more than the 30 MP base, and this test is about costs, not capacity
-	var cases := {0: [&"fire", 12.0, 0.90], 1: [&"water", 8.0, 0.35], 2: [&"wind", 15.0, 0.75]}
+	_roomy_mana()  # the three casts cost 11 units: more than a full pool, and this test is about costs, not capacity
+	_player.mana.maximum = 100.0
+	_player.mana.current = 100.0
+	var cases := {0: [&"fire", 4.0, 0.90], 1: [&"water", 2.0, 0.35], 2: [&"wind", 5.0, 0.75]}
 	for slot: int in cases:
 		var before := _player.mana.current
 		assert_bool(_player.cast_slot(slot)).is_true()
@@ -65,9 +69,9 @@ func test_pressing_again_during_the_cooldown_does_nothing() -> void:
 
 
 func test_not_enough_mana_refuses_without_side_effects() -> void:
-	_player.mana.current = 11.9
-	assert_bool(_player.cast_slot(0)).is_false()  # fire costs 12
-	assert_float(_player.mana.current).is_equal(11.9)
+	_player.mana.current = 3.9
+	assert_bool(_player.cast_slot(0)).is_false()  # fire costs 4: 3.9 units do not pay it
+	assert_float(_player.mana.current).is_equal(3.9)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 	assert_int(_player.mana_denied).is_equal(1)
 	assert_int(_player.shots_fired).is_equal(0)
@@ -75,14 +79,16 @@ func test_not_enough_mana_refuses_without_side_effects() -> void:
 
 
 func test_exactly_enough_mana_casts_and_leaves_zero() -> void:
-	_player.mana.current = 12.0
+	_player.mana.current = 4.0
 	assert_bool(_player.cast_slot(0)).is_true()
 	assert_float(_player.mana.current).is_equal(0.0)
 
 
-func test_the_basic_card_works_with_zero_mana_and_costs_nothing() -> void:
+func test_the_basic_card_costs_one_unit_and_is_the_cheapest_way_to_fight() -> void:
 	_player.debug_deck([&"basic", &"fire", &"water"], [])
-	_player.mana.current = 0.0
+	_player.mana.current = 0.9
+	assert_bool(_player.cast_slot(0)).is_false()  # 0.9 units do not pay the 1 unit of the basic card
+	_player.mana.current = 1.0
 	assert_bool(_player.cast_slot(0)).is_true()  # the basic card is a deck card in slot 1
 	assert_float(_player.mana.current).is_equal(0.0)
 	assert_float(_player.fire_cooldown_timer).is_equal(0.45)
@@ -117,14 +123,14 @@ func test_a_menu_pause_blocks_casts_and_does_not_start_cooldowns_or_spend_mana()
 	assert_bool(_player.cast_slot(0)).is_false()
 	assert_bool(_player.try_fire()).is_false()
 	get_tree().paused = false
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 	assert_bool(_player.cooldowns.is_ready(&"fire")).is_true()
 
 
 func test_a_dead_player_cannot_cast() -> void:
 	_player.is_dying = true
 	assert_bool(_player.cast_slot(0)).is_false()
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 
 
 func test_empty_or_invalid_slots_do_nothing() -> void:
@@ -132,7 +138,7 @@ func test_empty_or_invalid_slots_do_nothing() -> void:
 	assert_bool(_player.cast_slot(1)).is_false()
 	assert_bool(_player.cast_slot(7)).is_false()
 	assert_bool(_player.cast_slot(-1)).is_false()
-	assert_float(_player.mana.current).is_equal(AbilityTuning.MAX_MANA)
+	assert_float(_player.mana.current).is_equal(_player.mana.maximum)
 
 
 func test_fire_meteor_carries_the_ability_damage() -> void:

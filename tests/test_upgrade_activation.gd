@@ -69,15 +69,15 @@ func test_vitality_at_full_health_ends_full_at_the_new_maximum_and_never_above()
 	assert_int(run.health_current).is_less_equal(run.health_max)
 
 
-func test_arcane_expansion_adds_10_max_mana_and_grants_10_mana() -> void:
+func test_arcane_expansion_adds_1_unit_of_capacity_that_starts_empty() -> void:
 	_profile = _profile_with([UpgradeCatalog.ARCANE])
 	var run: RunState = _bound_run()["run"]
-	run.mana.current = 20.0
+	run.mana.current = 2.0
 	assert_int(UpgradeActivation.activate(UpgradeCatalog.ARCANE, run, _profile, _save())).is_equal(
 		UpgradeActivation.Result.DONE
 	)
-	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 10.0)
-	assert_float(run.mana.current).is_equal(30.0)
+	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
+	assert_float(run.mana.current).is_equal(2.0)  # the new unit is filled by natural regeneration, not granted
 
 
 func test_agility_changes_only_the_walk_multiplier() -> void:
@@ -185,8 +185,8 @@ func test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived
 	next.bind_health(health, PlayerBaseStats.max_health())
 	assert_int(health.max_health).is_equal(12)
 	assert_int(health.current_health).is_equal(12)
-	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 10.0)
-	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 10.0)
+	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
+	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 1.0)
 	assert_float(next.speed_multiplier).is_equal_approx(1.05, 0.0001)
 	assert_bool(reloaded.is_found(UpgradeCatalog.VITALITY)).is_false()  # consumed once, for good
 
@@ -202,4 +202,4 @@ func test_the_attributes_survive_a_scene_change_without_accumulating() -> void:
 		assert_int(health.max_health).is_equal(12)
 		assert_int(health.current_health).is_equal(12)
 	assert_int(run.health_max).is_equal(12)
-	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 10.0)
+	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
