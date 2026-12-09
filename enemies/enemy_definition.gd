@@ -5,13 +5,15 @@ extends Resource
 ## "comportamento de ataque" entre os que o script ja sabe fazer. Variante nova = um .tres (tools/new-enemy.ps1).
 ## Todos os numeros fora do tier 1 sao PROVISORIOS (balanceamento definitivo e outra sprint).
 
-enum Attack { STRAIGHT, HOMING, MELEE }
+## SUPORTE (Sprint 09B, Xama): nao ataca; encanta aliados (EnemyBuffs). Sempre no fim: os valores sao gravados
+## nos .tres.
+enum Attack { STRAIGHT, HOMING, MELEE, SUPPORT }
 
-const FAMILIES: Array[StringName] = [&"eye", &"melee"]
+const FAMILIES: Array[StringName] = [&"eye", &"melee", &"xama"]
 
 @export var id: StringName
 @export var display_name := ""
-## "eye" (Olhinho, ataque a distancia) ou "melee" (Porradeirinho, corpo a corpo)
+## "eye" (Olhinho, a distancia), "melee" (Porradeirinho, corpo a corpo) ou "xama" (suporte)
 @export var family: StringName = &"eye"
 ## 1 = comum (arte e numeros originais), 2 e 3 = mais perigosos
 @export_range(1, 3) var tier := 1
@@ -51,10 +53,36 @@ const FAMILIES: Array[StringName] = [&"eye", &"melee"]
 @export_range(0.0, 10.0) var projectile_lifetime := 0.0
 ## teleguiado: segundos de voo reto antes de comecar a curvar (da tempo de ler o tiro)
 @export_range(0.0, 2.0) var homing_delay := 0.0
+@export_group("Suporte (xama)")
+## raio de influencia (px): aliados dentro dele recebem o encantamento
+@export_range(16.0, 512.0) var support_radius := 128.0
+## +25% = 0.25: multiplica o dano dos aliados (projeteis NOVOS e golpes; o dano base nunca muda)
+@export_range(0.0, 3.0) var support_damage_bonus := 0.25
+@export_range(0.0, 3.0) var support_speed_bonus := 0.2
+## duracao do encantamento (s); reaplicar so renova, nunca soma
+@export_range(0.5, 30.0) var support_duration := 5.0
+## espera entre conjuracoes (s)
+@export_range(0.5, 60.0) var support_cooldown := 8.0
+## indice do quadro da animacao de conjuracao em que o encantamento e liberado (uma vez por conjuracao)
+@export_range(0, 9) var support_cast_frame := 5
+## o Xama tenta ficar a pelo menos esta distancia (px) do jogador...
+@export_range(0.0, 400.0) var keep_distance := 150.0
+## ...mas so recua por este tempo (s) seguidos; depois para e fica acessivel por `hold_seconds`
+@export_range(0.5, 10.0) var retreat_seconds := 3.0
+@export_range(0.5, 20.0) var hold_seconds := 4.0
+## sozinho, fica num raio (px) do ponto onde nasceu
+@export_range(16.0, 400.0) var leash_radius := 96.0
+@export var support_color := Color(0.45, 1.0, 0.55)
 @export_group("Visual")
 ## folha de sprites ja recolorida (mesmo layout da original). null = a arte da cena base
 @export var sprite_sheet: Texture2D
 @export var projectile_sheet: Texture2D
+## Aura dos tiers Medium/Advanced (Sprint 09B): atlas de 12 quadros 64x64 por camada. Basic = sem aura (null)
+@export var aura_back: Texture2D
+@export var aura_front: Texture2D
+## centro da aura em relacao aos pes do inimigo (px) e escala
+@export var aura_offset := Vector2(0, -18)
+@export_range(0.25, 2.0) var aura_scale := 1.0
 @export var light_color := Color(0.999987, 0.335532, 0.269612)
 ## cor do clarao do projetil (so teleguiados)
 @export var projectile_glow := Color(0.868705, 0.310027, 0.660086)
@@ -65,7 +93,7 @@ const SPEED_PROPERTY := &"speed"
 
 ## true se esta variante reproduz exatamente a cena original (tier 1): nada precisa ser trocado
 func is_original() -> bool:
-	return tier == 1 and sprite_sheet == null and attack_behavior != Attack.HOMING
+	return tier == 1 and attack_behavior != Attack.HOMING and aura_back == null and aura_front == null
 
 
 ## Aplicada pelos scripts de inimigo em `_ready`, ANTES de a barra de vida ler a vida. So toca em dados.
@@ -87,6 +115,15 @@ func apply(enemy: Node) -> void:
 	var melee := enemy.get_node_or_null("MeleeCollisionBox") as MeleeCollisionBox
 	if melee != null and attack_behavior == Attack.MELEE:
 		melee.damage_amount = damage
+	if enemy is Node2D:
+		EnemyAura.attach(enemy as Node2D, self)
+
+
+## Encantamento que este inimigo aplica (SUPPORT)
+func make_buff_spec() -> EnemyBuffSpec:
+	return EnemyBuffSpec.make(
+		&"xama_enchant", support_damage_bonus, support_speed_bonus, support_duration, support_color
+	)
 
 
 ## Config do projetil deste inimigo (a base tem o dano original; textura e dano vem da definicao).
@@ -111,6 +148,12 @@ func problems() -> Array[String]:
 		out.append("melee precisa de attack_behavior MELEE")
 	if family == &"eye" and attack_behavior == Attack.MELEE:
 		out.append("eye nao tem ataque MELEE")
+	if family == &"xama" and attack_behavior != Attack.SUPPORT:
+		out.append("xama precisa de attack_behavior SUPPORT")
+	if family != &"xama" and attack_behavior == Attack.SUPPORT:
+		out.append("so o xama tem ataque SUPPORT")
+	if attack_behavior == Attack.SUPPORT and support_cooldown < support_duration * 0.5:
+		out.append("support_cooldown muito curto para a duracao (encantamentos nao acumulam)")
 	if attack_behavior == Attack.HOMING:
 		if homing_turn_degrees <= 0.0:
 			out.append("teleguiado precisa de homing_turn_degrees > 0")

@@ -9,6 +9,10 @@ extends Node
 ##   F7  paredes/obstaculos de teste liga/desliga   F8  limpar e reiniciar (inimigos, projeteis, vida e mana)
 ##   F9  encher vida e mana   F10 / Shift+F10  perfil ambiental proximo / anterior (compara o contraste)
 ##   F11 painel liga/desliga   F12 relatorio no console
+## Sprint 09B (familia Xama = F1 ate "xama"; os atalhos antigos nao mudam). Com CTRL:
+##   Ctrl+F3 Xama sozinho   Ctrl+F4 Xama + 3 Olhinhos   Ctrl+F5 Xama + 3 Porradeirinhos
+##   Ctrl+F6 grupo misto T1/T2/T3 + Xama   Ctrl+F7 dois Xamas + aliados   Ctrl+F8 mata os Xamas (durante o encantamento)
+##   Ctrl+F9 forca a conjuracao agora   Ctrl+F10 mata UM Xama no meio da conjuracao (interrompe)
 const WALL_LAYER := 8
 const RACE_DISTANCE := 300.0
 const CHASE_RANGE := 700  # a arena aumenta o alcance de perseguicao para os grupos distantes (so aqui)
@@ -69,7 +73,8 @@ func _family() -> StringName:
 
 
 func _selected_id() -> StringName:
-	return StringName("%s_t%d" % [_family(), _tier])
+	var id := StringName("%s_t%d" % [_family(), _tier])
+	return id if EnemyCatalog.get_def(id) != null else StringName("%s_t1" % _family())
 
 
 func _process(_delta: float) -> void:
@@ -92,6 +97,7 @@ func _process(_delta: float) -> void:
 				def.projectile_count,
 			]
 		)
+	text += _support_text()
 	text += (
 		"Vivos: %d | projeteis em voo: %d | vida do jogador %d/%d"
 		% [_enemies.size(), _projectiles().size(), player.health.current_health, player.health.max_health]
@@ -100,6 +106,22 @@ func _process(_delta: float) -> void:
 	if env != null:
 		text += " | ambiente: %s" % env.live.display_name
 	_label.text = text
+
+
+func _support_text() -> String:
+	var xamas := _enemies.filter(func(e: Node) -> bool: return e.is_in_group("xama") and not bool(e.get("is_dying")))
+	if xamas.is_empty() and _enchanted().is_empty():
+		return ""
+	var line := "Xamas: %d" % xamas.size()
+	for x: Node in xamas:
+		line += " | recarga %.1fs conjurou %dx" % [x.get("cooldown_left"), x.get("cast_count")]
+	return line + " | encantados: %d\n" % _enchanted().size()
+
+
+func _enchanted() -> Array[Node]:
+	return _enemies.filter(
+		func(e: Node) -> bool: return EnemyBuffs.of(e) != null and EnemyBuffs.of(e).is_active()
+	)
 
 
 func _speed_text(def: EnemyDefinition) -> String:
@@ -129,6 +151,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_family_index = (_family_index + 1) % EnemyDefinition.FAMILIES.size()
 		KEY_F2:
 			_tier = _tier % 3 + 1
+		KEY_F3 when (event as InputEventKey).ctrl_pressed:
+			_spawn_support_scene(["xama_t1"])
+		KEY_F4 when (event as InputEventKey).ctrl_pressed:
+			_spawn_support_scene(["xama_t1", "eye_t1", "eye_t1", "eye_t1"])
+		KEY_F5 when (event as InputEventKey).ctrl_pressed:
+			_spawn_support_scene(["xama_t1", "melee_t1", "melee_t1", "melee_t1"])
+		KEY_F6 when (event as InputEventKey).ctrl_pressed:
+			_spawn_support_scene(["xama_t1", "melee_t1", "melee_t2", "melee_t3", "eye_t1", "eye_t2", "eye_t3"])
+		KEY_F7 when (event as InputEventKey).ctrl_pressed:
+			_spawn_support_scene(["xama_t1", "xama_t1", "melee_t1", "melee_t2", "eye_t1", "eye_t2"])
+		KEY_F8 when (event as InputEventKey).ctrl_pressed:
+			_kill_xamas(false)
+		KEY_F9 when (event as InputEventKey).ctrl_pressed:
+			for x in get_tree().get_nodes_in_group("xama"):
+				x.set("cooldown_left", 0.0)
+		KEY_F10 when (event as InputEventKey).ctrl_pressed:
+			_kill_xamas(true)
 		KEY_F3:
 			_spawn(_selected_id(), player.global_position + _aim() * 180.0)
 		KEY_F4:
@@ -178,6 +217,33 @@ func _spawn_race() -> void:
 	var side := dir.orthogonal()
 	for i in 3:
 		_spawn(StringName("melee_t%d" % (i + 1)), player.global_position + dir * RACE_DISTANCE + side * (i - 1) * 42.0)
+
+
+## Cenas de suporte: o primeiro id e o Xama; os demais formam um arco a 70 px dele (dentro do raio de 128 px)
+func _spawn_support_scene(ids: Array) -> void:
+	var base := player.global_position + _aim() * 260.0
+	var arc := _aim().angle()
+	var xamas := 0
+	for i in ids.size():
+		var id := StringName(ids[i])
+		if id == &"xama_t1":
+			_spawn(id, base + Vector2(0, 40) * xamas)
+			xamas += 1
+		else:
+			var step := float(i - xamas)
+			_spawn(id, base + Vector2.from_angle(arc + PI + (step - 2.0) * 0.8) * 70.0)
+
+
+## `only_casting`: so mata um Xama que esteja conjurando (interrompe a conjuracao); senao mata todos
+func _kill_xamas(only_casting: bool) -> void:
+	for x in get_tree().get_nodes_in_group("xama"):
+		if only_casting and int(x.get("state")) != EnemyXama.State.CAST:
+			continue
+		var health := x.get_node_or_null("Health") as Health
+		if health != null:
+			health.apply_damage(float(health.current_health), null)
+		if only_casting:
+			return
 
 
 func _refill() -> void:

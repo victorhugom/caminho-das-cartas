@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_definition.gd" id="1_mwcsf"]
+
+[resource]
+script = ExtResource("1_mwcsf")
+id = &"xama_t1"
+display_name = "Xama"
+family = &"xama"
+scene_path = "res://enemies/enemyXama.tscn"
+max_health = 7
+speed_scale = 0.75
+attack_behavior = 3
+damage = 0.0
+light_color = Color(0.4509804, 1, 0.54901963, 1)
+note = "Suporte: encanta aliados (+25% dano, +20% vel, 5 s, raio 128, cooldown 8 s). Valores aprovados 09B."

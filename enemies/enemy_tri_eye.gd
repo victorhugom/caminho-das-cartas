@@ -25,10 +25,13 @@ const LEGACY_SPEED_FACTOR := 2.0
 var is_dying = false
 var direction = "left"
 var target_position: Vector2
+## Sprint 09B: encantamentos temporarios (Xama); a velocidade da cena nunca muda, so se le o multiplicador ativo.
+var buffs: EnemyBuffs
 
 func _ready() -> void:
 	if definition != null:
 		definition.apply(self)
+	buffs = EnemyBuffs.ensure(self)
 	
 	#health setup
 	health.health_empty.connect(_on_health_empty)
@@ -64,7 +67,7 @@ func _physics_process(_delta: float) -> void:
 	var animation_type = "walk_"
 	
 	var next_path_position = navigation_agent_2d.get_next_path_position()
-	velocity = global_position.direction_to(next_path_position) * speed * LEGACY_SPEED_FACTOR
+	velocity = global_position.direction_to(next_path_position) * speed * LEGACY_SPEED_FACTOR * buffs.speed_multiplier()
 	
 	var angle = atan2(velocity.y, velocity.x) # angle in [-PI, PI]
 	if abs(angle) < 0.25 * PI:

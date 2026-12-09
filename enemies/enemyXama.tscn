@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dttlgqqluatmk"]
+
+[ext_resource type="Script" uid="uid://7jt7e86bwuak" path="res://enemies/enemy_xama.gd" id="1_v7cvg"]
+[ext_resource type="PackedScene" uid="uid://cwipuv3723neg" path="res://player/character_components/hurtBox.tscn" id="2_2ptei"]
+[ext_resource type="PackedScene" uid="uid://dlubxqu2bs41o" path="res://player/character_components/health.tscn" id="4_67dyp"]
+[ext_resource type="PackedScene" uid="uid://cppg4wlj741eq" path="res://enemies/components/healthBar.tscn" id="6_3d21t"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/xama/xama_sprite_frames.tres" id="8_frames"]
+[ext_resource type="Texture2D" path="res://assets/lights/light.png" id="9_light"]
+
+[sub_resource type="CapsuleShape2D" id="Capsule_hit"]
+radius = 5.0
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id="Capsule_hurt"]
+radius = 9.0
+height = 34.0
+
+[node name="EnemyXama" type="CharacterBody2D" unique_id=1997367456]
+y_sort_enabled = true
+texture_filter = 1
+collision_layer = 2048
+collision_mask = 6175
+wall_min_slide_angle = 0.0
+script = ExtResource("1_v7cvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=285044077]
+texture_filter = 1
+sprite_frames = ExtResource("8_frames")
+animation = &"idle_down"
+offset = Vector2(0, -25)
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=1820627285]
+position = Vector2(0, -4)
+rotation = 1.5708
+shape = SubResource("Capsule_hit")
+
+[node name="HurtBox" parent="." unique_id=629163096 node_paths=PackedStringArray("health") instance=ExtResource("2_2ptei")]
+position = Vector2(0, -18)
+collision_layer = 256
+collision_mask = 192
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1149851259]
+shape = SubResource("Capsule_hurt")
+
+[node name="Health" parent="." unique_id=1140228261 instance=ExtResource("4_67dyp")]
+
+[node name="HealthBar" parent="." unique_id=1994659598 instance=ExtResource("6_3d21t")]
+z_index = 1
+offset_left = -11.0
+offset_top = -46.0
+offset_right = 9.0
+offset_bottom = -43.0
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=957577848]
+path_postprocessing = 1
+simplify_path = true
+radius = 14.0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1515421735]
+position = Vector2(0, -22)
+scale = Vector2(0.3, 0.3)
+color = Color(0.45, 1, 0.55, 1)
+energy = 0.35
+texture = ExtResource("9_light")
+

@@ -29,6 +29,8 @@ var target_position: Vector2
 var _projectile_config: ProjectileConfig = PROJECTILE_CONFIG
 var _telegraph_tween: Tween
 var _light_energy := 0.5
+## Sprint 09B: encantamentos temporarios (Xama). Os atributos da cena nunca mudam: so se le o multiplicador ativo.
+var buffs: EnemyBuffs
 const HOMING_AIM_OFFSET := Vector2(0, -16)  # mira no tronco do jogador, como o tiro comum
 const ATTACK_COOLDOWN_DEFAULT := 0.3
 
@@ -37,6 +39,7 @@ func _ready() -> void:
 		definition.apply(self)
 		_projectile_config = definition.make_projectile_config(PROJECTILE_CONFIG)
 	_light_energy = $PointLight2D.energy
+	buffs = EnemyBuffs.ensure(self)
 	
 	#health setup
 	health.health_empty.connect(_on_health_empty)
@@ -74,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 	
 	var next_path_position = navigation_agent_2d.get_next_path_position()
 	var current_position = global_position
-	velocity = current_position.direction_to(next_path_position) * speed
+	velocity = current_position.direction_to(next_path_position) * speed * buffs.speed_multiplier()
 	
 	var angle = atan2(velocity.y, velocity.x) # angle in [-PI, PI]
 	if abs(angle) < 0.25 * PI:
@@ -192,8 +195,14 @@ func prepare_attack() -> void:
 func _execute_attack():
 	#execute attack during animation
 	shooter.projectile_config = _projectile_config
+	var boost := buffs.damage_multiplier()
 	if definition != null:
-		shooter.damage_override = definition.damage
+		shooter.damage_override = definition.damage * boost
+	elif boost != 1.0:
+		shooter.damage_override = float(_projectile_config.damage) * boost
+	else:
+		shooter.damage_override = -1.0
+	if definition != null:
 		if definition.attack_behavior == EnemyDefinition.Attack.HOMING:
 			_fire_homing_burst()
 			return
@@ -265,7 +274,7 @@ func _fire_one_homing(fan_radians: float) -> void:
 	shooter.projectile_config = _projectile_config
 	shooter.projectile_speed = definition.projectile_speed
 	shooter.projectile_scale = definition.projectile_scale
-	shooter.damage_override = definition.damage
+	shooter.damage_override = definition.damage * buffs.damage_multiplier()
 	shooter.homing_target = target as Node2D
 	shooter.homing_turn_rate = deg_to_rad(definition.homing_turn_degrees)
 	shooter.homing_delay = definition.homing_delay
