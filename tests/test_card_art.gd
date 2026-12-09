@@ -12,6 +12,14 @@ func test_every_shot_card_has_orbital_layers_at_native_size() -> void:
 			assert_vector(Vector2(layer.get_size())).is_equal(Vector2(16, 24))
 
 
+func test_the_orbiting_card_keeps_its_pre_v03_on_screen_size() -> void:
+	# Sprint 09B: the V03 art is 16x24 native but the card is drawn at the approved 12x18 (scale 0.75), as before V03
+	var shown: Vector2 = CardAim._CardGlyph.CARD_SIZE
+	assert_vector(shown).is_equal(Vector2(12, 18))
+	assert_vector(shown / Vector2(16, 24)).is_equal(CardAim._CardGlyph.ORBIT_SCALE)
+	assert_vector(CardAim._CardGlyph.ORBIT_SCALE).is_equal(Vector2(0.75, 0.75))
+
+
 func test_the_original_cards_map_to_their_pack_weapon() -> void:
 	var expected := {&"basic": &"basico", &"fire": &"fogo", &"water": &"agua", &"wind": &"ar", &"earth": &"terra"}
 	for id: StringName in expected:

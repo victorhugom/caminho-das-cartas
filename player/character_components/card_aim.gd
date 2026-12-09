@@ -435,6 +435,8 @@ class _CardGlyph:
 	## on-screen size of the card: the approved orbit card was 8x12; the original art keeps its 83:126 proportion
 	const CARD_SIZE := Vector2(12, 18)
 	const ICON_SIZE := Vector2(6, 6)
+	## tamanho em tela da carta orbital V03 (arte nativa 16x24): CARD_SIZE / 16x24 = 0.75, como antes da V03
+	const ORBIT_SCALE := Vector2(0.75, 0.75)
 	var color := Color.WHITE
 	var flash := 0.0
 	var art: Texture2D
@@ -467,9 +469,11 @@ class _CardGlyph:
 				var frame := int(_clock * OrbitalArt.AURA_FPS) % OrbitalArt.AURA_FRAMES
 				var size := Vector2(OrbitalArt.AURA_FRAME)
 				var src := Rect2(Vector2(frame * size.x, 0.0), size)
-				draw_texture_rect_region(aura, Rect2(-size / 2.0, size), src, aura_tint)
+				var shown := size * ORBIT_SCALE  # a aura acompanha a escala da carta
+				draw_texture_rect_region(aura, Rect2(-shown / 2.0, shown), src, aura_tint)
+			# Sprint 09B: a arte V03 e 16x24, mas o tamanho em tela e o da carta aprovada (12x18): escala 0.75
 			for layer in layers:
-				draw_texture(layer, -Vector2(layer.get_size()) / 2.0, tint)
+				draw_texture_rect(layer, Rect2(-CARD_SIZE / 2.0, CARD_SIZE), false, tint)
 			return
 		draw_circle(Vector2.ZERO, 9.0, Color(color.r, color.g, color.b, 0.16 + 0.2 * flash))
 		if art == null:
