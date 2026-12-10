@@ -29,6 +29,11 @@ var ultimate_card: Control
 var ultimate_fill: ColorRect
 var ultimate_key: Label
 var critical := false
+## hand position a finger is aiming right now (touch); -1 = none. Shown as the "preparing" brackets.
+var touch_aim_slot := -1
+## Android: the hand is laid out by TouchLayout (absolute, bigger cards) and the touch controls exist
+var touch_layout := false
+var touch_controls: TouchControls
 var _slots: Array[Control] = []
 var _was_ready: Array[bool] = []
 var _was_selected: Array[bool] = []
@@ -41,6 +46,7 @@ var _critical_tween: Tween
 
 func _ready() -> void:
 	layer = 2
+	touch_layout = TouchControls.wanted()
 	var root := Control.new()
 	root.name = "Root"
 	root.theme = UiTokens.theme()
@@ -60,6 +66,36 @@ func _ready() -> void:
 	transformation_slot.position = Vector2(-112, -144)
 	root.add_child(transformation_slot)
 	_build_ultimate_card()
+	if touch_layout:
+		touch_controls = TouchControls.new()
+		touch_controls.name = "TouchControls"
+		touch_controls.player = player
+		touch_controls.hud = self
+		add_child(touch_controls)
+
+
+## Places the hand, the ultimate and the top corners from TouchLayout (touch devices only; the cards stay the same
+## CardWidgets, just bigger and anchored to the right thumb). `insets` keeps everything inside the safe area.
+func apply_touch_layout(layout: Dictionary, insets: Vector4) -> void:
+	if not touch_layout:
+		return
+	var row := get_node_or_null("Root/Slots") as Control
+	var rects: Array = layout["cards"]
+	for i in _slots.size():
+		var slot := _slots[i]
+		slot.scale = Vector2.ONE * TouchLayout.CARD_SCALE
+		slot.position = (rects[i] as Rect2).position - Vector2(0.0, (SLOT_HEIGHT - 132.0) * TouchLayout.CARD_SCALE)
+	if row != null:
+		row.position = Vector2.ZERO
+	var ult := layout["ultimate"] as Rect2
+	transformation_slot.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	transformation_slot.position = ult.position
+	var mana := get_node_or_null("Root/ManaRow") as Control
+	if mana != null:
+		mana.position = layout["mana_origin"]
+	var top := Hud.get_node_or_null("CanvasLayer") as CanvasLayer
+	if top != null:
+		top.offset = Vector2(insets.x, insets.y)
 
 
 const ULTIMATE_ART := preload("res://assets/enemies/boss/carta_ultimate_composicao.png")
@@ -161,15 +197,16 @@ func _build_badge() -> Control:
 
 
 func _build_hand() -> Control:
-	var row := HBoxContainer.new()
+	var row: Control = Control.new() if touch_layout else HBoxContainer.new()
 	row.name = "Slots"
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 14)
-	row.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	row.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	row.offset_bottom = -HAND_BOTTOM
+	if not touch_layout:  # desktop: a centred row; touch: absolute slots placed by apply_touch_layout
+		(row as HBoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 14)
+		row.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		row.offset_bottom = -HAND_BOTTOM
 	for i in AbilityTuning.EQUIPPED_SLOTS:
 		var slot := Control.new()
 		slot.name = "Slot%d" % (i + 1)
@@ -203,7 +240,7 @@ func _refresh() -> void:
 	slots_row.visible = not player.is_menu_open()  # the draw table shows the hand itself; no duplicate behind it
 	var badge := get_node_or_null("Root/InventoryBadge") as Control
 	if badge != null:
-		badge.visible = not player.is_menu_open()  # the menu has its own "Continuar (Tab)" button
+		badge.visible = not player.is_menu_open() and not touch_layout  # the menu has its own "Continuar (Tab)" button
 	if mana_orbs.pool != mana:
 		mana_orbs.bind(mana)
 	capacity_label.text = "Inventário %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
@@ -229,11 +266,12 @@ func _refresh() -> void:
 			fraction = 1.0 - player.upgrade_activator.progress() if holding_here else 0.0
 		var missing := (
 			0
-			if mana.can_spend(def.mana_cost) or def.kind == AbilityDef.Kind.UNLOCK
+			if CardCharges.can_afford(player.run_cards, mana, def) or def.kind == AbilityDef.Kind.UNLOCK
 			else ceili(def.mana_cost - mana.current - 1e-4)
 		)
 		var selected := id == player.selected_shot and def.kind != AbilityDef.Kind.UNLOCK
-		card.preparing = id == player.preparing
+		card.preparing = id == player.preparing or (touch_aim_slot == i)
+		card.set_charges(player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, id)), def.charges_per_activation)
 		card.set_state(left, fraction, missing, -1, selected)
 		if selected != _was_selected[i]:
 			_was_selected[i] = selected

@@ -75,6 +75,8 @@ var aim_angle_rounded: float:
 	get:
 		return snappedf(aim_angle_deg, 0.001)
 var mouse_active := false
+## Touch aim: a distance (px) forced from outside for ground-point abilities; negative = not forced (use the cursor).
+var aim_distance_override := -1.0
 
 var _hint := Vector2.DOWN
 var _stick := Vector2.ZERO
@@ -146,6 +148,8 @@ func _init() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		if Helper.is_touch_emulated_mouse(event):
+			return  # a finger is not a cursor: touch aims through aim_override, never through the emulated mouse
 		if deterministic_input and event.device != SCRIPTED_DEVICE:
 			return
 		set_mouse_view_position((event as InputEventMouse).position)
@@ -557,6 +561,8 @@ func clear_preview() -> void:
 func target_point() -> Vector2:
 	var center := orbit_center()
 	var cursor_distance := (mouse_world_position() - center).length() if mouse_active else preview_range
+	if aim_distance_override >= 0.0:
+		cursor_distance = aim_distance_override
 	return center + aim_direction * clampf(cursor_distance, maxf(min_aim_distance, preview_range_min), preview_range)
 
 

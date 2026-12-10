@@ -25,6 +25,9 @@ var cooldown_left := 0.0
 var cooldown_fraction := 0.0  # 0 = ready .. 1 = just used
 var missing := 0  # mana units the player still lacks (0 = can pay)
 var uses_left := -1  # -1 = no per-card limit: nothing is shown
+## prepaid charges (Android playtest V0.1): drawn as small lights on the frame when the card grants more than one
+var charges_left := 0
+var charges_total := 1
 var cost_text_override := "":  # e.g. "poder" for cards that cost no mana
 	set(value):
 		if value != cost_text_override:
@@ -156,6 +159,14 @@ func set_state(
 	selected = new_selected
 	if changed:
 		_refresh()
+
+
+## Prepaid charges of this card unit out of what one payment grants (pips are shown only for total > 1).
+func set_charges(left: int, total: int) -> void:
+	if left != charges_left or total != charges_total:
+		charges_left = left
+		charges_total = total
+		_overlay.queue_redraw()
 
 
 func set_selected(on: bool) -> void:
@@ -335,9 +346,27 @@ class Overlay:
 
 	var card: CardWidget
 
+	## Charge lights along the bottom of the art, inside the frame: lit = a prepaid use is left, dark = spent. Shape and
+	## brightness both change, so the state never depends on colour alone.
+	func _draw_charges() -> void:
+		var total := card.charges_total
+		if total <= 1 or total > 8:
+			return
+		var gap := 11.0
+		var x0 := 44.0 - gap * (total - 1) / 2.0
+		for i in total:
+			var at := Vector2(x0 + gap * i, 96.0)
+			if i < card.charges_left:
+				draw_circle(at, 4.5, Color(UiTokens.GOLD, 0.35))
+				draw_circle(at, 3.0, UiTokens.GOLD)
+			else:
+				draw_circle(at, 3.0, UiTokens.OUTLINE)
+				draw_arc(at, 3.0, 0.0, TAU, 12, UiTokens.MUTED, 1.0)
+
 	func _draw() -> void:
 		if card == null or card.def == null:
 			return
+		_draw_charges()
 		if card.missing > 0 and card.uses_left != 0:
 			draw_rect(Rect2(6, 105, 44, 22), UiTokens.DANGER, false, 2.0)
 		if card.uses_left == 0:

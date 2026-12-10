@@ -57,6 +57,7 @@ var shot_sound_balance: int:
 	get:
 		return shots_fired - shot_sounds_played
 var fire_cooldown_timer := 0.0
+var touch_move := Vector2.ZERO  # Android on-screen stick (0..1); ZERO = no finger
 ## after a card shot blocked by a point-blank wall, a HELD button waits this long before trying again
 ## (the basic attack has its own retry delay)
 var _blocked_retry := 0.0
@@ -387,6 +388,7 @@ func _input(event):
 
 func handle_movement_input():
 	move_direction_vector = Input.get_vector( "ui_left", "ui_right", "ui_up","ui_down")
+	if touch_move != Vector2.ZERO: move_direction_vector = touch_move
 	velocity = move_direction_vector * speed
 
 func update_animation():

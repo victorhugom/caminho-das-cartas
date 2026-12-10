@@ -10,4 +10,5 @@ func _ready():
 ## touch on the virtual joystick must not also count as a left click bound to "ui_attack". On mobile, attacking is
 ## done by the AttackButton (TouchScreenButton -> InputEventAction), which this does not filter.
 static func is_touch_emulated_mouse(event: InputEvent) -> bool:
-	return event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION
+	var mouse := event is InputEventMouseButton or event is InputEventMouseMotion
+	return mouse and event.device == InputEvent.DEVICE_ID_EMULATION

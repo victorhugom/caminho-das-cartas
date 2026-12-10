@@ -26,7 +26,8 @@ static func load_and_apply(path := PATH) -> void:
 	fullscreen = bool(cfg.get_value("video", "fullscreen", false)) if ok else false
 	var raw: Variant = cfg.get_value("video", "resolution", resolution) if ok else resolution
 	resolution = _clean_resolution(raw)
-	reduce_motion = bool(cfg.get_value("access", "reduce_motion", false)) if ok else false
+	var motion_default := default_reduce_motion()
+	reduce_motion = bool(cfg.get_value("access", "reduce_motion", motion_default)) if ok else motion_default
 	window_managed = ok and cfg.has_section_key("video", "resolution")
 	loaded = true
 	apply()
@@ -41,9 +42,19 @@ static func save(path := PATH) -> Error:
 	return cfg.save(path)
 
 
+## true on a touch device (Android / iOS): the OS owns the window, so no desktop window setting may touch it
+static func is_mobile() -> bool:
+	return OS.has_feature("mobile")
+
+
+## Reduced graphics is the initial setting on mobile (a saved player choice wins); desktop keeps full effects.
+static func default_reduce_motion() -> bool:
+	return is_mobile()
+
+
 static func apply() -> void:
 	UiTokens.reduce_motion = reduce_motion
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or is_mobile():
 		return
 	var window := Engine.get_main_loop() as SceneTree
 	if window == null:

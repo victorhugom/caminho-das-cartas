@@ -25,6 +25,8 @@ const STICK_DEAD_ZONE := 0.12
 var neutral_zone := NEUTRAL_ZONE
 var dead_zone := STICK_DEAD_ZONE
 var enabled := true
+## drag strength (0..1) the last finger had when it lifted (read right after `fired`)
+var last_release_strength := 0.0
 
 ## touch index -> {"control", "origin", "radius", "dir", "strength"}
 var _fingers := {}
@@ -74,6 +76,7 @@ func release(finger: int) -> void:
 		return
 	var f: Dictionary = _fingers[finger]
 	var control: int = f["control"]
+	last_release_strength = float(f["strength"])
 	_forget(finger)
 	if control == Pad.MOVE:
 		moved.emit(Vector2.ZERO)
@@ -107,6 +110,17 @@ func is_preparing(control: int) -> bool:
 
 func finger_of(control: int) -> int:
 	return int(_control_finger.get(control, -1))
+
+
+## Current drag strength (0..1) of the finger holding `control`; 0 when none.
+func strength_of(control: int) -> float:
+	if not _control_finger.has(control):
+		return 0.0
+	return float((_fingers[_control_finger[control]] as Dictionary)["strength"])
+
+
+func finger_known(finger: int) -> bool:
+	return _fingers.has(finger)
 
 
 func active_fingers() -> int:

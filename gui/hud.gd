@@ -34,7 +34,7 @@ func _ready():
 	if OS.get_name() in ["Android", "iOS"]:
 		_desktop = false
 		commands.visible = false
-		mobile_buttons.visible = true
+		mobile_buttons.visible = false  # replaced by the TouchControls of the AbilityHud (no separate shot button)
 	else:
 		commands.visible = true
 		mobile_buttons.visible = false
