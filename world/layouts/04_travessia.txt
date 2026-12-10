@@ -5,7 +5,7 @@ portal D 04_to_d
 portal S 04_to_s
 portal F 04_from_d
 portal G 04_from_s
-entrance P alcapao
+entrance P alcapao 3
 ---
   ................
   ........R.......

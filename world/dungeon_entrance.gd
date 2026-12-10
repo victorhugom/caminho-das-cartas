@@ -3,14 +3,19 @@ extends Node2D
 ## Entrada exterior de uma dungeon (Sprint 09D): fachada em pixels nativos 1:1, ancorada pela base (a posicao do no e o
 ## chao onde a base pousa), com colisao fisica escrita a mao (DungeonIdentity), sem inferir nada do canal alfa.
 ## y-sort: o no fica na linha da base, entao o jogador passa ATRAS da fachada ao norte e na FRENTE ao sul (degraus).
-## E um marco visual e fisico: nao cria conexao nova. `dungeon_scene` fica vazio ate a direcao decidir ligar a entrada
-## do mundo a uma dungeon (as portas com chave de levels/main.tscn seguem intactas).
+## Sprint 09E: com `dungeon_scene` a entrada vira o acesso real (a mesma `Door` das portas de levels/main.tscn, com a
+## mesma chave/quantidade de DungeonIdentity.ACCESS); sem ele continua sendo so um marco. Ao sair da dungeon o jogador
+## volta ao ponto seguro `return_point()` diante da fachada.
 
 @export var identity := ""
 @export_file("*.tscn") var dungeon_scene := ""
 
+const DOOR_SCENE := preload("res://props/door.tscn")
+const RETURN_DROP := 44.0  # px ao sul da soleira: fora da base e dos degraus, em piso livre
+
 var sprite: Sprite2D
 var body: StaticBody2D
+var door: Door
 
 
 func setup(identity_id: String) -> void:
@@ -44,6 +49,20 @@ func _ready() -> void:
 			local.append(point - Vector2(sprite.texture.get_width() / 2.0, base_y))
 		shape.polygon = local
 		body.add_child(shape)
+	if dungeon_scene != "":
+		_build_door()
+
+
+func _build_door() -> void:
+	var access: Dictionary = DungeonIdentity.ACCESS.get(dungeon_scene, {})
+	door = DOOR_SCENE.instantiate() as Door
+	door.name = "Door"
+	door.target_scene_path = dungeon_scene
+	door.requires_key = bool(access.get("requires_key", false))
+	door.required_quantity = int(access.get("quantity", 1))
+	door.set_meta("world_entrance", name)  # a Door grava de onde saiu (WorldState.dungeon_return)
+	add_child(door)
+	door.global_position = door_front() - Vector2(0, 12)
 
 
 ## Retangulo ocupado pela fachada no mundo (para posicionamento e testes de cobertura).
@@ -57,3 +76,8 @@ func door_front() -> Vector2:
 	var door: Rect2 = DungeonIdentity.info(identity)["door"]
 	var base_y: float = DungeonIdentity.info(identity)["base_y"]
 	return global_position + Vector2(door.get_center().x - sprite.texture.get_width() / 2.0, door.end.y - base_y)
+
+
+## Ponto seguro de retorno ao sair da dungeon: ao sul da soleira, longe da colisao da base.
+func return_point() -> Vector2:
+	return door_front() + Vector2(0, RETURN_DROP)

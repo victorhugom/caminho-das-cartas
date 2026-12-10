@@ -10,6 +10,7 @@ signal encounter_cleared(region_id: String)
 const TILE := 32
 const TILESET := preload("res://assets/mainTileAsset.tres")
 const PLAYER_SCENE := preload("res://player/player.tscn")
+const KEY_SCENE := preload("res://inventory/pickable_items/pickableGoldKey.tscn")
 const GROUND_TERRAIN_SET := 0
 const GROUND_TERRAIN := 0  # redgrass (recolorido por regiao pelo EnvironmentController)
 const TRAIL_TERRAIN := 1  # dirt
@@ -55,6 +56,7 @@ func _ready() -> void:
 	_place_player()
 	_build_portals()
 	_build_entrances()
+	_build_keys()
 	_build_pedestals()
 	_build_encounter()
 	_apply_locks()
@@ -164,9 +166,36 @@ func _build_entrances() -> void:
 		for cell: Vector2i in layout.cells_of(ch):
 			var node := DungeonEntrance.new()
 			node.setup(layout.entrances[ch])
+			node.dungeon_scene = str(layout.entrance_dungeons.get(ch, ""))
 			node.position = cell_to_world(cell)
 			add_child(node)
 			entrances.append(node)
+	# volta de uma dungeon: cai diante da fachada por onde entrou (Sprint 09E)
+	var back := _entrance_for_arrival()
+	if back != null:
+		player.global_position = back.return_point()
+
+
+## Entrada citada em `world.arrival` ("entrance:<no>"), ou null.
+func _entrance_for_arrival() -> DungeonEntrance:
+	if not world.arrival.begins_with("entrance:"):
+		return null
+	var wanted := world.arrival.trim_prefix("entrance:")
+	for node in entrances:
+		if node.name == wanted:
+			return node
+	return null
+
+
+## Chaves douradas do mundo (diretiva `key`): a mesma PickableGoldKey das cenas antigas; "ja pega" vive na run.
+func _build_keys() -> void:
+	for ch: String in layout.keys:
+		for cell: Vector2i in layout.cells_of(ch):
+			var node := KEY_SCENE.instantiate() as PickableGoldKey
+			node.name = "GoldKey_%s" % layout.keys[ch]
+			node.item_id = layout.keys[ch]
+			node.position = cell_to_world(cell)
+			add_child(node)
 
 
 ## Saidas principais so abrem quando o encontro da regiao termina; as opcionais so fecham enquanto ha combate.

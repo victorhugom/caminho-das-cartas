@@ -12,6 +12,7 @@ var time_by_region: Dictionary = {}  # region id -> segundos de jogo dentro dela
 var visits: Dictionary = {}  # region id -> quantas vezes entrou
 var kills_by_id: Dictionary = {}  # enemy id -> abates
 var current_region := ""
+var dungeon_return: Dictionary = {}  # {"region": id, "entrance": no} da entrada usada; a saida da dungeon volta para la
 var arrival := ""  # id do portal por onde o jogador chegou ("" = marcador de inicio da regiao)
 var debug_jumps := 0  # saltos de depuracao (so playtest); nunca em release
 var started_msec := 0

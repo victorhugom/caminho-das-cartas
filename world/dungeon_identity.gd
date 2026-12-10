@@ -75,6 +75,15 @@ const IDENTITIES := {
 
 ## cena de dungeon real -> identidade do interior. Quatro cenas, tres identidades: frio -> quente ao longo da progressao
 ## (1 e 2 = Castelinho, 3 = Alcapao, 4 = Fortaleza). Decisao reversivel (so esta tabela); as chaves/portas nao mudam.
+## Acesso as quatro dungeons, IDENTICO ao das portas de levels/main.tscn (Sprint 09E): chave exigida e quantidade.
+## A dungeon 4 so declara a quantidade (a porta antiga nunca marcou requires_key): preservado como estava.
+const ACCESS := {
+	"res://levels/dungeons/dungeon_1.tscn": {"requires_key": true, "quantity": 1},
+	"res://levels/dungeons/dungeon_2.tscn": {"requires_key": true, "quantity": 2},
+	"res://levels/dungeons/dungeon_3.tscn": {"requires_key": true, "quantity": 3},
+	"res://levels/dungeons/dungeon_4.tscn": {"requires_key": false, "quantity": 4},
+}
+
 const SCENES := {
 	"res://levels/dungeons/dungeon_1.tscn": "castelinho",
 	"res://levels/dungeons/dungeon_2.tscn": "castelinho",
@@ -97,6 +106,10 @@ static func info(id: String) -> Dictionary:
 
 static func for_scene(scene_path: String) -> String:
 	return SCENES.get(scene_path, "")
+
+
+static func has_scene(scene_path: String) -> bool:
+	return SCENES.has(scene_path)
 
 
 static func atlas_path(id: String) -> String:
