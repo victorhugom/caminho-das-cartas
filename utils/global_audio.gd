@@ -124,6 +124,14 @@ func cue(id: StringName, at: Variant = null, opts: Dictionary = {}) -> bool:
 	return _play_event(event, at, opts)
 
 
+## Like `cue`, for an event whose FILES may not have been delivered yet: a missing event is silent (no warning, no
+## placeholder sound) and the call starts working the moment `audio/events/<id>.tres` exists. false = nothing played.
+func cue_if_defined(id: StringName, at: Variant = null, opts: Dictionary = {}) -> bool:
+	if get_event(id) == null:
+		return false
+	return cue(id, at, opts)
+
+
 func get_event(id: StringName) -> SoundEvent:
 	return (override_events.get(id) as SoundEvent) if override_events.has(id) else SoundCatalog.get_event(id)
 

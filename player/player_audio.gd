@@ -100,8 +100,11 @@ func _on_health_changed(current: int) -> void:
 	if before < 0 or current == before:
 		return
 	if current < before:
-		if current > 0:
+		if player.health.loss_reason == &"sacrifice":
+			GlobalAudio.cue_if_defined(&"card.sacrifice")  # paying life at the table is not being hit: no hurt voice
+		elif current > 0:  # a fatal hit plays only the death cue (no hurt on top of it)
 			GlobalAudio.cue(&"player.hurt")
+			GlobalAudio.cue_if_defined(&"player.hurt_voice")
 	else:
 		GlobalAudio.cue(&"player.heal")
 	var low := float(current) <= float(player.health.max_health) * LOW_HP_FRACTION and current > 0

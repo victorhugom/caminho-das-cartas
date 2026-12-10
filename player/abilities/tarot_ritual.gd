@@ -728,7 +728,9 @@ func _on_shuffle_pressed() -> void:
 		last_message = "blocked"
 		_shake(_shuffle_button)
 		return
+	player.health.loss_reason = &"sacrifice"
 	player.health.decrease_health(result["cost"])
+	player.health.loss_reason = &"damage"
 	RunTelemetry.shuffled()
 	player._on_hit()
 	_sacrifice_feedback()

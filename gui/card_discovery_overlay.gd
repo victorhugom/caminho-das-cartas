@@ -219,7 +219,11 @@ func _play(card: StringName) -> void:
 	)
 	tween.tween_property(holder, "scale:x", 1.0, half)
 	# 4) impact: flash, punch, burst, the texts arrive
-	tween.tween_callback(func() -> void: _burst(stage, holder.position + card_size * 0.5, motion))
+	tween.tween_callback(
+		func() -> void:
+			_burst(stage, holder.position + card_size * 0.5, motion)
+			GlobalAudio.cue_if_defined(&"card.discover")  # the real file arrives later (audio/events/card.discover.tres)
+	)
 	if motion:
 		tween.tween_property(flash, "color:a", 0.55, 0.0)
 		tween.tween_property(flash, "color:a", 0.0, beats[3])

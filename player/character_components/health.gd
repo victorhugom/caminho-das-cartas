@@ -4,6 +4,9 @@ signal health_empty
 signal health_changed(health: int)
 
 @export_range(1, 999) var max_health: int
+## Why the LAST life was lost: &"damage" (a hit) or &"sacrifice" (the draw-table shuffle pays 1 HP). Only audio/feedback
+## read it, so a paid shuffle never sounds like being hit. The caller resets it right after the loss.
+var loss_reason: StringName = &"damage"
 var current_health: int
 
 # Called when the node enters the scene tree for the first time.
