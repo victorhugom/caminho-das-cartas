@@ -1,0 +1,71 @@
+{
+  "name": "world_nav_facade_02",
+  "description": "SPRINT 09E: navegacao dos inimigos contorna a base da fachada (regiao 02). Um TriEye nasce a oeste da fachada, o jogador espera ao sul e a leste na mesma altura; a reta atravessa a base. O inimigo precisa contornar (nao empurrar a parede) e alcancar o jogador.",
+  "seed": 9504,
+  "frames": 300,
+  "scene": "res://levels/world/region_02_primeiro_contato.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.4"
+    },
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(470, 445)"
+    },
+    {
+      "op": "spawn",
+      "frame": 6,
+      "scene": "res://enemies/enemyTriEye.tscn",
+      "parent": "Enemies",
+      "name": "Chaser",
+      "pos": "Vector2(300, 394)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "a_chaser_west_of_the_base"
+    },
+    {
+      "frame": 90,
+      "name": "b_chaser_rounding_the_base"
+    },
+    {
+      "frame": 200,
+      "name": "c_chaser_reached_the_player"
+    }
+  ],
+  "probes": [
+    {
+      "name": "chaser",
+      "node": "Enemies/Chaser",
+      "prop": "global_position"
+    },
+    {
+      "name": "player",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

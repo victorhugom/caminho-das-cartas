@@ -122,3 +122,51 @@ func test_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance()
 	_extra.append(region)
 	var entrance: DungeonEntrance = region.entrances[0]
 	assert_vector(region.player.global_position).is_equal_approx(entrance.return_point(), Vector2(0.5, 0.5))
+
+
+func _base_polygons(entrance: DungeonEntrance) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	for shape in entrance.body.get_children():
+		out.append(entrance.body.global_transform * (shape as CollisionPolygon2D).polygon)
+	return out
+
+
+func _in_mesh(mesh: NavigationPolygon, point: Vector2) -> bool:
+	var vertices := mesh.get_vertices()
+	for i in mesh.get_polygon_count():
+		var ring := PackedVector2Array()
+		for index in mesh.get_polygon(i):
+			ring.append(vertices[index])
+		if Geometry2D.is_point_in_polygon(point, ring):
+			return true
+	return false
+
+
+func test_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it() -> void:
+	var region := _region("02_primeiro_contato")
+	var entrance: DungeonEntrance = region.entrances[0]
+	var mesh := (region.get_node("NavigationBaked") as NavigationRegion2D).navigation_polygon
+	assert_bool(region.ground.navigation_enabled).is_false()  # a malha do TileMap (que cobria a base) esta desligada
+	var polygons := _base_polygons(entrance)
+	var rect := Rect2(polygons[0][0], Vector2.ZERO)
+	for polygon in polygons:
+		for point in polygon:
+			rect = rect.expand(point)
+		# o miolo de cada bloco de colisao NAO e navegavel
+		var center := Vector2.ZERO
+		for point in polygon:
+			center += point / polygon.size()
+		assert_bool(_in_mesh(mesh, center)).is_false()
+	# o chao em volta continua navegavel: os dois lados, o sul (soleira) e o norte (atras da fachada)
+	for point in [
+		Vector2(rect.position.x - 48.0, rect.get_center().y),
+		Vector2(rect.end.x + 48.0, rect.get_center().y),
+		entrance.return_point(),
+		Vector2(rect.get_center().x, rect.position.y - 48.0),
+	]:
+		assert_bool(_in_mesh(mesh, point)).is_true()
+	# controle negativo: a navegacao ORIGINAL do TileMap cobria o chao sob a base (era o descompasso corrigido)
+	var cell := region.ground.local_to_map(polygons[0][0] + Vector2(20.0, 20.0))
+	var tile := region.ground.get_cell_tile_data(cell)
+	assert_object(tile).is_not_null()
+	assert_object(tile.get_navigation_polygon(0)).is_not_null()

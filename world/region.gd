@@ -11,6 +11,7 @@ const TILE := 32
 const TILESET := preload("res://assets/mainTileAsset.tres")
 const PLAYER_SCENE := preload("res://player/player.tscn")
 const KEY_SCENE := preload("res://inventory/pickable_items/pickableGoldKey.tscn")
+const NAV_BODY_MARGIN := 10.0  # px que a malha recua da base da fachada (raio do corpo dos inimigos)
 const GROUND_TERRAIN_SET := 0
 const GROUND_TERRAIN := 0  # redgrass (recolorido por regiao pelo EnvironmentController)
 const TRAIL_TERRAIN := 1  # dirt
@@ -58,6 +59,7 @@ func _ready() -> void:
 	_build_bridges()
 	_place_player()
 	_build_entrances()
+	_bake_navigation()
 	_build_keys()
 	_build_pedestals()
 	_build_encounter()
@@ -212,6 +214,56 @@ func _build_entrances() -> void:
 		player.global_position = back.return_point()
 
 
+## Navegacao local (Sprint 09E): a navegacao dos inimigos vem do TileMap e ignorava a base fisica da fachada (o inimigo
+## empurrava a parede). Nas regioes com entrada, a malha e remontada dos MESMOS tiles do chao (um quadrado de 32 px por
+## tile, vertices compartilhados: a mesma granularidade da malha do TileMap, que os agentes ja percorrem bem) MENOS os
+## tiles tocados pelas bases, crescidas pela margem do corpo. A IA nao muda; as demais regioes seguem com o TileMap.
+func _bake_navigation() -> void:
+	if entrances.is_empty():
+		return
+	ground.navigation_enabled = false
+	var blocked: Array[PackedVector2Array] = []
+	for entrance in entrances:
+		for shape: Node in entrance.body.get_children():
+			var poly := shape as CollisionPolygon2D
+			if poly != null:
+				blocked.append_array(
+					Geometry2D.offset_polygon(entrance.body.global_transform * poly.polygon, NAV_BODY_MARGIN)
+				)
+	var polygon := NavigationPolygon.new()
+	var vertices := PackedVector2Array()
+	var rings: Array[PackedInt32Array] = []
+	var corner_index := {}
+	for cell in ground.get_used_cells():
+		var origin := ground.map_to_local(cell) - Vector2.ONE * TILE / 2.0
+		var quad := PackedVector2Array(
+			[origin, origin + Vector2(TILE, 0), origin + Vector2(TILE, TILE), origin + Vector2(0, TILE)]
+		)
+		if _overlaps_any(quad, blocked):
+			continue
+		var ring := PackedInt32Array()
+		for corner in quad:
+			if not corner_index.has(corner):
+				corner_index[corner] = vertices.size()
+				vertices.append(corner)
+			ring.append(corner_index[corner])
+		rings.append(ring)
+	polygon.vertices = vertices
+	for ring in rings:
+		polygon.add_polygon(ring)
+	var nav_region := NavigationRegion2D.new()
+	nav_region.name = "NavigationBaked"
+	nav_region.navigation_polygon = polygon
+	add_child(nav_region)
+
+
+func _overlaps_any(quad: PackedVector2Array, blocked: Array[PackedVector2Array]) -> bool:
+	for poly in blocked:
+		if not Geometry2D.intersect_polygons(quad, poly).is_empty():
+			return true
+	return false
+
+
 ## Entrada citada em `world.arrival` ("entrance:<no>"), ou null.
 func _entrance_for_arrival() -> DungeonEntrance:
 	if not world.arrival.begins_with("entrance:"):
@@ -244,7 +296,9 @@ func _apply_locks() -> void:
 		if bool(info["main"]) and info["a"] == region_id:
 			node.locked = encounter != null and state != WorldState.Encounter.CLEARED
 		else:
-			node.locked = state == WorldState.Encounter.ACTIVE and encounter != null and encounter.definition.locks_exits
+			node.locked = (
+				state == WorldState.Encounter.ACTIVE and encounter != null and encounter.definition.locks_exits
+			)
 
 
 func _state() -> WorldState.Encounter:
@@ -326,7 +380,9 @@ func _build_trigger() -> void:
 	var rect := Rect2()
 	var first := true
 	for cell: Vector2i in cells:
-		var box := Rect2(cell_to_world(cell) - Vector2.ONE * layout.scale * TILE / 2.0, Vector2.ONE * layout.scale * TILE)
+		var box := Rect2(
+			cell_to_world(cell) - Vector2.ONE * layout.scale * TILE / 2.0, Vector2.ONE * layout.scale * TILE
+		)
 		rect = box if first else rect.merge(box)
 		first = false
 	var area := Area2D.new()
