@@ -1,6 +1,6 @@
 {
   "name": "world_encounter_r01",
-  "description": "SPRINT 09C: encontro REAL da regiao 01 (3 Porradeirinhos, um por vez). O jogador entra no gatilho; o aviso no chao aparece; um inimigo por vez; cada um e abatido pelo caminho normal de dano; ao esgotar o orcamento e zerar os vivos o encontro termina UMA vez, o portal de saida abre e a carta de recompensa surge no pedestal.",
+  "description": "SPRINT 09C: encontro REAL da regiao 01 (3 Porradeirinhos, um por vez). O jogador entra no gatilho; o aviso no chao aparece; um inimigo por vez; cada um e abatido pelo caminho normal de dano; ao esgotar o orcamento e zerar os vivos o encontro termina UMA vez, a ponte de saida abre e a carta de recompensa surge no pedestal.",
   "seed": 9401,
   "frames": 560,
   "scene": "res://levels/world/region_01_despertar.tscn",
@@ -94,7 +94,7 @@
     },
     {
       "name": "exit_locked",
-      "node": "Portal_01_to_02",
+      "node": "Bridge_01_02",
       "prop": "locked"
     }
   ],

@@ -151,9 +151,10 @@ func _free_cells(level: Node2D, ground: TileMapLayer) -> Array[Vector2i]:
 	for layer in blockers:
 		for cell in layer.get_used_cells():
 			occupied[cell] = true
+	var no_decor: Dictionary = level.get_meta("no_decor_cells", {})  # Sprint 09E: pontes (a regiao informa os tiles)
 	var out: Array[Vector2i] = []
 	for cell in ground.get_used_cells():
-		var blocked := false
+		var blocked := no_decor.has(cell)
 		for dx in range(-MARGIN_CELLS, MARGIN_CELLS + 1):  # decoracao larga nao pode encostar em obstaculo
 			for dy in range(-MARGIN_CELLS, MARGIN_CELLS + 1):
 				if occupied.has(cell + Vector2i(dx, dy)):

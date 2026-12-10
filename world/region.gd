@@ -26,7 +26,8 @@ var ground: TileMapLayer
 var walls: TileMapLayer
 var enemies_root: Node2D
 var encounter: EncounterController
-var portals: Dictionary = {}  # id -> RegionPortal
+var bridges: Dictionary = {}  # id da ponte -> RegionBridge (Sprint 09E: substituem os portais entre regioes)
+var _bridge_plan: Dictionary = {}  # id -> {dir: Vector2i, head: Vector2i}
 var pedestals: Array[RegionPedestal] = []
 var entrances: Array[DungeonEntrance] = []
 var player: Node2D
@@ -47,14 +48,15 @@ func _ready() -> void:
 	var modulate_node := CanvasModulate.new()
 	modulate_node.name = "CanvasModulate"
 	add_child(modulate_node)
+	_plan_bridges()
 	_build_terrain()
 	enemies_root = Node2D.new()
 	enemies_root.name = "Enemies"
 	enemies_root.y_sort_enabled = true
 	add_child(enemies_root)
 	_collect_points()
+	_build_bridges()
 	_place_player()
-	_build_portals()
 	_build_entrances()
 	_build_keys()
 	_build_pedestals()
@@ -93,13 +95,24 @@ func _build_terrain() -> void:
 					trail_tiles.append(tile)
 				elif ch == "#":
 					wall_tiles.append(tile)
+	var island := Rect2i(floor_tiles[0], Vector2i.ONE)
+	for tile in floor_tiles:
+		island = island.expand(tile).expand(tile + Vector2i.ONE)
+	var no_decor := {}
+	for plan: Dictionary in _bridge_plan.values():
+		var bridge_tiles := RegionBridge.floor_tiles(plan["dir"], plan["head"])
+		floor_tiles.append_array(bridge_tiles)
+		for tile in bridge_tiles:  # a decoracao do ambiente nao pousa sobre a ponte nem na borda dela
+			for dx in range(-1, 2):
+				for dy in range(-1, 2):
+					no_decor[tile + Vector2i(dx, dy)] = true
+	set_meta("no_decor_cells", no_decor)
 	ground.set_cells_terrain_connect(floor_tiles, GROUND_TERRAIN_SET, GROUND_TERRAIN, true)
 	if not trail_tiles.is_empty():
 		ground.set_cells_terrain_connect(trail_tiles, GROUND_TERRAIN_SET, TRAIL_TERRAIN, true)
 	if not wall_tiles.is_empty():
 		walls.set_cells_terrain_connect(wall_tiles, WALL_TERRAIN_SET, WALL_TERRAIN, true)
-	var used := ground.get_used_rect()
-	arena_rect = Rect2(Vector2(used.position) * TILE, Vector2(used.size) * TILE)
+	arena_rect = Rect2(Vector2(island.position) * TILE, Vector2(island.size) * TILE)  # so a ilha (as pontes ficam fora)
 
 
 func _new_layer(layer_name: String, z: int) -> TileMapLayer:
@@ -131,32 +144,55 @@ func _place_player() -> void:
 	var arrival_cells: Array = layout.cells_of("J")
 	if not arrival_cells.is_empty():
 		start = cell_to_world(arrival_cells[0])
-	var portal: RegionPortal = portals.get(world.arrival) as RegionPortal
-	if world.arrival != "" and portal != null:
-		start = portal.arrival_position()
+	var bridge: RegionBridge = bridges.get(world.arrival.trim_prefix("bridge:")) as RegionBridge
+	if world.arrival.begins_with("bridge:") and bridge != null:
+		start = bridge.arrival_position()  # chega na MESMA ponte, logo antes da costura (continuidade visual)
+		bridge.disarm_for_arrival()
 	player.global_position = start
 
 
-# ---------- portais ----------
+# ---------- pontes ----------
+
+const DIRECTIONS: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]
 
 
-func _build_portals() -> void:
-	var center := arena_rect.get_center()
-	for ch: String in layout.portals:
+## Onde cada ponte sai da ilha: a celula marcada no layout e o lado do Vazio (primeira direcao sem piso).
+func _plan_bridges() -> void:
+	_bridge_plan.clear()
+	for ch: String in layout.bridges:
 		var cells: Array = layout.cells_of(ch)
 		if cells.is_empty():
 			continue
-		var portal_id: String = layout.portals[ch]
-		var node := RegionPortal.new()
-		var at := cell_to_world(cells[0])
-		var to: String = WorldMap.PORTALS.get(portal_id, {}).get("to", "")
-		node.setup(portal_id, to, center - at)
-		node.position = at
+		var cell: Vector2i = cells[0]
+		var dir := Vector2i.ZERO
+		for candidate in DIRECTIONS:
+			if layout.char_at(cell + candidate) == " ":
+				dir = candidate
+				break
+		if dir == Vector2i.ZERO:
+			push_error("Region '%s': ponte '%s' sem lado voltado ao Vazio" % [region_id, layout.bridges[ch]])
+			continue
+		var s := layout.scale
+		var center := cell * s + Vector2i(s / 2, s / 2)  # tile central da faixa
+		var head := center
+		if dir.x > 0:
+			head.x = (cell.x + 1) * s
+		elif dir.x < 0:
+			head.x = cell.x * s - 1
+		elif dir.y > 0:
+			head.y = (cell.y + 1) * s
+		else:
+			head.y = cell.y * s - 1
+		_bridge_plan[layout.bridges[ch]] = {"dir": dir, "head": head}
+
+
+func _build_bridges() -> void:
+	for bridge_id: String in _bridge_plan:
+		var plan: Dictionary = _bridge_plan[bridge_id]
+		var node := RegionBridge.new()
+		node.setup(bridge_id, region_id, plan["dir"], plan["head"])
 		add_child(node)
-		portals[portal_id] = node
-	# o jogador ja foi posto antes dos portais existirem: reposiciona pela chegada pareada
-	if world.arrival != "" and portals.has(world.arrival):
-		player.global_position = (portals[world.arrival] as RegionPortal).arrival_position()
+		bridges[bridge_id] = node
 
 
 ## Entradas de dungeon (Sprint 09D): fachada + colisao da base na celula marcada (`entrance <char> <identidade>`).
@@ -198,15 +234,14 @@ func _build_keys() -> void:
 			add_child(node)
 
 
-## Saidas principais so abrem quando o encontro da regiao termina; as opcionais so fecham enquanto ha combate.
+## Ponte da rota principal rumo a PROXIMA regiao so abre com o encontro limpo (portao fisico na cabeceira); as demais
+## (volta, opcionais, secreta) so fecham enquanto ha combate. Nenhuma ponte pula um encontro obrigatorio.
 func _apply_locks() -> void:
 	var state := _state()
-	for portal_id: String in portals:
-		var node: RegionPortal = portals[portal_id]
-		if node.destination == "":
-			continue
-		var is_main: bool = bool(WorldMap.PORTALS[portal_id].get("main", false))
-		if is_main:
+	for bridge_id: String in bridges:
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
+		var node: RegionBridge = bridges[bridge_id]
+		if bool(info["main"]) and info["a"] == region_id:
 			node.locked = encounter != null and state != WorldState.Encounter.CLEARED
 		else:
 			node.locked = state == WorldState.Encounter.ACTIVE and encounter != null and encounter.definition.locks_exits

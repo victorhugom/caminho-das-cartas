@@ -2,12 +2,13 @@ class_name RegionLayout
 extends RefCounted
 ## Planta autoral de uma regiao em texto (world/layouts/<id>.txt) -> celulas por marcador. NAO e geracao procedural:
 ## o texto e desenhado a partir da grade do Mapa Mestre V02 e este parser so o le (deterministico).
-## Cabecalho (antes da linha `---`):  scale: 2 | portal <char> <portal_id> | card <char> <card_id> | heal <char> <n>
+## Cabecalho (antes da linha `---`):  scale: 2 | bridge <char> <id da ponte> (Sprint 09E) | card <char> <card_id>
+## | heal <char> <n>
 ## | entrance <char> <identidade> [<n da dungeon>] (Sprint 09D: a celula marca o MEIO DA BASE da fachada; com <n> a
 ## entrada abre dungeon_<n>, Sprint 09E) | key <char> <item_id> (chave dourada unica do mundo)
 ## Legenda: espaco = Vazio, `.` piso, `,` trilha de terra, `#` obstaculo (ruina), `s` spawn, `J` inicio,
 ## `t` gatilho do combate, `R` recompensa do encontro, `B`/`U` marcadores do boss/purificacao;
-## letras de portal/carta/cura vem do cabecalho.
+## letras de ponte/carta/cura vem do cabecalho.
 
 const FLOOR_CHARS := ".,#sJtRBUX"
 
@@ -16,7 +17,7 @@ var width := 0
 var height := 0
 var rows: PackedStringArray = []
 var cells: Dictionary = {}  # char -> Array[Vector2i]
-var portals: Dictionary = {}  # char -> portal id
+var bridges: Dictionary = {}  # char -> id da ponte (WorldMap.BRIDGES); a celula e o ponto onde a ponte sai da ilha
 var cards: Dictionary = {}  # char -> card id
 var heals: Dictionary = {}  # char -> vida
 var entrances: Dictionary = {}  # char -> identidade de dungeon (DungeonIdentity)
@@ -40,10 +41,10 @@ static func parse(text: String) -> RegionLayout:
 				in_rows = true
 			elif line.begins_with("scale:"):
 				layout.scale = maxi(int(line.substr(6).strip_edges()), 1)
-			elif line.begins_with("portal "):
+			elif line.begins_with("bridge "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
-					layout.portals[parts[1]] = parts[2]
+					layout.bridges[parts[1]] = parts[2]
 			elif line.begins_with("card "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
@@ -83,7 +84,14 @@ func cells_of(ch: String) -> Array:
 
 
 func is_floor_char(ch: String) -> bool:
-	return FLOOR_CHARS.contains(ch) or portals.has(ch) or cards.has(ch) or heals.has(ch) or entrances.has(ch) or keys.has(ch)
+	return (
+		FLOOR_CHARS.contains(ch)
+		or bridges.has(ch)
+		or cards.has(ch)
+		or heals.has(ch)
+		or entrances.has(ch)
+		or keys.has(ch)
+	)
 
 
 func floor_cells() -> Array[Vector2i]:

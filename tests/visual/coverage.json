@@ -240,14 +240,15 @@
       "glob": "encounters/**",
       "scenarios": [
         "world_encounter_r01",
-        "world_portal_branch_04_d"
+        "world_bridge_branch_04_d"
       ]
     },
     {
       "glob": "world/**",
       "scenarios": [
         "world_encounter_r01",
-        "world_portal_branch_04_d",
+        "world_bridge_branch_04_d",
+        "world_bridge_gate_01",
         "world_region_01_despertar",
         "world_region_02_primeiro_contato",
         "world_region_03_descoberta",

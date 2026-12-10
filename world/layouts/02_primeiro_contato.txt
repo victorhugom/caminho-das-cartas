@@ -1,6 +1,6 @@
 scale: 2
-portal A 02_from_01
-portal E 02_to_03
+bridge A 01_02
+bridge E 02_03
 entrance C castelinho 1
 ---
   ................

@@ -212,7 +212,7 @@ func test_layouts_declare_one_entrance_each_in_regions_02_04_05_and_stay_reachab
 	assert_array(Array(WorldMap.problems())).is_empty()  # conectividade do mundo intacta
 
 
-func test_the_entrance_does_not_cover_spawns_portals_the_reward_or_the_start() -> void:
+func test_the_entrance_does_not_cover_spawns_bridges_the_reward_or_the_start() -> void:
 	for identity: String in REGION_OF:
 		var region := _region(REGION_OF[identity])
 		var entrance := region.entrances[0]
@@ -221,8 +221,8 @@ func test_the_entrance_does_not_cover_spawns_portals_the_reward_or_the_start() -
 			assert_bool(footprint.has_point(region.cell_to_world(cell))).is_false()
 		for cell: Vector2i in region.layout.cells_of("R"):
 			assert_bool(footprint.has_point(region.cell_to_world(cell))).is_false()
-		for portal_id: String in region.portals:
-			assert_bool(footprint.has_point((region.portals[portal_id] as Node2D).position)).is_false()
+		for bridge_id: String in region.bridges:
+			assert_bool(footprint.has_point((region.bridges[bridge_id] as RegionBridge).axis_point(0.0))).is_false()
 		assert_bool(footprint.has_point(region.cell_to_world(region.layout.cells_of("J")[0]))).is_false()
 
 

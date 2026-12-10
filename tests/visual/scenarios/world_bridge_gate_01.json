@@ -1,0 +1,148 @@
+{
+  "name": "world_bridge_gate_01",
+  "description": "SPRINT 09E: portao fisico da ponte da rota. Na regiao 01 o jogador caminha contra a cabeceira da ponte com o encontro READY (a parede barra; a regiao nao muda), cumpre o encontro real (3 abates) e a mesma caminhada atravessa a ponte ate a regiao 02, pela costura.",
+  "seed": 9503,
+  "frames": 640,
+  "scene": "res://levels/world/region_01_despertar.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(560, 120)"
+    },
+    {
+      "op": "hold",
+      "frame": 8,
+      "until": 70,
+      "action": "ui_up"
+    },
+    {
+      "op": "set",
+      "frame": 100,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(512, 420)"
+    },
+    {
+      "op": "call",
+      "frame": 200,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 330,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "call",
+      "frame": 460,
+      "node": "Encounter",
+      "method": "debug_kill_all",
+      "args": []
+    },
+    {
+      "op": "set",
+      "frame": 500,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(560, 120)"
+    },
+    {
+      "op": "hold",
+      "frame": 504,
+      "until": 620,
+      "action": "ui_up"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 60,
+      "name": "a_gate_closed_against_the_bridge"
+    },
+    {
+      "frame": 495,
+      "name": "b_encounter_cleared_gate_open"
+    },
+    {
+      "frame": 560,
+      "name": "c_walking_the_open_bridge"
+    }
+  ],
+  "probes": [
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "region_id"
+    },
+    {
+      "name": "state",
+      "node": "Encounter",
+      "prop": "state"
+    },
+    {
+      "name": "gate_locked",
+      "node": "Bridge_01_02",
+      "prop": "locked"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "gate closed while READY",
+      "probe": "gate_locked",
+      "always": "true",
+      "from": 1,
+      "to": 90
+    },
+    {
+      "name": "still region 01 after pushing the closed gate",
+      "probe": "region",
+      "always": "\"01_despertar\"",
+      "from": 1,
+      "to": 90
+    },
+    {
+      "name": "cleared",
+      "probe": "state",
+      "eventually": "2",
+      "from": 440,
+      "to": 500
+    },
+    {
+      "name": "gate open after",
+      "probe": "gate_locked",
+      "eventually": "false",
+      "from": 470,
+      "to": 500
+    },
+    {
+      "name": "crosses to region 02",
+      "probe": "region",
+      "eventually": "\"02_primeiro_contato\"",
+      "from": 505,
+      "to": 640
+    },
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

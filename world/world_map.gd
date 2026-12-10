@@ -87,31 +87,19 @@ const REGIONS := {
 	},
 }
 
-## Portais PAREADOS: id do portal -> {region, to (id do portal de destino)}. O destino e onde o jogador chega.
-## Nome = "<regiao>_<para>": cada ponta e um no RegionPortal da cena, posto pelo marcador do layout.
-const PORTALS := {
-	"01_to_02": {"region": "01_despertar", "to": "02_from_01", "main": true},
-	"02_from_01": {"region": "02_primeiro_contato", "to": "", "main": false},
-	"02_to_03": {"region": "02_primeiro_contato", "to": "03_from_02", "main": true},
-	"03_from_02": {"region": "03_descoberta", "to": "", "main": false},
-	"03_to_04": {"region": "03_descoberta", "to": "04_from_03", "main": true},
-	"04_from_03": {"region": "04_travessia", "to": "", "main": false},
-	"04_to_05": {"region": "04_travessia", "to": "05_from_04", "main": true},
-	"05_from_04": {"region": "05_corrupcao", "to": "", "main": false},
-	"05_to_06": {"region": "05_corrupcao", "to": "06_from_05", "main": true},
-	"06_from_05": {"region": "06_encontro", "to": "", "main": false},
-	"04_to_d": {"region": "04_travessia", "to": "d_from_04", "main": false},
-	"d_from_04": {"region": "d_desafio", "to": "", "main": false},
-	"d_to_04": {"region": "d_desafio", "to": "04_from_d", "main": false},
-	"04_from_d": {"region": "04_travessia", "to": "", "main": false},
-	"04_to_s": {"region": "04_travessia", "to": "s_from_04", "main": false},
-	"s_from_04": {"region": "s_santuario", "to": "", "main": false},
-	"s_to_04": {"region": "s_santuario", "to": "04_from_s", "main": false},
-	"04_from_s": {"region": "04_travessia", "to": "", "main": false},
-	"d_to_x": {"region": "d_desafio", "to": "x_from_d", "main": false},
-	"x_from_d": {"region": "x_segredo", "to": "", "main": false},
-	"x_to_d": {"region": "x_segredo", "to": "d_from_x", "main": false},
-	"d_from_x": {"region": "d_desafio", "to": "", "main": false},
+## PONTES fisicas (Sprint 09E) entre regioes: id -> {a, b, main}. Cada ponte e um unico objeto andavel nos dois sentidos
+## (nao ha portal entre regioes: portais ficam so para a entrada/saida do mundo e das dungeons). `a` e a regiao de
+## origem na rota (a que vem antes); `main` = ponte da rota obrigatoria: o lado `a` so abre com o encontro de `a` limpo.
+## As pontes opcionais/secreta so fecham enquanto ha combate na regiao em que o jogador esta.
+const BRIDGES := {
+	"01_02": {"a": "01_despertar", "b": "02_primeiro_contato", "main": true},
+	"02_03": {"a": "02_primeiro_contato", "b": "03_descoberta", "main": true},
+	"03_04": {"a": "03_descoberta", "b": "04_travessia", "main": true},
+	"04_05": {"a": "04_travessia", "b": "05_corrupcao", "main": true},
+	"05_06": {"a": "05_corrupcao", "b": "06_encontro", "main": true},
+	"04_d": {"a": "04_travessia", "b": "d_desafio", "main": false},
+	"04_s": {"a": "04_travessia", "b": "s_santuario", "main": false},
+	"d_x": {"a": "d_desafio", "b": "x_segredo", "main": false},
 }
 
 
@@ -136,36 +124,48 @@ static func redirect(scene_path: String) -> String:
 	return REGIONS[MAIN[0]]["scene"] if scene_path == LOBBY_DOOR_TARGET else scene_path
 
 
-## Problemas da propria tabela (usado pelo teste): destino inexistente, par sem volta, atalho que pula regiao principal.
+## Problemas da propria tabela (usado pelo teste): regiao inexistente, ponte principal que pula regiao.
 static func problems() -> PackedStringArray:
 	var out := PackedStringArray()
-	for pid: String in PORTALS:
-		var info: Dictionary = PORTALS[pid]
-		if not REGIONS.has(info["region"]):
-			out.append("portal %s: regiao desconhecida" % pid)
-		var to: String = info["to"]
-		if to != "" and not PORTALS.has(to):
-			out.append("portal %s: destino %s inexistente" % [pid, to])
-		if to != "" and PORTALS.has(to) and bool(info["main"]):
-			var src: int = MAIN.find(info["region"])
-			var dst: int = MAIN.find(PORTALS[to]["region"])
-			if dst != src + 1:
-				out.append("portal %s pula ou volta regiao principal" % pid)
+	for bridge_id: String in BRIDGES:
+		var info: Dictionary = BRIDGES[bridge_id]
+		for end: String in ["a", "b"]:
+			if not REGIONS.has(info[end]):
+				out.append("ponte %s: regiao desconhecida (%s)" % [bridge_id, info[end]])
+		if bool(info["main"]) and MAIN.find(info["b"]) != MAIN.find(info["a"]) + 1:
+			out.append("ponte %s pula ou volta regiao principal" % bridge_id)
 	for id: String in REGIONS:
 		if not ResourceLoader.exists(REGIONS[id]["scene"]):
 			out.append("cena ausente: %s" % REGIONS[id]["scene"])
 	return out
 
 
-## Viaja para a ponta `portal_id` (a regiao dela e o ponto de chegada): mesma troca de cena das portas (tela de
-## carregamento, jogador tirado da arvore e recolocado pela regiao de destino).
-static func travel_to(portal_id: String, tree: SceneTree) -> bool:
-	var info: Dictionary = PORTALS.get(portal_id, {})
-	var target: Dictionary = REGIONS.get(info.get("region", ""), {})
+## Pontes que tocam uma regiao.
+static func bridges_of(region_id: String) -> Array[String]:
+	var out: Array[String] = []
+	for bridge_id: String in BRIDGES:
+		if BRIDGES[bridge_id]["a"] == region_id or BRIDGES[bridge_id]["b"] == region_id:
+			out.append(bridge_id)
+	return out
+
+
+## Regiao do outro lado da ponte, vista de `from_region` ("" se a ponte nao toca essa regiao).
+static func across(bridge_id: String, from_region: String) -> String:
+	var info: Dictionary = BRIDGES.get(bridge_id, {})
+	if info.is_empty():
+		return ""
+	if info["a"] == from_region:
+		return info["b"]
+	return info["a"] if info["b"] == from_region else ""
+
+
+## Atravessa a ponte `bridge_id` a partir de `from_region`: a regiao de destino coloca o jogador no ponto de costura da
+## MESMA ponte (continuidade visual). Mesma troca de cena das portas (tela de carregamento, jogador fora da arvore).
+static func cross(bridge_id: String, from_region: String, tree: SceneTree) -> bool:
+	var target := region(across(bridge_id, from_region))
 	if target.is_empty():
 		return false
-	var run := Globals.current_run()
-	run.world.arrival = portal_id
+	Globals.current_run().world.arrival = "bridge:%s" % bridge_id
 	Globals.next_scence_path = target["scene"]
 	Globals.previous_scence_path = tree.current_scene.scene_file_path
 	var player := Globals.player as Node

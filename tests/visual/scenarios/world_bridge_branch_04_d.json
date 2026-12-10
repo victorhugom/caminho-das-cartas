@@ -1,0 +1,93 @@
+{
+  "name": "world_bridge_branch_04_d",
+  "description": "SPRINT 09E: travessia REAL pela ponte opcional 04<->Desafio, em camera de jogo (zoom 2): caminha do 04 pela ponte ate a costura, chega na ponte do Desafio e volta. Prova a regiao nova, o ponto de chegada na mesma ponte, o encontro do 04 intacto (READY) e que nao ha viagem recursiva.",
+  "seed": 9502,
+  "frames": 280,
+  "scene": "res://levels/world/region_04_travessia.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(110, 688)"
+    },
+    {
+      "op": "hold",
+      "frame": 8,
+      "until": 100,
+      "action": "ui_left"
+    },
+    {
+      "op": "hold",
+      "frame": 150,
+      "until": 200,
+      "action": "ui_right"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 10,
+      "name": "a_head_of_bridge_in_04"
+    },
+    {
+      "frame": 60,
+      "name": "b_walking_the_bridge"
+    },
+    {
+      "frame": 125,
+      "name": "c_arrived_on_the_same_bridge_in_desafio"
+    },
+    {
+      "frame": 260,
+      "name": "d_back_on_the_bridge_in_04"
+    }
+  ],
+  "probes": [
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "region_id"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "starts in 04",
+      "probe": "region",
+      "always": "\"04_travessia\"",
+      "from": 1,
+      "to": 30
+    },
+    {
+      "name": "reaches the Desafio by walking",
+      "probe": "region",
+      "eventually": "\"d_desafio\"",
+      "from": 30,
+      "to": 140
+    },
+    {
+      "name": "back in 04 by walking the other way",
+      "probe": "region",
+      "eventually": "\"04_travessia\"",
+      "from": 150,
+      "to": 280
+    },
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 scale: 2
-portal F x_from_d
-portal G x_to_d
+bridge G d_x
 card C life
 ---
  ..
 ....
 .C.G
-..JF
+..J.
  ..

@@ -230,12 +230,11 @@ func test_the_route_table_is_consistent_and_has_no_shortcut() -> void:
 	assert_array(Array(WorldMap.problems())).is_empty()
 	for i in WorldMap.MAIN.size() - 1:
 		assert_str(WorldMap.next_main(WorldMap.MAIN[i])).is_equal(WorldMap.MAIN[i + 1])
-	# o unico portal principal que sai de cada regiao leva a regiao seguinte da rota canonica
-	for portal_id: String in WorldMap.PORTALS:
-		var info: Dictionary = WorldMap.PORTALS[portal_id]
+	# a unica ponte principal que sai de cada regiao liga com a regiao seguinte da rota canonica
+	for bridge_id: String in WorldMap.BRIDGES:
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
 		if bool(info["main"]):
-			var dst: String = WorldMap.PORTALS[info["to"]]["region"]
-			assert_str(dst).is_equal(WorldMap.next_main(info["region"]))
+			assert_str(info["b"]).is_equal(WorldMap.next_main(info["a"]))
 
 
 func test_the_lobby_door_target_is_redirected_to_region_01() -> void:
@@ -250,9 +249,9 @@ func test_every_layout_is_valid_and_every_marker_is_reachable_on_foot() -> void:
 		var layout := RegionLayout.load_file("res://world/layouts/%s.txt" % id)
 		assert_object(layout).is_not_null()
 		assert_array(Array(layout.problems())).is_empty()
-		for ch: String in layout.portals:
-			assert_bool(WorldMap.PORTALS.has(layout.portals[ch])).is_true()
-			assert_str(WorldMap.PORTALS[layout.portals[ch]]["region"]).is_equal(id)
+		for ch: String in layout.bridges:
+			assert_bool(WorldMap.BRIDGES.has(layout.bridges[ch])).is_true()
+			assert_str(WorldMap.across(layout.bridges[ch], id)).is_not_empty()
 
 
 func test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start() -> void:
@@ -271,14 +270,14 @@ func test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_s
 			assert_float(Vector2(start).distance_to(Vector2(spawn))).is_greater(3.0)  # nunca nasce no inicio seguro
 
 
-func test_every_portal_marker_of_the_table_exists_in_its_layout() -> void:
-	var seen := {}
+func test_every_bridge_of_the_table_has_both_ends_in_the_layouts() -> void:
+	var ends := {}
 	for id: String in WorldMap.REGIONS:
 		var layout := RegionLayout.load_file("res://world/layouts/%s.txt" % id)
-		for ch: String in layout.portals:
-			seen[layout.portals[ch]] = true
-	for portal_id: String in WorldMap.PORTALS:
-		assert_bool(seen.has(portal_id)).is_true()
+		for ch: String in layout.bridges:
+			ends[layout.bridges[ch]] = int(ends.get(layout.bridges[ch], 0)) + 1
+	for bridge_id: String in WorldMap.BRIDGES:
+		assert_int(int(ends.get(bridge_id, 0))).is_equal(2)  # uma ponta em cada regiao, nem mais nem menos
 
 
 # ---------- controlador (passos manuais de fisica: deterministico) ----------
@@ -417,8 +416,8 @@ func test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleare
 	assert_int(region.ground.get_used_cells().size()).is_greater(100)
 	assert_object(region.player).is_not_null()
 	assert_bool(region.player.is_inside_tree()).is_true()
-	var exit_portal: RegionPortal = region.portals["01_to_02"]
-	assert_bool(exit_portal.locked).is_true()  # a saida so abre com o encontro limpo
+	var exit_portal: RegionBridge = region.bridges["01_02"]
+	assert_bool(exit_portal.locked).is_true()  # a ponte so abre com o encontro limpo
 	assert_bool(region.encounter.is_cleared()).is_false()
 	region.encounter.world.set_state(&"r01_despertar", WorldState.Encounter.CLEARED)
 	region.encounter.state = WorldState.Encounter.CLEARED
@@ -434,5 +433,5 @@ func test_a_cleared_region_reentered_has_no_trigger_and_no_enemies() -> void:
 	_extra.append(region)
 	assert_object(region.get_node_or_null("CombatTrigger")).is_null()
 	assert_int(region.enemies_root.get_child_count()).is_equal(0)
-	assert_bool((region.portals["02_to_03"] as RegionPortal).locked).is_false()
+	assert_bool((region.bridges["02_03"] as RegionBridge).locked).is_false()
 	assert_int(region.pedestals.size()).is_equal(1)  # a recompensa pendente continua la, uma so, sem duplicar

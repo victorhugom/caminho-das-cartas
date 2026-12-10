@@ -1,6 +1,6 @@
 scale: 2
-portal A 05_from_04
-portal E 05_to_06
+bridge A 04_05
+bridge E 05_06
 entrance K fortaleza 4
 ---
   ..................
