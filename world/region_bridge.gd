@@ -26,7 +26,7 @@ var locked := false:
 	set(value):
 		locked = value
 		_refresh()
-var arm_seam := true  # a costura so dispara depois de o jogador ter saido dela (a chegada cai em cima dela)
+var arm_seam := true  # a chegada fica 2 tiles antes da costura: so a pausa curta (_grace) evita o disparo imediato
 var seam: Area2D
 var gate: StaticBody2D
 var _gate_shape: CollisionShape2D
@@ -166,8 +166,7 @@ func _refresh() -> void:
 
 ## A chegada cai sobre a costura: ela fica desarmada ate o jogador sair.
 func disarm_for_arrival() -> void:
-	arm_seam = false
-	_grace = 0.5
+	_grace = 0.5  # a costura continua armada: o jogador pode voltar pela mesma ponte logo apos chegar
 
 
 func can_cross() -> bool:

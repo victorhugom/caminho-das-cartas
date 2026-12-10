@@ -28,6 +28,10 @@
              visit the optional areas (Desafio, Santuario, Segredo), return and check persistence. F1-F6 jump to a region
              (debug only, never clears an encounter), Shift+F1-3 optional areas, F7 new run, F8 refill, F9 defeat the living
              enemies, F10 report (time per region, kills, cards used, mana and health left), F11 panel.
+  -Route     (with -World) Sprint 09E: autopilot of the whole route inside the real game: key, closed gate, finite
+             encounters, 01 > 06 bridge crossings, entry/exit of the 4 dungeons (keys 1/2/3/4), optional areas, re-entry,
+             reward persistence and the boss arena preparation. Prints [world-route] PASS/FAIL per step, writes
+             user://world_route_report.json and quits (exit 1 on any failure).
   -Card <id>  debug-only arena for ANY card (Sprint 03): the Fire stations with the card's own range rings and numbers on
              screen; hand = Basic, the card, Fire (Earth when the card is Fire). Works for original and catalog cards
              (cards/defs, see docs/card-creation.md). Nothing puts the card in progression or loot.
@@ -51,6 +55,7 @@ param(
     [switch]$Environment,
     [switch]$Enemy,
     [switch]$World,
+    [switch]$Route,
     [string]$Card = "",
     [switch]$InPlace,
     [switch]$DryRun
@@ -69,7 +74,8 @@ if ($Fire) { $godotArgs += "--fire-test" }
 if ($Ui) { $godotArgs += "--ui-test" }
 if ($Environment) { $godotArgs += "--environment-test" }
 if ($Enemy) { $godotArgs += "--enemy-test" }
-if ($World) { $godotArgs += "--world-test" }
+if ($World -or $Route) { $godotArgs += "--world-test" }
+if ($Route) { $godotArgs += "--world-route" }
 if ($Card) {
     if ($Card -notmatch '^[a-z][a-z0-9_]{1,31}$') { throw "Invalid card id '$Card' (lower_snake_case, 2-32 chars)." }
     $godotArgs += "--card-test=$Card"
