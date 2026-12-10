@@ -1,7 +1,6 @@
 class_name Player extends CharacterBody2D
 
 const PROJECTILE_BASIC_CONFIG = preload("res://player/projectile/playerProjectile/basic_projectile.tres")
-const SAUSAGE_MONSTER = preload("res://player/sausage_monster.tscn")
 const DEATH_SCREEN = preload("res://gui/deathScreen.tscn")
 ## The shot sound the attack animations used to trigger (an audio track at 0.1 s of attack_*). Those animations
 ## no longer play (the shot leaves on input), so the sound is played by the real shot, see try_fire.
@@ -26,7 +25,6 @@ const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 @export var dash_cooldown = 0.5
 
 
-var transformation: Node2D
 
 var is_dying = false
 var is_dashing = false
@@ -34,8 +32,7 @@ var is_being_hit = false
 ## true while the fire cooldown runs (name kept: scenarios and probes read it). It no longer blocks movement.
 var is_atatcking = false
 var is_transforming = false
-## Sprint 10: segundos da forma monstruosa (0 = ate a vida acabar, como antes)
-var transform_duration := 0.0
+var ultimate_fx: PlayerUltimate  # Sprint 12A: a Ultimate (player_ultimate.gd)
 
 #region Combat 2.0 (360-degree aim)
 ## Orbit of the aiming card around the head (edit here, in the Player Inspector: CardAim is created by code). Defaults:
@@ -292,6 +289,11 @@ func _ready() -> void:
 	deck_manager.name = "DeckManager"
 	deck_manager.player = self
 	add_child(deck_manager)
+
+	ultimate_fx = PlayerUltimate.new()
+	ultimate_fx.name = "PlayerUltimate"
+	ultimate_fx.player = self
+	add_child(ultimate_fx)
 
 	audio = PlayerAudio.new()
 	audio.name = "PlayerAudio"
@@ -851,8 +853,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name.begins_with("hit"):
 		is_being_hit = false
 	if anim_name.begins_with("transform"):
-		is_transforming = false
-		SausageMonster.attach_to_scene(get_tree().current_scene, transformation)
+		ultimate_fx.attach()
 	if anim_name.begins_with("death"):
 		var death_screen = DEATH_SCREEN.instantiate()
 		get_tree().root.add_child(death_screen)
@@ -987,30 +988,10 @@ func _on_inventory_item_added(item: InventoryItem):
 	if item.item_type == Enums.ITEM_TYPE.Card:
 		acquire_card(AbilityTuning.LEGACY_CARD_TO_ABILITY.get(item.resouce.resource_path, &""))
 
-## Q: a Ultimate (independente da mao e da mana). So age se desbloqueada e carregada; gasta a carga inteira.
+## Q: a Ultimate (ver PlayerUltimate)
 func trigger_ultimate() -> bool:
-	if is_transforming or not run.ultimate.consume():
-		return false
-	transform_duration = AbilityTuning.ULTIMATE_DURATION
-	GlobalAudio.cue(&"monster.ultimate_start")
-	transform()
-	return true
+	return ultimate_fx.trigger()
 
 
 func transform(_transformation_card = CardConfig) -> void:
-	
-	if is_transforming: 
-		return
-	
-	is_transforming = true
-	Globals.player = self
-	
-	transformation = SAUSAGE_MONSTER.instantiate()
-	transformation.duration = transform_duration
-	transform_duration = 0.0
-	transformation.position = global_position
-	#transformation.ground_map_tile = ground_map_tile
-
-	#transform from last transformation to new
-	animation_player.play("transform")
-	last_anim_direction = "down"
+	ultimate_fx.begin()

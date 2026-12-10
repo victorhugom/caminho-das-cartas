@@ -42,6 +42,7 @@ var _message: Label
 var _shuffle_button: ShuffleButton
 var _close_button: Button
 var _options_row: HBoxContainer
+var _audio_settings: AudioSettingsPanel
 var _refuse_button: Button
 var _collect_button: Button
 var _deck: ReserveStack
@@ -126,6 +127,8 @@ func _ready() -> void:
 	_shuffle_button.cost = RunCardState.SHUFFLE_HP_COST
 	_shuffle_button.pressed.connect(_on_shuffle_pressed)
 	_root.add_child(_shuffle_button)
+	_audio_settings = AudioSettingsPanel.new()
+	_root.add_child(_audio_settings)
 	_close_button = _button("Continuar (Tab)", close)
 	_close_button.name = "CloseButton"
 	_build_pause_options()
@@ -164,7 +167,7 @@ func _build_pause_options() -> void:
 	_root.add_child(_options_row)
 	for entry: Array in [
 		["Tela cheia", _on_fullscreen_pressed],
-		["Som", _on_sound_pressed],
+		["Áudio", _on_sound_pressed],
 		["Voltar ao Lobby", _on_lobby_pressed],
 	]:
 		var button := Button.new()
@@ -184,8 +187,8 @@ func _on_fullscreen_pressed() -> void:
 
 
 func _on_sound_pressed() -> void:
-	var bus := AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(bus, not AudioServer.is_bus_mute(bus))
+	_audio_settings.toggle()  # Sprint 12A: volumes (Geral/Musica/Efeitos/Ambiente) em vez do mute seco do Master
+	GlobalAudio.cue(&"ui.confirm")
 
 
 func _on_lobby_pressed() -> void:
@@ -243,6 +246,7 @@ func close() -> void:
 		player.pending_card = &""  # closing the replace menu refuses the card
 		player.finish_pending_pickup(false)  # a world pickup stays where it was (nothing is lost)
 	_options_at_close = _options_key()
+	_audio_settings.visible = false
 	GlobalAudio.cue(&"ui.inventory_close")
 	is_open = false
 	busy = false
@@ -364,6 +368,7 @@ func _layout() -> void:
 	_shuffle_button.position = Vector2(_pile_position().x + (ReserveStack.FACE.x - ShuffleButton.SIZE.x) / 2.0, c.y + 34.0)
 	_close_button.position = Vector2(c.x * 2.0 - 48.0 - 140.0, 24)
 	_options_row.position = Vector2(24, c.y * 2.0 - 44.0)
+	_audio_settings.position = Vector2(24, c.y * 2.0 - 44.0 - 168.0)
 	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
 	_collect_button.position = Vector2(c.x - 165, c.y + 220)
 
@@ -842,6 +847,7 @@ func _show_replace() -> void:
 	_shuffle_button.visible = false
 	_close_button.visible = false
 	_options_row.visible = false
+	_audio_settings.visible = false
 	_refuse_button.visible = true
 	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())
 	_collect_button.visible = can_collect
