@@ -30,6 +30,8 @@
              visit the optional areas (Desafio, Santuario, Segredo), return and check persistence. F1-F6 jump to a region
              (debug only, never clears an encounter), Shift+F1-3 optional areas, F7 new run, F8 refill, F9 defeat the living
              enemies, F10 report (time per region, kills, cards used, mana and health left), F11 panel.
+  -Bot       (with -World) Sprint 12A: UNASSISTED measurement bot (no health refill, no debug kills): plays encounters 01-05 and the
+             boss with the real mana/damage and writes user://balance_bot_report.json. A baseline, not a human player.
   -Route     (with -World) Sprint 09E: autopilot of the whole route inside the real game: key, closed gate, finite
              encounters, 01 > 06 bridge crossings, entry/exit of the 4 dungeons (keys 1/2/3/4), optional areas, re-entry,
              reward persistence and the boss arena preparation. Prints [world-route] PASS/FAIL per step, writes
@@ -59,6 +61,7 @@ param(
     [switch]$Enemy,
     [switch]$World,
     [switch]$Route,
+    [switch]$Bot,
     [string]$Card = "",
     [switch]$InPlace,
     [switch]$DryRun
@@ -78,7 +81,8 @@ if ($Ui) { $godotArgs += "--ui-test" }
 if ($Audio) { $godotArgs += "--audio-test" }
 if ($Environment) { $godotArgs += "--environment-test" }
 if ($Enemy) { $godotArgs += "--enemy-test" }
-if ($World -or $Route) { $godotArgs += "--world-test" }
+if ($World -or $Route -or $Bot) { $godotArgs += "--world-test" }
+if ($Bot) { $godotArgs += "--world-bot" }
 if ($Route) { $godotArgs += "--world-route" }
 if ($Card) {
     if ($Card -notmatch '^[a-z][a-z0-9_]{1,31}$') { throw "Invalid card id '$Card' (lower_snake_case, 2-32 chars)." }

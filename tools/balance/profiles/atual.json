@@ -1,0 +1,10 @@
+{
+  "id": "atual",
+  "title": "Atual (referencia, nada muda)",
+  "tuning": {"mana_regen": 0.5, "ultimate_kills": 12, "ultimate_duration": 14},
+  "mana_capacity_after": {"r01_despertar": 3, "r02_primeiro_contato": 4, "r03_descoberta": 4, "r04_travessia": 4, "r05_corrupcao": 4},
+  "cards": {},
+  "enemies": {},
+  "encounters": {},
+  "boss": {}
+}

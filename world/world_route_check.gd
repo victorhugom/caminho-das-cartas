@@ -25,7 +25,9 @@ static func requested() -> bool:
 func start(target: Player, quit_when_done: bool) -> void:
 	player = target
 	_quit_when_done = quit_when_done
-	_tree = target.get_tree()
+	_tree = Engine.get_main_loop() as SceneTree
+	while not (is_inside_tree() and target.is_inside_tree()):  # nasce no Lobby, antes do jogador na arvore
+		await _tree.process_frame
 	_run()
 
 
@@ -195,17 +197,10 @@ func _run() -> void:
 		_check("%s: encontro limpo pelo dano" % step[0], await _clear(region))
 		_take_pedestals(region)
 		_check("%s -> %s: atravessa a ponte" % [step[0], step[4]], await _cross(region, step[3], step[4]))
-	# --- 06: so preparada
+	# --- 06: o chefe (Sprint 12A): confronto -> derrota -> purificacao/integracao -> Ultimate -> retorno -> fim da demo
 	region = _region()
-	_check(
-		"06: sem encontro nem chefe (Sprint 10)",
-		region.encounter == null and region.enemies_root.get_child_count() == 0
-	)
-	_check(
-		"06: marcadores de purificacao e chefe",
-		not region.layout.cells_of("U").is_empty() and not region.layout.cells_of("B").is_empty()
-	)
-	_check("06: ponte de volta aberta", not (region.bridges["05_06"] as RegionBridge).locked)
+	await _boss_flow(region)
+	region = _region()
 	# --- reentrada de areas concluidas
 	var claimed_all := _world().claimed.keys().duplicate()
 	_check("06 -> 05: reentra na area concluida", await _cross(region, "05_06", "05_corrupcao"))
@@ -233,6 +228,106 @@ func _run() -> void:
 	)
 	_check("chaves da run: 1 inicial + 1 por dungeon = 5", _keys() == 5, str(_keys()))
 	_finish()
+
+
+## Chefe a partir da regiao 06 pelos caminhos reais do jogo (so o dano letal e o movimento sao de depuracao).
+func _boss_flow(region: Region) -> void:
+	var be := region.boss_encounter
+	_check("06: o encontro do chefe existe e esta dormente", be != null and be.stage == BossEncounter.Stage.DORMANT)
+	_check(
+		"06: marcadores de purificacao e chefe",
+		not region.layout.cells_of("U").is_empty() and not region.layout.cells_of("B").is_empty()
+	)
+	_check("06: ponte de volta aberta antes da luta", not (region.bridges["05_06"] as RegionBridge).locked)
+	if be == null:
+		return
+	be.begin_intro()
+	_check("06: introducao do chefe", be.stage == BossEncounter.Stage.INTRO)
+	await _until(func() -> bool: return be.stage == BossEncounter.Stage.FIGHT, 300)
+	_check("06: luta comeca depois da introducao", be.stage == BossEncounter.Stage.FIGHT)
+	_check("06: saidas travadas na luta", (region.bridges["05_06"] as RegionBridge).locked)
+	await _frames(30)
+	be.debug_defeat()
+	Engine.time_scale = 3.0
+	await _until(func() -> bool: return be.stage == BossEncounter.Stage.DONE, 1800)
+	Engine.time_scale = 1.0
+	_check("06: derrota -> purificacao -> integracao concluidas", be.stage == BossEncounter.Stage.DONE)
+	_check("06: Ultimate desbloqueada pela integracao", Globals.current_run().ultimate.is_unlocked)
+	_check("06: saidas liberadas", not (region.bridges["05_06"] as RegionBridge).locked)
+	await _until(func() -> bool: return is_instance_valid(be.portal), 300)
+	_check("06: portal para o Mundo da Terra aparece", is_instance_valid(be.portal))
+	_check("06: prova opcional oferecida", is_instance_valid(be.trial_pedestal))
+	await _ultimate_demo(be)
+	be.end_demo()
+	await _frames(5)
+	var screen := _tree.root.get_node_or_null("DemoEnd")
+	_check("06: tela final da demo", screen != null and be.ended)
+	_check("06: a tela final pausa o jogo", _tree.paused)
+	if screen != null:
+		screen.queue_free()
+	_tree.paused = false
+
+
+## Prova da Ultimate (carga cheia pela prova) e o estado do jogador quando a forma termina.
+func _ultimate_demo(be: BossEncounter) -> void:
+	_check("06: a prova enche a carga", be.start_trial() and Globals.current_run().ultimate.is_ready())
+	var hp_before := player.health.current_health
+	var max_before := player.health.max_health
+	var mana_before := player.mana.current
+	var camera_before := player.get_node("FollowCamera") as Camera2D
+	_check("Ultimate: Q transforma", player.trigger_ultimate() and player.is_transforming)
+	await _until(func() -> bool: return Globals.player is SausageMonster, 300)
+	var monster := Globals.player as SausageMonster
+	_check("Ultimate: o Monstro assume o controle", monster != null)
+	if monster == null:
+		return
+	_check("Ultimate: a carga foi gasta inteira", Globals.current_run().ultimate.kills == 0.0)
+	Engine.time_scale = 4.0
+	await _until(
+		func() -> bool:
+			return (
+				Globals.player is Player
+				and is_instance_valid(Globals.player)
+				and not (Globals.player as Player).is_transforming
+			),
+		2400
+	)
+	Engine.time_scale = 1.0
+	await _frames(10)
+	var back := Globals.player as Player
+	_check("Ultimate retorno: o Maguinho volta como jogador atual", back == player and back.is_inside_tree())
+	if back == null or not back.is_inside_tree():
+		return
+	_check("Ultimate retorno: sem estado de transformacao", not back.is_transforming and not back.is_dying)
+	_check(
+		"Ultimate retorno: camera atual e do Maguinho",
+		(back.get_node("FollowCamera") as Camera2D).is_current() and back.get_node("FollowCamera") == camera_before
+	)
+	_check("Ultimate retorno: HUD aponta para a vida do Maguinho", Hud.health_bar.health == back.health)
+	_check(
+		"Ultimate retorno: vida e mana preservadas",
+		(
+			back.health.current_health == hp_before
+			and back.health.max_health == max_before
+			and absf(back.mana.current - mana_before) < 2.0
+		),
+		"vida %d->%d, mana %.1f->%.1f" % [hp_before, back.health.current_health, mana_before, back.mana.current]
+	)
+	_check("Ultimate retorno: pode receber dano de novo", (back.get_node("HurtBox") as HurtBox).can_be_hurt)
+	_check(
+		"Ultimate retorno: controles liberados",
+		not back.is_menu_open() and Engine.time_scale == 1.0 and not _tree.paused
+	)
+	_check("Ultimate retorno: o Monstro saiu da cena", not is_instance_valid(monster) or not monster.is_inside_tree())
+
+
+## espera ate `cond` ou `frames` quadros
+func _until(cond: Callable, frames: int) -> bool:
+	for i in frames:
+		if cond.call():
+			return true
+		await _tree.process_frame
+	return cond.call()
 
 
 func _optional_branches(region: Region) -> void:

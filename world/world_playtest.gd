@@ -47,7 +47,9 @@ static func _attach(target: Player) -> void:
 
 
 func _ready() -> void:
-	if WorldRouteCheck.requested():
+	if WorldBalanceBot.bot_requested():
+		_start_bot.call_deferred()  # -Bot (Sprint 12A): bot de medicao sem assistencia
+	elif WorldRouteCheck.requested():
 		_start_route.call_deferred(true)  # -Route: piloto automatico do percurso (Sprint 09E)
 	var layer := CanvasLayer.new()
 	layer.layer = 90
@@ -157,6 +159,14 @@ func _start_route(quit_when_done: bool) -> void:
 	check.start(player, quit_when_done)
 
 
+## Bot de medicao (-Bot): ver WorldBalanceBot.
+func _start_bot() -> void:
+	var bot := WorldBalanceBot.new()
+	bot.name = "WorldBalanceBot"
+	add_child(bot)
+	bot.start(player, true)
+
+
 ## Salto de DEPURACAO: vai direto a uma regiao, sem tocar no estado dos encontros (nada vira "limpo").
 func jump_to(region_id: String) -> bool:
 	var info := WorldMap.region(region_id)
@@ -166,10 +176,11 @@ func jump_to(region_id: String) -> bool:
 	world.debug_jumps += 1
 	world.arrival = ""
 	Globals.next_scence_path = info["scene"]
-	Globals.previous_scence_path = get_tree().current_scene.scene_file_path
+	var tree := Engine.get_main_loop() as SceneTree  # o no pode estar fora da arvore (piloto nascido no Lobby)
+	Globals.previous_scence_path = tree.current_scene.scene_file_path
 	if player.get_parent() != null:
 		player.get_parent().remove_child(player)
-	get_tree().change_scene_to_packed(Globals.loading_screen)
+	tree.change_scene_to_packed(Globals.loading_screen)
 	return true
 
 

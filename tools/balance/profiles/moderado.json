@@ -1,0 +1,10 @@
+{
+  "id": "moderado",
+  "title": "Moderado (corrige as falhas estruturais, preserva o carater)",
+  "tuning": {"mana_regen": 0.5, "ultimate_kills": 10, "ultimate_duration": 14},
+  "mana_capacity_after": {"r01_despertar": 3, "r02_primeiro_contato": 4, "r03_descoberta": 5, "r04_travessia": 5, "r05_corrupcao": 6},
+  "cards": {"basic": {"mana_cost": 0}, "wind": {"mana_cost": 4}, "life": {"mana_cost": 5}},
+  "enemies": {"melee_t3": {"speed_scale": 1.1}, "melee_t2": {"speed_scale": 1.1}},
+  "encounters": {"r05_corrupcao": {"max_alive": 10}},
+  "boss": {"max_health": 48, "melee_windup": 0.6, "tentacle_warning": 0.65, "fan_count": 5}
+}
