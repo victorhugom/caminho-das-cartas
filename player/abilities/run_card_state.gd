@@ -43,6 +43,10 @@ var capacity := AbilityTuning.INVENTORY_CAPACITY
 var owned: Array[StringName] = []
 var equipped: Array[int] = []
 var draw := DrawState.new()
+## Remaining prepaid charges per card UNIT (Android playtest V0.1): runtime state of the instance, never of the shared
+## Resource. Only equipped units can hold charges (_prune), they are never saved, and a unit that leaves the hand loses
+## them, so no swap / shuffle / save-load can duplicate or resurrect charges.
+var charges := CardCharges.new()
 
 
 func _init() -> void:
@@ -75,6 +79,7 @@ func reset_build(chosen: Array[StringName], reserve: Array[StringName], seed_val
 	owned = fresh.owned
 	equipped = fresh.equipped
 	draw = fresh.draw
+	charges.clear()
 	changed.emit()
 
 
@@ -114,6 +119,7 @@ func equip(unit: int, slot: int) -> Result:
 	else:
 		equipped[slot] = unit
 		draw.options.erase(unit)
+	charges.prune(equipped)
 	changed.emit()
 	return Result.OK
 
@@ -126,6 +132,7 @@ func unequip(slot: int) -> Result:
 	if unit < 0:
 		return Result.BAD_UNIT
 	equipped[slot] = -1
+	charges.prune(equipped)
 	changed.emit()
 	return Result.OK
 
@@ -188,6 +195,7 @@ func remove_unit(unit: int) -> Result:
 	if unit < 0 or unit >= owned.size():
 		return Result.BAD_UNIT
 	owned.remove_at(unit)
+	charges.shift_after_removal(unit)
 	for slot in equipped.size():
 		if equipped[slot] == unit:
 			equipped[slot] = -1
@@ -214,6 +222,7 @@ func replace_unit(unit: int, id: StringName) -> Result:
 	if equipped.has(unit) and not hand_has_shot():
 		owned[unit] = previous  # no dead end: refused, nothing changes
 		return Result.NO_SHOT
+	charges.forget(unit)  # a new card never inherits the old card's charges
 	changed.emit()
 	return Result.OK
 
@@ -263,6 +272,7 @@ func swap(option_index: int, slot: int) -> Result:
 		draw.options[option_index] = outgoing
 	else:
 		draw.options.remove_at(option_index)
+	charges.prune(equipped)
 	changed.emit()
 	return Result.OK
 

@@ -50,6 +50,8 @@ var damage_mult := 1.0
 var mana_cost := 0.0
 ## Seconds before THIS ability can be used again.
 var cooldown := 0.5
+## uses granted by one mana payment (1 = one payment per use); the remaining charges live in RunCardState
+var charges_per_activation := 1
 ## Visual / flight data (reused from the legacy projectile cards: same sprites and feel).
 var projectile_config: ProjectileConfig
 ## ORIGINAL art of the card (the same textures the legacy Card widget shows): background + the shoot / hp icon.

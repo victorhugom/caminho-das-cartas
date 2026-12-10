@@ -146,17 +146,17 @@
       "to": 30
     },
     {
-      "name": "hold-to-fire repeats at the basic card's 0.45 s cadence (M3 final refinement; was 0.5 s, D-31 same in every direction) = 6 volleys in 2.3 s",
+      "name": "hold-to-fire repeats at the basic card's 0.5 s cadence (Android playtest V0.1: 5 shots per mana, 0.5 s between shots; was 0.45 s) = 5 volleys in 2.3 s",
       "probe": "shots",
-      "final": "6"
+      "final": "5"
     },
     {
       "no_errors": true
     },
     {
-      "name": "the cooldown aiming right is the basic card's 0.45 s, not the old 0.6 s",
+      "name": "the cooldown aiming right is the basic card's 0.5 s, not the old 0.6 s",
       "probe": "fire_cd",
-      "final": "0.45"
+      "final": "0.5"
     }
   ]
 }

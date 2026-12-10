@@ -553,7 +553,8 @@ func _sync_shot_preview() -> void:
 		return
 	var def := AbilityTuning.get_def(selected_shot)
 	var live := def != null and abilities_enabled() and not _controls_blocked()
-	DeliveryModule.sync_preview(card_aim, def if live else null, global_position, live and mana.can_spend(def.mana_cost))
+	var ok := live and CardCharges.can_afford(run_cards, mana, def)
+	DeliveryModule.sync_preview(card_aim, def if live else null, global_position, ok)
 
 
 ## Keeps the preview colour honest: red when the click would be refused.
@@ -654,7 +655,7 @@ func _cast(id: StringName, silent := false) -> bool:
 		return false
 	if not is_basic and not cooldowns.is_ready(id):
 		return false
-	if not mana.can_spend(def.mana_cost):
+	if not CardCharges.can_afford(run_cards, mana, def):
 		if not silent:
 			_deny(id)
 		return false
@@ -684,8 +685,8 @@ func _cast(id: StringName, silent := false) -> bool:
 	last_delivery = module.cast(ctx)  # the module carries the cast out (projectile, sequence, meteor, area...)
 	card_aim.element = def.element
 	card_aim.play_recoil(CombatFx.element_color(def.element))
-	mana.spend(def.mana_cost)
-	RunTelemetry.shot(id, def.mana_cost)
+	var paid := CardCharges.pay(run_cards, mana, def)  # atomic: settled once, after the shot left
+	RunTelemetry.shot(id, paid)
 	if audio.cast(def):  # one cue per shot that really leaves (a refused shot never gets here)
 		shot_sounds_played += 1
 	if is_basic:

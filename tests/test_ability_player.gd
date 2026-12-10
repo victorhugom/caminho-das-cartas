@@ -91,15 +91,15 @@ func test_the_basic_card_costs_one_unit_and_is_the_cheapest_way_to_fight() -> vo
 	_player.mana.current = 1.0
 	assert_bool(_player.cast_slot(0)).is_true()  # the basic card is a deck card in slot 1
 	assert_float(_player.mana.current).is_equal(0.0)
-	assert_float(_player.fire_cooldown_timer).is_equal(0.45)
-	assert_float(_player.last_fire_cooldown).is_equal(0.45)
+	assert_float(_player.fire_cooldown_timer).is_equal(0.5)
+	assert_float(_player.last_fire_cooldown).is_equal(0.5)
 
 
 func test_the_basic_card_is_independent_of_other_cards_cooldowns() -> void:
 	_player.debug_deck([&"basic", &"fire", &"water"], [])
 	assert_bool(_player.cast_slot(1)).is_true()  # fire, 0.5 s
 	assert_bool(_player.cast_slot(0)).is_true()  # the basic card is not blocked by it
-	assert_bool(_player.cast_slot(0)).is_false()  # but it has its own 0.45 s cadence
+	assert_bool(_player.cast_slot(0)).is_false()  # but it has its own 0.5 s cadence
 	_tick(0.5)
 	assert_bool(_player.cast_slot(0)).is_true()
 

@@ -31,6 +31,10 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC }
 @export_range(0.0, 20.0, 0.1) var damage_mult := 1.0
 @export_range(0.0, 100.0, 0.5) var mana_cost := 0.0
 @export_range(0.05, 60.0, 0.05) var cooldown := 0.5
+## uses granted by ONE mana payment (Android playtest V0.1): the first use pays `mana_cost`, the next
+## `charges_per_activation - 1` are free. 1 = classic behaviour (one payment per use). The REMAINING charges are
+## runtime state of the card unit (RunCardState), never stored here.
+@export_range(1, 20, 1) var charges_per_activation := 1
 ## aiming range from the card in px (0 = the default of the module); ground-point cards use both
 @export_range(0.0, 1000.0, 1.0) var range_min := 0.0
 @export_range(0.0, 1000.0, 1.0) var range_max := 0.0
@@ -93,6 +97,7 @@ func to_ability_def() -> AbilityDef:
 	def.damage_mult = damage_mult
 	def.mana_cost = mana_cost
 	def.cooldown = cooldown
+	def.charges_per_activation = maxi(charges_per_activation, 1)
 	def.area_radius = area_radius
 	if range_max > 0.0:
 		def.target_range = range_max

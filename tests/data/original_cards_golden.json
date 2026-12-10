@@ -3,7 +3,7 @@
 		"area_radius": 32.0,
 		"card_art": "res://assets/cards/neutral/neutralcardbg.png",
 		"card_icon": "res://assets/cards/neutral/neutralshooticon.png",
-		"cooldown": 0.45,
+		"cooldown": 0.5,
 		"damage_mult": 1.0,
 		"damage_per_projectile": 1.0,
 		"delivery": 0,

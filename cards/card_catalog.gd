@@ -180,6 +180,8 @@ static func validate(card: CardDefinition, file_id := "") -> PackedStringArray:
 				% [card.mana_cost, AbilityTuning.MANA_COST_MIN, AbilityTuning.MANA_COST_MAX]
 			)
 		)
+	if card.charges_per_activation < 1 or card.charges_per_activation > 20:
+		errors.append("charges_per_activation %s outside 1..20" % card.charges_per_activation)
 	if card.cooldown < 0.05 or card.cooldown > 60.0:
 		errors.append("cooldown %s outside 0.05..60" % card.cooldown)
 	if card.range_max > 0.0 and card.range_min > card.range_max:
