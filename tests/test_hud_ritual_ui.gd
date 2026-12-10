@@ -103,7 +103,8 @@ func test_the_hud_has_no_permanent_noise_and_the_badge_shows_the_inventory() -> 
 	assert_str(hud.capacity_label.text).is_equal(
 		"Inventário %d/%d" % [_player.run_cards.owned.size(), _player.run_cards.capacity]
 	)
-	assert_str(hud.mana_label.text).is_equal("10/10")
+	assert_bool("mana_label" in hud).is_false()  # Sprint 10: no numeric mana count, only the animated gems
+	assert_int(hud.mana_orbs.count).is_equal(10)
 	assert_bool("basic_label" in hud).is_false()  # "Tiro: ..." line is gone
 	for card in hud.cards:
 		assert_bool(card.cost_text().contains("MP")).is_false()

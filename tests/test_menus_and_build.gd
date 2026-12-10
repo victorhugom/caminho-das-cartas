@@ -134,9 +134,10 @@ func test_closing_the_menu_restores_the_scale_found_and_respects_foreign_changes
 func test_changing_scene_with_the_menu_open_leaves_a_normal_clock_and_a_closed_menu() -> void:
 	var a := _enter(DUNGEON_1)
 	a.ritual.open()
-	assert_float(Engine.time_scale).is_equal(0.2)
+	assert_bool(get_tree().paused).is_true()
 	var b := _enter(DUNGEON_2)
 	assert_float(Engine.time_scale).is_equal(1.0)
+	assert_bool(get_tree().paused).is_false()
 	assert_bool(b.is_menu_open()).is_false()
 
 

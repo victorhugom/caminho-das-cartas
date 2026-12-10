@@ -363,7 +363,7 @@ func _input(event):
 			dash()
 	var can_draw := abilities_enabled() and not get_tree().paused and not is_dialog_active()
 	if event.is_action_pressed("ui_draw_cards") and can_draw:
-		ritual.toggle()
+		ritual.open()  # Tab; closing (Tab/Esc) is done by the ritual itself, which keeps listening while the tree is paused
 	if event.is_action_pressed("ui_test"):
 		inventory.drop_item(0, global_position)
 	if event is InputEventKey and not event.pressed:
@@ -374,6 +374,8 @@ func _input(event):
 		if event.keycode == KEY_ESCAPE and preparing != &"":
 			cancel_preparation()
 			get_viewport().set_input_as_handled()  # the Esc that cancels a preparation must not also open the pause menu
+		elif event.keycode == KEY_ESCAPE and can_draw and not ritual.is_open:
+			ritual.open()  # Esc = pause menu = the card inventory (Sprint 10)
 		elif slot >= 0 and slot < AbilityTuning.EQUIPPED_SLOTS:
 			press_slot(slot)
 

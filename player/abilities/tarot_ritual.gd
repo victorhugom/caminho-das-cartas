@@ -25,7 +25,7 @@ const SOUND_SACRIFICE := preload("res://assets/sounds/hit.mp3")
 
 var player: Player
 ## world time scale while open (the experimental 20 %); 1.0 disables the slow motion
-var slow_motion := AbilityTuning.RITUAL_SLOW_MOTION
+var slow_motion := 1.0  # Sprint 10: the menu is the pause menu and really pauses the tree; 1.0 = no slow motion
 var is_open := false
 var mode := Mode.DRAW
 var selected_option := -1
@@ -45,6 +45,7 @@ var _title: Label
 var _message: Label
 var _shuffle_button: ShuffleButton
 var _close_button: Button
+var _options_row: HBoxContainer
 var _refuse_button: Button
 var _collect_button: Button
 var _deck: ReserveStack
@@ -59,6 +60,7 @@ var _slot_frames: Array[Control] = []
 var _hand_nodes: Array[Control] = []
 var _grid_nodes: Array[Control] = []
 var _options_at_close := ""
+var _was_paused := false
 var _previous_time_scale := 1.0
 var _applied_scale := -1.0  # the scale this menu set (-1 = none)
 var _sounds := {}
@@ -74,6 +76,7 @@ var _hand_by_slot: Dictionary = {}  # hand position -> card node (empty position
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # Sprint 10: keeps listening for Tab/Esc while the tree is paused
 	layer = 10
 	visible = false
 	_root = Control.new()
@@ -128,8 +131,9 @@ func _ready() -> void:
 	_shuffle_button.cost = RunCardState.SHUFFLE_HP_COST
 	_shuffle_button.pressed.connect(_on_shuffle_pressed)
 	_root.add_child(_shuffle_button)
-	_close_button = _button("Fechar (Q)", close)
+	_close_button = _button("Continuar (Tab)", close)
 	_close_button.name = "CloseButton"
+	_build_pause_options()
 	_refuse_button = _button("Recusar carta", _on_refuse_pressed)
 	_refuse_button.name = "RefuseButton"
 	_collect_button = _button("Enviar à coleção", _on_collect_pressed)
@@ -148,6 +152,60 @@ func _ready() -> void:
 		add_child(sound)
 		_sounds[key] = sound
 	get_viewport().size_changed.connect(_layout)
+
+
+## Tab (the old Q) or Esc closes the menu; opening is done by the Player (it can only receive input while unpaused).
+func _input(event: InputEvent) -> void:
+	if not is_open or not (event is InputEventKey or event is InputEventAction):
+		return
+	if not event.is_pressed() or (event is InputEventKey and event.echo):
+		return
+	if event.is_action_pressed("ui_draw_cards") or event.is_action_pressed("ui_pause"):
+		if mode == Mode.REPLACE and player.pending_card != &"":
+			return  # the replace question is answered with its own buttons (Esc there would silently refuse a card)
+		close()
+		get_viewport().set_input_as_handled()  # the same press must not reopen the menu through the Player
+
+
+# ---- the essential options of the old pause menu, discreet, bottom-left -------------------------------------------
+
+
+func _build_pause_options() -> void:
+	_options_row = HBoxContainer.new()
+	_options_row.name = "PauseOptions"
+	_options_row.add_theme_constant_override("separation", 8)
+	_root.add_child(_options_row)
+	for entry: Array in [
+		["Tela cheia", _on_fullscreen_pressed],
+		["Som", _on_sound_pressed],
+		["Voltar ao Lobby", _on_lobby_pressed],
+	]:
+		var button := Button.new()
+		button.text = entry[0]
+		button.name = String(entry[0]).replace(" ", "")
+		button.flat = false
+		button.custom_minimum_size = Vector2(0, 24)
+		button.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
+		button.modulate = Color(1, 1, 1, 0.8)
+		button.pressed.connect(entry[1])
+		_options_row.add_child(button)
+
+
+func _on_fullscreen_pressed() -> void:
+	var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
+func _on_sound_pressed() -> void:
+	var bus := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_mute(bus, not AudioServer.is_bus_mute(bus))
+
+
+func _on_lobby_pressed() -> void:
+	close()
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Globals.next_scence_path = "res://levels/lobby.tscn"
+	get_tree().change_scene_to_packed(Globals.loading_screen)
 
 
 func _exit_tree() -> void:
@@ -202,6 +260,8 @@ func close() -> void:
 	busy = false
 	visible = false
 	_restore_time()
+	if get_tree() != null:
+		get_tree().paused = _was_paused
 	closed.emit()
 
 
@@ -215,6 +275,8 @@ func _options_key() -> String:
 func _enter() -> void:
 	is_open = true
 	visible = true
+	_was_paused = get_tree().paused
+	get_tree().paused = true  # gameplay (player, enemies, projectiles, timers) really stops while the menu is open
 	selected_option = -1
 	last_message = ""
 	_slow_time()
@@ -312,6 +374,7 @@ func _layout() -> void:
 	# the shuffle button belongs to the pile column: centred under the pile and its count
 	_shuffle_button.position = Vector2(_pile_position().x + (ReserveStack.FACE.x - ShuffleButton.SIZE.x) / 2.0, c.y + 34.0)
 	_close_button.position = Vector2(c.x * 2.0 - 48.0 - 140.0, 24)
+	_options_row.position = Vector2(24, c.y * 2.0 - 44.0)
 	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
 	_collect_button.position = Vector2(c.x - 165, c.y + 220)
 
@@ -377,6 +440,7 @@ func _draw_mode_ui() -> void:
 		f.visible = true
 	_shuffle_button.visible = true
 	_close_button.visible = true
+	_options_row.visible = true
 	_refuse_button.visible = false
 	_collect_button.visible = false
 	_title.text = "TIRAGEM DE TARÔ"
@@ -788,6 +852,7 @@ func _show_replace() -> void:
 		f.visible = false
 	_shuffle_button.visible = false
 	_close_button.visible = false
+	_options_row.visible = false
 	_refuse_button.visible = true
 	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())
 	_collect_button.visible = can_collect

@@ -16,9 +16,8 @@ const CRITICAL_UNITS := 2  # vitality <= this many thirds of a heart = critical
 var player: Player
 
 ## nodes other code (tests, scenarios) can read
-## the mana units (the approved orb art) and the exact value next to them
+## the mana units (the approved orb art); Sprint 10: the numeric count was removed, only the animated gems remain
 var mana_orbs: ManaOrbs
-var mana_label: Label
 ## "Inventário owned/capacity" (the badge, top-right)
 var capacity_label: Label
 ## the 3 cards of the hand
@@ -93,11 +92,6 @@ func _build_mana_block() -> Control:
 	mana_orbs.name = "ManaOrbs"
 	mana_orbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(mana_orbs)
-	mana_label = UiTokens.label("")
-	mana_label.name = "Value"
-	mana_label.custom_minimum_size = Vector2(56, UiTokens.ORB)
-	mana_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(mana_label)
 	return row
 
 
@@ -112,7 +106,7 @@ func _build_badge() -> Control:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 8)
-	var key := UiTokens.label("Q", UiTokens.FONT_BODY, UiTokens.GOLD)
+	var key := UiTokens.label("Tab", UiTokens.FONT_BODY, UiTokens.GOLD)
 	row.add_child(key)
 	capacity_label = UiTokens.label("")
 	capacity_label.name = "Capacity"
@@ -162,9 +156,11 @@ func _refresh() -> void:
 	if slots_row == null:
 		slots_row = cards[0].get_parent().get_parent() as Control
 	slots_row.visible = not player.is_menu_open()  # the draw table shows the hand itself; no duplicate behind it
+	var badge := get_node_or_null("Root/InventoryBadge") as Control
+	if badge != null:
+		badge.visible = not player.is_menu_open()  # the menu has its own "Continuar (Tab)" button
 	if mana_orbs.pool != mana:
 		mana_orbs.bind(mana)
-	mana_label.text = "%d/%d" % [floori(mana.current + 1e-6), roundi(mana.maximum)]
 	capacity_label.text = "Inventário %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
 	_bind_health()
 	for i in cards.size():

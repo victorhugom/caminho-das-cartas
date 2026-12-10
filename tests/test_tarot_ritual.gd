@@ -49,16 +49,47 @@ func test_the_player_shares_the_run_state_and_mirrors_the_hand() -> void:
 	assert_array(_player.loadout.slots).is_equal([&"fire", &"water", &"wind"])
 
 
-func test_opening_slows_the_world_to_20_percent_and_closing_restores_it() -> void:
+func test_opening_really_pauses_the_game_and_closing_resumes_it() -> void:
 	_player.ritual.open()
 	assert_bool(_player.is_menu_open()).is_true()
-	assert_float(Engine.time_scale).is_equal(0.2)
+	assert_bool(get_tree().paused).is_true()  # Sprint 10: the card inventory is the pause menu
+	assert_float(Engine.time_scale).is_equal(1.0)  # no slow motion any more: the world is stopped, not slowed
+	assert_int(_player.ritual.process_mode).is_equal(Node.PROCESS_MODE_ALWAYS)
 	_player.ritual.close()
 	assert_bool(_player.is_menu_open()).is_false()
+	assert_bool(get_tree().paused).is_false()
 	assert_float(Engine.time_scale).is_equal(1.0)
 
 
+func test_tab_and_esc_close_the_menu_and_the_pause_state_is_restored() -> void:
+	_player.ritual.open()
+	for action in ["ui_draw_cards", "ui_pause"]:
+		var ev := InputEventAction.new()
+		ev.action = action
+		ev.pressed = true
+		_player.ritual._input(ev)
+		assert_bool(_player.is_menu_open()).is_false()
+		assert_bool(get_tree().paused).is_false()
+		_player.ritual.open()
+	_player.ritual.close()
+	get_tree().paused = true  # an outer pause must survive opening and closing
+	_player.ritual.open()
+	_player.ritual.close()
+	assert_bool(get_tree().paused).is_true()
+	get_tree().paused = false
+
+
+func test_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number() -> void:
+	_player.ritual.open()
+	var row := _player.ritual.get_node("Root/PauseOptions") as Control
+	assert_bool(row.visible).is_true()
+	assert_int(row.get_child_count()).is_equal(3)
+	assert_bool("mana_label" in _player.ability_hud).is_false()
+	_player.ritual.close()
+
+
 func test_the_slow_motion_is_configurable_and_can_be_off() -> void:
+	assert_float(_player.ritual.slow_motion).is_equal(1.0)  # off by default (real pause)
 	_player.ritual.slow_motion = 1.0
 	_player.ritual.open()
 	assert_float(Engine.time_scale).is_equal(1.0)
@@ -70,11 +101,12 @@ func test_the_slow_motion_is_configurable_and_can_be_off() -> void:
 	assert_float(Engine.time_scale).is_equal(1.0)
 
 
-func test_freeing_the_player_with_the_menu_open_never_leaves_the_game_slowed() -> void:
+func test_freeing_the_player_with_the_menu_open_never_leaves_the_game_paused() -> void:
 	_player.ritual.open()
-	assert_float(Engine.time_scale).is_equal(0.2)
+	assert_bool(get_tree().paused).is_true()
 	_player.free()
 	assert_float(Engine.time_scale).is_equal(1.0)
+	assert_bool(get_tree().paused).is_false()
 
 
 func test_dying_closes_the_menu() -> void:

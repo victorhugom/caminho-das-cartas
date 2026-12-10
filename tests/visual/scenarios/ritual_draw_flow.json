@@ -1,6 +1,6 @@
 {
   "name": "ritual_draw_flow",
-  "description": "M3.3/M3.4 deterministic: draw seed 777, mana 50, fire cast just before the menu. Q-less: the ritual is opened by call. Free draw ritual (shuffle 300 ms / deal 350 ms / reveal 150 ms in UI time while the world runs at 20 %), free swap (option 1 -> hand 2), paid shuffle (-1 HP), shuffle blocked at 1 HP, close restores the clock, reopening keeps the options. Mana and the fire cooldown must advance with the SLOWED game clock (fire's 0.55 s would be over by frame ~21 at 100 %; at 20 % it takes ~2.75 s). (M3 revision: key 1 selects fire, the click fires it.) (M4.5: the scenario widens the mana pool to 100 right after the run reset: it tests selection/heal/the slowed clock, not the 30 MP economy, which has its own scenario mana_orbs_hud.)",
+  "description": "M3.3/M3.4 deterministic: draw seed 777, mana 50, fire cast just before the menu. Q-less: the ritual is opened by call. Free draw ritual (shuffle 300 ms / deal 350 ms / reveal 150 ms in UI time while the tree is really paused (Sprint 10)), free swap (option 1 -> hand 2), paid shuffle (-1 HP), shuffle blocked at 1 HP, close restores the clock, reopening keeps the options. Mana and the fire cooldown are FROZEN while the menu is open (real pause) and resume after it closes. (M3 revision: key 1 selects fire, the click fires it.) (M4.5: the scenario widens the mana pool to 100 right after the run reset: it tests selection/heal/the slowed clock, not the 30 MP economy, which has its own scenario mana_orbs_hud.)",
   "scene": "res://levels/_test/playgroundMapPres.tscn",
   "seed": 777,
   "window": [
@@ -255,9 +255,9 @@
       "to": 44
     },
     {
-      "name": "the world runs at 20 % while the menu is open",
+      "name": "the clock is NOT slowed while the menu is open (Sprint 10: it really pauses the tree)",
       "probe": "ts",
-      "always": "0.2",
+      "always": "1.0",
       "from": 8,
       "to": 108
     },
@@ -344,25 +344,25 @@
       "to": 139
     },
     {
-      "name": "the fire cooldown follows the slowed clock: still cooling long after 0.55 real seconds",
+      "name": "the fire cooldown is frozen while the menu is open (real pause)",
       "probe": "cooling",
       "always": "100",
       "from": 8,
-      "to": 60
+      "to": 108
     },
     {
-      "name": "mana follows the slowed clock: +0.59 in 89 frames (89/30 s x 0.2 x 1 MP/s); at 100 % it would be +2.97",
+      "name": "mana is frozen while the menu is open (real pause)",
       "probe": "mana",
-      "eventually": "38.69",
-      "from": 95,
-      "to": 95
+      "always": "6.03",
+      "from": 8,
+      "to": 105
     },
     {
-      "name": "the fire cooldown (0.90 s of game time, V22 meteor) is still running after 3 real seconds and is over around frame 115",
-      "probe": "cooling",
-      "eventually": "000",
-      "from": 110,
-      "to": 125
+      "name": "mana regenerates again after the menu closes",
+      "probe": "mana",
+      "eventually": "6.12",
+      "from": 115,
+      "to": 115
     },
     {
       "no_errors": true

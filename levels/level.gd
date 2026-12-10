@@ -15,7 +15,11 @@ func _input(event):
 	if event is InputEventKey && event.keycode == KEY_M:
 		var bus_idx = AudioServer.get_bus_index("Master")
 		AudioServer.set_bus_mute(bus_idx, true) # or false
-	if event.is_action_released("ui_pause"):
+	# Sprint 10: with abilities the pause menu IS the card inventory (TarotRitual, opened by the Player); the old screen
+	# stays only for scenes without a player or with abilities off
+	var player := Globals.player
+	var legacy := player == null or not is_instance_valid(player) or not player.abilities_enabled()
+	if legacy and event.is_action_released("ui_pause"):
 		if pause_screen == null:
 			pause_screen = PAUSE_SCREEN.instantiate()
 			add_child(pause_screen)

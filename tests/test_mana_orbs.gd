@@ -143,12 +143,12 @@ func test_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_t
 	holder.add_child(player)
 	player.ability_hud._refresh()
 	assert_int(player.ability_hud.mana_orbs.count).is_equal(3)
-	assert_str(player.ability_hud.mana_label.text).is_equal("3/3")
+	assert_bool("mana_label" in player.ability_hud).is_false()  # no numeric count (Sprint 10)
 	Globals.run.apply_profile_stats(_with_arcane())
 	player.ability_hud._refresh()
 	player.ability_hud.mana_orbs._process(0.0)
 	assert_int(player.ability_hud.mana_orbs.count).is_equal(4)
-	assert_str(player.ability_hud.mana_label.text).is_equal("3/4")  # the new unit starts empty
+	assert_float(player.mana.current).is_less(4.0)  # the new unit starts empty
 	get_tree().current_scene = previous
 	holder.free()
 	Globals.run = null
