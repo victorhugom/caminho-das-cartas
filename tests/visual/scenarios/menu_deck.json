@@ -1,0 +1,74 @@
+{
+  "name": "menu_deck",
+  "description": "MENU V0.2: painel Baralho (colecao permanente do perfil)",
+  "seed": 4210,
+  "frames": 88,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_accept",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 30,
+      "action": "ui_down",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 31,
+      "action": "ui_down",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 42,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 43,
+      "action": "ui_accept",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 78,
+      "name": "panel"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio e rastros de cartas; estado (fase/selecao) e exato"
+}

@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="O Misterio das Cartas"
-run/main_scene="res://gui/landing.tscn"
+run/main_scene="res://gui/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/stretch_mode=0
 boot_splash/image="res://assets/spalshScreen.png"

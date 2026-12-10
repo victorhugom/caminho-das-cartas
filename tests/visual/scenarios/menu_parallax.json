@@ -1,0 +1,94 @@
+{
+  "name": "menu_parallax",
+  "description": "MENU V0.2: parallax por camada (entrada fixa +1,0 / -1,0 / 0,+1): comparar deslocamento de fundo, personagens e nevoa",
+  "seed": 4210,
+  "frames": 130,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_accept",
+      "pressed": false
+    },
+    {
+      "op": "set",
+      "frame": 30,
+      "node": ".",
+      "prop": "parallax_debug",
+      "value": "Vector2(0, 0)"
+    },
+    {
+      "op": "set",
+      "frame": 50,
+      "node": ".",
+      "prop": "parallax_debug",
+      "value": "Vector2(1, 0)"
+    },
+    {
+      "op": "set",
+      "frame": 90,
+      "node": ".",
+      "prop": "parallax_debug",
+      "value": "Vector2(-1, 0.6)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 45,
+      "name": "center"
+    },
+    {
+      "frame": 85,
+      "name": "right_max"
+    },
+    {
+      "frame": 125,
+      "name": "left_down_max"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    },
+    {
+      "name": "bg_pos",
+      "node": "Layers/Backdrop/Background",
+      "prop": "position"
+    },
+    {
+      "name": "chars_pos",
+      "node": "Layers/Backdrop/Characters",
+      "prop": "position"
+    },
+    {
+      "name": "mist_pos",
+      "node": "Layers/Backdrop/Mist",
+      "prop": "position"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio e rastros de cartas; estado (fase/selecao) e exato"
+}

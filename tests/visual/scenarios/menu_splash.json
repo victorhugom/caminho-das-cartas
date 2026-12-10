@@ -1,0 +1,37 @@
+{
+  "name": "menu_splash",
+  "description": "MENU V0.2: splash azul aprovada (arte limpa, sem botoes) e prompt",
+  "seed": 4210,
+  "frames": 40,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "splash"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio e rastros de cartas; estado (fase/selecao) e exato"
+}

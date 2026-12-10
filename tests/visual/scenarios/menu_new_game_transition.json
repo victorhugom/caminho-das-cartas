@@ -1,0 +1,79 @@
+{
+  "name": "menu_new_game_transition",
+  "description": "MENU V0.2: Novo jogo (perfil novo): reduz a interface, intensifica a luz, aproxima os personagens, escurece e entra no Lobby",
+  "seed": 4210,
+  "frames": 260,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_accept",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 32,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 33,
+      "action": "ui_accept",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 50,
+      "name": "t_start"
+    },
+    {
+      "frame": 75,
+      "name": "t_mid"
+    },
+    {
+      "frame": 100,
+      "name": "t_dark"
+    },
+    {
+      "frame": 120,
+      "name": "t_black"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    },
+    {
+      "name": "scene",
+      "node": "@tree",
+      "prop": "current_scene"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio e rastros de cartas; estado (fase/selecao) e exato"
+}

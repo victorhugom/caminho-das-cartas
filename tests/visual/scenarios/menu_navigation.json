@@ -1,0 +1,86 @@
+{
+  "name": "menu_navigation",
+  "description": "MENU V0.2: navegacao por teclado (baixo x2, cima) e foco circular",
+  "seed": 4210,
+  "frames": 90,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_accept",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 30,
+      "action": "ui_down",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 31,
+      "action": "ui_down",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 40,
+      "action": "ui_down",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 41,
+      "action": "ui_down",
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 50,
+      "action": "ui_up",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 51,
+      "action": "ui_up",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 75,
+      "name": "focus_deck"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio e rastros de cartas; estado (fase/selecao) e exato"
+}
