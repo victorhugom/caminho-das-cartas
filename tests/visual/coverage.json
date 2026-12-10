@@ -307,6 +307,23 @@
       "scenarios": [
         "world_region_01_despertar"
       ]
+    },
+    {
+      "glob": "world/dungeon_decor.gd",
+      "scenarios": [
+        "dungeon_decor_1_castelinho",
+        "dungeon_decor_2_castelinho",
+        "dungeon_decor_3_alcapao",
+        "dungeon_decor_4_fortaleza"
+      ]
+    },
+    {
+      "glob": "world/dungeon_entrance.gd",
+      "scenarios": [
+        "world_dungeon_roundtrip_02",
+        "world_nav_facade_02",
+        "world_framing_fortaleza"
+      ]
     }
   ],
   "non_behavioural": [

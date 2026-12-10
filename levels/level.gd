@@ -9,6 +9,7 @@ func _ready() -> void:
 		Globals.camera_zoom = camera_zoom
 		VoidChromatic.attach(self)
 		EnvironmentController.attach(self)  # Sprint 08: perfil ambiental da cena (EnvironmentRegistry)
+		DungeonDecor.attach(self)  # Sprint 09E: props da identidade nos interiores das dungeons (no-op fora delas)
 
 func _input(event):
 	if event is InputEventKey && event.keycode == KEY_M:
