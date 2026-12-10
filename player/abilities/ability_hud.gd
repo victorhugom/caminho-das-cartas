@@ -20,6 +20,7 @@ var player: Player
 var mana_orbs: ManaOrbs
 ## "Inventário owned/capacity" (the badge, top-right)
 var capacity_label: Label
+var card_discovery: CardDiscoveryOverlay
 ## the 3 cards of the hand
 var cards: Array[CardWidget] = []
 ## the empty, reserved area for the future transformation bar
@@ -66,6 +67,10 @@ func _ready() -> void:
 	transformation_slot.position = Vector2(-112, -144)
 	root.add_child(transformation_slot)
 	_build_ultimate_card()
+	card_discovery = CardDiscoveryOverlay.new()
+	card_discovery.name = "CardDiscovery"
+	card_discovery.reveal_started.connect(_on_reveal_started)
+	add_child(card_discovery)
 	if touch_layout:
 		touch_controls = TouchControls.new()
 		touch_controls.name = "TouchControls"
@@ -174,6 +179,12 @@ func _build_mana_block() -> Control:
 	mana_orbs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(mana_orbs)
 	return row
+
+
+## A reveal starts: whatever finger is on the touch controls is dropped so it can never fire when it lifts.
+func _on_reveal_started(_card: StringName) -> void:
+	if touch_controls != null:
+		touch_controls.cancel_everything()
 
 
 func _build_badge() -> Control:

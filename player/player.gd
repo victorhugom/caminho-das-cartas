@@ -903,13 +903,13 @@ func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 				RunTelemetry.count(&"keys")
 			pickable.consume()
 		PickupResolver.Outcome.RESERVED:
-			profile.find_single_use(PickupResolver.reserved_card(item), pickable.spot_id())
+			CardReward.find_single_use(PickupResolver.reserved_card(item), pickable.spot_id())
 			Globals.save_profile()
 			pickable.consume()
 		PickupResolver.Outcome.ALREADY_UNLOCKED:
 			pickable.consume()
 		PickupResolver.Outcome.UPGRADE_FOUND:
-			profile.find_single_use(item.single_use_id, pickable.spot_id())
+			CardReward.find_single_use(item.single_use_id, pickable.spot_id())
 			if Globals.save_profile() == OK:
 				run_cards.acquire(item.single_use_id)
 				pickable.consume()

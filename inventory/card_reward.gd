@@ -14,6 +14,20 @@ static func unlock(card: StringName, spot: String) -> PlayerProfile.Result:
 		Globals.save_profile()
 	if result == PlayerProfile.Result.DONE:
 		RunTelemetry.count(&"cards_unlocked")
+	if result != PlayerProfile.Result.INVALID:
+		# the profile decides what is a FIRST discovery (DONE = it was not in the permanent collection yet); a reload
+		# finds it in the collection, so the reveal can never replay
+		CardDiscoveryOverlay.announce(card, result == PlayerProfile.Result.DONE)
+	return result
+
+
+## A single-use card (unlock / upgrade) was found: records it in the permanent profile, saves, and announces the first
+## discovery once the save went through. Same results as `PlayerProfile.find_single_use`.
+static func find_single_use(card: StringName, spot: String) -> PlayerProfile.Result:
+	var profile := Globals.current_profile()
+	var result := profile.find_single_use(card, spot)
+	if result == PlayerProfile.Result.DONE and Globals.save_profile() == OK:
+		CardDiscoveryOverlay.announce(card, true)
 	return result
 
 

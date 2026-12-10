@@ -172,6 +172,18 @@
       "scenarios": ["polish_card_drops", "touch_hud_20x9"]
     },
     {
+      "glob": "gui/card_discovery_overlay.gd",
+      "scenarios": ["polish_card_discovery"]
+    },
+    {
+      "glob": "cards/card_discovery_config.gd",
+      "scenarios": ["polish_card_discovery"]
+    },
+    {
+      "glob": "inventory/card_reward.gd",
+      "scenarios": ["polish_card_discovery"]
+    },
+    {
       "glob": "world/card_drop_view.gd",
       "scenarios": ["polish_card_drops"]
     },
@@ -429,6 +441,10 @@
     }
   ],
   "scenario_policy": {
+    "polish_card_discovery": {
+      "category": "expectations_only",
+      "reason": "Polish V0.3: the reveal choreography is evidence for the ART review (frame sequence); its rules (first discovery vs known, pause restore, queue, no replay after reload) are proven by tests/test_card_discovery.gd. No pixel baseline until the animation is approved."
+    },
     "polish_card_drops": {
       "category": "expectations_only",
       "reason": "Polish V0.3: the identical tarot-back drops are proven by tests/test_card_drops.gd (prompt, shared texture, no name); the screenshot is evidence for human review. No pixel baseline until the drop art is approved."

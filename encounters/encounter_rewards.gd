@@ -38,7 +38,7 @@ static func _grant_upgrade(player: Node, upgrade: StringName, claim_key: String)
 	if profile.is_found(upgrade) or profile.is_consumed(upgrade) or profile.is_spot_claimed(claim_key):
 		var taken: float = player.mana.add(AbilityTuning.MANA_ORB_AMOUNT, &"orb")
 		return "Orbe de mana (+%d): %s ja obtida" % [int(roundf(taken)), name_text]
-	profile.find_single_use(upgrade, claim_key)
+	CardReward.find_single_use(upgrade, claim_key)
 	if Globals.save_profile() != OK:
 		profile.found.erase(String(upgrade))
 		return "Nao foi possivel salvar o progresso"

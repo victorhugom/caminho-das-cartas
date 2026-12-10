@@ -1,0 +1,28 @@
+{
+  "name": "polish_card_discovery",
+  "description": "POLISH V0.3: a primeira descoberta de uma carta (verso, tremor, giro, impacto, 'Nova carta desbloqueada' + nome) e depois uma carta ja conhecida (so um aviso discreto, sem pausar).",
+  "seed": 9304,
+  "frames": 130,
+  "scene": "res://levels/world/region_03_descoberta.tscn",
+  "window": [960, 540],
+  "fps": 30,
+  "user_data": { "max_health": 9 },
+  "inputs": [
+    { "op": "call", "frame": 5, "node": "Player/AbilityHud/CardDiscovery", "method": "notify_collected", "args": ["fire", true] },
+    { "op": "call", "frame": 100, "node": "Player/AbilityHud/CardDiscovery", "method": "notify_collected", "args": ["water", false] }
+  ],
+  "snapshots": [
+    { "frame": 9, "name": "1_back_appears" },
+    { "frame": 17, "name": "2_anticipation" },
+    { "frame": 28, "name": "3_flip" },
+    { "frame": 33, "name": "4_impact" },
+    { "frame": 45, "name": "5_text" },
+    { "frame": 62, "name": "6_hold" },
+    { "frame": 74, "name": "7_outro" },
+    { "frame": 108, "name": "8_known_card_toast" }
+  ],
+  "probes": [
+    { "name": "paused", "node": "/root", "prop": "process_mode" }
+  ],
+  "expect": [ { "no_errors": true } ]
+}
