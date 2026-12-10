@@ -24,6 +24,10 @@ var capacity_label: Label
 var cards: Array[CardWidget] = []
 ## the empty, reserved area for the future transformation bar
 var transformation_slot: Control
+## Sprint 10: the Ultimate card (independent from the hand): hidden until unlocked, fills with kills, glows when ready
+var ultimate_card: Control
+var ultimate_fill: ColorRect
+var ultimate_key: Label
 var critical := false
 var _slots: Array[Control] = []
 var _was_ready: Array[bool] = []
@@ -55,6 +59,47 @@ func _ready() -> void:
 	transformation_slot.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	transformation_slot.position = Vector2(-112, -144)
 	root.add_child(transformation_slot)
+	_build_ultimate_card()
+
+
+const ULTIMATE_ART := preload("res://assets/enemies/boss/carta_ultimate_composicao.png")
+
+
+func _build_ultimate_card() -> void:
+	ultimate_card = Control.new()
+	ultimate_card.name = "UltimateCard"
+	ultimate_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ultimate_card.size = Vector2(88, 132)
+	ultimate_card.visible = false
+	var art := TextureRect.new()
+	art.texture = ULTIMATE_ART
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.size = ultimate_card.size
+	ultimate_card.add_child(art)
+	ultimate_fill = ColorRect.new()  # shrinks from the top as the charge grows: what is still dark is still missing
+	ultimate_fill.name = "Charge"
+	ultimate_fill.color = Color(0.02, 0.0, 0.08, 0.72)
+	ultimate_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ultimate_card.add_child(ultimate_fill)
+	ultimate_key = UiTokens.label("Q", UiTokens.FONT_BODY, UiTokens.GOLD)
+	ultimate_key.position = Vector2(34, -18)
+	ultimate_card.add_child(ultimate_key)
+	transformation_slot.add_child(ultimate_card)
+
+
+func _refresh_ultimate() -> void:
+	var state := player.run.ultimate
+	ultimate_card.visible = state.is_unlocked and not player.is_menu_open()
+	if not ultimate_card.visible:
+		return
+	var missing := 1.0 - state.fraction()
+	ultimate_fill.position = Vector2.ZERO
+	ultimate_fill.size = Vector2(88, 132.0 * missing)
+	var ready := state.is_ready()
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 220.0)
+	ultimate_card.modulate = Color(1, 1, 1) if not ready else Color(1.0, 1.0 - 0.15 * pulse, 0.8 + 0.2 * pulse)
+	ultimate_key.visible = ready
 
 
 func _build_vignette() -> TextureRect:
@@ -163,6 +208,7 @@ func _refresh() -> void:
 		mana_orbs.bind(mana)
 	capacity_label.text = "Inventário %d/%d" % [player.run_cards.owned.size(), player.run_cards.capacity]
 	_bind_health()
+	_refresh_ultimate()
 	for i in cards.size():
 		var id := player.loadout.ability_at(i)
 		var def := AbilityTuning.get_def(id) if id != &"" else null

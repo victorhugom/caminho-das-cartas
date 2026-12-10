@@ -1,0 +1,198 @@
+{
+  "name": "boss_fight_region_06",
+  "description": "SPRINT 10: o confronto inteiro na regiao 06 em janela real: apresentacao, golpe fisico, investida (linha de aviso), transicao de fase, leque, tentaculos com aviso de chao, derrota, purificacao, integracao da sombra, desbloqueio da Ultimate (HUD) e portal. Ataques forcados por force_attack (os pulsos aleatorios nao decidem a prova).",
+  "seed": 10101,
+  "frames": 930,
+  "scene": "res://levels/world/region_06_encontro.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 2,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(800, 790)"
+    },
+    {
+      "op": "set",
+      "frame": 96,
+      "node": "Player/Health",
+      "prop": "current_health",
+      "value": "99"
+    },
+    {
+      "op": "call",
+      "frame": 98,
+      "node": "Enemies/VoidBoss",
+      "method": "force_attack",
+      "args": [
+        "melee"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 130,
+      "node": "Enemies/VoidBoss",
+      "method": "force_attack",
+      "args": [
+        "charge"
+      ]
+    },
+    {
+      "op": "set",
+      "frame": 96,
+      "node": "Enemies/VoidBoss/Health",
+      "prop": "max_health",
+      "value": "60"
+    },
+    {
+      "op": "set",
+      "frame": 190,
+      "node": "Enemies/VoidBoss/Health",
+      "prop": "current_health",
+      "value": "41"
+    },
+    {
+      "op": "call",
+      "frame": 250,
+      "node": "Enemies/VoidBoss",
+      "method": "force_attack",
+      "args": [
+        "fan"
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 310,
+      "node": "Enemies/VoidBoss",
+      "method": "force_attack",
+      "args": [
+        "tentacles"
+      ]
+    },
+    {
+      "op": "set",
+      "frame": 430,
+      "node": "Enemies/VoidBoss/Health",
+      "prop": "current_health",
+      "value": "20"
+    },
+    {
+      "op": "call",
+      "frame": 520,
+      "node": "BossEncounter",
+      "method": "debug_defeat",
+      "args": []
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 40,
+      "name": "intro_caption"
+    },
+    {
+      "frame": 104,
+      "name": "melee_windup"
+    },
+    {
+      "frame": 116,
+      "name": "melee_strike"
+    },
+    {
+      "frame": 150,
+      "name": "charge_line_windup"
+    },
+    {
+      "frame": 172,
+      "name": "charge_dash"
+    },
+    {
+      "frame": 205,
+      "name": "phase2_roar"
+    },
+    {
+      "frame": 262,
+      "name": "fan_windup"
+    },
+    {
+      "frame": 288,
+      "name": "fan_volley"
+    },
+    {
+      "frame": 322,
+      "name": "tentacles_cast_hands"
+    },
+    {
+      "frame": 346,
+      "name": "tentacle_ground_warnings"
+    },
+    {
+      "frame": 376,
+      "name": "tentacles_emerged"
+    },
+    {
+      "frame": 450,
+      "name": "phase3_roar"
+    },
+    {
+      "frame": 530,
+      "name": "defeat_death_anim"
+    },
+    {
+      "frame": 700,
+      "name": "purification_overlay"
+    },
+    {
+      "frame": 745,
+      "name": "shade_goes_to_the_player"
+    },
+    {
+      "frame": 790,
+      "name": "ultimate_unlocked_hud"
+    },
+    {
+      "frame": 900,
+      "name": "portal_revealed"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player_pos",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "boss_brain",
+      "node": "Enemies/VoidBoss",
+      "prop": "brain"
+    },
+    {
+      "name": "phase",
+      "node": "Enemies/VoidBoss",
+      "prop": "phase"
+    },
+    {
+      "name": "stage",
+      "node": "BossEncounter",
+      "prop": "stage"
+    },
+    {
+      "name": "ultimate",
+      "node": "Player",
+      "prop": "ultimate_unlocked"
+    }
+  ],
+  "expect": [
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

@@ -19,6 +19,9 @@ const MANA_COST_MAX := 10
 const MANA_PER_COMMON_KILL := 0.0
 ## The boss pays no mana at first (balance decision still open); there is no elite category.
 const MANA_PER_BOSS_KILL := 0.0
+## Ultimate (Sprint 10, provisorio p/ Sprint 12): abates para carregar e duracao da forma.
+const ULTIMATE_KILLS_TO_CHARGE := 12.0
+const ULTIMATE_DURATION := 14.0
 ## Mana orb (alternative reward of a spot whose permanent upgrade is already taken): MP restored, never the maximum.
 const MANA_ORB_AMOUNT := 3.0
 ## Damage of one basic shot (1x). Abilities are multiples of it.

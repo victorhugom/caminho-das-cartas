@@ -324,6 +324,30 @@
         "world_nav_facade_02",
         "world_framing_fortaleza"
       ]
+    },
+    {
+      "glob": "world/boss_encounter.gd",
+      "scenarios": [
+        "boss_fight_region_06"
+      ]
+    },
+    {
+      "glob": "enemies/boss/**",
+      "scenarios": [
+        "boss_fight_region_06"
+      ]
+    },
+    {
+      "glob": "enemies/void_boss.gd",
+      "scenarios": [
+        "boss_fight_region_06"
+      ]
+    },
+    {
+      "glob": "player/abilities/ultimate_state.gd",
+      "scenarios": [
+        "boss_fight_region_06"
+      ]
     }
   ],
   "non_behavioural": [

@@ -59,6 +59,7 @@ const REGIONS := {
 		"title": "O Encontro",
 		"profile": "06_encontro",
 		"encounter": "",
+		"boss": true,
 		"kind": "main"
 	},
 	"d_desafio":

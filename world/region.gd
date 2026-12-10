@@ -27,6 +27,7 @@ var ground: TileMapLayer
 var walls: TileMapLayer
 var enemies_root: Node2D
 var encounter: EncounterController
+var boss_encounter: BossEncounter  # Sprint 10: so a regiao com "boss" no WorldMap
 var bridges: Dictionary = {}  # id da ponte -> RegionBridge (Sprint 09E: substituem os portais entre regioes)
 var _bridge_plan: Dictionary = {}  # id -> {dir: Vector2i, head: Vector2i}
 var pedestals: Array[RegionPedestal] = []
@@ -63,6 +64,7 @@ func _ready() -> void:
 	_build_keys()
 	_build_pedestals()
 	_build_encounter()
+	_build_boss()
 	_apply_locks()
 	super._ready()  # camera, cromatico e perfil ambiental (a cena esta no EnvironmentRegistry)
 
@@ -369,6 +371,14 @@ func _build_encounter() -> void:
 	_build_trigger()
 	if encounter.is_cleared():
 		_spawn_reward_pedestal()  # voltou a regiao ja limpa: nada reaparece; a recompensa pendente continua la
+
+
+func _build_boss() -> void:
+	if not bool(info.get("boss", false)):
+		return
+	boss_encounter = BossEncounter.new()
+	add_child(boss_encounter)
+	boss_encounter.setup(self)
 
 
 func _build_trigger() -> void:

@@ -41,6 +41,8 @@ var items: Array[InventoryItem] = []
 var collected_spots := {}
 ## Sprint 09C: o percurso do Mundo do Vazio (encontros, recompensas unicas, tempos); morre com a run
 var world := WorldState.new()
+## Sprint 10: a Ultimate (transformacao monstruosa), desbloqueada ao integrar a sombra; carrega por abates
+var ultimate := UltimateState.new()
 
 
 ## `reserve` = cards that start in the reserve. Production: none (cards come from exploration); the playtest value

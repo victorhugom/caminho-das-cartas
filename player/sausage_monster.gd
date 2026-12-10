@@ -16,6 +16,8 @@ const SAUSAGE_HUD = preload("res://player/character_components/sausageHUD.tscn")
 
 @export var ground_map_tile: TileMapLayer
 @export var max_health = 6
+## Sprint 10: segundos ate voltar a forma de Maguinho (0 = so quando a vida acabar)
+var duration := 0.0
 
 @export_group("Movement")
 @export var speed = 32 * 5
@@ -61,7 +63,23 @@ func _ready() -> void:
 	
 	punch_collision_area.monitorable = false
 	punch_collision_area.monitoring = false
+	if duration > 0.0:
+		get_tree().create_timer(duration).timeout.connect(_on_duration_over)
 	
+func _on_duration_over() -> void:
+	if is_inside_tree() and not is_transforming:
+		_on_health_empty()  # o mesmo caminho de quando a vida acaba: anima e devolve o Maguinho
+
+
+## Poe `node` na cena como irmao do primeiro Node2D (como sempre foi) ou, se a cena nao tem um (Region), nela mesma.
+static func attach_to_scene(scene: Node, node: Node) -> void:
+	var first := scene.get_child(0) if scene.get_child_count() > 0 else null
+	if first is Node2D:
+		(first as Node2D).add_sibling.call_deferred(node)
+	else:
+		scene.add_child.call_deferred(node)
+
+
 func _physics_process(_delta: float) -> void:
 
 	hurt_box.can_be_hurt = can_take_damage()
@@ -141,9 +159,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		
 		var current_position = global_position
 		
-		var current_scene = get_tree().current_scene
-		var first_node = current_scene.get_child(0)
-		(first_node as Node2D).add_sibling.call_deferred(previous_char)
+		SausageMonster.attach_to_scene(get_tree().current_scene, previous_char)
 		previous_char.global_position = current_position
 		
 		get_tree().call_group("enemies", "update_target")

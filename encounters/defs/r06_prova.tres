@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://encounters/encounter_definition.gd" id="1_xxna8"]
+
+[resource]
+script = ExtResource("1_xxna8")
+id = &"r06_prova"
+title = "A Sombra Obedece"
+budget = {
+"eye_t1": 3,
+"melee_t1": 7
+}
+max_alive = 4
+spawn_interval = 1.6
+first_wave = 3
+intro_order = Array[String]([])
+intro_after = {}
+max_alive_per_id = {}
+activation = 1
+activation_delay = 1.0
+telegraph_seconds = 0.9
+min_spawn_distance = 160.0
+reward = 0
+reward_value = ""
+locks_exits = false
+seed_value = 606

@@ -34,6 +34,8 @@ var is_being_hit = false
 ## true while the fire cooldown runs (name kept: scenarios and probes read it). It no longer blocks movement.
 var is_atatcking = false
 var is_transforming = false
+## Sprint 10: segundos da forma monstruosa (0 = ate a vida acabar, como antes)
+var transform_duration := 0.0
 
 #region Combat 2.0 (360-degree aim)
 ## Orbit of the aiming card around the head (edit here, in the Player Inspector: CardAim is created by code). Defaults:
@@ -151,6 +153,10 @@ var last_fire_meteor: FireMeteor:
 ## clicks refused because the aimed ground point was not a legal one (ground-point cards)
 var meteors_refused := 0
 ## state probes (scenarios read plain properties): mana, and the seconds left on each equipped ability
+## probe (Sprint 10): a Ultimate ja foi desbloqueada nesta run
+var ultimate_unlocked: bool:
+	get:
+		return run != null and run.ultimate.is_unlocked
 var mana_now: float:
 	get:
 		return snappedf(mana.current, 0.01)
@@ -364,6 +370,8 @@ func _input(event):
 	var can_draw := abilities_enabled() and not get_tree().paused and not is_dialog_active()
 	if event.is_action_pressed("ui_draw_cards") and can_draw:
 		ritual.open()  # Tab; closing (Tab/Esc) is done by the ritual itself, which keeps listening while the tree is paused
+	if event.is_action_pressed("ui_special_attack") and can_draw and preparing == &"":
+		trigger_ultimate()
 	if event.is_action_pressed("ui_test"):
 		inventory.drop_item(0, global_position)
 	if event is InputEventKey and not event.pressed:
@@ -804,6 +812,8 @@ func on_enemy_killed(enemy: Node) -> void:
 	if not is_instance_valid(enemy) or not (enemy is VoidBoss or enemy.is_in_group("enemies")):
 		return
 	mana.add(AbilityTuning.MANA_PER_BOSS_KILL if enemy is VoidBoss else AbilityTuning.MANA_PER_COMMON_KILL, &"kill")
+	if not (enemy is VoidBoss):
+		run.ultimate.add_kill()  # Sprint 10: a Ultimate carrega por abates (o chefe nao conta)
 	RunTelemetry.enemy_defeated(enemy)
 
 
@@ -846,9 +856,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		is_being_hit = false
 	if anim_name.begins_with("transform"):
 		is_transforming = false
-		var current_scene = get_tree().current_scene
-		var first_node = current_scene.get_child(0)
-		(first_node as Node2D).add_sibling.call_deferred(transformation)
+		SausageMonster.attach_to_scene(get_tree().current_scene, transformation)
 	if anim_name.begins_with("death"):
 		var death_screen = DEATH_SCREEN.instantiate()
 		get_tree().root.add_child(death_screen)
@@ -983,6 +991,15 @@ func _on_inventory_item_added(item: InventoryItem):
 	if item.item_type == Enums.ITEM_TYPE.Card:
 		acquire_card(AbilityTuning.LEGACY_CARD_TO_ABILITY.get(item.resouce.resource_path, &""))
 
+## Q: a Ultimate (independente da mao e da mana). So age se desbloqueada e carregada; gasta a carga inteira.
+func trigger_ultimate() -> bool:
+	if is_transforming or not run.ultimate.consume():
+		return false
+	transform_duration = AbilityTuning.ULTIMATE_DURATION
+	transform()
+	return true
+
+
 func transform(_transformation_card = CardConfig) -> void:
 	
 	if is_transforming: 
@@ -992,6 +1009,8 @@ func transform(_transformation_card = CardConfig) -> void:
 	Globals.player = self
 	
 	transformation = SAUSAGE_MONSTER.instantiate()
+	transformation.duration = transform_duration
+	transform_duration = 0.0
 	transformation.position = global_position
 	#transformation.ground_map_tile = ground_map_tile
 

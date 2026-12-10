@@ -137,7 +137,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.mana.restore(player.mana.maximum)
 	elif code == KEY_F9:
 		var region := _region()
-		if region != null and region.encounter != null:
+		if region != null and region.boss_encounter != null:
+			region.boss_encounter.debug_defeat()  # Sprint 10: F9 na 06 derrota o chefe
+		elif region != null and region.encounter != null:
 			region.encounter.debug_kill_all()
 	elif code == KEY_F10:
 		print_report()
