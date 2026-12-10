@@ -56,6 +56,7 @@ func _progressed_profile() -> PlayerProfile:
 
 func test_video_and_motion_settings_persist_and_fall_back() -> void:
 	var path := TEMP_DIR + "/settings.cfg"
+	MenuSettings.window_managed = true
 	MenuSettings.fullscreen = true
 	MenuSettings.resolution = Vector2i(1920, 1080)
 	MenuSettings.reduce_motion = true
@@ -77,6 +78,19 @@ func test_video_and_motion_settings_persist_and_fall_back() -> void:
 	MenuSettings.load_and_apply(path)
 	assert_object(MenuSettings.resolution).is_equal(Vector2i(1152, 648))
 	MenuSettings.fullscreen = false
+
+
+func test_changing_only_motion_never_takes_over_the_window_size() -> void:
+	var path := TEMP_DIR + "/motion_only.cfg"
+	MenuSettings.window_managed = false
+	MenuSettings.reduce_motion = true
+	assert_int(MenuSettings.save(path)).is_equal(OK)
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	assert_bool(cfg.has_section("video")).is_false()
+	MenuSettings.load_and_apply(path)
+	assert_bool(MenuSettings.window_managed).is_false()  # a janela segue como foi aberta (maximizada, --resolution)
+	assert_bool(MenuSettings.reduce_motion).is_true()
 
 
 func test_options_panel_reads_the_real_state_and_sliders_drive_the_audio_buses() -> void:
@@ -148,3 +162,25 @@ func test_art_covers_every_aspect_ratio_even_at_maximum_parallax() -> void:
 				var rect := Rect2(layer.position, layer.size)
 				assert_bool(rect.position.x <= 0.01 and rect.position.y <= 0.01).is_true()
 				assert_bool(rect.end.x >= window.x - 0.01 and rect.end.y >= window.y - 0.01).is_true()
+
+
+func test_floating_cards_move_smoothly_even_when_reacting_to_a_selection() -> void:
+	MenuSettings.set_reduce_motion(false)
+	var cards := MenuFloatingCards.new()
+	add_child(cards)
+	var last: Array[Vector2] = []
+	for card in cards._cards:
+		last.append(card.position)
+	var worst := 0.0
+	var worst_rotation := 0.0
+	for frame in 900:
+		if frame == 120 or frame == 400:
+			cards.react_to(Vector2(40.0, 40.0))  # botao distante: o pior caso da atracao
+		cards._process(1.0 / 60.0)
+		for i in cards._cards.size():
+			worst = maxf(worst, cards._cards[i].position.distance_to(last[i]))
+			last[i] = cards._cards[i].position
+			worst_rotation = maxf(worst_rotation, absf(cards._cards[i].rotation))
+	cards.queue_free()
+	assert_float(worst).is_less(4.0)  # px por quadro a 60 fps (= 240 px/s); sem "teleporte" ao reagir
+	assert_float(worst_rotation).is_less(0.3)  # rotacao discreta (~17 graus)

@@ -144,6 +144,26 @@
       ]
     },
     {
+      "glob": "gui/menu/**",
+      "scenarios": [
+        "menu_boot_default",
+        "menu_splash",
+        "menu_main",
+        "menu_navigation",
+        "menu_options",
+        "menu_deck",
+        "menu_ranking",
+        "menu_credits",
+        "menu_quit_confirm",
+        "menu_parallax",
+        "menu_new_game_transition",
+        "menu_res_1280x720",
+        "menu_res_1280x800",
+        "menu_res_1024x768",
+        "menu_res_1920x1080"
+      ]
+    },
+    {
       "glob": "addons/virtual_joystick/**",
       "scenarios": [
         "joystick_touch",

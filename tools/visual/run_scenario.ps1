@@ -78,13 +78,18 @@ Set-Content $pg $text -Encoding utf8 -NoNewline
 if ($text -notmatch "ScenarioDriver=" -or $text -notmatch "custom_user_dir_name") { Write-Host "failed to patch testbed project.godot"; exit 2 }
 
 # isolated user data: wipe the testbed's user dir (never the real game's)
+# o user:// do testbed (custom_user_dir_name) fica em %APPDATA%\OMdC_testbed: limpa so os arquivos de CONFIGURACAO de teste
+foreach ($f in @("settings.cfg", "audio_settings.cfg")) { Remove-Item (Join-Path $env:APPDATA "OMdC_testbed\$f") -Force -ErrorAction SilentlyContinue }
 $userDir = Join-Path $env:APPDATA "Godot\app_userdata\OMdC_testbed"
 if (Test-Path $userDir) { Remove-Item "$userDir\*" -Recurse -Force -ErrorAction SilentlyContinue }
 
 # --- launch with watchdog ---------------------------------------------------------------------
-$pos = if ($WindowMode -eq "OffScreen") { "-3000,100" } else { "40,40" }
+$borderless = [bool]$spec.borderless  # janela sem moldura em (0,0): tamanho EXATO (responsividade); sem isso o SO reduz a janela
+$pos = if ($WindowMode -eq "OffScreen") { "-3000,100" } elseif ($borderless) { "0,0" } else { "40,40" }
 $godotArgs = @("--path", "`"$Testbed`"", "--resolution", "${w}x${h}", "--position", $pos,
     "--fixed-fps", "$fps", "--audio-driver", "Dummy", "--quit-after", "$($frames + 600)")
+if ($borderless) { $godotArgs += "--borderless" }
+if ($spec.fullscreen) { $godotArgs += "--fullscreen" }  # tamanho = o do monitor (exato)
 if ($Record) { $godotArgs += @("--write-movie", "`"$runDir\movie.avi`"") }
 if ($spec.scene) { $godotArgs += $spec.scene }
 $godotArgs += @("--", "--scenario=`"$scenarioPath`"", "--out=`"$runDir`"")

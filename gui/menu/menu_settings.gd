@@ -14,6 +14,9 @@ static var fullscreen := false
 static var resolution := Vector2i(1152, 648)  # padrao do jogo
 static var reduce_motion := false
 static var loaded := false
+## So mexe no tamanho da janela depois que o jogador ESCOLHEU algo (arquivo com secao de video ou mudanca nas Opcoes):
+## sem isso o jogo respeita a janela com que foi aberto (maximizada, --resolution, ferramentas de teste).
+static var window_managed := false
 
 
 ## Le o arquivo (ausente/corrompido = padroes) e aplica. Idempotente.
@@ -24,14 +27,16 @@ static func load_and_apply(path := PATH) -> void:
 	var raw: Variant = cfg.get_value("video", "resolution", resolution) if ok else resolution
 	resolution = _clean_resolution(raw)
 	reduce_motion = bool(cfg.get_value("access", "reduce_motion", false)) if ok else false
+	window_managed = ok and cfg.has_section_key("video", "resolution")
 	loaded = true
 	apply()
 
 
 static func save(path := PATH) -> Error:
 	var cfg := ConfigFile.new()
-	cfg.set_value("video", "fullscreen", fullscreen)
-	cfg.set_value("video", "resolution", resolution)
+	if window_managed:  # sem escolha de video do jogador, nada de video e gravado
+		cfg.set_value("video", "fullscreen", fullscreen)
+		cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("access", "reduce_motion", reduce_motion)
 	return cfg.save(path)
 
@@ -46,6 +51,8 @@ static func apply() -> void:
 	if fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		return
+	if not window_managed:
+		return
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	var screen := DisplayServer.window_get_current_screen()
 	var usable := DisplayServer.screen_get_usable_rect(screen)
@@ -56,12 +63,14 @@ static func apply() -> void:
 
 static func set_fullscreen(on: bool) -> void:
 	fullscreen = on
+	window_managed = true
 	apply()
 	save()
 
 
 static func set_resolution(value: Vector2i) -> void:
 	resolution = _clean_resolution(value)
+	window_managed = true
 	apply()
 	save()
 

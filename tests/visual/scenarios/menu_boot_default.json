@@ -1,35 +1,22 @@
 {
-  "name": "menu_aspect_16x10",
-  "description": "MENU V0.2: responsividade 16x10",
+  "name": "menu_boot_default",
+  "description": "MENU V0.2: boot com a cena principal PADRAO do projeto (sem \"scene\"): deve abrir o menu (splash)",
   "seed": 4210,
-  "frames": 70,
-  "scene": "res://gui/menu/main_menu.tscn",
+  "frames": 45,
+  "scene": "",
   "window": [
     1280,
-    800
+    720
   ],
   "fps": 30,
   "user_data": {
     "max_health": 9
   },
-  "inputs": [
-    {
-      "op": "action",
-      "frame": 10,
-      "action": "ui_accept",
-      "pressed": true
-    },
-    {
-      "op": "action",
-      "frame": 11,
-      "action": "ui_accept",
-      "pressed": false
-    }
-  ],
+  "inputs": [],
   "snapshots": [
     {
-      "frame": 60,
-      "name": "menu"
+      "frame": 30,
+      "name": "boot"
     }
   ],
   "probes": [

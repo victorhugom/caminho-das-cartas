@@ -1,7 +1,7 @@
 {
   "name": "boot_landing",
-  "description": "Game boot: default main scene (landing screen). No inputs.",
-  "scene": "",
+  "description": "[Menu V0.2: fixada na tela LEGADA gui/landing.tscn - a cena principal agora e o menu; o proposito original (tela de entrada antiga) e preservado.] Game boot: default main scene (landing screen). No inputs.",
+  "scene": "res://gui/landing.tscn",
   "seed": 1234,
   "window": [960, 540],
   "fps": 30,

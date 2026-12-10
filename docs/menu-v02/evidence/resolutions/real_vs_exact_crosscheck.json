@@ -1,0 +1,94 @@
+{
+ "1280x720": {
+  "same": true,
+  "detail": [
+   [
+    "hover",
+    "366, 44",
+    "366, 44",
+    true
+   ],
+   [
+    "options_by_click",
+    "366, 44",
+    "366, 44",
+    true
+   ],
+   [
+    "credits_by_click",
+    "366, 44",
+    "366, 44",
+    true
+   ]
+  ]
+ },
+ "1280x800": {
+  "same": true,
+  "detail": [
+   [
+    "hover",
+    "366, 44",
+    "366, 44",
+    true
+   ],
+   [
+    "options_by_click",
+    "366, 44",
+    "366, 44",
+    true
+   ],
+   [
+    "credits_by_click",
+    "366, 44",
+    "366, 44",
+    true
+   ]
+  ]
+ },
+ "1024x768": {
+  "same": true,
+  "detail": [
+   [
+    "hover",
+    "292, 36",
+    "292, 36",
+    true
+   ],
+   [
+    "options_by_click",
+    "292, 36",
+    "292, 36",
+    true
+   ],
+   [
+    "credits_by_click",
+    "292, 36",
+    "292, 36",
+    true
+   ]
+  ]
+ },
+ "1920x1080": {
+  "same": true,
+  "detail": [
+   [
+    "hover",
+    "548, 67",
+    "548, 67",
+    true
+   ],
+   [
+    "options_by_click",
+    "548, 67",
+    "548, 67",
+    true
+   ],
+   [
+    "credits_by_click",
+    "548, 67",
+    "548, 67",
+    true
+   ]
+  ]
+ }
+}

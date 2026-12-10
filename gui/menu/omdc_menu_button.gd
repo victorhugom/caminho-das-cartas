@@ -2,7 +2,7 @@ class_name OmdcMenuButton
 extends Button
 ## Botao ornamental do menu. Estados distintos (nunca so cor): normal, hover, foco, pressionado, desabilitado,
 ## selecionado.
-##  - normal/desabilitado: moldura apagada (desabilitado tambem escurece o texto e mostra "·" no lugar do glifo);
+##  - normal/desabilitado: moldura apagada (desabilitado tambem escurece o texto);
 ##  - hover/foco: moldura ativa + expansao sutil + brilho azul/dourado + losangos laterais pulsantes + fagulhas
 ## discretas;
 ##  - pressionado: moldura ativa mais escura e leve compressao;
@@ -65,7 +65,7 @@ func set_enabled(enabled: bool) -> void:
 
 
 func _refresh_text() -> void:
-	text = "%s    %s" % ["·" if disabled else glyph, label_text]
+	text = "%s    %s" % [glyph, label_text]
 
 
 func _ready() -> void:
@@ -125,8 +125,14 @@ func _draw() -> void:
 	var pulse := 0.65 + 0.25 * sin(_pulse) if MenuSettings.motion_on() else 0.8
 	var y := size.y * 0.5
 	if lit:
-		# brilho: halo azul largo + filete dourado (barato: 2 retangulos translucidos, sem shader)
-		draw_rect(Rect2(-4, 1, size.x + 8, size.y - 2), Color(GLOW_BLUE, 0.07 * pulse), true)
+		# brilho: halo azul em 3 camadas (borda suave, sem caixa visivel) + filete dourado; so retangulos translucidos
+		for i in 3:
+			var grow := 2.0 + 4.0 * i
+			draw_rect(
+				Rect2(-grow, 1.0 - grow * 0.5, size.x + grow * 2.0, size.y - 2.0 + grow),
+				Color(GLOW_BLUE, 0.03 * pulse),
+				true
+			)
 		draw_rect(Rect2(2, size.y - 3, size.x - 4, 1.5), Color(GOLD, 0.35 * pulse), true)
 	for x in [-6.0, size.x + 6.0]:
 		var p := Vector2(x, y)

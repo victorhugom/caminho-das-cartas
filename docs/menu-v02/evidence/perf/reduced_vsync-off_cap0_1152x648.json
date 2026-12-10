@@ -1,0 +1,125 @@
+{
+  "config": {
+    "cap_fps": 0,
+    "frames": 106084,
+    "mode": "reduced",
+    "phase_end": 1,
+    "seconds_measured": 60.080158,
+    "vsync": "off",
+    "warmup_s": 5.0,
+    "window": [
+      1152,
+      648
+    ],
+    "workload": "active"
+  },
+  "draw_calls": {
+    "max": 88.0,
+    "mean": 61.8307001998416,
+    "p95": 88.0
+  },
+  "env": {
+    "cpu": "Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz",
+    "cpu_threads": 6,
+    "driver": "vulkan",
+    "godot": "4.7.2-stable (steam)",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "gpu_driver": "1.4.341",
+    "os": "Windows 10.0.26200",
+    "refresh_hz": 119.982002258301,
+    "renderer": "forward_plus",
+    "screen": [
+      1920,
+      1080
+    ],
+    "vsync_mode": 0
+  },
+  "fps": {
+    "max_second": 1893.60802313921,
+    "mean": 1768.0450670495,
+    "min_second": 1501.29889341677
+  },
+  "frame_ms": {
+    "max": 10.561,
+    "mean": 0.565596442441816,
+    "over_25ms": 0,
+    "over_33ms": 0,
+    "over_budget_5pct": 0,
+    "p50": 0.536,
+    "p95": 0.701,
+    "p99": 0.804,
+    "stdev": 0.0816500728839877
+  },
+  "memory_end": {
+    "buffer_mem_mb": 5.88056945800781,
+    "nodes": 101.0,
+    "objects": 3285.0,
+    "orphans": 0.0,
+    "static_mem_mb": 125.279314994812,
+    "texture_mem_mb": 121.62109375,
+    "vram_mb": 206.25634765625
+  },
+  "memory_peak": {
+    "buffer_mem_mb": 5.92835998535156,
+    "nodes": 127.0,
+    "objects": 3368.0,
+    "orphans": 0.0,
+    "static_mem_mb": 113.060305595398,
+    "texture_mem_mb": 121.62109375,
+    "vram_mb": 206.304244995117
+  },
+  "memory_series_t_static_vram_objects": [
+    [
+      1.000279,
+      99.5396718978882,
+      205.75537109375,
+      3276.0
+    ],
+    [
+      10.011089,
+      101.602232933044,
+      206.25634765625,
+      3285.0
+    ],
+    [
+      20.014008,
+      103.67750453949,
+      206.25634765625,
+      3284.0
+    ],
+    [
+      30.017117,
+      106.017107963562,
+      206.297561645508,
+      3365.0
+    ],
+    [
+      40.019941,
+      108.847296714783,
+      206.297561645508,
+      3366.0
+    ],
+    [
+      50.022367,
+      108.379836082459,
+      206.25634765625,
+      3284.0
+    ]
+  ],
+  "memory_start": {
+    "buffer_mem_mb": 5.88056945800781,
+    "nodes": 101.0,
+    "objects": 3276.0,
+    "orphans": 0.0,
+    "static_mem_mb": 99.3179502487183,
+    "texture_mem_mb": 121.1201171875,
+    "vram_mb": 205.75537109375
+  },
+  "parallax_bg_max_shift_px": 0.0,
+  "render_ms": {
+    "cpu_mean": 0.119058208732379,
+    "cpu_p95": 0.148000001907349,
+    "gpu_mean": 0.0605726698342556,
+    "gpu_p95": 0.0780000016093254
+  }
+}

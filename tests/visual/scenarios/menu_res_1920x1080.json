@@ -1,0 +1,137 @@
+{
+  "name": "menu_res_1920x1080",
+  "description": "MENU V0.2 responsividade REAL 1920x1080 (16x9_fhd): janela efetiva, enquadramento, hover/clique reais nos botoes, painel de opcoes e creditos (tela cheia: o Windows limita janela decorada/sem moldura a 1924x1061 neste monitor)",
+  "seed": 4210,
+  "frames": 150,
+  "scene": "res://gui/menu/main_menu.tscn",
+  "window": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "action",
+      "frame": 10,
+      "action": "ui_accept",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 11,
+      "action": "ui_accept",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 50,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_deck"
+      }
+    },
+    {
+      "op": "mouse_move",
+      "frame": 64,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_options"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 66,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_options"
+      },
+      "pressed": true
+    },
+    {
+      "op": "mouse",
+      "frame": 67,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_options"
+      },
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 100,
+      "action": "ui_cancel",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 101,
+      "action": "ui_cancel",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 112,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_credits"
+      }
+    },
+    {
+      "op": "mouse",
+      "frame": 114,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_credits"
+      },
+      "pressed": true
+    },
+    {
+      "op": "mouse",
+      "frame": 115,
+      "pos": {
+        "node_center": "Layers/Column/Buttons/Btn_credits"
+      },
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 8,
+      "name": "splash"
+    },
+    {
+      "frame": 45,
+      "name": "menu"
+    },
+    {
+      "frame": 60,
+      "name": "hover"
+    },
+    {
+      "frame": 90,
+      "name": "options_by_click"
+    },
+    {
+      "frame": 140,
+      "name": "credits_by_click"
+    }
+  ],
+  "probes": [
+    {
+      "name": "phase",
+      "node": ".",
+      "prop": "phase"
+    },
+    {
+      "name": "selected",
+      "node": ".",
+      "prop": "selected"
+    },
+    {
+      "name": "layout",
+      "node": ".",
+      "prop": "layout_report"
+    }
+  ],
+  "expect": [],
+  "image_determinism": false,
+  "image_determinism_reason": "shaders de nevoa/estrelas e particulas usam relogio proprio; estado (fase/selecao/layout) e exato",
+  "fullscreen": true
+}

@@ -1,7 +1,7 @@
 {
   "name": "landing_to_lobby",
-  "description": "SCENE TRANSITION: landing screen -> Start button handler -> loading screen -> lobby. The loading screen uses threaded resource loading, so WHEN the lobby appears varies from run to run (observed 54..76 frames); the scenario therefore waits for the lobby (anchor) and counts frames from there. Determinism is asserted from the anchor on. The 'loading' snapshot is taken 3 frames after the loading screen first appears (scene event), not at a fixed frame: with a warm resource cache the lobby can be ready before frame 35.",
-  "scene": "",
+  "description": "[Menu V0.2: fixada na tela LEGADA gui/landing.tscn - a cena principal agora e o menu; o proposito original (tela de entrada antiga) e preservado.] SCENE TRANSITION: landing screen -> Start button handler -> loading screen -> lobby. The loading screen uses threaded resource loading, so WHEN the lobby appears varies from run to run (observed 54..76 frames); the scenario therefore waits for the lobby (anchor) and counts frames from there. Determinism is asserted from the anchor on. The 'loading' snapshot is taken 3 frames after the loading screen first appears (scene event), not at a fixed frame: with a warm resource cache the lobby can be ready before frame 35.",
+  "scene": "res://gui/landing.tscn",
   "seed": 1234,
   "window": [
     960,

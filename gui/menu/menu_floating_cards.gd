@@ -10,6 +10,7 @@ const CARD_TEXTURE := preload("res://gui/menu/assets/card.svg")
 const COUNT := 4
 const TRAIL_POINTS := 12
 const TRAIL_EVERY := 0.045
+const MAX_PULL_SPEED := 150.0  # px/s: teto da velocidade com que a carta e atraida/devolvida (movimento organico)
 
 var center := Vector2(300, 420)  # centro das orbitas, em px do espaco do proprio no
 var radius := Vector2(225, 205)
@@ -19,7 +20,8 @@ var _trails: Array[Line2D] = []
 var _hist: Array[PackedVector2Array] = []
 var _phase: Array[float] = []
 var _speed: Array[float] = []
-var _bias: Array[Vector2] = []
+var _bias: Array[Vector2] = []  # deslocamento atual (suavizado) em direcao ao botao selecionado
+var _pull: Array[Vector2] = []  # alvo do deslocamento; decai sozinho
 var _flash: Array[float] = []
 var _clock := 0.0
 var _trail_clock := 0.0
@@ -46,6 +48,7 @@ func _init() -> void:
 		_phase.append(float(i) * TAU / COUNT + 0.4)
 		_speed.append(0.21 + 0.035 * float(i % 3))
 		_bias.append(Vector2.ZERO)
+		_pull.append(Vector2.ZERO)
 		_flash.append(0.0)
 		var h := PackedVector2Array()
 		h.resize(TRAIL_POINTS)
@@ -60,7 +63,7 @@ func react_to(target_local: Vector2) -> void:
 	var i := _next_card
 	_next_card = (_next_card + 1) % COUNT
 	var pos := _card_position(i)
-	_bias[i] = (target_local - pos) * 0.3
+	_pull[i] = (target_local - pos) * 0.3
 	_flash[i] = 1.0
 
 
@@ -75,9 +78,11 @@ func _process(delta: float) -> void:
 	if motion:
 		_clock += delta
 		_trail_clock += delta
-	var decay := exp(-delta * 2.2)
+	var decay := exp(-delta * 1.1)
+	var follow := 1.0 - exp(-delta * 4.0)  # o deslocamento ALCANCA o alvo suavemente (sem salto ao selecionar)
 	for i in COUNT:
-		_bias[i] *= decay
+		_pull[i] *= decay
+		_bias[i] += ((_pull[i] - _bias[i]) * follow).limit_length(MAX_PULL_SPEED * delta)
 		_flash[i] = maxf(_flash[i] - delta * 1.6, 0.0)
 	_place(delta)
 	for line in _trails:

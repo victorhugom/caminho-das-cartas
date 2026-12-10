@@ -191,15 +191,51 @@ func _layout() -> void:
 		_place_panel()
 
 
+## Diagnostico de responsividade (cenarios/testes): retangulos em unidades do viewport e tamanhos efetivos em pixels.
+var layout_report: Dictionary:
+	get:
+		return _make_layout_report()
+
+
+func _make_layout_report() -> Dictionary:
+	var view := get_viewport_rect().size
+	var win := Vector2(get_viewport().size)  # pixels reais do viewport (janela ou SubViewport do harness de resolucao)
+	var px := win.x / maxf(view.x, 1.0)  # unidades do viewport -> pixels da janela
+	var inside := true
+	var overlap := false
+	var rects: Array[Rect2] = []
+	for b in buttons:
+		var r := b.get_global_rect()
+		rects.append(r)
+		inside = inside and Rect2(Vector2.ZERO, view).encloses(r)
+	for i in range(1, rects.size()):
+		overlap = overlap or rects[i - 1].end.y > rects[i].position.y + 0.5
+	var bottom: float = help_label.get_global_rect().end.y if help_label.visible else rects.back().end.y
+	return {
+		"window_px": win,
+		"viewport_units": view,
+		"px_per_unit": snappedf(px, 0.001),
+		"ui_scale": snappedf(ui_scale(), 0.001),
+		"buttons_inside_view": inside,
+		"buttons_overlap": overlap,
+		"button_px": Vector2(rects[0].size * px).round(),
+		"font_px": snappedf(22.0 * ui_scale() * px, 0.1),
+		"column_bottom_margin_units": snappedf(view.y - bottom, 0.1),
+		"title_rect": title_rect.get_global_rect(),
+		"title_inside": Rect2(Vector2.ZERO, view).encloses(title_rect.get_global_rect()),
+		"world_label_inside": Rect2(Vector2.ZERO, view).encloses(world_label.get_global_rect()),
+		"title_clear_of_buttons": title_rect.get_global_rect().end.y <= rects[0].position.y,
+	}
+
+
 func _place_panel() -> void:
 	if panel == null:
 		return
 	panel.reset_size()
 	var s := panel.get_combined_minimum_size()
 	panel.size = s
-	var x := size.x * 0.52
-	if x + s.x > size.x - size.x * 0.03:  # painel largo (Baralho): centraliza em vez de cobrir o titulo
-		x = (size.x - s.x) * 0.5
+	# a direita da coluna de botoes sempre que couber; paineis largos (Baralho) avancam so o necessario
+	var x := clampf(size.x * 0.45, 0.0, maxf(size.x * 0.97 - s.x, 0.0))
 	panel.position = Vector2(x, (size.y - s.y) * 0.5).clamp(Vector2.ZERO, (size - s).max(Vector2.ZERO))
 
 
@@ -398,6 +434,20 @@ func _open_panel(p: MenuPanel) -> void:
 	var d := UiTokens.dur(0.18)
 	panel.modulate.a = 0.0 if d > 0.0 else 1.0
 	create_tween().tween_property(panel, "modulate:a", 1.0, maxf(d, 0.001))
+	_veil_menu(true)
+
+
+## Com um painel aberto, titulo e botoes recuam (nunca aparecem "fantasmas" por tras/ao lado do painel).
+func _veil_menu(on: bool) -> void:
+	var target := 0.3 if on else 1.0
+	var d := UiTokens.dur(0.18)
+	if d <= 0.0:
+		title_rect.modulate.a = target
+		column.modulate.a = target
+		return
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(title_rect, "modulate:a", target, d)
+	tw.tween_property(column, "modulate:a", target, d)
 
 
 func _close_panel(restore_focus := true) -> void:
@@ -407,6 +457,7 @@ func _close_panel(restore_focus := true) -> void:
 	panel = null
 	dim.visible = false
 	phase = Phase.MENU
+	_veil_menu(false)
 	for b in buttons:
 		b.focus_mode = Control.FOCUS_NONE if b.disabled else Control.FOCUS_ALL
 	_refresh_availability()
