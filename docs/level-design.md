@@ -105,3 +105,6 @@ Três identidades (Castelinho, Alçapão Abissal, Fortaleza Arruinada V02) para 
 * Interior: `VoidChromatic.identity` troca só o `Tilesets.png` (paredes DGwall + piso) pelo atlas da identidade, em memória, e restaura o original **imutável** (`_pristine`) ao sair; nunca edita `.tres`/`.tscn`.
 * Nova entrada/identidade: adicionar o PNG em `assets/dungeons/<id>/`, uma entrada em `IDENTITIES` (colisão/`base_y`/`door` à mão, em px do PNG), a linha em `SCENES` se houver interior, o marcador na planta; `DungeonIdentity.problems()` valida.
 * Relatório, capturas e limitações: `docs/demo-1.0/v22-integration/sprint-09d-dungeons.md`.
+
+## Sprint 09E — pontes, entradas e interiores
+Regiões se ligam por **pontes físicas** (`WorldMap.BRIDGES`, diretiva de layout `bridge <char> <id>`; `RegionBridge`); portais só para dungeons (`entrance <char> <identidade> <n>` → `DungeonEntrance`, `DungeonIdentity.ACCESS`). Chave inicial: `key <char> <item>`. Ponte nova = 2 marcadores + 1 linha na tabela, sem código. Interiores: `DungeonDecor` (receitas por dungeon). Verificação ponta a ponta: `.\tools\playtest.ps1 -Fresh -World -Route`. Relatório: `docs/demo-1.0/v22-integration/sprint-09e-world-closure.md`.

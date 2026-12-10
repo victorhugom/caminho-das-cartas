@@ -155,3 +155,5 @@ saída do Godot.
 * Pré-existentes: `props/chair.tscn`; 14 `*.tmp` versionados; `Health.increase_health` não limita ao máximo; `HealthBar.health` reconecta o
   sinal sem desconectar; `Hud` rotaciona pelo joystick; aviso de navegação (572 arestas); lint legado 18; 48/58 scripts fora do `gdformat`.
 * Sem cenário: chefe, TriEye, diálogos, portas/chaves, perseguição por navegação. Joystick/ataque **sem teste em aparelho móvel**.
+
+**Fechamento do Mundo do Vazio (Sprint 09E):** regiões se ligam por **pontes físicas** (`WorldMap.BRIDGES`, `RegionBridge`; portão físico + costura; a ponte da rota só abre com o encontro CLEARED); `RegionPortal` e a diretiva `portal` não existem mais. Dungeons: `entrance` → `DungeonEntrance` abre `Door` real com `DungeonIdentity.ACCESS` (= portas legadas), volta segura 44 px à frente da fachada; chave inicial via `key`. `Region._bake_navigation` faz inimigos contornarem as fachadas. Interiores: `DungeonDecor` (receitas; 1 e 2 diferem). Piloto: `playtest.ps1 -Fresh -World -Route`. Relatório: `docs/demo-1.0/v22-integration/sprint-09e-world-closure.md`.
