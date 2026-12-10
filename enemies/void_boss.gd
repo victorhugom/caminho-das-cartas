@@ -50,6 +50,7 @@ func _ready() -> void:
 	tracking_timer.connect("timeout", _on_tracking_timer_timeout)
 	attack_timer.connect("timeout", _on_attack_timer_timeout)
 	add_to_group("enemies")
+	_audio_setup()
 	
 	#gambiarra
 	if lilia_message != null:
@@ -160,6 +161,7 @@ func _on_health_empty():
 		_brain_defeat()
 		return
 	is_dying = true
+	GlobalAudio.cue(&"boss.death", self)
 	
 	attack_timer.stop()
 	animation_player.play("death")
@@ -199,6 +201,24 @@ func _on_tracking_timer_timeout() -> void:
 	if definition != null: return
 	if target != null:
 		follow_player()
+
+
+# ==== Sprint 11: audio do chefe (eventos em audio/events; aqui so os gatilhos) ==========================
+## Golpes (janela das hitboxes), passos graves e morte do legado. O som do cerebro novo esta nos proprios pontos
+## (_begin_windup, _fire_fan, _brain_defeat).
+func _audio_setup() -> void:
+	($MeleeCollisionBox as MeleeCollisionBox).swing_started.connect(
+		func() -> void: GlobalAudio.cue(&"boss.slam", self)
+	)
+	($SpinMeleeCollisionBox as MeleeCollisionBox).swing_started.connect(
+		func() -> void: GlobalAudio.cue(&"boss.slam", self, {"pitch": 1.08})
+	)
+	var steps := PlayerAudio.new()
+	steps.name = "BossAudio"
+	steps.body = self
+	steps.footstep_event = &"monster.footstep"
+	steps.footstep_opts = {"pitch": 0.78, "volume_db": 4.0}
+	add_child(steps)
 
 
 # ==== Sprint 10: cerebro do confronto (so com `definition`) =====================================================
@@ -390,6 +410,8 @@ func force_attack(id: StringName) -> bool:
 func _begin_windup() -> void:
 	brain = Brain.WINDUP
 	windups_started += 1
+	var heavy := attack_id == &"charge" or attack_id == &"tentacles"
+	GlobalAudio.cue(&"boss.charge", self, {"volume_db": 0.0 if heavy else -3.0})
 	velocity = Vector2.ZERO
 	_face_target()
 	animation_player.play("idle_" + direction)
@@ -496,6 +518,8 @@ func _fire_fan() -> void:
 		var t := 0.0 if count == 1 else float(i) / float(count - 1) - 0.5
 		var dir := Vector2.from_angle(base + t * spread)
 		_shooter.shoot_vector(origin, dir, 1)
+		if i == 0:
+			GlobalAudio.cue(&"enemy.cast", self, {"volume_db": 3.0, "pitch": 0.9})  # 1 som por salva
 		if is_instance_valid(_shooter.last_projectile):
 			_shooter.last_projectile.add_to_group("boss_hostile")
 
@@ -571,6 +595,7 @@ func _brain_defeat() -> void:
 	if brain == Brain.DEAD:
 		return
 	brain = Brain.DEAD
+	GlobalAudio.cue(&"boss.death", self)
 	is_dying = true
 	velocity = Vector2.ZERO
 	attack_id = &""

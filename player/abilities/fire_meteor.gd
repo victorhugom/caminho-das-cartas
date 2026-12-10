@@ -193,6 +193,7 @@ func _impact() -> void:
 	CombatFx.burst(get_parent(), impact_point, HEAT, Vector2.UP, 12, 90.0, 0.4, 170.0)
 	var flash := _light(self, 0.9, 1.6)
 	flash.create_tween().tween_property(flash, "energy", 0.0, FRAMES / IMPACT_FPS)
+	GlobalAudio.cue(&"card.fire_hit", impact_point)
 	_hurt_area()
 	impacted.emit()
 

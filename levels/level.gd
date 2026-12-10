@@ -21,5 +21,6 @@ func _input(event):
 	var legacy: bool = player == null or not is_instance_valid(player) or not player.abilities_enabled()
 	if legacy and event.is_action_released("ui_pause"):
 		if pause_screen == null:
+			GlobalAudio.cue(&"ui.pause")  # so no menu legado (sem jogador): o inventario tem o proprio som
 			pause_screen = PAUSE_SCREEN.instantiate()
 			add_child(pause_screen)

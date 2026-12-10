@@ -63,6 +63,12 @@ func _ready() -> void:
 	
 	punch_collision_area.monitorable = false
 	punch_collision_area.monitoring = false
+	punch_collision_area.swing_started.connect(func() -> void: GlobalAudio.cue(&"monster.swipe", self))
+	var steps := PlayerAudio.new()
+	steps.name = "MonsterAudio"
+	steps.body = self
+	steps.footstep_event = &"monster.footstep"
+	add_child(steps)
 	if duration > 0.0:
 		get_tree().create_timer(duration).timeout.connect(_on_duration_over)
 	
@@ -179,6 +185,8 @@ func _on_finish_hit_blink():
 	is_being_hit = false
 	
 func _on_health_empty():
+	if not is_transforming:
+		GlobalAudio.cue(&"monster.ultimate_end")  # retorno a forma normal (vida ou tempo acabaram)
 	is_transforming = true
 	animation_player.play("transform")
 		

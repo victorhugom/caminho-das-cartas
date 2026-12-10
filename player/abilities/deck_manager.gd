@@ -35,10 +35,6 @@ const HOVER_TILT_KEEP := 0.2
 const TEXT := Color(0.92, 0.9, 1.0)
 const GOLD := Color(1.0, 0.85, 0.45)
 const RED := Color(1.0, 0.3, 0.35)
-const SOUND_PICK := preload("res://assets/sounds/pulling-a-lever.mp3")
-const SOUND_SNAP := preload("res://assets/sounds/powerupupgrade.mp3")
-const SOUND_RETURN := preload("res://assets/sounds/vanishing.mp3")
-const SOUND_DENY := preload("res://assets/sounds/hit.mp3")
 
 var player: Player
 var is_open := false
@@ -79,7 +75,6 @@ var _press_pos := Vector2.ZERO
 var _drag_offset := Vector2.ZERO
 var _on_done := Callable()
 var _was_paused := false
-var _sounds: Dictionary = {}
 
 
 func _ready() -> void:
@@ -126,12 +121,6 @@ func _ready() -> void:
 	_root.add_child(_confirm)
 	_build_collection_ui()
 	_build_tooltip()
-	for key: String in ["pick", "snap", "return", "deny"]:
-		var sound := AudioStreamPlayer.new()
-		sound.stream = {"pick": SOUND_PICK, "snap": SOUND_SNAP, "return": SOUND_RETURN, "deny": SOUND_DENY}[key]
-		sound.volume_db = -9.0
-		add_child(sound)
-		_sounds[key] = sound
 	get_viewport().size_changed.connect(_on_resized)
 
 
@@ -916,11 +905,13 @@ func _say(text: String) -> void:
 	last_message = text
 
 
+## Tela de preparacao do baralho: pegar/encaixar/devolver/recusar = eventos de interface (pitch do chamador = variacao).
+const SOUND_EVENTS := {"pick": &"ui.card_pick", "snap": &"ui.confirm", "return": &"ui.cancel", "deny": &"ui.unavailable"}
+
+
 func _play(key: String, pitch := 1.0) -> void:
-	var sound := _sounds.get(key) as AudioStreamPlayer
-	if sound != null and is_inside_tree():
-		sound.pitch_scale = pitch
-		sound.play()
+	if SOUND_EVENTS.has(key) and is_inside_tree():
+		GlobalAudio.cue(SOUND_EVENTS[key], null, {"pitch": pitch})
 
 
 # ---- tooltip ------------------------------------------------------------------------------------------------

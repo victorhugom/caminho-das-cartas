@@ -47,6 +47,7 @@ func _ready() -> void:
 	world = Globals.current_run().world
 	world.current_region = region_id
 	world.visits[region_id] = int(world.visits.get(region_id, 0)) + 1
+	_audio_enter()
 	var modulate_node := CanvasModulate.new()
 	modulate_node.name = "CanvasModulate"
 	add_child(modulate_node)
@@ -371,6 +372,16 @@ func _build_encounter() -> void:
 	_build_trigger()
 	if encounter.is_cleared():
 		_spawn_reward_pedestal()  # voltou a regiao ja limpa: nada reaparece; a recompensa pendente continua la
+
+
+## Sprint 11: a trilha e o ambiente do Vazio continuam entre regioes (play() e idempotente); cues
+## narrativos uma vez por run.
+func _audio_enter() -> void:
+	GlobalAudio.play()
+	if region_id == "01_despertar":
+		GlobalAudio.cue_once("awakening", &"story.awakening")
+	elif region_id == "x_segredo":
+		GlobalAudio.cue_once("secret", &"story.secret")
 
 
 func _build_boss() -> void:

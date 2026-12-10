@@ -41,6 +41,7 @@ func _ready() -> void:
 	hurt_box.can_be_hurt = true
 	
 	tracking_timer.connect("timeout", _on_tracking_timer_timeout)
+	$MeleeCollisionBox.swing_started.connect(func() -> void: GlobalAudio.cue(&"enemy.swipe", self))
 	add_to_group("enemies")
 	
 func can_update_char() -> bool:
@@ -111,6 +112,7 @@ func _on_damaged() -> void:
 func _on_health_empty():
 	
 	is_dying = true
+	GlobalAudio.cue(&"enemy.death", self)
 	hurt_box.set_deferred("monitoring", false)
 	hurt_box.set_deferred("monitorable", false)
 	

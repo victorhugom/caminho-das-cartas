@@ -18,6 +18,17 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+## Sprint 11: a janela de golpe (as animacoes ligam `monitoring`) comecou: ponto unico de "golpe corpo
+## a corpo confirmado"
+## para o som, sem editar as animacoes das cenas.
+signal swing_started
+
+var _swinging := false
+
+
+func _physics_process(_delta: float) -> void:
+	if monitoring and not _swinging:
+		_swinging = true
+		swing_started.emit()
+	elif not monitoring:
+		_swinging = false

@@ -6,7 +6,7 @@ var loading_screen: LoadingScreen
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	loading_screen = LOADING_SCREEN.instantiate()
-	GlobalAudio.stop()
+	GlobalAudio.play_menu()  # MUS_002; o jogo cruza para o Vazio sem reiniciar nada
 
 func _on_start_button_pressed() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)

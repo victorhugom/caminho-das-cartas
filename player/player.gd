@@ -52,7 +52,7 @@ var transform_duration := 0.0
 const BLOCKED_RETRY := 0.12
 var card_aim: CardAim
 var crosshair: AimCrosshair
-var shot_player: AudioStreamPlayer2D
+var audio: PlayerAudio  # Sprint 11: sons a partir do estado real (player_audio.gd)
 ## state probe: shot sounds started (exactly one per shot that really leaves)
 var shot_sounds_played := 0
 ## state probe: shots that really left minus shot sounds started (must stay 0: one sound per shot, none per rejection)
@@ -234,16 +234,6 @@ func _ready() -> void:
 	crosshair.subject = self
 	add_child(crosshair)
 
-	# shot sound: same bus and volume as the character's own AudioStreamPlayer2D (footsteps, dash, ...)
-	var voice: AudioStreamPlayer2D = $AudioStreamPlayer2D
-	shot_player = AudioStreamPlayer2D.new()
-	shot_player.name = "ShotSound"
-	shot_player.stream = SHOT_SOUND
-	shot_player.bus = voice.bus
-	shot_player.volume_db = voice.volume_db
-	shot_player.max_polyphony = 2
-	add_child(shot_player)
-
 	last_anim_direction = "down"
 	animation_player.play("idle_down")
 	
@@ -302,6 +292,12 @@ func _ready() -> void:
 	deck_manager.name = "DeckManager"
 	deck_manager.player = self
 	add_child(deck_manager)
+
+	audio = PlayerAudio.new()
+	audio.name = "PlayerAudio"
+	audio.body = self
+	audio.player = self
+	add_child(audio)
 
 	Globals.player = self
 	get_tree().call_group("enemies", "update_target")
@@ -688,8 +684,8 @@ func _cast(id: StringName, silent := false) -> bool:
 	card_aim.play_recoil(CombatFx.element_color(def.element))
 	mana.spend(def.mana_cost)
 	RunTelemetry.shot(id, def.mana_cost)
-	shot_player.play()
-	shot_sounds_played += 1
+	if audio.cast(def):  # one cue per shot that really leaves (a refused shot never gets here)
+		shot_sounds_played += 1
 	if is_basic:
 		fire_cooldown_timer = def.cooldown
 		last_fire_cooldown = fire_cooldown_timer
@@ -996,6 +992,7 @@ func trigger_ultimate() -> bool:
 	if is_transforming or not run.ultimate.consume():
 		return false
 	transform_duration = AbilityTuning.ULTIMATE_DURATION
+	GlobalAudio.cue(&"monster.ultimate_start")
 	transform()
 	return true
 

@@ -74,6 +74,11 @@ func activate() -> bool:
 
 func _set_state(value: WorldState.Encounter) -> void:
 	state = value
+	# Sprint 11: musica por estado real do encontro (so a intensidade; o tema nunca reinicia)
+	if value == WorldState.Encounter.ACTIVE:
+		GlobalAudio.music.request(_music_source(), &"COMBAT")
+	else:
+		GlobalAudio.music.release(_music_source())
 	world.set_state(definition.id, value)
 	state_changed.emit(int(value))
 
@@ -226,8 +231,18 @@ func _nearest_point(from: Vector2) -> Vector2:
 	return best
 
 
+func _music_source() -> StringName:
+	return StringName("encounter:" + String(definition.id))
+
+
+func _exit_tree() -> void:
+	if definition != null and GlobalAudio != null and GlobalAudio.music != null:
+		GlobalAudio.music.release(_music_source())
+
+
 func _finish() -> void:
 	_set_state(WorldState.Encounter.CLEARED)
+	GlobalAudio.cue(&"world.area_clear")  # uma vez: _finish so roda na transicao ACTIVE -> CLEARED
 	for reservation in _reservations:
 		if is_instance_valid(reservation["ring"]):
 			(reservation["ring"] as Node).queue_free()

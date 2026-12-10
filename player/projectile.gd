@@ -22,6 +22,8 @@ var area_radius := 32.0
 var targets_damaged := 0
 var _spent := false
 ## V2.2 strip art (ProjectileConfig.art_dir): travel loops, the impact strip plays once when the projectile ends
+## Som do impacto no inimigo por elemento (Sprint 11); o basico usa o impacto do Vazio.
+const HIT_EVENT := {Enums.ELEMENTS.Water: &"card.water_hit", Enums.ELEMENTS.Air: &"card.air_hit"}
 const STRIP_FRAMES := 8
 const STRIP_FPS := 12.0
 var _strip := false
@@ -225,8 +227,10 @@ func show_hit(kind := "other"):
 		_impact_fx_done = true
 		if kind == "wall":
 			CombatFx.impact_wall(get_parent(), global_position, direction)
+			GlobalAudio.cue(&"combat.hit_wall", global_position)
 		else:
 			CombatFx.impact_enemy(get_parent(), global_position, CombatFx.element_color(projectile_config.element), direction)
+			GlobalAudio.cue(HIT_EVENT.get(projectile_config.element, &"combat.hit_enemy"), global_position)
 	hit = true
 	if _strip:
 		_strip_clock = 0.0

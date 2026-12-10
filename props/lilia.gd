@@ -15,6 +15,7 @@ func _on_interactable_interact(body: Node2D) -> void:
 	if is_instance_valid(chat_box):
 		return
 	player = body as Player
+	GlobalAudio.cue(&"story.lilia")
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	_declined = false
 	chat_box = CHAT_BOX.instantiate()

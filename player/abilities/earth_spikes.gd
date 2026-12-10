@@ -135,6 +135,11 @@ func _raise(index: int) -> void:
 	_add_sprite("dust", Vector2.ZERO, spike)
 	_add_sprite(sheet, Vector2.ZERO, spike)
 	spikes_spawned += 1
+	# som da progressao: cada espinho sobe mais forte e mais agudo; o ultimo (impacto final) e o mais cheio e grave
+	var steps := maxi(planned.size() - 1, 1)
+	var rise := float(index) / float(steps)
+	var sound := {"volume_db": 0.0, "pitch": 0.88} if last else {"volume_db": -11.0 + 5.0 * rise, "pitch": 0.95 + 0.12 * rise}
+	GlobalAudio.cue(&"card.earth_hit", point, sound)
 	_hurt_around(point, hit_radius)
 	if last:
 		_hurt_around(point, aoe_radius)

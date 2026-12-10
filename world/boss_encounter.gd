@@ -162,6 +162,7 @@ func begin_intro() -> void:
 	if stage != Stage.DORMANT:
 		return
 	_set_stage(Stage.INTRO)
+	GlobalAudio.cue(&"boss.appear", boss)
 	say("intro", INTRO_SECONDS)
 	if _camera() != null:
 		Shaker.shake_by_preset(preload("res://utils/screen_shaker.tres"), _camera(), 2, 5, 20)
@@ -183,6 +184,7 @@ func begin_fight() -> void:
 	_bar.visible = true
 	_bar_fill = 1.0
 	_lock_exits(true)
+	GlobalAudio.music.request(&"boss", &"BOSS")
 	boss.activate()
 
 
@@ -200,6 +202,12 @@ func _on_defeat_started() -> void:
 		return
 	_set_stage(Stage.DEFEAT)
 	_bar.visible = false
+	# resolucao contemplativa: a trilha desce (nao some) enquanto a derrota, a purificacao e a integracao
+	# soam UMA vez cada,
+	# em sequencia (nunca sobrepostas): boss.death (VoidBoss) -> story.purification -> monster.awaken ->
+	# story.void_complete
+	GlobalAudio.music.request(&"boss", &"RESOLUTION")
+	GlobalAudio.duck(&"Music", -5.0, 1.0, &"resolution")
 
 
 ## Fim da animacao de morte original (5 s): purificacao -> integracao -> desbloqueio -> portal.
@@ -210,14 +218,17 @@ func _on_boss_defeated() -> void:
 	await _integrate()
 	_set_stage(Stage.DONE)
 	_lock_exits(false)
+	GlobalAudio.duck(&"Music", 0.0, 3.0, &"resolution")
+	GlobalAudio.music.release(&"boss")
 	region.world.claim(KEY_PURIFIED)
 	_offer_trial()
 	await get_tree().create_timer(1.6).timeout
-	_make_portal()
+	_make_portal(true)
 	say("portal", 4.0)
 
 
 func _purify() -> void:
+	GlobalAudio.cue(&"story.purification")
 	say("purify", 2.8)
 	var overlay := Sprite2D.new()
 	overlay.texture = PURIFY_SHEET
@@ -251,6 +262,7 @@ func _purify() -> void:
 
 func _integrate() -> void:
 	_set_stage(Stage.INTEGRATE)
+	GlobalAudio.cue(&"monster.awaken")  # a sombra e integrada (SFX_030, despertar narrativo do Monstro)
 	say("integrate", 3.4)
 	var shade := region.enemies_root.get_node_or_null("Shade") as Sprite2D
 	var who: Node2D = Globals.player as Node2D
@@ -354,9 +366,11 @@ func start_trial() -> bool:
 # ---------- portal e encerramento ----------
 
 
-func _make_portal() -> void:
+func _make_portal(announce := false) -> void:
 	if is_instance_valid(portal):
 		return
+	if announce:
+		GlobalAudio.cue(&"story.void_complete")  # conclusao do Mundo do Vazio: so na revelacao, nao ao reentrar
 	portal = _PortalMark.new()
 	portal.name = "PortalTerra"
 	portal.position = portal_position
@@ -377,6 +391,9 @@ func end_demo() -> void:
 		return
 	ended = true
 	region.world.claim(KEY_ENDED)
+	GlobalAudio.cue(&"world.portal_traverse")  # travessia entre MUNDOS (ponte de regiao: sem som)
+	GlobalAudio.music.play_theme(&"ending_beyond", 2.5)  # MUS_003: encerramento, reproducao unica
+	GlobalAudio.ambience.stop(2.5)
 	var screen := DemoEnd.new()
 	screen.name = "DemoEnd"
 	get_tree().root.add_child(screen)

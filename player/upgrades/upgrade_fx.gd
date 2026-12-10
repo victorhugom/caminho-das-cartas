@@ -5,7 +5,6 @@ extends Node2D
 ## gets its own in M5. Frees itself after DURATION.
 
 const DURATION := 1.2
-const SOUND := preload("res://assets/sounds/powerupupgrade.mp3")
 
 var color := Color(1.0, 0.85, 0.35)
 var text := ""
@@ -24,12 +23,7 @@ static func play(parent: Node, at: Vector2, tint: Color, line: String) -> Upgrad
 
 
 func _ready() -> void:
-	var sound := AudioStreamPlayer.new()
-	sound.stream = SOUND
-	sound.volume_db = -6.0
-	sound.pitch_scale = 1.15
-	add_child(sound)
-	sound.play()
+	GlobalAudio.cue(&"world.upgrade")  # aprimoramento realmente concedido
 	var sparks := CPUParticles2D.new()
 	sparks.emitting = true
 	sparks.one_shot = true

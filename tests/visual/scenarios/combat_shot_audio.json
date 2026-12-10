@@ -41,8 +41,8 @@
     },
     {
       "name": "bus",
-      "node": "Player/ShotSound",
-      "prop": "bus"
+      "node": "Player",
+      "prop": "audio:last_cast_event"
     }
   ],
   "snapshots": [
@@ -187,9 +187,9 @@
       "final": "5"
     },
     {
-      "name": "the shot sound plays on the same bus as the character's own audio player",
+      "name": "the shot cue is the player cast event",
       "probe": "bus",
-      "final": "Master"
+      "final": "combat.player_cast"
     },
     {
       "no_errors": true

@@ -18,10 +18,6 @@ const CARD_SIZE := UiTokens.CARD
 const BORDER := UiTokens.LINE
 const TEXT := UiTokens.PAPER
 const GOLD := UiTokens.GOLD
-const SOUND_SHUFFLE := preload("res://assets/sounds/vanishing.mp3")
-const SOUND_DEAL := preload("res://assets/sounds/pulling-a-lever.mp3")
-const SOUND_REVEAL := preload("res://assets/sounds/powerupupgrade.mp3")
-const SOUND_SACRIFICE := preload("res://assets/sounds/hit.mp3")
 
 var player: Player
 ## world time scale while open (the experimental 20 %); 1.0 disables the slow motion
@@ -63,7 +59,6 @@ var _options_at_close := ""
 var _was_paused := false
 var _previous_time_scale := 1.0
 var _applied_scale := -1.0  # the scale this menu set (-1 = none)
-var _sounds := {}
 ## drag and drop of a revealed card (same interaction as the deck screen; click-click stays as the alternative)
 var drag_option := -1
 var drags_done := 0
@@ -143,14 +138,6 @@ func _ready() -> void:
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_flash)
-	for key: String in ["shuffle", "deal", "reveal", "sacrifice"]:
-		var sound := AudioStreamPlayer.new()
-		sound.stream = {
-			"shuffle": SOUND_SHUFFLE, "deal": SOUND_DEAL, "reveal": SOUND_REVEAL, "sacrifice": SOUND_SACRIFICE
-		}[key]
-		sound.volume_db = -6.0
-		add_child(sound)
-		_sounds[key] = sound
 	get_viewport().size_changed.connect(_layout)
 
 
@@ -256,6 +243,7 @@ func close() -> void:
 		player.pending_card = &""  # closing the replace menu refuses the card
 		player.finish_pending_pickup(false)  # a world pickup stays where it was (nothing is lost)
 	_options_at_close = _options_key()
+	GlobalAudio.cue(&"ui.inventory_close")
 	is_open = false
 	busy = false
 	visible = false
@@ -273,6 +261,7 @@ func _options_key() -> String:
 
 
 func _enter() -> void:
+	GlobalAudio.cue(&"ui.inventory_open")
 	is_open = true
 	visible = true
 	_was_paused = get_tree().paused
@@ -925,10 +914,14 @@ func _burst(pos: Vector2, color: Color, amount: int) -> void:
 	_root.add_child(p)
 
 
+## Sons do inventario/mesa de cartas: sempre eventos (audio/events); o inventario e o menu de pausa,
+## entao toca com a arvore pausada.
+const SOUND_EVENTS := {"shuffle": &"card.shuffle", "deal": &"ui.card_pick"}
+
+
 func _play(key: String) -> void:
-	var sound := _sounds.get(key) as AudioStreamPlayer
-	if sound:
-		sound.play()
+	if SOUND_EVENTS.has(key):
+		GlobalAudio.cue(SOUND_EVENTS[key])
 
 
 ## A hand space on the table: a dark inset with a resting border; `hot` (a card is about to land here) = dashed gold.

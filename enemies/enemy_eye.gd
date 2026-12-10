@@ -24,6 +24,7 @@ const PROJECTILE_CONFIG = preload("res://player/projectile/enemyProjectile/enemy
 
 var is_dying:= false
 var is_attacking:= false
+var _alerted := false  # Sprint 11: ja avisou que viu o jogador
 var direction:= "left"
 var target_position: Vector2
 var _projectile_config: ProjectileConfig = PROJECTILE_CONFIG
@@ -107,9 +108,13 @@ func _physics_process(_delta: float) -> void:
 		
 	if is_seeing_player() and !is_attacking:
 		# is already attacking don't need to start it
+		if not _alerted:
+			_alerted = true  # uma vez por transicao de "nao ve" -> "ve" (o cooldown do evento cobre o vai-e-vem)
+			GlobalAudio.cue(&"enemy.alert", self)
+			GlobalAudio.music_pulse(&"alert", &"ALERT", 6.0)
 		prepare_attack()
 	else:
-		
+		_alerted = _alerted and is_attacking
 		if velocity.length() > 0:
 			animation_type = "walk_"
 		else: #walking
@@ -155,6 +160,7 @@ func _on_damaged() -> void:
 func _on_health_empty():
 	
 	is_dying = true
+	GlobalAudio.cue(&"enemy.death", self)
 	_cancel_telegraph()
 	hurt_box.set_deferred("monitoring", false)
 	hurt_box.set_deferred("monitorable", false)
@@ -207,11 +213,13 @@ func _execute_attack():
 			_fire_homing_burst()
 			return
 	shooter.shoot(direction, 1, target_position)
+	GlobalAudio.cue(&"enemy.cast", self)
 
 
 ## Antecipacao (variantes): o inimigo para e "carrega" com pulsos de brilho + luz, antes de atirar. A leitura vem do
 ## ritmo (numero de pulsos) e da intensidade, nao so da cor. Cancelada se o inimigo apanha ou morre.
 func _start_telegraph() -> void:
+	GlobalAudio.cue(&"enemy.charge", self)
 	animation_player.play("idle_" + direction)
 	_cancel_telegraph()
 	_telegraph_tween = create_tween()
@@ -282,6 +290,7 @@ func _fire_one_homing(fan_radians: float) -> void:
 	shooter.projectile_lifetime = definition.projectile_lifetime
 	shooter.projectile_glow = definition.projectile_glow
 	shooter.shoot_vector(origin, (aim - origin).rotated(fan_radians), 1)
+	GlobalAudio.cue(&"enemy.cast", self)  # rajada: o limite de vozes do evento impede o empilhamento
 
 func _on_tracking_timer_timeout() -> void:
 	if target != null:
