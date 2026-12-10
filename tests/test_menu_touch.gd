@@ -65,3 +65,20 @@ func test_desktop_window_settings_never_touch_a_mobile_window() -> void:
 	var first_window_call := src.find("DisplayServer.window_set_mode", apply_start)
 	assert_int(guard).is_greater(apply_start)
 	assert_int(guard).is_less(first_window_call)
+
+
+func test_the_splash_text_follows_the_input_device() -> void:
+	assert_str(MainMenu.splash_prompt()).contains("Enter")  # PC: unchanged
+	TouchControls.force_enabled = true
+	assert_str(MainMenu.splash_prompt()).is_equal("Toque na tela para iniciar")
+	assert_str(MainMenu.splash_prompt()).not_contains("Enter")
+	var menu := _open()
+	assert_str(menu.prompt.text).is_equal("Toque na tela para iniciar")
+	menu.reveal_menu()
+	assert_bool(menu.help_label.visible).is_false()  # no "Enter Confirmar / Esc Voltar" legend on a phone
+
+
+func test_the_pc_menu_keeps_its_keyboard_legend() -> void:
+	var menu := _open()
+	menu.reveal_menu()
+	assert_bool(menu.help_label.visible).is_true()

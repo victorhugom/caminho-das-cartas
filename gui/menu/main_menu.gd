@@ -98,7 +98,7 @@ func _build() -> void:
 	title_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	title_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.add_child(title_rect)
-	prompt = MenuStyle.label("Pressione Enter, clique ou um botão do controle para iniciar", 22, MenuStyle.GOLD)
+	prompt = MenuStyle.label(splash_prompt(), 22, MenuStyle.GOLD)
 	prompt.name = "SplashPrompt"
 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(prompt)
@@ -161,6 +161,14 @@ func _build() -> void:
 	transition.name = "Transition"
 	add_child(transition)
 	transition.finished.connect(_on_transition_finished)
+
+
+## The splash instruction follows the input device: a touch screen has no Enter key. Keyboard, mouse and gamepad keep
+## the original text (all three still work on a PC).
+static func splash_prompt() -> String:
+	if TouchControls.wanted():
+		return "Toque na tela para iniciar"
+	return "Pressione Enter, clique ou um botão do controle para iniciar"
 
 
 ## Alvos maiores em dispositivo touch (altura do botao ~47 unidades = ~8 mm num celular de 400 dpi).
@@ -274,7 +282,7 @@ func reveal_menu() -> void:
 	phase = Phase.MENU
 	prompt.visible = false
 	button_box.visible = true
-	help_label.visible = true
+	help_label.visible = not TouchControls.wanted()  # keyboard hints mean nothing on a touch screen
 	world_label.visible = true
 	backdrop.cards.visible = true
 	_cue(&"confirm")
