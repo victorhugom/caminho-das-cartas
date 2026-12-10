@@ -1,0 +1,21 @@
+{
+  "name": "polish_card_drops",
+  "description": "POLISH V0.3: os tres drops de carta da regiao 03 (fogo, terra, vida) sao IDENTICOS: o verso do tarot no chao, sem nome nem elemento; o aviso diz apenas 'Pegar carta'.",
+  "seed": 9303,
+  "frames": 80,
+  "scene": "res://levels/world/region_03_descoberta.tscn",
+  "window": [960, 540],
+  "fps": 30,
+  "user_data": { "max_health": 9 },
+  "inputs": [
+    { "op": "set", "frame": 5, "node": "Player", "prop": "global_position", "value": "Vector2(608, 990)" }
+  ],
+  "snapshots": [
+    { "frame": 40, "name": "three_identical_backs" },
+    { "frame": 70, "name": "float_phase_two" }
+  ],
+  "probes": [
+    { "name": "player_pos", "node": "Player", "prop": "global_position" }
+  ],
+  "expect": [ { "no_errors": true } ]
+}

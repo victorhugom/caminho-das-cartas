@@ -15,7 +15,11 @@ var claim_key := ""
 var group_key := ""  # "" = independente; senao so UMA delas pode ser escolhida
 var label := ""
 var world: WorldState
-var encounter: EncounterController
+var encounter: EncounterController:
+	set(value):
+		encounter = value
+		_sync_marker()
+var drop_view: CardDropView
 var interactable: Interactable
 var _age := 0.0
 var _taken := false
@@ -49,6 +53,7 @@ func _ready() -> void:
 	interactable.cannot_interact_message = "Ja recebido"
 	interactable.interact.connect(_on_interact)
 	add_child(interactable)
+	_sync_marker()
 	var light := PointLight2D.new()
 	light.texture = preload("res://assets/lights/lbluelight.png")
 	light.energy = 0.6
@@ -67,7 +72,25 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## Card rewards show the tarot back (once); the encounter reward is only known after `encounter` is assigned.
+func _sync_marker() -> void:
+	if drop_view == null and is_inside_tree() and kind != Kind.HEAL and _is_card_reward():
+		drop_view = CardDropView.attach(self)
+
+
+## true when what this pedestal pays is a card (so it looks like every card drop); a heal/orb keeps the marker.
+func _is_card_reward() -> bool:
+	if kind == Kind.CARD:
+		return true
+	if encounter != null and encounter.definition != null:
+		var reward := encounter.definition.reward
+		return reward == EncounterDefinition.Reward.CARD or reward == EncounterDefinition.Reward.UPGRADE
+	return false
+
+
 func _draw() -> void:
+	if drop_view != null:
+		return  # the tarot back (CardDropView) is the marker
 	var pulse := 0.5 + 0.5 * sin(_age * 3.0)
 	var color := Color(0.62, 0.85, 1.0, 0.55 + 0.35 * pulse)
 	draw_colored_polygon(PackedVector2Array([Vector2(0, -12), Vector2(8, 0), Vector2(0, 12), Vector2(-8, 0)]), color)

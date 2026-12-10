@@ -125,15 +125,15 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 		Outcome.ALREADY_UNLOCKED:
 			return "%s já foi desbloqueada" % shown
 		Outcome.DECK_FULL:
-			return "Baralho cheio: escolha o que fazer com %s" % shown
+			return "Baralho cheio: escolha o que fazer com a carta"  # not collected yet: no name
 		Outcome.NOT_IMPLEMENTED:
-			return "%s (em breve)" % shown
+			return "Carta ainda indisponível (em breve)"
 		Outcome.RESERVED:
 			return "%s guardada para a transformação (em breve)" % shown
 		Outcome.UPGRADE_FOUND:
 			return "%s encontrada: equipe e segure a tecla para usar" % shown
 		Outcome.NO_ROOM:
-			return "Baralho cheio: libere espaço para pegar %s" % shown
+			return "Baralho cheio: libere espaço para pegar a carta"
 		Outcome.MANA_ORB:
 			return "+%d de mana" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
 		Outcome.MANA_ORB_FULL:

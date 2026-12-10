@@ -321,8 +321,7 @@ func _build_pedestals() -> void:
 		if cells.is_empty():
 			continue
 		var card_id: String = layout.cards[ch]
-		var def := CardCatalog.card(StringName(card_id)) if CardCatalog.has(StringName(card_id)) else null
-		var text := "Pegar %s" % (def.display_name if def != null else card_id)
+		var text := "Pegar carta"  # the identity is revealed on collection (the choice shows the back of each card)
 		_add_pedestal(RegionPedestal.Kind.CARD, card_id, "card:%s:%s" % [region_id, card_id], group, text, cells[0])
 	for ch: String in layout.heals:
 		var cells: Array = layout.cells_of(ch)

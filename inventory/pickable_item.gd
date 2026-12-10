@@ -12,7 +12,7 @@ var _take_message := ""
 
 func _ready() -> void:
 	inventory_item.item_id = item_id
-	_take_message = "Pegar %s" % inventory_item.display_name
+	_take_message = take_message()
 	interactable.interact_message = _take_message
 	# M4.1: "already taken" is RUN state (a new run brings the item back); one-time rewards (the Salsicha) also
 	# (single-use cards) consult the permanent profile: a spot already claimed stays empty. Common cards and keys come
@@ -27,6 +27,11 @@ func _ready() -> void:
 		and Globals.current_profile().is_spot_claimed(spot_id())
 	):
 		queue_free()
+
+
+## The prompt shown before taking it. Cards override this: a drop never names what it is until it is collected.
+func take_message() -> String:
+	return "Pegar %s" % inventory_item.display_name
 
 
 ## Stable id of the place (designer-set `item_id`; validated by tests/test_item_ids.gd).

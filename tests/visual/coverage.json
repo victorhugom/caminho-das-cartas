@@ -168,6 +168,18 @@
       "scenarios": ["touch_hud_16x9", "touch_hud_20x9", "touch_hud_16x10"]
     },
     {
+      "glob": "world/card_drop_view.gd",
+      "scenarios": ["polish_card_drops"]
+    },
+    {
+      "glob": "world/region_pedestal.gd",
+      "scenarios": ["polish_card_drops"]
+    },
+    {
+      "glob": "inventory/pickable_items/**",
+      "scenarios": ["polish_card_drops"]
+    },
+    {
       "glob": "player/touch_combat.gd",
       "scenarios": ["touch_hud_16x9", "touch_hud_20x9", "touch_hud_16x10"]
     },
@@ -413,6 +425,10 @@
     }
   ],
   "scenario_policy": {
+    "polish_card_drops": {
+      "category": "expectations_only",
+      "reason": "Polish V0.3: the identical tarot-back drops are proven by tests/test_card_drops.gd (prompt, shared texture, no name); the screenshot is evidence for human review. No pixel baseline until the drop art is approved."
+    },
     "touch_hud_16x9": {
       "category": "expectations_only",
       "reason": "Android touch HUD (16:9) driven by SIMULATED touches: the exact probe state (stick vector, shots fired) proves the control rules; the layout per ratio is proven by tests/test_touch_layout.gd. A pixel baseline waits for the human review of the touch HUD art."

@@ -8,8 +8,25 @@ const CARD = preload("res://cards/card.tscn")
 ## M4.4: makes this pickup a single-use upgrade card (UpgradeCatalog id) instead of a common card
 @export var single_use_id: StringName
 
+## "Pegar carta": no name, no element before the pickup (the identity is revealed on collection).
+func take_message() -> String:
+	return "Pegar carta"
+
+
+## Every card drop is the same tarot back on the ground; the legacy world sprite and its tint are retired.
+func _show_back() -> void:
+	var legacy := get_node_or_null("Card") as Sprite2D
+	if legacy != null:
+		legacy.visible = false
+	var light := get_node_or_null("PointLight2D") as PointLight2D
+	if light != null:
+		light.color = Color(0.55, 0.45, 0.9)
+	CardDropView.attach(self)
+
+
 func _ready() -> void:
 	inventory_item = InventoryItem.new()
+	_show_back()
 	if single_use_id != &"":
 		_setup_upgrade()
 		return
@@ -43,12 +60,9 @@ func _setup_upgrade() -> void:
 	inventory_item.description = "Carta de poder"
 	inventory_item.item_type = Enums.ITEM_TYPE.Card
 	inventory_item.single_use_id = single_use_id
-	card.modulate = UpgradeCatalog.tint(single_use_id)
 	inventory_item.item_id = item_id
 	if PickupResolver.is_orb_spot(inventory_item, item_id, Globals.current_profile()):
 		# the permanent card was already taken: the spot pays a mana orb (placeholder: the card sprite, blue, smaller)
 		inventory_item.display_name = "Orbe de mana"
 		inventory_item.description = "Recupera %d de mana" % roundi(AbilityTuning.MANA_ORB_AMOUNT)
-		card.modulate = Color(0.45, 0.7, 1.0)
-		card.scale = Vector2(0.6, 0.6)
 	super._ready()
