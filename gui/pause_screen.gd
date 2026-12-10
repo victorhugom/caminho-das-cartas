@@ -9,6 +9,7 @@ func _ready() -> void:
 
 func _input(event):
 	if event.is_action_released("ui_pause"):
+		GlobalAudio.cue(&"ui.resume")  # AUDIO-M1: retomada real do menu de pausa legado (par de ui.pause)
 		get_tree().paused = false
 		queue_free()
 
