@@ -1,0 +1,179 @@
+{
+  "seed": 9701,
+  "frames": 200,
+  "scene": "res://levels/world/region_01_despertar.tscn",
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "name": "touch_hud_20x9",
+  "description": "ANDROID TOUCH HUD: 20:9 phone ratio (viewport expands to 1440x648). Same gestures.",
+  "window": [
+    1600,
+    720
+  ],
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.2"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(512, 420)"
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_stick_touch",
+      "args": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 64,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_stick_touch",
+      "args": [
+        90,
+        0,
+        1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 70,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 74,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        0,
+        -70,
+        -30,
+        1
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 120,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        0,
+        -70,
+        -30,
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 130,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_stick_touch",
+      "args": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 140,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 144,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        1,
+        50,
+        0,
+        1
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "touch_move",
+      "node": "Player",
+      "prop": "touch_move"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "charges",
+      "node": "Player/AbilityHud",
+      "prop": "touch_aim_slot"
+    },
+    {
+      "name": "view",
+      "node": "/root",
+      "prop": "size"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 40,
+      "name": "idle"
+    },
+    {
+      "frame": 90,
+      "name": "aim_and_move"
+    },
+    {
+      "frame": 150,
+      "name": "fire_aim_ground"
+    },
+    {
+      "frame": 190,
+      "name": "after"
+    }
+  ],
+  "expect": [
+    {
+      "name": "the stick moves the character while a card is aimed",
+      "probe": "touch_move",
+      "eventually": "Vector2(1, 0)",
+      "from": 65,
+      "to": 125
+    },
+    {
+      "name": "releasing the card shoots exactly once (hold never fires)",
+      "probe": "shots",
+      "final": "1"
+    }
+  ],
+  "touch": true
+}

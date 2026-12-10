@@ -164,6 +164,14 @@
       ]
     },
     {
+      "glob": "gui/touch/**",
+      "scenarios": ["touch_hud_16x9", "touch_hud_20x9", "touch_hud_16x10"]
+    },
+    {
+      "glob": "player/touch_combat.gd",
+      "scenarios": ["touch_hud_16x9", "touch_hud_20x9", "touch_hud_16x10"]
+    },
+    {
       "glob": "addons/virtual_joystick/**",
       "scenarios": [
         "joystick_touch",
@@ -405,6 +413,18 @@
     }
   ],
   "scenario_policy": {
+    "touch_hud_16x9": {
+      "category": "expectations_only",
+      "reason": "Android touch HUD (16:9) driven by SIMULATED touches: the exact probe state (stick vector, shots fired) proves the control rules; the layout per ratio is proven by tests/test_touch_layout.gd. A pixel baseline waits for the human review of the touch HUD art."
+    },
+    "touch_hud_20x9": {
+      "category": "expectations_only",
+      "reason": "Android touch HUD (20:9) driven by SIMULATED touches: the exact probe state (stick vector, shots fired) proves the control rules; the layout per ratio is proven by tests/test_touch_layout.gd. A pixel baseline waits for the human review of the touch HUD art."
+    },
+    "touch_hud_16x10": {
+      "category": "expectations_only",
+      "reason": "Android touch HUD (16:10) driven by SIMULATED touches: the exact probe state (stick vector, shots fired) proves the control rules; the layout per ratio is proven by tests/test_touch_layout.gd. A pixel baseline waits for the human review of the touch HUD art."
+    },
     "combat_aim_360": {
       "category": "expectations_only",
       "reason": "Aiming/shot geometry is proven by exact probe state (angles, origin, hit result); pixels add nothing and the card/crosshair art is already covered by the combat_orbit_depth baseline."

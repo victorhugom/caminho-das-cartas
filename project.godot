@@ -38,6 +38,7 @@ GlobalAudio="*res://utils/globalAudio.tscn"
 [display]
 
 window/stretch/mode="canvas_items"
+window/handheld/orientation=0
 
 [editor]
 
@@ -187,6 +188,7 @@ avoidance/layer_2="obstacle"
 
 [rendering]
 
+renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=3
 textures/vram_compression/import_etc2_astc=true
 2d/sdf/oversize=3

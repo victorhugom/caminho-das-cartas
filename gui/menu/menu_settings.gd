@@ -54,7 +54,12 @@ static func default_reduce_motion() -> bool:
 
 static func apply() -> void:
 	UiTokens.reduce_motion = reduce_motion
-	if DisplayServer.get_name() == "headless" or is_mobile():
+	if is_mobile():  # the OS owns the window; only the content scale follows the real screen ratio (no black bars)
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree != null:
+			tree.root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		return
+	if DisplayServer.get_name() == "headless":
 		return
 	var window := Engine.get_main_loop() as SceneTree
 	if window == null:

@@ -199,6 +199,31 @@ func trigger(key: String) -> void:
 	Input.parse_input_event(up)
 
 
+## Scenario / test hooks: a SIMULATED finger (phase 0 = press, 1 = drag, 2 = release) on hand card `slot`, `dx, dy`
+## viewport units from its centre; the same ScreenTouch / ScreenDrag events a real finger would produce.
+func debug_card_touch(slot: int, dx: float, dy: float, phase: int, finger := 7) -> void:
+	_debug_event(finger, (layout["cards"][slot] as Rect2).get_center() + Vector2(dx, dy), phase)
+
+
+## Same for the movement stick: `dx, dy` from the centre of the stick zone.
+func debug_stick_touch(dx: float, dy: float, phase: int, finger := 8) -> void:
+	_debug_event(finger, (layout["stick_zone"] as Rect2).get_center() + Vector2(dx, dy), phase)
+
+
+func _debug_event(finger: int, at: Vector2, phase: int) -> void:
+	if phase == 1:
+		var drag := InputEventScreenDrag.new()
+		drag.index = finger
+		drag.position = at
+		_input(drag)
+		return
+	var touch := InputEventScreenTouch.new()
+	touch.index = finger
+	touch.position = at
+	touch.pressed = phase == 0
+	_input(touch)
+
+
 func _on_prepared(pad: int) -> void:
 	combat.begin(pad)
 	_sync_hud()

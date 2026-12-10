@@ -27,7 +27,8 @@ param(
     [int]$MaxStoreGB = 2,
     [string]$OutRoot = "",
     [string]$Testbed = "",
-    [string]$Godot = ""
+    [string]$Godot = "",
+    [ValidateSet("", "gl_compatibility", "mobile", "forward_plus")][string]$Renderer = ""
 )
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -84,12 +85,14 @@ $userDir = Join-Path $env:APPDATA "Godot\app_userdata\OMdC_testbed"
 if (Test-Path $userDir) { Remove-Item "$userDir\*" -Recurse -Force -ErrorAction SilentlyContinue }
 
 # --- launch with watchdog ---------------------------------------------------------------------
+if ($spec.touch) { $env:OMDC_TOUCH = "1" } else { Remove-Item Env:OMDC_TOUCH -ErrorAction SilentlyContinue }  # touch HUD scenarios (simulated touches)
 $borderless = [bool]$spec.borderless  # janela sem moldura em (0,0): tamanho EXATO (responsividade); sem isso o SO reduz a janela
 $pos = if ($WindowMode -eq "OffScreen") { "-3000,100" } elseif ($borderless) { "0,0" } else { "40,40" }
 $godotArgs = @("--path", "`"$Testbed`"", "--resolution", "${w}x${h}", "--position", $pos,
     "--fixed-fps", "$fps", "--audio-driver", "Dummy", "--quit-after", "$($frames + 600)")
 if ($borderless) { $godotArgs += "--borderless" }
 if ($spec.fullscreen) { $godotArgs += "--fullscreen" }  # tamanho = o do monitor (exato)
+if ($Renderer) { $godotArgs += @("--rendering-method", $Renderer) }  # Android renderer audit (Compatibility / Mobile on desktop)
 if ($Record) { $godotArgs += @("--write-movie", "`"$runDir\movie.avi`"") }
 if ($spec.scene) { $godotArgs += $spec.scene }
 $godotArgs += @("--", "--scenario=`"$scenarioPath`"", "--out=`"$runDir`"")

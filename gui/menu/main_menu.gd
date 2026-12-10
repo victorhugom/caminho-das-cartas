@@ -163,9 +163,14 @@ func _build() -> void:
 	transition.finished.connect(_on_transition_finished)
 
 
+## Alvos maiores em dispositivo touch (altura do botao ~47 unidades = ~8 mm num celular de 400 dpi).
+const TOUCH_BOOST := 1.2
+
+
 ## Escala de interface relativa ao desenho de 1280x720 (limites: legivel em janelas pequenas, nao gigante em 4K).
 func ui_scale() -> float:
-	return clampf(minf(size.x / 1280.0, size.y / 720.0), 0.75, 2.0)
+	var s := clampf(minf(size.x / 1280.0, size.y / 720.0), 0.75, 2.0)
+	return s * TOUCH_BOOST if TouchControls.wanted() else s  # fingers need bigger targets than a mouse (~8 mm)
 
 
 func _layout() -> void:

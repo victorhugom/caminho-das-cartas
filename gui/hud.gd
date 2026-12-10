@@ -31,7 +31,7 @@ func _ready():
 	var key_box := $CanvasLayer/KeyBox as Control
 	key_box.offset_top += 36.0  # the mana units now sit under the hearts (AbilityHud)
 	key_box.offset_bottom += 36.0
-	if OS.get_name() in ["Android", "iOS"]:
+	if OS.get_name() in ["Android", "iOS"] or TouchControls.wanted():
 		_desktop = false
 		commands.visible = false
 		mobile_buttons.visible = false  # replaced by the TouchControls of the AbilityHud (no separate shot button)
