@@ -1,0 +1,73 @@
+{
+  "name": "world_framing_fortaleza",
+  "description": "SPRINT 09E: enquadramento da Fortaleza V02 na camera real (zoom 2, janela 1152x648 = viewport base) durante a aproximacao pelo sul: a fachada nao cabe inteira e nao deve encolher; avalia-se a leitura da porta, da circulacao e da arquitetura. Sem mudanca de zoom global.",
+  "seed": 9505,
+  "frames": 220,
+  "scene": "res://levels/world/region_05_corrupcao.tscn",
+  "window": [
+    1152,
+    648
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(736, 640)"
+    },
+    {
+      "op": "hold",
+      "frame": 8,
+      "until": 125,
+      "action": "ui_up"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 10,
+      "name": "a_far_south"
+    },
+    {
+      "frame": 50,
+      "name": "b_midway"
+    },
+    {
+      "frame": 90,
+      "name": "c_near_the_stairs"
+    },
+    {
+      "frame": 135,
+      "name": "d_at_the_door"
+    }
+  ],
+  "probes": [
+    {
+      "name": "player",
+      "node": "Player",
+      "prop": "global_position"
+    },
+    {
+      "name": "zoom",
+      "node": "/root/Globals",
+      "prop": "camera_zoom"
+    }
+  ],
+  "expect": [
+    {
+      "name": "zoom stays the project default",
+      "probe": "zoom",
+      "always": "2.0",
+      "from": 1,
+      "to": 220
+    },
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}

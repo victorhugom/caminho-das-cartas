@@ -18,6 +18,8 @@ func _ready() -> void:
 	
 	if only_exit: 
 		return
+	if has_meta("world_entrance"):
+		return  # entrada do mundo: a Region poe o jogador diante da fachada (DungeonEntrance.return_point)
 	
 	if _is_return_target() && Globals.player:
 		

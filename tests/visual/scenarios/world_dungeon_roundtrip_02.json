@@ -1,0 +1,151 @@
+{
+  "name": "world_dungeon_roundtrip_02",
+  "description": "SPRINT 09E: ida e volta REAL pela entrada exterior da dungeon 1 (Castelinho, regiao 02). Sem chave a porta fica trancada (interagir nao faz nada); com a chave dourada pega do chao a mesma interacao entra na dungeon_1.tscn; a saida (Exit da dungeon) devolve o jogador a regiao 02 diante da fachada, em ponto seguro. A chave nao e consumida (como nas portas antigas).",
+  "seed": 9506,
+  "frames": 330,
+  "scene": "res://levels/world/region_02_primeiro_contato.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(418, 430)"
+    },
+    {
+      "op": "action",
+      "frame": 14,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 16,
+      "action": "ui_interact",
+      "pressed": false
+    },
+    {
+      "op": "spawn",
+      "frame": 30,
+      "scene": "res://inventory/pickable_items/pickableGoldKey.tscn",
+      "parent": ".",
+      "name": "TestKey",
+      "pos": "Vector2(418, 430)"
+    },
+    {
+      "op": "action",
+      "frame": 40,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 42,
+      "action": "ui_interact",
+      "pressed": false
+    },
+    {
+      "op": "set",
+      "frame": 60,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(418, 432)"
+    },
+    {
+      "op": "action",
+      "frame": 70,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 72,
+      "action": "ui_interact",
+      "pressed": false
+    },
+    {
+      "op": "set",
+      "frame": 170,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(1008, 1190)"
+    },
+    {
+      "op": "action",
+      "frame": 180,
+      "action": "ui_interact",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 182,
+      "action": "ui_interact",
+      "pressed": false
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 12,
+      "name": "a_at_the_door_without_key"
+    },
+    {
+      "frame": 55,
+      "name": "b_key_in_hand"
+    },
+    {
+      "frame": 150,
+      "name": "c_inside_dungeon_1"
+    },
+    {
+      "frame": 300,
+      "name": "d_back_in_front_of_the_facade"
+    }
+  ],
+  "probes": [
+    {
+      "name": "scene",
+      "node": ".",
+      "prop": "scene_file_path"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "locked without the key",
+      "probe": "scene",
+      "always": "\"res://levels/world/region_02_primeiro_contato.tscn\"",
+      "from": 1,
+      "to": 50
+    },
+    {
+      "name": "enters dungeon 1 with the key",
+      "probe": "scene",
+      "eventually": "\"res://levels/dungeons/dungeon_1.tscn\"",
+      "from": 72,
+      "to": 170
+    },
+    {
+      "name": "returns to region 02",
+      "probe": "scene",
+      "eventually": "\"res://levels/world/region_02_primeiro_contato.tscn\"",
+      "from": 182,
+      "to": 330
+    },
+    {
+      "name": "no errors",
+      "no_errors": true
+    }
+  ]
+}
