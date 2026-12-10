@@ -10,10 +10,12 @@
   The Godot editor keeps its settings next to the executable (self-contained "._sc_" mode), so the user's own editor
   settings can only be left alone by exporting with that PORTABLE COPY, whose editor_data receives the SDK / JDK paths
   below. Never publishes anything. See docs/android/android-playtest-v0.1.md.
+  -EmulatorBuild adds x86_64 to the TESTBED copy of the preset and writes "...-emulator-x86_64.apk": ONLY for the Android
+  emulator (an x86_64 PC); the deliverable APK stays ARM64-only.
 .EXAMPLE
   .\tools\android\export_apk.ps1
 #>
-param([string]$Preset = "Android", [string]$OutFile = "", [switch]$NoSync, [int]$TimeoutSec = 900)
+param([string]$Preset = "Android", [string]$OutFile = "", [switch]$NoSync, [switch]$EmulatorBuild, [int]$TimeoutSec = 900)
 $ErrorActionPreference = "Continue"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$project\tools\lib\config.ps1"
@@ -32,6 +34,11 @@ if (-not $NoSync) {
     robocopy $project $OMDC.Testbed /MIR /XD ".git" "reports" "baselines" "docs" /XF "*.log" "*.log.err" /NFL /NDL /NJH /NJS /NP | Out-Null
     $code = Invoke-GodotImport -Godot $OMDC.Godot -Project $OMDC.Testbed -StdoutLog (Join-Path $OMDC.Export "apk_import.out") -StderrLog (Join-Path $OMDC.Export "apk_import.err")
     if ($code -ne 0) { Write-Host "[export_apk] import failed ($code)"; exit 2 }
+}
+if ($EmulatorBuild) {
+    $OutFile = $OutFile -replace "\.apk$", "-emulator-x86_64.apk"
+    $cfg = Join-Path $OMDC.Testbed "export_presets.cfg"
+    (Get-Content $cfg -Raw) -replace "architectures/x86_64=false", "architectures/x86_64=true" | Set-Content $cfg -NoNewline
 }
 if (Test-Path $OutFile) { Remove-Item $OutFile -Force }
 $jdk = if ($env:JAVA_HOME) { $env:JAVA_HOME } else { "C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot" }

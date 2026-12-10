@@ -220,9 +220,9 @@
       "to": 62
     },
     {
-      "name": "two volleys left: 8.0 units",
+      "name": "two volleys left: still 9.0 units (Android playtest V0.1: one payment buys 5 basic shots, the 2nd is a prepaid charge)",
       "probe": "mana",
-      "final": "8.0"
+      "final": "9.0"
     }
   ],
   "user_data": {
