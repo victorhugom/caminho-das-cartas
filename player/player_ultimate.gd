@@ -18,6 +18,7 @@ func trigger() -> bool:
 		return false
 	transform_duration = AbilityTuning.ULTIMATE_DURATION
 	GlobalAudio.cue(&"monster.ultimate_start")
+	RunTelemetry.count(&"ultimates")
 	begin()
 	return true
 

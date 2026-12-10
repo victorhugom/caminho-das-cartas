@@ -181,6 +181,7 @@ func begin_fight() -> void:
 	if not is_instance_valid(boss):
 		return
 	_set_stage(Stage.FIGHT)
+	RunTelemetry.boss_started()
 	_bar.visible = true
 	_bar_fill = 1.0
 	_lock_exits(true)
@@ -201,6 +202,7 @@ func _on_defeat_started() -> void:
 	if stage != Stage.FIGHT:
 		return
 	_set_stage(Stage.DEFEAT)
+	RunTelemetry.boss_ended("defeated")
 	_bar.visible = false
 	# resolucao contemplativa: a trilha desce (nao some) enquanto a derrota, a purificacao e a integracao
 	# soam UMA vez cada,

@@ -13,6 +13,7 @@ static func grant(
 ) -> String:
 	if kind == EncounterDefinition.Reward.NONE or world == null or not world.claim(claim_key):
 		return ""
+	RunTelemetry.count(&"rewards")
 	match kind:
 		EncounterDefinition.Reward.CARD:
 			return _grant_card(player, StringName(value), claim_key)

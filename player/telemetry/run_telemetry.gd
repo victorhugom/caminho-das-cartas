@@ -34,6 +34,9 @@ static var _combat_times: Array[float] = []
 static var _last_damage_source := ""
 static var _context := {}
 static var _journey := {}
+## Sprint 12A: segmentos por regiao e o combate com o chefe (so observacao; nada aqui altera o jogo)
+static var _regions: Array[Dictionary] = []
+static var _boss := {}
 
 
 ## `context` = how the run started (Globals.run_context: start_mode, profile_state, collection_at_start); it is only
@@ -56,6 +59,8 @@ static func begin(run: RunState, context := {}) -> void:
 	_last_damage_source = ""
 	_context = context.duplicate()
 	_journey = {}
+	_regions = []
+	_boss = {}
 
 
 static func set_context(context: Dictionary) -> void:
@@ -72,6 +77,65 @@ static func journey(deck: Array[StringName], hand: Array[StringName]) -> void:
 static func area(scene_path: String) -> void:
 	if _active and (_areas.is_empty() or _areas[-1] != scene_path):
 		_areas.append(scene_path)
+
+
+## Entrou na regiao `id` (Mundo do Vazio): fecha o segmento anterior e abre outro com o estado dos contadores e da mana.
+static func region(id: String, mana_pool: ManaPool = null) -> void:
+	if not _active:
+		return
+	_close_region()
+	_regions.append(
+		{
+			"id": id,
+			"t0": _elapsed(),
+			"base": _counters(),
+			"mana_in": snappedf(mana_pool.current, 0.01) if mana_pool != null else -1.0,
+			"mana_cap": snappedf(mana_pool.maximum, 0.01) if mana_pool != null else -1.0,
+		}
+	)
+
+
+static func _counters() -> Dictionary:
+	var kills := 0
+	for t: String in _defeated_types:
+		kills += int(_defeated_types[t])
+	return {
+		"damage": float(_counts.get(&"damage_taken_hp", 0.0)),
+		"shots": float(_counts.get(&"shots", 0.0)),
+		"mana": float(_counts.get(&"mana_spent", 0.0)),
+		"shuffles": float(_counts.get(&"shuffles", 0.0)),
+		"rewards": float(_counts.get(&"rewards", 0.0)),
+		"kills": kills,
+	}
+
+
+static func _close_region() -> void:
+	if _regions.is_empty() or _regions[-1].has("seconds"):
+		return
+	var seg: Dictionary = _regions[-1]
+	var now := _counters()
+	var base: Dictionary = seg["base"]
+	seg["seconds"] = snappedf(_elapsed() - float(seg["t0"]), 0.01)
+	for key: String in now:
+		seg[key] = snappedf(float(now[key]) - float(base[key]), 0.01)
+	seg.erase("base")
+	seg.erase("t0")
+
+
+## O combate com o chefe comecou / terminou (`outcome` = defeated | player_died | left).
+static func boss_started() -> void:
+	if _active and not _boss.has("t0"):
+		_boss = {"t0": _elapsed(), "damage0": float(_counts.get(&"damage_taken_hp", 0.0))}
+
+
+static func boss_ended(outcome: String) -> void:
+	if not _active or not _boss.has("t0") or _boss.has("seconds"):
+		return
+	_boss["seconds"] = snappedf(_elapsed() - float(_boss["t0"]), 0.01)
+	_boss["damage_taken_hp"] = snappedf(float(_counts.get(&"damage_taken_hp", 0.0)) - float(_boss["damage0"]), 0.01)
+	_boss["outcome"] = outcome
+	_boss.erase("t0")
+	_boss.erase("damage0")
 
 
 static func count(key: StringName, amount := 1.0) -> void:
@@ -167,6 +231,9 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 		return {}
 	var total := _elapsed()
 	var combat := _combat_seconds(total)
+	_close_region()
+	if _boss.has("t0"):
+		boss_ended("player_died" if cause == "death" else "left")
 	var record := {
 		"run_id": _run_id,
 		"balance": "s05 (mana in units: 3 start, 10 max, 0.5/s, no kill reward; provisional integer costs)",
@@ -198,6 +265,13 @@ static func finish(cause: String, mana_pool: ManaPool = null) -> Dictionary:
 		"collection_at_start": int(_context.get("collection_at_start", 0)),
 		"journey": _journey.duplicate(),
 		"cards_unlocked": int(_counts.get(&"cards_unlocked", 0.0)),
+		"deaths": 1 if cause == "death" else 0,
+		"rewards": int(_counts.get(&"rewards", 0.0)),
+		"ultimates": int(_counts.get(&"ultimates", 0.0)),
+		"regions": _regions.duplicate(true),
+		"boss": _boss.duplicate(),
+		# o jogo nao limita os usos das cartas (CardDefinition.uses esta reservado): nada a esgotar
+		"uses_remaining": "unlimited",
 	}
 	if mana_pool != null:
 		record["mana_max_mp"] = snappedf(mana_pool.maximum, 0.01)

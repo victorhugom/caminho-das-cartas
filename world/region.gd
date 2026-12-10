@@ -48,6 +48,7 @@ func _ready() -> void:
 	world.current_region = region_id
 	world.visits[region_id] = int(world.visits.get(region_id, 0)) + 1
 	_audio_enter()
+	RunTelemetry.region(region_id, world_run_mana())
 	var modulate_node := CanvasModulate.new()
 	modulate_node.name = "CanvasModulate"
 	add_child(modulate_node)
@@ -376,6 +377,11 @@ func _build_encounter() -> void:
 
 ## Sprint 11: a trilha e o ambiente do Vazio continuam entre regioes (play() e idempotente); cues
 ## narrativos uma vez por run.
+func world_run_mana() -> ManaPool:
+	var run := Globals.current_run()
+	return run.mana if run != null else null
+
+
 func _audio_enter() -> void:
 	GlobalAudio.play()
 	if region_id == "01_despertar":

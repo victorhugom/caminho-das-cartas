@@ -133,3 +133,39 @@ func test_a_new_run_closes_the_previous_one_that_never_died() -> void:
 	assert_str(RunTelemetry.last_record["cause"]).is_equal("new_run_started")
 	assert_int(RunTelemetry.last_record["shots"]).is_equal(1)
 	Globals.end_run("death")
+
+
+func test_the_record_has_per_region_segments_and_the_boss_fight_time() -> void:
+	var run := _new_run()
+	RunTelemetry.begin(run)
+	RunTelemetry.region("01_despertar", run.mana)
+	RunTelemetry.damage_taken(2.0, "enemyTriEye")
+	RunTelemetry.shot(&"basic", 1.0)
+	RunTelemetry.count(&"rewards")
+	RunTelemetry.region("02_primeiro_contato", run.mana)
+	RunTelemetry.damage_taken(1.0, "enemyEye")
+	RunTelemetry.boss_started()
+	RunTelemetry.damage_taken(3.0, "VoidBoss")
+	RunTelemetry.boss_ended("defeated")
+	var record := RunTelemetry.finish("completed", run.mana)
+	var regions: Array = record["regions"]
+	assert_int(regions.size()).is_equal(2)
+	assert_str(regions[0]["id"]).is_equal("01_despertar")
+	assert_float(regions[0]["damage"]).is_equal(2.0)
+	assert_float(regions[0]["shots"]).is_equal(1.0)
+	assert_float(regions[0]["rewards"]).is_equal(1.0)
+	assert_float(regions[1]["damage"]).is_equal(4.0)  # 1 + 3 do chefe
+	assert_float(regions[0]["mana_cap"]).is_equal(AbilityTuning.MANA_START_CAPACITY)
+	assert_str(record["boss"]["outcome"]).is_equal("defeated")
+	assert_float(record["boss"]["damage_taken_hp"]).is_equal(3.0)
+	assert_int(record["deaths"]).is_equal(0)
+	assert_str(record["uses_remaining"]).is_equal("unlimited")
+
+
+func test_dying_during_the_boss_fight_closes_the_fight_as_player_died() -> void:
+	var run := _new_run()
+	RunTelemetry.begin(run)
+	RunTelemetry.boss_started()
+	var record := RunTelemetry.finish("death", run.mana)
+	assert_str(record["boss"]["outcome"]).is_equal("player_died")
+	assert_int(record["deaths"]).is_equal(1)
