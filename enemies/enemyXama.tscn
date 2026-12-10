@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cwipuv3723neg" path="res://player/character_components/hurtBox.tscn" id="2_2ptei"]
 [ext_resource type="PackedScene" uid="uid://dlubxqu2bs41o" path="res://player/character_components/health.tscn" id="4_67dyp"]
 [ext_resource type="PackedScene" uid="uid://cppg4wlj741eq" path="res://enemies/components/healthBar.tscn" id="6_3d21t"]
-[ext_resource type="SpriteFrames" path="res://assets/enemies/xama/xama_sprite_frames.tres" id="8_frames"]
-[ext_resource type="Texture2D" path="res://assets/lights/light.png" id="9_light"]
+[ext_resource type="SpriteFrames" uid="uid://dc06cbbe0dvfq" path="res://assets/enemies/xama/xama_sprite_frames.tres" id="8_frames"]
+[ext_resource type="Texture2D" uid="uid://cyks626ojs2bj" path="res://assets/lights/light.png" id="9_light"]
 
 [sub_resource type="CapsuleShape2D" id="Capsule_hit"]
 radius = 5.0
@@ -26,7 +26,9 @@ script = ExtResource("1_v7cvg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=285044077]
 texture_filter = 1
 sprite_frames = ExtResource("8_frames")
-animation = &"idle_down"
+animation = &"attack_down"
+frame = 9
+frame_progress = 1.0
 offset = Vector2(0, -25)
 
 [node name="HitBox" type="CollisionShape2D" parent="." unique_id=1820627285]
@@ -46,13 +48,10 @@ shape = SubResource("Capsule_hurt")
 [node name="Health" parent="." unique_id=1140228261 instance=ExtResource("4_67dyp")]
 
 [node name="HealthBar" parent="." unique_id=1994659598 instance=ExtResource("6_3d21t")]
-z_index = 1
 offset_left = -11.0
 offset_top = -46.0
 offset_right = 9.0
 offset_bottom = -43.0
-size_flags_stretch_ratio = 0.0
-theme_override_constants/separation = 0
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=957577848]
 path_postprocessing = 1
@@ -60,9 +59,9 @@ simplify_path = true
 radius = 14.0
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1515421735]
-position = Vector2(0, -22)
-scale = Vector2(0.3, 0.3)
-color = Color(0.45, 1, 0.55, 1)
-energy = 0.35
+position = Vector2(0, -36)
+scale = Vector2(0.14726563, 0.1399311)
+color = Color(3.272891e-06, 0.9828188, 0.12064134, 1)
+energy = 1.98
+blend_mode = 2
 texture = ExtResource("9_light")
-

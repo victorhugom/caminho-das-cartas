@@ -55,4 +55,5 @@ static func spawn(id: StringName, parent: Node, world_position: Vector2) -> Node
 	enemy.set(&"definition", def)
 	parent.add_child(enemy)
 	enemy.global_position = world_position
+	EnemyMaterialization.begin(enemy)  # no-op while materialization is disabled (the shipped default)
 	return enemy
