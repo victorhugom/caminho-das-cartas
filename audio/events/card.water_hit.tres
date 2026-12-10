@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_q8hns"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_water_hit_01.wav" id="2_ue7d6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_water_hit_02.wav" id="3_yy0uv"]
+
+[resource]
+script = ExtResource("1_q8hns")
+id = &"card.water_hit"
+note = "Agua: impacto."
+source = "SFX_046"
+variants = Array[AudioStream]([ExtResource("2_ue7d6"), ExtResource("3_yy0uv")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -1.0
+pitch_min = 0.95
+pitch_max = 1.05
+cooldown = 0.05
+max_voices = 3
+priority = 8
+spatial = true

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_714jy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/resources/sfx_mana_full_01.wav" id="2_v5tbw"]
+
+[resource]
+script = ExtResource("1_714jy")
+id = &"mana.full"
+note = "Mana chega ao limite (so na transicao)."
+source = "SFX_010"
+variants = Array[AudioStream]([ExtResource("2_v5tbw")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = 0.5
+cooldown = 3.0
+max_voices = 1
+priority = 6

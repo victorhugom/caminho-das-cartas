@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_tdv25"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_earth_cast_01.wav" id="2_82sot"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_earth_cast_02.wav" id="3_s5nc7"]
+
+[resource]
+script = ExtResource("1_tdv25")
+id = &"card.earth_cast"
+note = "Terra: lancamento dos espinhos."
+source = "SFX_043"
+variants = Array[AudioStream]([ExtResource("2_82sot"), ExtResource("3_s5nc7")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -5.5
+pitch_min = 0.96
+pitch_max = 1.04
+cooldown = 0.08
+priority = 7

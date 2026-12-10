@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_fessg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_hit_wall_01.wav" id="2_s8qy4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_hit_wall_02.wav" id="3_pjkc8"]
+
+[resource]
+script = ExtResource("1_fessg")
+id = &"combat.hit_wall"
+note = "Projetil do jogador atinge parede/obstaculo."
+source = "SFX_003"
+variants = Array[AudioStream]([ExtResource("2_s8qy4"), ExtResource("3_pjkc8")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -0.5
+pitch_min = 0.93
+pitch_max = 1.07
+cooldown = 0.06
+max_voices = 3
+priority = 4
+spatial = true

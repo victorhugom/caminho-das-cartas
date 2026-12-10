@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_r18gw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_awakening_01.wav" id="2_4mg50"]
+
+[resource]
+script = ExtResource("1_r18gw")
+id = &"monster.awaken"
+note = "Despertar narrativo do Monstro (integracao da sombra)."
+source = "SFX_030"
+variants = Array[AudioStream]([ExtResource("2_4mg50")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -1.0
+max_voices = 1
+priority = 10

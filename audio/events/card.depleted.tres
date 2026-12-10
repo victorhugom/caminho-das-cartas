@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_mirrs"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_depleted_01.wav" id="2_qidx4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_depleted_02.wav" id="3_a1rn8"]
+
+[resource]
+script = ExtResource("1_mirrs")
+id = &"card.depleted"
+note = "Carta recusada por mana/recarga insuficiente."
+source = "SFX_008"
+variants = Array[AudioStream]([ExtResource("2_qidx4"), ExtResource("3_a1rn8")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+cooldown = 0.4
+max_voices = 1
+priority = 7

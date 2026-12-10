@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_0vxhh"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/narrative/sfx_story_first_card_01.wav" id="2_rtuib"]
+
+[resource]
+script = ExtResource("1_0vxhh")
+id = &"story.first_card"
+note = "Descoberta da primeira carta."
+source = "SFX_052"
+variants = Array[AudioStream]([ExtResource("2_rtuib")])
+variant_gain_db = PackedFloat32Array()
+max_voices = 1
+priority = 8

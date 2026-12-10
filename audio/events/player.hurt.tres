@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_65ueg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_hurt_01.wav" id="2_7jl5m"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_hurt_02.wav" id="3_rml23"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_hurt_03.wav" id="4_qcfyt"]
+
+[resource]
+script = ExtResource("1_65ueg")
+id = &"player.hurt"
+note = "Dano efetivo ao Maguinho (nao a tentativa absorvida)."
+source = "SFX_004"
+variants = Array[AudioStream]([ExtResource("2_7jl5m"), ExtResource("3_rml23"), ExtResource("4_qcfyt")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = 3.0
+pitch_min = 0.96
+pitch_max = 1.04
+cooldown = 0.15
+max_voices = 1
+priority = 10

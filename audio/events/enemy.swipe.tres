@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_5y028"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_swipe_01.wav" id="2_10lip"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_swipe_02.wav" id="3_x80c8"]
+
+[resource]
+script = ExtResource("1_5y028")
+id = &"enemy.swipe"
+note = "Golpe corpo a corpo (janela de ataque)."
+source = "SFX_024"
+variants = Array[AudioStream]([ExtResource("2_10lip"), ExtResource("3_x80c8")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -1.5
+pitch_min = 0.96
+pitch_max = 1.04
+cooldown = 0.15
+priority = 7
+spatial = true

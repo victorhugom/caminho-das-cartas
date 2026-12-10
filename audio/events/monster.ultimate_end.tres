@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_3o2af"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_ultimate_end_01.wav" id="2_rtdnc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_ultimate_end_02.wav" id="3_siiad"]
+
+[resource]
+script = ExtResource("1_3o2af")
+id = &"monster.ultimate_end"
+note = "Retorno a forma normal."
+source = "SFX_034"
+variants = Array[AudioStream]([ExtResource("2_rtdnc"), ExtResource("3_siiad")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -1.5
+max_voices = 1
+priority = 9

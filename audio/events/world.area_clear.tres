@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_itlm0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_area_clear_01.wav" id="2_uco5g"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_area_clear_02.wav" id="3_jruek"]
+
+[resource]
+script = ExtResource("1_itlm0")
+id = &"world.area_clear"
+note = "Area limpa (uma vez, apos o ultimo inimigo previsto)."
+source = "SFX_016"
+variants = Array[AudioStream]([ExtResource("2_uco5g"), ExtResource("3_jruek")])
+variant_gain_db = PackedFloat32Array()
+cooldown = 2.0
+max_voices = 1
+priority = 9

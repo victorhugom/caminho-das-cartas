@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_ic5bw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_alert_01.wav" id="2_jww8x"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_alert_02.wav" id="3_juwit"]
+
+[resource]
+script = ExtResource("1_ic5bw")
+id = &"enemy.alert"
+note = "Inimigo passa a ver o jogador (uma vez por transicao)."
+source = "SFX_025"
+variants = Array[AudioStream]([ExtResource("2_jww8x"), ExtResource("3_juwit")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -8.0
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 1.5
+priority = 6
+spatial = true

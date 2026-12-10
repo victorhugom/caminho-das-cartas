@@ -1,0 +1,1075 @@
+{
+ "events": [
+  {
+   "id": "combat.player_cast",
+   "source": "SFX_001",
+   "bus": "Player",
+   "volume_db": -2.5,
+   "pitch_min": 0.95,
+   "pitch_max": 1.05,
+   "cooldown": 0.06,
+   "max_voices": 3,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Disparo basico: projetil realmente criado pela carta (nunca no tiro recusado).",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_void_cast_01.wav",
+    "res://assets/audio/sfx/combat/sfx_void_cast_02.wav",
+    "res://assets/audio/sfx/combat/sfx_void_cast_03.wav",
+    "res://assets/audio/sfx/combat/sfx_void_cast_04.wav"
+   ]
+  },
+  {
+   "id": "combat.hit_enemy",
+   "source": "SFX_002",
+   "bus": "Combat",
+   "volume_db": -5.0,
+   "pitch_min": 0.93,
+   "pitch_max": 1.07,
+   "cooldown": 0.04,
+   "max_voices": 4,
+   "priority": 8,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Projetil do jogador atinge um inimigo (um som por projetil).",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_void_hit_enemy_01.wav",
+    "res://assets/audio/sfx/combat/sfx_void_hit_enemy_02.wav",
+    "res://assets/audio/sfx/combat/sfx_void_hit_enemy_03.wav"
+   ]
+  },
+  {
+   "id": "combat.hit_wall",
+   "source": "SFX_003",
+   "bus": "Combat",
+   "volume_db": -0.5,
+   "pitch_min": 0.93,
+   "pitch_max": 1.07,
+   "cooldown": 0.06,
+   "max_voices": 3,
+   "priority": 4,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Projetil do jogador atinge parede/obstaculo.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_void_hit_wall_01.wav",
+    "res://assets/audio/sfx/combat/sfx_void_hit_wall_02.wav"
+   ]
+  },
+  {
+   "id": "enemy.death",
+   "source": "SFX_005",
+   "bus": "Combat",
+   "volume_db": -6.5,
+   "pitch_min": 0.94,
+   "pitch_max": 1.06,
+   "cooldown": 0.05,
+   "max_voices": 3,
+   "priority": 7,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Transicao unica do inimigo para a morte (nao repete no despawn).",
+   "variants": [
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_death_01.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_death_02.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_death_03.wav"
+   ]
+  },
+  {
+   "id": "mana.pickup",
+   "source": "SFX_009",
+   "bus": "Player",
+   "volume_db": -2.5,
+   "pitch_min": 0.98,
+   "pitch_max": 1.02,
+   "cooldown": 0.08,
+   "max_voices": 2,
+   "priority": 5,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Mana realmente adicionada por um orbe coletado.",
+   "variants": [
+    "res://assets/audio/sfx/resources/sfx_mana_pickup_01.wav",
+    "res://assets/audio/sfx/resources/sfx_mana_pickup_02.wav",
+    "res://assets/audio/sfx/resources/sfx_mana_pickup_03.wav"
+   ]
+  },
+  {
+   "id": "mana.full",
+   "source": "SFX_010",
+   "bus": "Player",
+   "volume_db": 0.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 3.0,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Mana chega ao limite (so na transicao).",
+   "variants": [
+    "res://assets/audio/sfx/resources/sfx_mana_full_01.wav"
+   ]
+  },
+  {
+   "id": "player.hurt",
+   "source": "SFX_004",
+   "bus": "Player",
+   "volume_db": 3.0,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.15,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Dano efetivo ao Maguinho (nao a tentativa absorvida).",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_hurt_01.wav",
+    "res://assets/audio/sfx/player/sfx_player_hurt_02.wav",
+    "res://assets/audio/sfx/player/sfx_player_hurt_03.wav"
+   ]
+  },
+  {
+   "id": "player.footstep",
+   "source": "SFX_011",
+   "bus": "Player",
+   "volume_db": -9.5,
+   "pitch_min": 0.92,
+   "pitch_max": 1.08,
+   "cooldown": 0.16,
+   "max_voices": 2,
+   "priority": 2,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Passo do Maguinho enquanto ha deslocamento real.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_footstep_02.wav",
+    "res://assets/audio/sfx/player/sfx_player_footstep_03.wav"
+   ]
+  },
+  {
+   "id": "player.dash",
+   "source": "SFX_012",
+   "bus": "Player",
+   "volume_db": -13.0,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 0.1,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Esquiva realmente executada.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_dash_01.wav",
+    "res://assets/audio/sfx/player/sfx_player_dash_02.wav",
+    "res://assets/audio/sfx/player/sfx_player_dash_03.wav"
+   ]
+  },
+  {
+   "id": "player.heal",
+   "source": "SFX_020",
+   "bus": "Player",
+   "volume_db": 5.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.3,
+   "max_voices": 1,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Cura efetiva (carta de vida).",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_heal_01.wav",
+    "res://assets/audio/sfx/player/sfx_player_heal_02.wav"
+   ]
+  },
+  {
+   "id": "player.low_hp",
+   "source": "SFX_021",
+   "bus": "Player",
+   "volume_db": -1.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 6.0,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Cruzou para vida critica (histerese: 6 s).",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_low_hp_01.wav",
+    "res://assets/audio/sfx/player/sfx_player_low_hp_02.wav"
+   ]
+  },
+  {
+   "id": "player.death",
+   "source": "SFX_041",
+   "bus": "Player",
+   "volume_db": 2.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Morte do Maguinho.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_player_death_01.wav"
+   ]
+  },
+  {
+   "id": "card.select",
+   "source": "SFX_006",
+   "bus": "Player",
+   "volume_db": -7.5,
+   "pitch_min": 0.98,
+   "pitch_max": 1.02,
+   "cooldown": 0.08,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Selecao valida de carta na mao (tecla 1-3).",
+   "variants": [
+    "res://assets/audio/sfx/cards/sfx_card_select_01.wav",
+    "res://assets/audio/sfx/cards/sfx_card_select_02.wav"
+   ]
+  },
+  {
+   "id": "card.acquire",
+   "source": "SFX_007",
+   "bus": "SFX",
+   "volume_db": 0.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.2,
+   "max_voices": 1,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Carta realmente adquirida.",
+   "variants": [
+    "res://assets/audio/sfx/cards/sfx_card_acquire_01.wav",
+    "res://assets/audio/sfx/cards/sfx_card_acquire_02.wav"
+   ]
+  },
+  {
+   "id": "card.depleted",
+   "source": "SFX_008",
+   "bus": "Player",
+   "volume_db": 0.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.4,
+   "max_voices": 1,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Carta recusada por mana/recarga insuficiente.",
+   "variants": [
+    "res://assets/audio/sfx/cards/sfx_card_depleted_01.wav",
+    "res://assets/audio/sfx/cards/sfx_card_depleted_02.wav"
+   ]
+  },
+  {
+   "id": "card.shuffle",
+   "source": "SFX_013",
+   "bus": "UI",
+   "volume_db": -2.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.2,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Embaralhar confirmado no inventario.",
+   "variants": [
+    "res://assets/audio/sfx/cards/sfx_card_shuffle_01.wav",
+    "res://assets/audio/sfx/cards/sfx_card_shuffle_02.wav"
+   ]
+  },
+  {
+   "id": "card.earth_cast",
+   "source": "SFX_043",
+   "bus": "Player",
+   "volume_db": -5.5,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.08,
+   "max_voices": 2,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Terra: lancamento dos espinhos.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_earth_cast_01.wav",
+    "res://assets/audio/sfx/combat/sfx_earth_cast_02.wav"
+   ]
+  },
+  {
+   "id": "card.earth_hit",
+   "source": "SFX_044",
+   "bus": "Combat",
+   "volume_db": -9.0,
+   "pitch_min": 0.94,
+   "pitch_max": 1.06,
+   "cooldown": 0.07,
+   "max_voices": 3,
+   "priority": 8,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Terra: espinho atinge.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_earth_hit_01.wav",
+    "res://assets/audio/sfx/combat/sfx_earth_hit_02.wav"
+   ]
+  },
+  {
+   "id": "card.water_cast",
+   "source": "SFX_045",
+   "bus": "Player",
+   "volume_db": 0.0,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 0.06,
+   "max_voices": 3,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Agua: lancamento.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_water_cast_01.wav",
+    "res://assets/audio/sfx/combat/sfx_water_cast_02.wav"
+   ]
+  },
+  {
+   "id": "card.water_hit",
+   "source": "SFX_046",
+   "bus": "Combat",
+   "volume_db": -1.0,
+   "pitch_min": 0.95,
+   "pitch_max": 1.05,
+   "cooldown": 0.05,
+   "max_voices": 3,
+   "priority": 8,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Agua: impacto.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_water_hit_01.wav",
+    "res://assets/audio/sfx/combat/sfx_water_hit_02.wav"
+   ]
+  },
+  {
+   "id": "card.fire_cast",
+   "source": "SFX_047",
+   "bus": "Player",
+   "volume_db": -5.0,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 0.1,
+   "max_voices": 1,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Fogo: conjuracao do meteoro.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_fire_cast_01.wav",
+    "res://assets/audio/sfx/combat/sfx_fire_cast_02.wav"
+   ]
+  },
+  {
+   "id": "card.fire_hit",
+   "source": "SFX_048",
+   "bus": "Combat",
+   "volume_db": 5.5,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.1,
+   "max_voices": 2,
+   "priority": 9,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Fogo: impacto do meteoro.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_fire_hit_01.wav",
+    "res://assets/audio/sfx/combat/sfx_fire_hit_02.wav"
+   ]
+  },
+  {
+   "id": "card.air_cast",
+   "source": "SFX_049",
+   "bus": "Player",
+   "volume_db": -3.5,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 0.06,
+   "max_voices": 3,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Ar: lancamento.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_air_cast_01.wav",
+    "res://assets/audio/sfx/combat/sfx_air_cast_02.wav"
+   ]
+  },
+  {
+   "id": "card.air_hit",
+   "source": "SFX_050",
+   "bus": "Combat",
+   "volume_db": -1.0,
+   "pitch_min": 0.95,
+   "pitch_max": 1.05,
+   "cooldown": 0.05,
+   "max_voices": 3,
+   "priority": 8,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Ar: impacto.",
+   "variants": [
+    "res://assets/audio/sfx/combat/sfx_air_hit_01.wav",
+    "res://assets/audio/sfx/combat/sfx_air_hit_02.wav"
+   ]
+  },
+  {
+   "id": "enemy.alert",
+   "source": "SFX_025",
+   "bus": "Combat",
+   "volume_db": -8.0,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 1.5,
+   "max_voices": 2,
+   "priority": 6,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Inimigo passa a ver o jogador (uma vez por transicao).",
+   "variants": [
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_alert_01.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_alert_02.wav"
+   ]
+  },
+  {
+   "id": "enemy.charge",
+   "source": "SFX_022",
+   "bus": "Combat",
+   "volume_db": -8.5,
+   "pitch_min": 0.98,
+   "pitch_max": 1.02,
+   "cooldown": 0.3,
+   "max_voices": 3,
+   "priority": 7,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Inicio da antecipacao de ataque do inimigo.",
+   "variants": [
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_charge_01.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_charge_02.wav"
+   ]
+  },
+  {
+   "id": "enemy.cast",
+   "source": "SFX_023",
+   "bus": "Combat",
+   "volume_db": -11.5,
+   "pitch_min": 0.95,
+   "pitch_max": 1.05,
+   "cooldown": 0.08,
+   "max_voices": 3,
+   "priority": 6,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Projetil hostil criado.",
+   "variants": [
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_cast_01.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_cast_02.wav"
+   ]
+  },
+  {
+   "id": "enemy.swipe",
+   "source": "SFX_024",
+   "bus": "Combat",
+   "volume_db": -1.5,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.15,
+   "max_voices": 2,
+   "priority": 7,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Golpe corpo a corpo (janela de ataque).",
+   "variants": [
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_swipe_01.wav",
+    "res://assets/audio/sfx/enemies/sfx_void_enemy_swipe_02.wav"
+   ]
+  },
+  {
+   "id": "boss.appear",
+   "source": "SFX_026",
+   "bus": "Combat",
+   "volume_db": -7.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Apresentacao do Monstro corrompido.",
+   "variants": [
+    "res://assets/audio/sfx/boss/sfx_void_boss_appear_01.wav"
+   ]
+  },
+  {
+   "id": "boss.charge",
+   "source": "SFX_027",
+   "bus": "Combat",
+   "volume_db": -8.5,
+   "pitch_min": 0.98,
+   "pitch_max": 1.02,
+   "cooldown": 0.4,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Antecipacao de um ataque pesado do chefe.",
+   "variants": [
+    "res://assets/audio/sfx/boss/sfx_void_boss_charge_01.wav",
+    "res://assets/audio/sfx/boss/sfx_void_boss_charge_02.wav"
+   ]
+  },
+  {
+   "id": "boss.slam",
+   "source": "SFX_028",
+   "bus": "Combat",
+   "volume_db": -8.5,
+   "pitch_min": 0.97,
+   "pitch_max": 1.03,
+   "cooldown": 0.25,
+   "max_voices": 2,
+   "priority": 9,
+   "spatial": true,
+   "plays_when_paused": false,
+   "note": "Impacto pesado do chefe (investida/golpe/leque).",
+   "variants": [
+    "res://assets/audio/sfx/boss/sfx_void_boss_slam_01.wav",
+    "res://assets/audio/sfx/boss/sfx_void_boss_slam_02.wav"
+   ]
+  },
+  {
+   "id": "boss.death",
+   "source": "SFX_029",
+   "bus": "Combat",
+   "volume_db": -6.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Derrota do chefe (uma vez).",
+   "variants": [
+    "res://assets/audio/sfx/boss/sfx_void_boss_death_01.wav"
+   ]
+  },
+  {
+   "id": "monster.awaken",
+   "source": "SFX_030",
+   "bus": "Player",
+   "volume_db": -1.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Despertar narrativo do Monstro (integracao da sombra).",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_monster_awakening_01.wav"
+   ]
+  },
+  {
+   "id": "monster.ultimate_start",
+   "source": "SFX_031",
+   "bus": "Player",
+   "volume_db": -3.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Ativacao da Ultimate (Q).",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_monster_ultimate_start_01.wav",
+    "res://assets/audio/sfx/player/sfx_monster_ultimate_start_02.wav"
+   ]
+  },
+  {
+   "id": "monster.swipe",
+   "source": "SFX_032",
+   "bus": "Player",
+   "volume_db": -5.0,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.12,
+   "max_voices": 2,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Golpe do Maguinho transformado.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_monster_swipe_01.wav",
+    "res://assets/audio/sfx/player/sfx_monster_swipe_02.wav",
+    "res://assets/audio/sfx/player/sfx_monster_swipe_03.wav"
+   ]
+  },
+  {
+   "id": "monster.footstep",
+   "source": "SFX_033",
+   "bus": "Player",
+   "volume_db": -0.5,
+   "pitch_min": 0.94,
+   "pitch_max": 1.06,
+   "cooldown": 0.2,
+   "max_voices": 2,
+   "priority": 4,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Passo do Maguinho transformado.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_monster_footstep_01.wav",
+    "res://assets/audio/sfx/player/sfx_monster_footstep_02.wav",
+    "res://assets/audio/sfx/player/sfx_monster_footstep_03.wav"
+   ]
+  },
+  {
+   "id": "monster.ultimate_end",
+   "source": "SFX_034",
+   "bus": "Player",
+   "volume_db": -1.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Retorno a forma normal.",
+   "variants": [
+    "res://assets/audio/sfx/player/sfx_monster_ultimate_end_01.wav",
+    "res://assets/audio/sfx/player/sfx_monster_ultimate_end_02.wav"
+   ]
+  },
+  {
+   "id": "world.area_clear",
+   "source": "SFX_016",
+   "bus": "SFX",
+   "volume_db": 0.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 2.0,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Area limpa (uma vez, apos o ultimo inimigo previsto).",
+   "variants": [
+    "res://assets/audio/sfx/world/sfx_area_clear_01.wav",
+    "res://assets/audio/sfx/world/sfx_area_clear_02.wav"
+   ]
+  },
+  {
+   "id": "world.upgrade",
+   "source": "SFX_017",
+   "bus": "SFX",
+   "volume_db": -1.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.5,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Aprimoramento efetivamente concedido.",
+   "variants": [
+    "res://assets/audio/sfx/world/sfx_upgrade_acquire_01.wav",
+    "res://assets/audio/sfx/world/sfx_upgrade_acquire_02.wav"
+   ]
+  },
+  {
+   "id": "world.portal_open",
+   "source": "SFX_018",
+   "bus": "SFX",
+   "volume_db": -1.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 1.0,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Portal para outro mundo torna-se acessivel.",
+   "variants": [
+    "res://assets/audio/sfx/world/sfx_portal_open_01.wav",
+    "res://assets/audio/sfx/world/sfx_portal_open_02.wav"
+   ]
+  },
+  {
+   "id": "world.portal_traverse",
+   "source": "SFX_019",
+   "bus": "SFX",
+   "volume_db": -2.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 1.0,
+   "max_voices": 1,
+   "priority": 9,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Travessia de portal entre MUNDOS (nunca de ponte entre regioes).",
+   "variants": [
+    "res://assets/audio/sfx/world/sfx_portal_traverse_01.wav",
+    "res://assets/audio/sfx/world/sfx_portal_traverse_02.wav"
+   ]
+  },
+  {
+   "id": "story.awakening",
+   "source": "SFX_051",
+   "bus": "SFX",
+   "volume_db": 9.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Despertar do Maguinho.",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_awakening_01.wav"
+   ]
+  },
+  {
+   "id": "story.first_card",
+   "source": "SFX_052",
+   "bus": "SFX",
+   "volume_db": 0.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Descoberta da primeira carta.",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_first_card_01.wav"
+   ]
+  },
+  {
+   "id": "story.lilia",
+   "source": "SFX_053",
+   "bus": "SFX",
+   "volume_db": -1.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 1.0,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Interacao com a Lilia.",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_lilia_01.wav"
+   ]
+  },
+  {
+   "id": "story.secret",
+   "source": "SFX_054",
+   "bus": "SFX",
+   "volume_db": 6.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 1.0,
+   "max_voices": 1,
+   "priority": 8,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Segredo revelado.",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_secret_01.wav"
+   ]
+  },
+  {
+   "id": "story.purification",
+   "source": "SFX_055",
+   "bus": "SFX",
+   "volume_db": -2.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Purificacao do Monstro.",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_purification_01.wav"
+   ]
+  },
+  {
+   "id": "story.void_complete",
+   "source": "SFX_056",
+   "bus": "SFX",
+   "volume_db": -1.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 10,
+   "spatial": false,
+   "plays_when_paused": false,
+   "note": "Conclusao do Mundo do Vazio (portal revelado).",
+   "variants": [
+    "res://assets/audio/sfx/narrative/sfx_story_void_complete_01.wav"
+   ]
+  },
+  {
+   "id": "ui.inventory_open",
+   "source": "SFX_014",
+   "bus": "UI",
+   "volume_db": -3.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.15,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Inventario/pausa abre (uma vez).",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_inventory_open_01.wav",
+    "res://assets/audio/sfx/ui/sfx_inventory_open_02.wav"
+   ]
+  },
+  {
+   "id": "ui.inventory_close",
+   "source": "SFX_015",
+   "bus": "UI",
+   "volume_db": -4.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.15,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Inventario/pausa fecha (uma vez).",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_inventory_close_01.wav",
+    "res://assets/audio/sfx/ui/sfx_inventory_close_02.wav"
+   ]
+  },
+  {
+   "id": "ui.card_pick",
+   "source": "SFX_006",
+   "bus": "UI",
+   "volume_db": -7.5,
+   "pitch_min": 0.96,
+   "pitch_max": 1.04,
+   "cooldown": 0.08,
+   "max_voices": 2,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Pegar/distribuir carta na mesa do inventario e na preparacao do baralho (toca com o jogo pausado).",
+   "variants": [
+    "res://assets/audio/sfx/cards/sfx_card_select_01.wav",
+    "res://assets/audio/sfx/cards/sfx_card_select_02.wav"
+   ]
+  },
+  {
+   "id": "ui.navigate",
+   "source": "SFX_035",
+   "bus": "UI",
+   "volume_db": -9.0,
+   "pitch_min": 0.98,
+   "pitch_max": 1.02,
+   "cooldown": 0.05,
+   "max_voices": 1,
+   "priority": 4,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Navegacao entre opcoes.",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_navigate_01.wav"
+   ]
+  },
+  {
+   "id": "ui.confirm",
+   "source": "SFX_036",
+   "bus": "UI",
+   "volume_db": -4.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.1,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Confirmar.",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_confirm_01.wav",
+    "res://assets/audio/sfx/ui/sfx_ui_confirm_02.wav"
+   ]
+  },
+  {
+   "id": "ui.cancel",
+   "source": "SFX_037",
+   "bus": "UI",
+   "volume_db": -5.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.1,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Cancelar.",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_cancel_01.wav",
+    "res://assets/audio/sfx/ui/sfx_ui_cancel_02.wav"
+   ]
+  },
+  {
+   "id": "ui.unavailable",
+   "source": "SFX_038",
+   "bus": "UI",
+   "volume_db": -4.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.15,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Acao indisponivel.",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_unavailable_01.wav",
+    "res://assets/audio/sfx/ui/sfx_ui_unavailable_02.wav"
+   ]
+  },
+  {
+   "id": "ui.pause",
+   "source": "SFX_039",
+   "bus": "UI",
+   "volume_db": -0.5,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.3,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Pausa (uso: menus de pausa legados; o inventario usa ui.inventory_*).",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_pause_01.wav"
+   ]
+  },
+  {
+   "id": "ui.resume",
+   "source": "SFX_040",
+   "bus": "UI",
+   "volume_db": -3.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0.3,
+   "max_voices": 1,
+   "priority": 6,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Retomar.",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_resume_01.wav"
+   ]
+  },
+  {
+   "id": "ui.results",
+   "source": "SFX_042",
+   "bus": "UI",
+   "volume_db": -2.0,
+   "pitch_min": 1,
+   "pitch_max": 1,
+   "cooldown": 0,
+   "max_voices": 1,
+   "priority": 7,
+   "spatial": false,
+   "plays_when_paused": true,
+   "note": "Revelacao de resultados (tela final).",
+   "variants": [
+    "res://assets/audio/sfx/ui/sfx_ui_results_01.wav",
+    "res://assets/audio/sfx/ui/sfx_ui_results_02.wav"
+   ]
+  }
+ ],
+ "themes": [
+  {
+   "id": "void_echoes",
+   "source": "MUS_001",
+   "bus": "Music",
+   "volume_db": -10.0,
+   "loop": true,
+   "loop_offset": 6.782125,
+   "note": "Ecos do Vazio: introducao 0..loop_offset, depois laco de 12 compassos (70 BPM).",
+   "layers": [
+    "res://assets/audio/music/void/mus_void_echoes_master_01.ogg"
+   ]
+  },
+  {
+   "id": "main_theme",
+   "source": "MUS_002",
+   "bus": "Music",
+   "volume_db": -5.0,
+   "loop": true,
+   "loop_offset": 5.375,
+   "note": "Tema principal (tela inicial).",
+   "layers": [
+    "res://assets/audio/music/menu/mus_main_theme_master_01.ogg"
+   ]
+  },
+  {
+   "id": "ending_beyond",
+   "source": "MUS_003",
+   "bus": "Music",
+   "volume_db": -3.5,
+   "loop": false,
+   "loop_offset": 0.0,
+   "note": "Alem do Vazio: encerramento da demo, reproducao unica.",
+   "layers": [
+    "res://assets/audio/music/ending/mus_beyond_void_master_01.ogg"
+   ]
+  },
+  {
+   "id": "void_ambience",
+   "source": "AMB_001",
+   "bus": "Ambience",
+   "volume_db": -19.0,
+   "loop": true,
+   "loop_offset": 0.0,
+   "note": "Atmosfera do Vazio: laco continuo sob a musica.",
+   "layers": [
+    "res://assets/audio/ambience/void/amb_void_loop_01.ogg"
+   ]
+  }
+ ]
+}

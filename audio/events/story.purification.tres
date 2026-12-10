@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_t5gyv"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/narrative/sfx_story_purification_01.wav" id="2_hp262"]
+
+[resource]
+script = ExtResource("1_t5gyv")
+id = &"story.purification"
+note = "Purificacao do Monstro."
+source = "SFX_055"
+variants = Array[AudioStream]([ExtResource("2_hp262")])
+variant_gain_db = PackedFloat32Array()
+volume_db = -2.5
+max_voices = 1
+priority = 10

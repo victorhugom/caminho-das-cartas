@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_uxu5g"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_cast_01.wav" id="2_k7tne"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_cast_02.wav" id="3_o0uyp"]
+
+[resource]
+script = ExtResource("1_uxu5g")
+id = &"enemy.cast"
+note = "Projetil hostil criado."
+source = "SFX_023"
+variants = Array[AudioStream]([ExtResource("2_k7tne"), ExtResource("3_o0uyp")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -11.5
+pitch_min = 0.95
+pitch_max = 1.05
+cooldown = 0.08
+max_voices = 3
+priority = 6
+spatial = true

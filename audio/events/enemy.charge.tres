@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_2wtku"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_charge_01.wav" id="2_0f0dk"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_charge_02.wav" id="3_wfm41"]
+
+[resource]
+script = ExtResource("1_2wtku")
+id = &"enemy.charge"
+note = "Inicio da antecipacao de ataque do inimigo."
+source = "SFX_022"
+variants = Array[AudioStream]([ExtResource("2_0f0dk"), ExtResource("3_wfm41")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -8.5
+pitch_min = 0.98
+pitch_max = 1.02
+cooldown = 0.3
+max_voices = 3
+priority = 7
+spatial = true

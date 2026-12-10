@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_cllns"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_select_01.wav" id="2_5ytrl"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_select_02.wav" id="3_6gu6d"]
+
+[resource]
+script = ExtResource("1_cllns")
+id = &"card.select"
+note = "Selecao valida de carta na mao (tecla 1-3)."
+source = "SFX_006"
+variants = Array[AudioStream]([ExtResource("2_5ytrl"), ExtResource("3_6gu6d")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -7.5
+pitch_min = 0.98
+pitch_max = 1.02
+cooldown = 0.08
+max_voices = 1
+priority = 6

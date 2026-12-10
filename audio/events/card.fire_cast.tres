@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_2mdld"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_fire_cast_01.wav" id="2_broes"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_fire_cast_02.wav" id="3_ahm1s"]
+
+[resource]
+script = ExtResource("1_2mdld")
+id = &"card.fire_cast"
+note = "Fogo: conjuracao do meteoro."
+source = "SFX_047"
+variants = Array[AudioStream]([ExtResource("2_broes"), ExtResource("3_ahm1s")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -5.0
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 0.1
+max_voices = 1
+priority = 7

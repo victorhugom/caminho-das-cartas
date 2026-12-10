@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_1rgf0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_confirm_01.wav" id="2_eplsg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_confirm_02.wav" id="3_5l7pq"]
+
+[resource]
+script = ExtResource("1_1rgf0")
+id = &"ui.confirm"
+note = "Confirmar."
+source = "SFX_036"
+variants = Array[AudioStream]([ExtResource("2_eplsg"), ExtResource("3_5l7pq")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -4.0
+cooldown = 0.1
+max_voices = 1
+priority = 6
+plays_when_paused = true

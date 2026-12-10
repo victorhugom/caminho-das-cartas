@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_q1ppx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_acquire_01.wav" id="2_gtvlh"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_acquire_02.wav" id="3_duam6"]
+
+[resource]
+script = ExtResource("1_q1ppx")
+id = &"card.acquire"
+note = "Carta realmente adquirida."
+source = "SFX_007"
+variants = Array[AudioStream]([ExtResource("2_gtvlh"), ExtResource("3_duam6")])
+variant_gain_db = PackedFloat32Array()
+cooldown = 0.2
+max_voices = 1
+priority = 8

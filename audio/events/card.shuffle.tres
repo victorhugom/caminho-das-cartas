@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_2hf15"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_shuffle_01.wav" id="2_768lf"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_shuffle_02.wav" id="3_anshk"]
+
+[resource]
+script = ExtResource("1_2hf15")
+id = &"card.shuffle"
+note = "Embaralhar confirmado no inventario."
+source = "SFX_013"
+variants = Array[AudioStream]([ExtResource("2_768lf"), ExtResource("3_anshk")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -2.5
+cooldown = 0.2
+max_voices = 1
+priority = 6
+plays_when_paused = true

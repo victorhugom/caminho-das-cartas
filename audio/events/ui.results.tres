@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_g5di7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_results_01.wav" id="2_52jdy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_results_02.wav" id="3_jqqxt"]
+
+[resource]
+script = ExtResource("1_g5di7")
+id = &"ui.results"
+note = "Revelacao de resultados (tela final)."
+source = "SFX_042"
+variants = Array[AudioStream]([ExtResource("2_52jdy"), ExtResource("3_jqqxt")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -2.0
+max_voices = 1
+priority = 7
+plays_when_paused = true

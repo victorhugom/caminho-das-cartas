@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_dm4w0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_pause_01.wav" id="2_odp1o"]
+
+[resource]
+script = ExtResource("1_dm4w0")
+id = &"ui.pause"
+note = "Pausa (uso: menus de pausa legados; o inventario usa ui.inventory_*)."
+source = "SFX_039"
+variants = Array[AudioStream]([ExtResource("2_odp1o")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -0.5
+cooldown = 0.3
+max_voices = 1
+priority = 6
+plays_when_paused = true

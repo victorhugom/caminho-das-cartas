@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_af75i"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_water_cast_01.wav" id="2_0a8ps"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_water_cast_02.wav" id="3_6b145"]
+
+[resource]
+script = ExtResource("1_af75i")
+id = &"card.water_cast"
+note = "Agua: lancamento."
+source = "SFX_045"
+variants = Array[AudioStream]([ExtResource("2_0a8ps"), ExtResource("3_6b145")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 0.06
+max_voices = 3
+priority = 7

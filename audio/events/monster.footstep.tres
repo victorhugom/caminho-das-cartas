@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_n6j85"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_footstep_01.wav" id="2_lm2bn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_footstep_02.wav" id="3_6g7wl"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_monster_footstep_03.wav" id="4_dq17n"]
+
+[resource]
+script = ExtResource("1_n6j85")
+id = &"monster.footstep"
+note = "Passo do Maguinho transformado."
+source = "SFX_033"
+variants = Array[AudioStream]([ExtResource("2_lm2bn"), ExtResource("3_6g7wl"), ExtResource("4_dq17n")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -0.5
+pitch_min = 0.94
+pitch_max = 1.06
+cooldown = 0.2
+priority = 4

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_mto7t"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_air_cast_01.wav" id="2_36t41"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_air_cast_02.wav" id="3_xvcc8"]
+
+[resource]
+script = ExtResource("1_mto7t")
+id = &"card.air_cast"
+note = "Ar: lancamento."
+source = "SFX_049"
+variants = Array[AudioStream]([ExtResource("2_36t41"), ExtResource("3_xvcc8")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -3.5
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 0.06
+max_voices = 3
+priority = 7

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicTheme" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/void/amb_void_loop_01.ogg" id="1_63nyh"]
+[ext_resource type="Script" path="res://audio/music_theme.gd" id="2_2vhi6"]
+
+[resource]
+script = ExtResource("2_2vhi6")
+id = &"void_ambience"
+note = "Atmosfera do Vazio: laco continuo sob a musica."
+bus = &"Ambience"
+layers = Array[AudioStream]([ExtResource("1_63nyh")])
+volume_db = -19.0

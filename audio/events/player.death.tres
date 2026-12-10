@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_3ckij"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_death_01.wav" id="2_ggcbe"]
+
+[resource]
+script = ExtResource("1_3ckij")
+id = &"player.death"
+note = "Morte do Maguinho."
+source = "SFX_041"
+variants = Array[AudioStream]([ExtResource("2_ggcbe")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = 2.5
+max_voices = 1
+priority = 10

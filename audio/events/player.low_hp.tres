@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_w43n6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_low_hp_01.wav" id="2_sru1t"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_low_hp_02.wav" id="3_bd6gt"]
+
+[resource]
+script = ExtResource("1_w43n6")
+id = &"player.low_hp"
+note = "Cruzou para vida critica (histerese: 6 s)."
+source = "SFX_021"
+variants = Array[AudioStream]([ExtResource("2_sru1t"), ExtResource("3_bd6gt")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -1.0
+cooldown = 6.0
+max_voices = 1
+priority = 9

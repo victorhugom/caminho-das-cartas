@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_715lo"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_earth_hit_01.wav" id="2_r4ftk"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_earth_hit_02.wav" id="3_6pask"]
+
+[resource]
+script = ExtResource("1_715lo")
+id = &"card.earth_hit"
+note = "Terra: espinho atinge."
+source = "SFX_044"
+variants = Array[AudioStream]([ExtResource("2_r4ftk"), ExtResource("3_6pask")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -9.0
+pitch_min = 0.94
+pitch_max = 1.06
+cooldown = 0.07
+max_voices = 3
+priority = 8
+spatial = true

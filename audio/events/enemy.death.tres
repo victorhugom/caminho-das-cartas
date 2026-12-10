@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_jnim7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_death_01.wav" id="2_mdk4y"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_death_02.wav" id="3_2sldw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemies/sfx_void_enemy_death_03.wav" id="4_chta3"]
+
+[resource]
+script = ExtResource("1_jnim7")
+id = &"enemy.death"
+note = "Transicao unica do inimigo para a morte (nao repete no despawn)."
+source = "SFX_005"
+variants = Array[AudioStream]([ExtResource("2_mdk4y"), ExtResource("3_2sldw"), ExtResource("4_chta3")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -6.5
+pitch_min = 0.94
+pitch_max = 1.06
+cooldown = 0.05
+max_voices = 3
+priority = 7
+spatial = true

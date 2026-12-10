@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_he4l1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_select_01.wav" id="2_a7ewi"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cards/sfx_card_select_02.wav" id="3_jol55"]
+
+[resource]
+script = ExtResource("1_he4l1")
+id = &"ui.card_pick"
+note = "Pegar/distribuir carta na mesa do inventario e na preparacao do baralho (toca com o jogo pausado)."
+source = "SFX_006"
+variants = Array[AudioStream]([ExtResource("2_a7ewi"), ExtResource("3_jol55")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -7.5
+pitch_min = 0.96
+pitch_max = 1.04
+cooldown = 0.08
+priority = 6
+plays_when_paused = true

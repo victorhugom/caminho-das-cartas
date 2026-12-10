@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_3hkq5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_unavailable_01.wav" id="2_atn2e"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_unavailable_02.wav" id="3_7i7yf"]
+
+[resource]
+script = ExtResource("1_3hkq5")
+id = &"ui.unavailable"
+note = "Acao indisponivel."
+source = "SFX_038"
+variants = Array[AudioStream]([ExtResource("2_atn2e"), ExtResource("3_7i7yf")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -4.0
+cooldown = 0.15
+max_voices = 1
+priority = 6
+plays_when_paused = true

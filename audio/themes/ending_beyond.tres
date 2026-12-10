@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicTheme" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/music/ending/mus_beyond_void_master_01.ogg" id="1_mflhc"]
+[ext_resource type="Script" path="res://audio/music_theme.gd" id="2_2txi2"]
+
+[resource]
+script = ExtResource("2_2txi2")
+id = &"ending_beyond"
+note = "Alem do Vazio: encerramento da demo, reproducao unica."
+layers = Array[AudioStream]([ExtResource("1_mflhc")])
+loop = false
+volume_db = -3.5

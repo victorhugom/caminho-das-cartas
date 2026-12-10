@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_03wvu"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_hit_enemy_01.wav" id="2_ik37t"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_hit_enemy_02.wav" id="3_dmvpg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_hit_enemy_03.wav" id="4_4x2y2"]
+
+[resource]
+script = ExtResource("1_03wvu")
+id = &"combat.hit_enemy"
+note = "Projetil do jogador atinge um inimigo (um som por projetil)."
+source = "SFX_002"
+variants = Array[AudioStream]([ExtResource("2_ik37t"), ExtResource("3_dmvpg"), ExtResource("4_4x2y2")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -5.0
+pitch_min = 0.93
+pitch_max = 1.07
+cooldown = 0.04
+max_voices = 4
+priority = 8
+spatial = true

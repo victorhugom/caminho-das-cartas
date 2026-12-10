@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_6etsa"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_dash_01.wav" id="2_q0exy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_dash_02.wav" id="3_ld4gw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_dash_03.wav" id="4_cuteb"]
+
+[resource]
+script = ExtResource("1_6etsa")
+id = &"player.dash"
+note = "Esquiva realmente executada."
+source = "SFX_012"
+variants = Array[AudioStream]([ExtResource("2_q0exy"), ExtResource("3_ld4gw"), ExtResource("4_cuteb")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -13.0
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 0.1
+max_voices = 1
+priority = 6

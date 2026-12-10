@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_2dcyo"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_cancel_01.wav" id="2_v7vfg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_cancel_02.wav" id="3_5goxr"]
+
+[resource]
+script = ExtResource("1_2dcyo")
+id = &"ui.cancel"
+note = "Cancelar."
+source = "SFX_037"
+variants = Array[AudioStream]([ExtResource("2_v7vfg"), ExtResource("3_5goxr")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -5.0
+cooldown = 0.1
+max_voices = 1
+priority = 6
+plays_when_paused = true

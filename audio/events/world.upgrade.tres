@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_hveg2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_upgrade_acquire_01.wav" id="2_a8u2c"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_upgrade_acquire_02.wav" id="3_f2o5f"]
+
+[resource]
+script = ExtResource("1_hveg2")
+id = &"world.upgrade"
+note = "Aprimoramento efetivamente concedido."
+source = "SFX_017"
+variants = Array[AudioStream]([ExtResource("2_a8u2c"), ExtResource("3_f2o5f")])
+variant_gain_db = PackedFloat32Array()
+volume_db = -1.0
+cooldown = 0.5
+max_voices = 1
+priority = 9

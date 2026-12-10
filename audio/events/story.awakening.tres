@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_gfv8q"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/narrative/sfx_story_awakening_01.wav" id="2_6q5r4"]
+
+[resource]
+script = ExtResource("1_gfv8q")
+id = &"story.awakening"
+note = "Despertar do Maguinho."
+source = "SFX_051"
+variants = Array[AudioStream]([ExtResource("2_6q5r4")])
+variant_gain_db = PackedFloat32Array()
+volume_db = 9.0
+max_voices = 1
+priority = 8

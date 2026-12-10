@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_75kw8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_inventory_close_01.wav" id="2_uon8c"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_inventory_close_02.wav" id="3_2mfbm"]
+
+[resource]
+script = ExtResource("1_75kw8")
+id = &"ui.inventory_close"
+note = "Inventario/pausa fecha (uma vez)."
+source = "SFX_015"
+variants = Array[AudioStream]([ExtResource("2_uon8c"), ExtResource("3_2mfbm")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -4.5
+cooldown = 0.15
+max_voices = 1
+priority = 6
+plays_when_paused = true

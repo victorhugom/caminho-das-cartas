@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_qbluh"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/resources/sfx_mana_pickup_01.wav" id="2_uqev1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/resources/sfx_mana_pickup_02.wav" id="3_e0qe1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/resources/sfx_mana_pickup_03.wav" id="4_y4pnt"]
+
+[resource]
+script = ExtResource("1_qbluh")
+id = &"mana.pickup"
+note = "Mana realmente adicionada por um orbe coletado."
+source = "SFX_009"
+variants = Array[AudioStream]([ExtResource("2_uqev1"), ExtResource("3_e0qe1"), ExtResource("4_y4pnt")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -2.5
+pitch_min = 0.98
+pitch_max = 1.02
+cooldown = 0.08

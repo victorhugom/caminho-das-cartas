@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_1vqy6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boss/sfx_void_boss_slam_01.wav" id="2_yijgi"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boss/sfx_void_boss_slam_02.wav" id="3_irg4o"]
+
+[resource]
+script = ExtResource("1_1vqy6")
+id = &"boss.slam"
+note = "Impacto pesado do chefe (investida/golpe/leque)."
+source = "SFX_028"
+variants = Array[AudioStream]([ExtResource("2_yijgi"), ExtResource("3_irg4o")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Combat"
+volume_db = -8.5
+pitch_min = 0.97
+pitch_max = 1.03
+cooldown = 0.25
+priority = 9
+spatial = true

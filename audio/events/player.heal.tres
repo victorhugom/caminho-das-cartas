@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_lnqfw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_heal_01.wav" id="2_4vswj"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_heal_02.wav" id="3_6ugjq"]
+
+[resource]
+script = ExtResource("1_lnqfw")
+id = &"player.heal"
+note = "Cura efetiva (carta de vida)."
+source = "SFX_020"
+variants = Array[AudioStream]([ExtResource("2_4vswj"), ExtResource("3_6ugjq")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = 5.0
+cooldown = 0.3
+max_voices = 1
+priority = 8

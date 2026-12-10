@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_vamr1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_navigate_01.wav" id="2_l4cxi"]
+
+[resource]
+script = ExtResource("1_vamr1")
+id = &"ui.navigate"
+note = "Navegacao entre opcoes."
+source = "SFX_035"
+variants = Array[AudioStream]([ExtResource("2_l4cxi")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -9.0
+pitch_min = 0.98
+pitch_max = 1.02
+cooldown = 0.05
+max_voices = 1
+priority = 4
+plays_when_paused = true

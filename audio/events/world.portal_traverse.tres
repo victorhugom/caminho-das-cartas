@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_urf2t"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_portal_traverse_01.wav" id="2_epvlt"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_portal_traverse_02.wav" id="3_2ip77"]
+
+[resource]
+script = ExtResource("1_urf2t")
+id = &"world.portal_traverse"
+note = "Travessia de portal entre MUNDOS (nunca de ponte entre regioes)."
+source = "SFX_019"
+variants = Array[AudioStream]([ExtResource("2_epvlt"), ExtResource("3_2ip77")])
+variant_gain_db = PackedFloat32Array()
+volume_db = -2.0
+cooldown = 1.0
+max_voices = 1
+priority = 9

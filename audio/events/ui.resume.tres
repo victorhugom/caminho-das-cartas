@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_ugamq"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui/sfx_ui_resume_01.wav" id="2_dy3gw"]
+
+[resource]
+script = ExtResource("1_ugamq")
+id = &"ui.resume"
+note = "Retomar."
+source = "SFX_040"
+variants = Array[AudioStream]([ExtResource("2_dy3gw")])
+variant_gain_db = PackedFloat32Array()
+bus = &"UI"
+volume_db = -3.0
+cooldown = 0.3
+max_voices = 1
+priority = 6
+plays_when_paused = true

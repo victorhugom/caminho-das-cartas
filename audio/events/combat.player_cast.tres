@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_o8s5u"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_cast_01.wav" id="2_u1g1s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_cast_02.wav" id="3_h0vsk"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_cast_03.wav" id="4_8fo37"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/combat/sfx_void_cast_04.wav" id="5_r35on"]
+
+[resource]
+script = ExtResource("1_o8s5u")
+id = &"combat.player_cast"
+note = "Disparo basico: projetil realmente criado pela carta (nunca no tiro recusado)."
+source = "SFX_001"
+variants = Array[AudioStream]([ExtResource("2_u1g1s"), ExtResource("3_h0vsk"), ExtResource("4_8fo37"), ExtResource("5_r35on")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -2.5
+pitch_min = 0.95
+pitch_max = 1.05
+cooldown = 0.06
+max_voices = 3
+priority = 7

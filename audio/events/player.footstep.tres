@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_ddjx3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_footstep_02.wav" id="2_cw0gc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player/sfx_player_footstep_03.wav" id="3_ydpki"]
+
+[resource]
+script = ExtResource("1_ddjx3")
+id = &"player.footstep"
+note = "Passo do Maguinho enquanto ha deslocamento real."
+source = "SFX_011"
+variants = Array[AudioStream]([ExtResource("2_cw0gc"), ExtResource("3_ydpki")])
+variant_gain_db = PackedFloat32Array()
+bus = &"Player"
+volume_db = -9.5
+pitch_min = 0.92
+pitch_max = 1.08
+cooldown = 0.16
+priority = 2

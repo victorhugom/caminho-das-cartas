@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_rtgla"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_portal_open_01.wav" id="2_xxreg"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/world/sfx_portal_open_02.wav" id="3_kvtoi"]
+
+[resource]
+script = ExtResource("1_rtgla")
+id = &"world.portal_open"
+note = "Portal para outro mundo torna-se acessivel."
+source = "SFX_018"
+variants = Array[AudioStream]([ExtResource("2_xxreg"), ExtResource("3_kvtoi")])
+variant_gain_db = PackedFloat32Array()
+volume_db = -1.5
+cooldown = 1.0
+max_voices = 1
+priority = 9

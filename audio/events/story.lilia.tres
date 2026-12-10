@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_7bhop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/narrative/sfx_story_lilia_01.wav" id="2_l3utb"]
+
+[resource]
+script = ExtResource("1_7bhop")
+id = &"story.lilia"
+note = "Interacao com a Lilia."
+source = "SFX_053"
+variants = Array[AudioStream]([ExtResource("2_l3utb")])
+variant_gain_db = PackedFloat32Array()
+volume_db = -1.5
+cooldown = 1.0
+max_voices = 1
+priority = 6
