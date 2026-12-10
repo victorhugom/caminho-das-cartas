@@ -74,6 +74,8 @@ func test_variants_never_repeat_back_to_back_and_pitch_stays_in_range() -> void:
 		assert_int(variant).is_not_equal(last)
 		last = variant
 	for voice in GlobalAudio._voices:
+		if voice["id"] != &"combat.player_cast":  # vozes de outros testes tem os proprios limites
+			continue
 		var pitch: float = (voice["node"] as Node).get("pitch_scale")
 		assert_float(pitch).is_between(event.pitch_min, event.pitch_max)
 

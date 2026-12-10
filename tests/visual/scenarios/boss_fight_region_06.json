@@ -130,16 +130,16 @@
       "name": "tentacles_cast_hands"
     },
     {
-      "frame": 346,
+      "frame": 432,
       "name": "tentacle_ground_warnings"
-    },
-    {
-      "frame": 376,
-      "name": "tentacles_emerged"
     },
     {
       "frame": 450,
       "name": "phase3_roar"
+    },
+    {
+      "frame": 462,
+      "name": "tentacles_emerged"
     },
     {
       "frame": 530,
@@ -163,6 +163,11 @@
     }
   ],
   "probes": [
+    {
+      "name": "tentacles",
+      "node": "Enemies/VoidBoss",
+      "prop": "tentacles_spawned"
+    },
     {
       "name": "player_pos",
       "node": "Player",

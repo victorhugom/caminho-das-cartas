@@ -14,6 +14,8 @@
              a tight group, a dispersed group, targets at the 48/192 px range limits with dotted range rings, walking
              targets, a wall with a target behind it, a closed room, live Eyes). Same dummy Eyes as -Earth; the hand is
              Basic, Fire and Earth (keys 1-3).
+  -Audio     debug-only audio playtest (Sprint 11): overlay with the last cues/voices/music state and keys to play and tune
+             any sound event in memory ([ ] pick, \ play, - = volume, ; ' pitch, F8 overlay, F9 print). See docs/audio.md.
   -Ui        debug-only unified playtest of the Sprint 07 UI: HUD (mana under the hearts, 3-card hand), inventory badge and the
              tarot draw (Q). Hand = Fire, Water, Wind; reserve = the rest of the catalog. F1/Shift+F1 damage, F2 heal,
              F3 cooldowns, F4 reserve size 0/1/3/7/9/all, F5 control legend, F9-F12 mana. Rules are the real ones.
@@ -52,6 +54,7 @@ param(
     [switch]$Earth,
     [switch]$Fire,
     [switch]$Ui,
+    [switch]$Audio,
     [switch]$Environment,
     [switch]$Enemy,
     [switch]$World,
@@ -72,6 +75,7 @@ if ($Upgrades) { $godotArgs += "--upgrade-test" }
 if ($Earth) { $godotArgs += "--earth-test" }
 if ($Fire) { $godotArgs += "--fire-test" }
 if ($Ui) { $godotArgs += "--ui-test" }
+if ($Audio) { $godotArgs += "--audio-test" }
 if ($Environment) { $godotArgs += "--environment-test" }
 if ($Enemy) { $godotArgs += "--enemy-test" }
 if ($World -or $Route) { $godotArgs += "--world-test" }
