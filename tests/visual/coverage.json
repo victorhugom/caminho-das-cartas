@@ -168,6 +168,10 @@
       "scenarios": ["touch_hud_16x9", "touch_hud_20x9", "touch_hud_16x10"]
     },
     {
+      "glob": "gui/inventory_icon.gd",
+      "scenarios": ["polish_card_drops", "touch_hud_20x9"]
+    },
+    {
       "glob": "world/card_drop_view.gd",
       "scenarios": ["polish_card_drops"]
     },

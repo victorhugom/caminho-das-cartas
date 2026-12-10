@@ -147,3 +147,15 @@ func test_the_card_shows_its_charge_lights() -> void:
 func test_the_interact_and_ultimate_buttons_are_contextual() -> void:
 	assert_bool(_controls.button_visible("interact")).is_false()
 	assert_bool(_controls.button_visible("ultimate")).is_false()
+
+
+func test_the_inventory_icon_is_the_android_button_and_the_old_labelled_buttons_are_gone() -> void:
+	assert_bool(TouchControls.BUTTONS.has("inventory")).is_true()
+	assert_str(TouchControls.BUTTONS["inventory"]["action"]).is_equal("ui_draw_cards")
+	assert_bool(TouchControls.BUTTONS.has("pause")).is_false()
+	assert_bool(TouchControls.BUTTONS.has("table")).is_false()
+	assert_bool(_controls.layout.has("inventory")).is_true()
+	# the desktop text box/keycap is not built on touch (the icon button is the shortcut)
+	_player.ability_hud._refresh()
+	assert_object(_player.ability_hud.get_node_or_null("Root/InventoryBadge")).is_not_null()
+	assert_bool((_player.ability_hud.get_node("Root/InventoryBadge") as Control).visible).is_false()

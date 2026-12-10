@@ -5,8 +5,8 @@ extends RefCounted
 ## expanded on screens that are not 16:9). Nothing here touches a scene, so the layout is testable on every ratio.
 ##
 ## Thumb zones: the left thumb owns the movement stick (any free spot of the left half), the right thumb owns the
-## three hand cards, which are also the aim controls (press, drag, release). Pause / table / dodge are small round
-## buttons next to the cards; the ultimate card and the contextual "interact" button sit above them.
+## three hand cards, which are also the aim controls (press, drag, release). The inventory (a tarot-fan icon) and dodge
+## are small round buttons next to the cards; the ultimate card and the contextual "interact" button sit above them.
 
 const CARD_SCALE := 1.25
 const CARD_SIZE := Vector2(88.0, 132.0) * CARD_SCALE
@@ -31,7 +31,7 @@ static func insets(safe: Rect2i, screen: Vector2i, view: Vector2) -> Vector4:
 	return Vector4(left, top, right, bottom)
 
 
-## Every rectangle the touch HUD needs. Keys: area (safe rect), cards (3 Rect2), stick_zone, stick_home, pause, table,
+## Every rectangle the touch HUD needs. Keys: area (safe rect), cards (3 Rect2), stick_zone, stick_home, inventory,
 ## dodge, interact, ultimate (Rect2), mana_origin.
 static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
 	var area := Rect2(inset.x, inset.y, view.x - inset.x - inset.z, view.y - inset.y - inset.w)
@@ -43,9 +43,8 @@ static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
 		cards.append(Rect2(row_left + (CARD_SIZE.x + CARD_GAP) * i, bottom - CARD_SIZE.y, CARD_SIZE.x, CARD_SIZE.y))
 	var d := BUTTON_RADIUS * 2.0
 	var out := {"area": area, "cards": cards}
-	out["pause"] = Rect2(area.end.x - MARGIN - d, area.position.y + MARGIN, d, d)
+	out["inventory"] = Rect2(area.end.x - MARGIN - d, area.position.y + MARGIN, d, d)
 	out["dodge"] = Rect2(row_left - MARGIN - d, bottom - d, d, d)
-	out["table"] = Rect2(row_left - MARGIN - d, bottom - d * 2.0 - 14.0, d, d)
 	out["ultimate"] = Rect2(area.end.x - MARGIN - 88.0, cards[0].position.y - 30.0 - 132.0, 88.0, 132.0)
 	out["interact"] = Rect2(row_left - MARGIN - d * 2.0 - 16.0, bottom - d * 1.6, d * 1.2, d * 1.2)
 	var zone_right := (out["interact"] as Rect2).position.x - 12.0
@@ -60,6 +59,6 @@ static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
 static func solid_rects(layout: Dictionary) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	out.append_array(layout["cards"])
-	for key in ["pause", "dodge", "table", "ultimate", "interact"]:
+	for key in ["inventory", "dodge", "ultimate", "interact"]:
 		out.append(layout[key])
 	return out

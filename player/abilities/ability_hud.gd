@@ -177,23 +177,19 @@ func _build_mana_block() -> Control:
 
 
 func _build_badge() -> Control:
-	var panel := PanelContainer.new()
-	panel.name = "InventoryBadge"
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	panel.offset_right = -UiTokens.MARGIN
-	panel.offset_top = 20.0
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 8)
-	var key := UiTokens.label("Tab", UiTokens.FONT_BODY, UiTokens.GOLD)
-	row.add_child(key)
+	var icon := InventoryIcon.new()  # a fan of tarot backs + a discreet Tab keycap: no permanent instruction text
+	icon.name = "InventoryBadge"
+	icon.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	icon.offset_right = -UiTokens.MARGIN
+	icon.offset_left = -UiTokens.MARGIN - icon.custom_minimum_size.x
+	icon.offset_top = 16.0
+	icon.offset_bottom = 16.0 + icon.custom_minimum_size.y
+	# the old text box is gone; its count only survives as data (tooltip/tests), never drawn
 	capacity_label = UiTokens.label("")
 	capacity_label.name = "Capacity"
-	row.add_child(capacity_label)
-	panel.add_child(row)
-	return panel
+	capacity_label.visible = false
+	icon.add_child(capacity_label)
+	return icon
 
 
 func _build_hand() -> Control:

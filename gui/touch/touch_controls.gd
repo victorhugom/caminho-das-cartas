@@ -27,8 +27,7 @@ var _stick_active := false
 var _insets := Vector4.ZERO
 
 const BUTTONS := {
-	"pause": {"label": "Pausa", "action": "ui_draw_cards"},
-	"table": {"label": "Mesa", "action": "ui_draw_cards"},
+	"inventory": {"label": "", "action": "ui_draw_cards", "icon": "tarot_fan"},  # opens the inventory = the real pause
 	"dodge": {"label": "Esquiva", "action": "ui_dash"},
 	"interact": {"label": "Agir", "action": "ui_interact"},
 	"ultimate": {"label": "", "action": "ui_special_attack"},
@@ -273,6 +272,9 @@ class _Canvas:
 			var r := rect.size.x * 0.5
 			draw_circle(c, r, Color(UiTokens.INK, 0.9 if held else 0.62))
 			draw_arc(c, r, 0.0, TAU, 32, UiTokens.GOLD if held else UiTokens.LINE, 2.0)
+			if TouchControls.BUTTONS[key].has("icon"):
+				InventoryIcon.draw_fan(self, c + Vector2(0, -1), 1.15, 1.0)
+				continue
 			var label: String = TouchControls.BUTTONS[key]["label"]
 			var size := 12 if label.length() > 5 else 14
 			var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_CENTER, -1, size).x
