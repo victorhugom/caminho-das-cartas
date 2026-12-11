@@ -244,3 +244,13 @@ func _wait_ducks_settled() -> void:
 		if settled:
 			return
 		await get_tree().process_frame
+
+
+func test_no_player_starts_by_itself_at_boot() -> void:
+	# the old forest ambience + music.mp3 were autoplay children of GlobalAudio: they sounded for a moment at start-up
+	# (until queue_free), loaded ~13 MB, and fought the MusicDirector. The scene now holds no player at all.
+	for child in GlobalAudio.get_children():
+		if child is AudioStreamPlayer or child is AudioStreamPlayer2D:
+			assert_bool(child.autoplay).is_false()
+	assert_object(GlobalAudio.get_node_or_null("AudioStreamPlayer2D_MUSIC")).is_null()
+	assert_object(GlobalAudio.get_node_or_null("AudioStreamPlayer2D_AMIBENT")).is_null()

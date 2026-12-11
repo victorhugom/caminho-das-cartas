@@ -68,10 +68,6 @@ func _ready() -> void:
 	_rng.randomize()
 	if AudioPlaytest.enabled():
 		add_child(AudioPlaytest.new())  # debug-only: playtest.ps1 -Fresh -Audio
-	for legacy_child in ["AudioStreamPlayer2D_AMIBENT", "AudioStreamPlayer2D_MUSIC"]:
-		var old := get_node_or_null(legacy_child)
-		if old != null:  # a musica/ambiente antigos (floresta) deram lugar aos masters do Vazio (MusicDirector)
-			old.queue_free()
 	_setup_buses()
 	load_settings()
 	music = MusicDirector.new()

@@ -25,9 +25,11 @@ $all = @()
 foreach ($mode in @("windowed", "headless")) {
 for ($i = 1; $i -le $Repeats; $i++) {
     $log = Join-Path $run "perfgame-$Label-$mode-$i.log"
-    $args2 = @("--path", "`"$run`"", "--resolution", "1152x648", "--position", "0,0", "--disable-vsync", "--max-fps", "0", "-s", "res://tests/perf/game_perf.gd")
+    $args2 = @("--path", "`"$run`"", "--resolution", "1152x648", "--position", "-3000,100", "--disable-vsync", "--max-fps", "0", "-s", "res://tests/perf/game_perf.gd")
     if ($mode -eq "headless") { $args2 = @("--headless") + $args2 }
-    $p = Start-Process -FilePath $OMDC.Godot -ArgumentList $args2 -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Minimized
+    # NEVER start the window minimized: Windows throttles a minimized process (EcoQoS) and every CPU number is then
+    # 10-50x worse than real play (found while profiling: physics 45 ms minimized vs 0.7 ms on screen). Off-screen instead.
+    $p = Start-Process -FilePath $OMDC.Godot -ArgumentList $args2 -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Normal
     $peak = 0; $cpu = 0; $sw = [Diagnostics.Stopwatch]::StartNew()
     while (-not $p.HasExited) {
         Start-Sleep -Milliseconds 500
@@ -48,6 +50,6 @@ Write-Host "wrote $out"
 foreach ($mode in @("windowed", "headless")) {
     Write-Host "== $mode (run 1)"
     ($all | Where-Object { $_.mode -eq $mode })[0].phases | Where-Object { $_.phase -ne "transitions" -and $_.mean_ms } |
-        Select-Object phase, mean_ms, p99_ms, physics_ms, nav_ms, render_cpu_ms, gpu_ms, draw_calls, nodes, enemies, static_mb, video_mb | Format-Table -AutoSize
+        Select-Object phase, mean_ms, p99_ms, hitches_over_20ms, warm_nav_max_ms, physics_ms, physics_max_ms, nav_ms, nav_max_ms, render_cpu_ms, gpu_ms, draw_calls, nodes, enemies, static_mb, video_mb | Format-Table -AutoSize
 }
 $all | Select-Object mode, run, wall_s, cpu_s, cpu_pct_of_one_core, peak_ws_mb | Format-Table -AutoSize
