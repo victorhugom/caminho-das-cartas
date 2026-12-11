@@ -4,6 +4,7 @@ class_name Lobby extends Level
 @onready var player: Player = $Player
 
 func _ready() -> void:
+	TileNav.dedupe($Grass as TileMapLayer, $Floor as TileMapLayer)  # floor drawn over grass = stacked nav polygons
 	_update_lilia_call()
 	GlobalAudio.play()
 	super._ready()
