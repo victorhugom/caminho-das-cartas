@@ -60,6 +60,9 @@ func _enter() -> Player:
 	var player := (load(PLAYER_SCENE) as PackedScene).instantiate() as Player
 	player.position = Vector2(400, 400)
 	_holder.add_child(player)
+	# finding an upgrade for the first time plays the discovery reveal, which pauses the world by design (Polish V0.3):
+	# these tests are about the HOLD, so the reveal is configured not to pause here
+	player.ability_hud.card_discovery.config.pause_combat = false
 	return player
 
 

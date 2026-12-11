@@ -115,3 +115,53 @@ func test_an_unknown_id_shows_nothing() -> void:
 	CardDiscoveryOverlay.announce(&"not_a_card", true)
 	assert_bool(_overlay.revealing).is_false()
 	assert_int(_overlay.get_node("Root/Toasts").get_child_count()).is_equal(0)
+
+
+# ---- through the real Player + real pickups ----------------------------------------------------------
+
+
+func _real_player() -> Array:
+	var holder := Node2D.new()
+	holder.scene_file_path = "res://levels/dungeons/dungeon_1.tscn"
+	holder.add_child(Node2D.new())
+	get_tree().root.add_child(holder)
+	var previous := get_tree().current_scene
+	get_tree().current_scene = holder
+	Globals.run = RunState.new_run(AbilityTuning.DEFAULT_LOADOUT, AbilityTuning.PLAYTEST_DECK)
+	var player := (load("res://player/player.tscn") as PackedScene).instantiate() as Player
+	holder.add_child(player)
+	return [holder, player, previous]
+
+
+func _drop(holder: Node, node_name: String) -> PickableCard:
+	var pickable := (
+		(load("res://inventory/pickable_items/pickableCard.tscn") as PackedScene).instantiate() as PickableCard
+	)
+	pickable.name = node_name
+	pickable.item_id = "T_%s" % node_name
+	pickable.card_config = load("res://cards/configs/card_config_fire_shoot.tres")
+	holder.add_child(pickable)
+	return pickable
+
+
+func test_collecting_a_drop_reveals_it_once_then_only_notifies_without_spending_anything() -> void:
+	var setup := _real_player()
+	var holder: Node = setup[0]
+	var player: Player = setup[1]
+	var overlay := player.ability_hud.card_discovery
+	overlay.config.duration = 0.8
+	var mana_before := player.mana.current
+	var owned_before := player.run_cards.owned.size()
+	assert_int(player.collect_pickup(_drop(holder, "A"))).is_equal(PickupResolver.Outcome.GRANTED)
+	assert_array(overlay.reveals_started).contains_exactly([&"fire"])  # first discovery: the reveal
+	assert_int(player.run_cards.owned.size()).is_equal(owned_before + 1)  # added exactly once
+	assert_float(player.mana.current).is_equal(mana_before)  # the reveal is free
+	await await_signal_on(overlay, "reveal_finished", [&"fire"], 4000)
+	# a second copy of the same card: known now, so only the discreet notification
+	assert_int(player.collect_pickup(_drop(holder, "B"))).is_equal(PickupResolver.Outcome.GRANTED)
+	assert_array(overlay.reveals_started).contains_exactly([&"fire"])
+	assert_int(overlay.get_node("Root/Toasts").get_child_count()).is_equal(1)
+	assert_bool(get_tree().paused).is_false()
+	holder.free()
+	Globals.run = null
+	get_tree().current_scene = setup[2]
