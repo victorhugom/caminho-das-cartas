@@ -1,0 +1,17 @@
+0a7bc1c0 tools(android): sonda de desempenho no aparelho (fluxo real de cenas, monitores de fisica/nav/render)
+d82e10ca style: world_smoke dentro de 120 colunas
+ca96ce06 fix(export): plantas das regioes (world/layouts/*.txt) nao entravam no pacote -> nenhuma regiao carregava em build exportada
+00d96684 docs(v04): diagnostico dos erros de uniform (limitacao SwiftShader/motor, reproduzida em projeto minimo) + sonda de desempenho Android
+421f2e55 docs(audit): classificacao dos candidatos orfaos (producao/testes/reservado/possivelmente obsoleto); nada excluido
+c4c992bb docs(v04): comparativo do lobby zoom 2.0 x 2.5 (11 capturas equivalentes), sem alterar o zoom
+74ddfefd feat(env): decoracao natural independente da corrupcao (regiao 01 deixa de ser um campo vazio)
+882cb24d fix(nav): lobby empilhava poligonos de navegacao (Grass sob Floor) = 572 erros de aresta
+a93d4fd2 tools(android): sonda de shaders/recursos para emulador (APK experimental, so no testbed)
+1209ad57 docs(consolidation): relatorio final da consolidacao tecnica V0.3
+fc3999c1 docs(consolidation): classificacao das 22 divergencias visuais + evidencia do shader no emulador
+5db66ce5 chore(audit): find_orphans segue referencias de pastas lidas em tempo de execucao
+429da634 chore(cleanup): remove musica/ambiente antigos substituidos e 14 arquivos .tmp rastreados por engano
+27fb8b4e perf(world): cache em memoria do terreno resolvido por regiao (visitas repetidas)
+f3b2e7f1 fix(audio): remove os players autoplay legados do GlobalAudio (causa da musica antiga no boot)
+6db991b5 perf(infra): harness de baseline de desempenho do jogo + Globals.player nao fica pendurado apos troca de cena
+d73c2733 test(infra): isolamento obrigatorio dos dados de teste + corrige travamento de test_ritual_drag
