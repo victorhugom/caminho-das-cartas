@@ -1,0 +1,398 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_virtual_joystick.gd
+  res://tests/test_virtual_joystick.gd > test_joystick_scene_root_uses_the_renamed_class STARTED
+  res://tests/test_virtual_joystick.gd > test_joystick_scene_root_uses_the_renamed_class PASSED 227ms
+
+  res://tests/test_virtual_joystick.gd > test_class_no_longer_hides_the_native_class STARTED
+  res://tests/test_virtual_joystick.gd > test_class_no_longer_hides_the_native_class PASSED 196ms
+
+  res://tests/test_virtual_joystick.gd > test_hud_resolves_its_joystick_with_the_correct_type STARTED
+  res://tests/test_virtual_joystick.gd > test_hud_resolves_its_joystick_with_the_correct_type PASSED 174ms
+
+  res://tests/test_virtual_joystick.gd > test_default_configuration_is_unchanged STARTED
+  res://tests/test_virtual_joystick.gd > test_default_configuration_is_unchanged PASSED 169ms
+
+  res://tests/test_virtual_joystick.gd > test_touch_inside_base_presses_and_release_resets STARTED
+  res://tests/test_virtual_joystick.gd > test_touch_inside_base_presses_and_release_resets PASSED 115ms
+
+  res://tests/test_virtual_joystick.gd > test_drag_changes_direction_and_swaps_actions STARTED
+  res://tests/test_virtual_joystick.gd > test_drag_changes_direction_and_swaps_actions PASSED 163ms
+
+  res://tests/test_virtual_joystick.gd > test_output_is_clamped_to_unit_length STARTED
+  res://tests/test_virtual_joystick.gd > test_output_is_clamped_to_unit_length PASSED 171ms
+
+  res://tests/test_virtual_joystick.gd > test_deadzone_produces_no_output STARTED
+  res://tests/test_virtual_joystick.gd > test_deadzone_produces_no_output PASSED 163ms
+
+  res://tests/test_virtual_joystick.gd > test_touch_outside_base_is_ignored_in_fixed_mode STARTED
+  res://tests/test_virtual_joystick.gd > test_touch_outside_base_is_ignored_in_fixed_mode PASSED 115ms
+
+  res://tests/test_virtual_joystick.gd > test_second_finger_is_ignored_while_first_is_active STARTED
+  res://tests/test_virtual_joystick.gd > test_second_finger_is_ignored_while_first_is_active PASSED 167ms
+
+  res://tests/test_virtual_joystick.gd > test_dynamic_mode_moves_the_base_to_the_touch_and_back STARTED
+  res://tests/test_virtual_joystick.gd > test_dynamic_mode_moves_the_base_to_the_touch_and_back PASSED 166ms
+
+  res://tests/test_virtual_joystick.gd > test_use_input_actions_false_does_not_touch_the_input_map STARTED
+  res://tests/test_virtual_joystick.gd > test_use_input_actions_false_does_not_touch_the_input_map PASSED 170ms
+
+  res://tests/test_virtual_joystick.gd > test_hud_follows_joystick_state STARTED
+  res://tests/test_virtual_joystick.gd > test_hud_follows_joystick_state PASSED 167ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 4s 509ms
+
+
+Run Test Suite: res://tests/test_visual_policy.gd
+  res://tests/test_visual_policy.gd > test_policy_exists_and_is_not_empty STARTED
+  res://tests/test_visual_policy.gd > test_policy_exists_and_is_not_empty PASSED 160ms
+
+  res://tests/test_visual_policy.gd > test_every_exception_has_a_known_category_and_a_documented_reason STARTED
+  res://tests/test_visual_policy.gd > test_every_exception_has_a_known_category_and_a_documented_reason PASSED 114ms
+
+  res://tests/test_visual_policy.gd > test_every_exception_names_an_existing_scenario STARTED
+  res://tests/test_visual_policy.gd > test_every_exception_names_an_existing_scenario PASSED 114ms
+
+  res://tests/test_visual_policy.gd > test_every_exception_scenario_declares_expectations STARTED
+  res://tests/test_visual_policy.gd > test_every_exception_scenario_declares_expectations PASSED 340ms
+
+  res://tests/test_visual_policy.gd > test_deferred_baselines_name_the_milestone_that_owes_them STARTED
+  res://tests/test_visual_policy.gd > test_deferred_baselines_name_the_milestone_that_owes_them PASSED 171ms
+
+  res://tests/test_visual_policy.gd > test_the_three_lobby_baselines_owed_by_m2_now_exist_and_are_no_longer_deferred STARTED
+  res://tests/test_visual_policy.gd > test_the_three_lobby_baselines_owed_by_m2_now_exist_and_are_no_longer_deferred PASSED 114ms
+
+  res://tests/test_visual_policy.gd > test_the_five_m3_baselines_were_approved_and_are_no_longer_deferred STARTED
+  res://tests/test_visual_policy.gd > test_the_five_m3_baselines_were_approved_and_are_no_longer_deferred PASSED 115ms
+
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 354ms
+
+
+Run Test Suite: res://tests/test_void_boss.gd
+  res://tests/test_void_boss.gd > test_the_saved_definition_is_valid_and_phases_follow_the_thresholds STARTED
+  res://tests/test_void_boss.gd > test_the_saved_definition_is_valid_and_phases_follow_the_thresholds PASSED 117ms
+
+  res://tests/test_void_boss.gd > test_the_boss_without_a_definition_stays_the_original_one STARTED
+  res://tests/test_void_boss.gd > test_the_boss_without_a_definition_stays_the_original_one PASSED 164ms
+
+  res://tests/test_void_boss.gd > test_with_a_definition_it_uses_the_approved_coral_art_and_waits_inactive_and_invulnerable STARTED
+  res://tests/test_void_boss.gd > test_with_a_definition_it_uses_the_approved_coral_art_and_waits_inactive_and_invulnerable PASSED 113ms
+
+  res://tests/test_void_boss.gd > test_every_attack_has_a_readable_windup_before_anything_hurts STARTED
+  res://tests/test_void_boss.gd > test_every_attack_has_a_readable_windup_before_anything_hurts PASSED 376ms
+
+  res://tests/test_void_boss.gd > test_the_charge_locks_its_direction_and_only_hurts_while_charging STARTED
+  res://tests/test_void_boss.gd > test_the_charge_locks_its_direction_and_only_hurts_while_charging PASSED 163ms
+
+  res://tests/test_void_boss.gd > test_a_tentacle_only_exists_after_its_ground_warning_and_starts_safe STARTED
+  res://tests/test_void_boss.gd > test_a_tentacle_only_exists_after_its_ground_warning_and_starts_safe PASSED 118ms
+
+  res://tests/test_void_boss.gd > test_the_cast_pulses_are_thinned_per_phase STARTED
+  res://tests/test_void_boss.gd > test_the_cast_pulses_are_thinned_per_phase PASSED 115ms
+
+  res://tests/test_void_boss.gd > test_crossing_the_thresholds_makes_a_phase_transition_with_a_pause_and_no_damage STARTED
+  res://tests/test_void_boss.gd > test_crossing_the_thresholds_makes_a_phase_transition_with_a_pause_and_no_damage PASSED 169ms
+
+  res://tests/test_void_boss.gd > test_the_defeat_stops_everything_hostile_and_does_not_free_the_body STARTED
+Health: Descreased Health by 60: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_void_boss.gd > test_the_defeat_stops_everything_hostile_and_does_not_free_the_body PASSED 165ms
+
+  res://tests/test_void_boss.gd > test_the_ultimate_only_charges_by_kills_after_the_narrative_unlock STARTED
+  res://tests/test_void_boss.gd > test_the_ultimate_only_charges_by_kills_after_the_narrative_unlock PASSED 110ms
+
+  res://tests/test_void_boss.gd > test_the_ultimate_is_independent_from_the_deck_and_the_mana STARTED
+  res://tests/test_void_boss.gd > test_the_ultimate_is_independent_from_the_deck_and_the_mana PASSED 144ms
+
+  res://tests/test_void_boss.gd > test_q_transforms_only_when_unlocked_and_charged_and_spends_the_whole_charge STARTED
+  res://tests/test_void_boss.gd > test_q_transforms_only_when_unlocked_and_charged_and_spends_the_whole_charge PASSED 204ms
+  Report:
+  WARNING: Detected 20 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_void_boss.gd > test_a_kill_by_the_player_charges_the_ultimate_but_the_boss_does_not STARTED
+  res://tests/test_void_boss.gd > test_a_kill_by_the_player_charges_the_ultimate_but_the_boss_does_not PASSED 130ms
+
+  res://tests/test_void_boss.gd > test_region_06_builds_the_boss_encounter_prepared_and_locks_the_arena_only_during_the_fight STARTED
+  res://tests/test_void_boss.gd > test_region_06_builds_the_boss_encounter_prepared_and_locks_the_arena_only_during_the_fight PASSED 651ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_void_boss.gd > test_a_concluded_run_brings_no_boss_back_and_keeps_the_portal STARTED
+  res://tests/test_void_boss.gd > test_a_concluded_run_brings_no_boss_back_and_keeps_the_portal PASSED 251ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_void_boss.gd > test_the_trial_is_single_use_and_its_encounter_is_finite STARTED
+  res://tests/test_void_boss.gd > test_the_trial_is_single_use_and_its_encounter_is_finite PASSED 250ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 23 orphans | PASSED 6s 262ms
+
+
+Run Test Suite: res://tests/test_void_chromatic.gd
+  res://tests/test_void_chromatic.gd > test_only_the_six_void_scenes_are_listed_and_exist STARTED
+  res://tests/test_void_chromatic.gd > test_only_the_six_void_scenes_are_listed_and_exist PASSED 30ms
+
+  res://tests/test_void_chromatic.gd > test_a_scene_that_is_not_listed_is_left_alone STARTED
+  res://tests/test_void_chromatic.gd > test_a_scene_that_is_not_listed_is_left_alone PASSED 14ms
+
+  res://tests/test_void_chromatic.gd > test_a_listed_scene_gets_recolored_atlases_and_its_own_modulate STARTED
+  res://tests/test_void_chromatic.gd > test_a_listed_scene_gets_recolored_atlases_and_its_own_modulate PASSED 35ms
+
+  res://tests/test_void_chromatic.gd > test_disabling_restores_the_original_look_and_enabling_brings_it_back STARTED
+  res://tests/test_void_chromatic.gd > test_disabling_restores_the_original_look_and_enabling_brings_it_back PASSED 54ms
+
+  res://tests/test_void_chromatic.gd > test_background_tint_uses_a_copy_and_leaves_the_shared_material_untouched STARTED
+  res://tests/test_void_chromatic.gd > test_background_tint_uses_a_copy_and_leaves_the_shared_material_untouched PASSED 37ms
+
+  res://tests/test_void_chromatic.gd > test_the_lobby_keeps_its_approved_background_unless_a_tint_is_configured STARTED
+  res://tests/test_void_chromatic.gd > test_the_lobby_keeps_its_approved_background_unless_a_tint_is_configured PASSED 37ms
+
+  res://tests/test_void_chromatic.gd > test_leaving_the_tree_restores_textures_material_and_colour STARTED
+  res://tests/test_void_chromatic.gd > test_leaving_the_tree_restores_textures_material_and_colour PASSED 34ms
+
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 377ms
+
+
+Run Test Suite: res://tests/test_wall_births_and_impacts.gd
+  res://tests/test_wall_births_and_impacts.gd > test_character_against_a_wall_no_direction_is_born_inside_it STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_character_against_a_wall_no_direction_is_born_inside_it PASSED 32ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_character_near_a_corner_no_direction_is_born_inside_it STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_character_near_a_corner_no_direction_is_born_inside_it PASSED 181ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_a_thin_pole_beside_the_path_does_not_kill_the_shot_at_birth STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_a_thin_pole_beside_the_path_does_not_kill_the_shot_at_birth PASSED 38ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_shot_parallel_to_a_wall_leaves_and_flies_along_it STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_shot_parallel_to_a_wall_leaves_and_flies_along_it PASSED 13ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_shot_away_from_a_wall_is_born_at_the_normal_muzzle STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_shot_away_from_a_wall_is_born_at_the_normal_muzzle PASSED 14ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_shot_toward_a_wall_is_blocked_close_and_pulled_back_in_the_middle STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_shot_toward_a_wall_is_blocked_close_and_pulled_back_in_the_middle PASSED 59ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_card_visually_inside_a_wall_never_spawns_the_projectile_inside_it STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_card_visually_inside_a_wall_never_spawns_the_projectile_inside_it PASSED 40ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_a_projectile_born_by_the_rule_really_survives_the_first_frames STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_a_projectile_born_by_the_rule_really_survives_the_first_frames PASSED 1s 795ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_projectile_tells_an_enemy_hit_from_a_wall_hit_and_an_expiry STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_projectile_tells_an_enemy_hit_from_a_wall_hit_and_an_expiry PASSED 15ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_hurt_box_area_counts_as_an_enemy_hit_and_a_body_as_a_wall STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_hurt_box_area_counts_as_an_enemy_hit_and_a_body_as_a_wall PASSED 13ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_enemy_projectiles_keep_their_look_no_impact_fx STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_enemy_projectiles_keep_their_look_no_impact_fx PASSED 13ms
+
+  res://tests/test_wall_births_and_impacts.gd > test_hit_flash_brightens_then_restores_and_survives_repeats STARTED
+  res://tests/test_wall_births_and_impacts.gd > test_hit_flash_brightens_then_restores_and_survives_repeats PASSED 197ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 619ms
+
+
+Run Test Suite: res://tests/test_world_bridges.gd
+  res://tests/test_world_bridges.gd > test_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches STARTED
+  res://tests/test_world_bridges.gd > test_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches PASSED 15ms
+
+  res://tests/test_world_bridges.gd > test_without_the_main_bridges_the_last_region_is_unreachable STARTED
+  res://tests/test_world_bridges.gd > test_without_the_main_bridges_the_last_region_is_unreachable PASSED 16ms
+
+  res://tests/test_world_bridges.gd > test_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance STARTED
+  res://tests/test_world_bridges.gd > test_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance PASSED 2s 547ms
+  Report:
+  WARNING: Detected 27 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge STARTED
+  res://tests/test_world_bridges.gd > test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge PASSED 939ms
+  Report:
+  WARNING: Detected 27 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam STARTED
+  res://tests/test_world_bridges.gd > test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam PASSED 152ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared STARTED
+  res://tests/test_world_bridges.gd > test_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared PASSED 100ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_way_back_and_the_branches_only_close_during_combat STARTED
+  res://tests/test_world_bridges.gd > test_the_way_back_and_the_branches_only_close_during_combat PASSED 163ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it STARTED
+  res://tests/test_world_bridges.gd > test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it PASSED 128ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 58 orphans | PASSED 4s 256ms
+
+
+Run Test Suite: res://tests/test_world_encounters.gd
+  res://tests/test_world_encounters.gd > test_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution STARTED
+  res://tests/test_world_encounters.gd > test_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution PASSED 221ms
+
+  res://tests/test_world_encounters.gd > test_the_simultaneous_limits_are_1_3_5_8_12 STARTED
+  res://tests/test_world_encounters.gd > test_the_simultaneous_limits_are_1_3_5_8_12 PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_the_distribution_per_variant_matches_the_registered_table STARTED
+  res://tests/test_world_encounters.gd > test_the_distribution_per_variant_matches_the_registered_table PASSED 16ms
+
+  res://tests/test_world_encounters.gd > test_an_invalid_definition_is_reported STARTED
+  res://tests/test_world_encounters.gd > test_an_invalid_definition_is_reported PASSED 22ms
+
+  res://tests/test_world_encounters.gd > test_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit STARTED
+  res://tests/test_world_encounters.gd > test_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_completion_needs_budget_spent_nobody_alive_and_nothing_pending STARTED
+  res://tests/test_world_encounters.gd > test_completion_needs_budget_spent_nobody_alive_and_nothing_pending PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_the_introduction_order_and_the_late_xama_rule STARTED
+  res://tests/test_world_encounters.gd > test_the_introduction_order_and_the_late_xama_rule PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_the_order_is_deterministic_for_the_same_seed STARTED
+  res://tests/test_world_encounters.gd > test_the_order_is_deterministic_for_the_same_seed PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_a_failed_reservation_returns_the_slot_without_spending_budget STARTED
+  res://tests/test_world_encounters.gd > test_a_failed_reservation_returns_the_slot_without_spending_budget PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_only_support_alive_is_detected_only_after_the_budget_is_spent STARTED
+  res://tests/test_world_encounters.gd > test_only_support_alive_is_detected_only_after_the_budget_is_spent PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_world_state_belongs_to_the_run_and_a_new_run_starts_clean STARTED
+  res://tests/test_world_encounters.gd > test_world_state_belongs_to_the_run_and_a_new_run_starts_clean PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_the_route_table_is_consistent_and_has_no_shortcut STARTED
+  res://tests/test_world_encounters.gd > test_the_route_table_is_consistent_and_has_no_shortcut PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_the_lobby_door_target_is_redirected_to_region_01 STARTED
+  res://tests/test_world_encounters.gd > test_the_lobby_door_target_is_redirected_to_region_01 PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_every_layout_is_valid_and_every_marker_is_reachable_on_foot STARTED
+  res://tests/test_world_encounters.gd > test_every_layout_is_valid_and_every_marker_is_reachable_on_foot PASSED 33ms
+
+  res://tests/test_world_encounters.gd > test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start STARTED
+  res://tests/test_world_encounters.gd > test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start PASSED 21ms
+
+  res://tests/test_world_encounters.gd > test_every_bridge_of_the_table_has_both_ends_in_the_layouts STARTED
+  res://tests/test_world_encounters.gd > test_every_bridge_of_the_table_has_both_ends_in_the_layouts PASSED 22ms
+
+  res://tests/test_world_encounters.gd > test_the_controller_spawns_progressively_then_clears_once_and_never_again STARTED
+  res://tests/test_world_encounters.gd > test_the_controller_spawns_progressively_then_clears_once_and_never_again PASSED 98ms
+
+  res://tests/test_world_encounters.gd > test_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget STARTED
+  res://tests/test_world_encounters.gd > test_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget PASSED 18ms
+
+  res://tests/test_world_encounters.gd > test_the_reward_is_delivered_once_per_run STARTED
+  res://tests/test_world_encounters.gd > test_the_reward_is_delivered_once_per_run PASSED 18ms
+
+  res://tests/test_world_encounters.gd > test_no_spawn_point_is_used_on_top_of_the_player STARTED
+  res://tests/test_world_encounters.gd > test_no_spawn_point_is_used_on_top_of_the_player PASSED 20ms
+
+  res://tests/test_world_encounters.gd > test_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block STARTED
+  res://tests/test_world_encounters.gd > test_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block PASSED 29ms
+
+  res://tests/test_world_encounters.gd > test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared STARTED
+  res://tests/test_world_encounters.gd > test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared PASSED 106ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_encounters.gd > test_a_cleared_region_reentered_has_no_trigger_and_no_enemies STARTED
+  res://tests/test_world_encounters.gd > test_a_cleared_region_reentered_has_no_trigger_and_no_enemies PASSED 130ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 23 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 2 orphans | PASSED 1s 341ms
+
+
+Run Test Suite: res://tests/test_world_entrances.gd
+  res://tests/test_world_entrances.gd > test_the_access_table_is_identical_to_the_legacy_key_doors STARTED
+  res://tests/test_world_entrances.gd > test_the_access_table_is_identical_to_the_legacy_key_doors PASSED 19ms
+
+  res://tests/test_world_entrances.gd > test_every_dungeon_has_exactly_one_entrance_with_the_matching_identity STARTED
+  res://tests/test_world_entrances.gd > test_every_dungeon_has_exactly_one_entrance_with_the_matching_identity PASSED 23ms
+
+  res://tests/test_world_entrances.gd > test_the_initial_gold_key_of_the_old_map_exists_once_in_the_world STARTED
+  res://tests/test_world_entrances.gd > test_the_initial_gold_key_of_the_old_map_exists_once_in_the_world PASSED 24ms
+
+  res://tests/test_world_entrances.gd > test_the_region_builds_the_real_door_with_the_legacy_requirements STARTED
+  res://tests/test_world_entrances.gd > test_the_region_builds_the_real_door_with_the_legacy_requirements PASSED 150ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_the_return_point_is_clear_of_the_base_and_below_the_door STARTED
+  res://tests/test_world_entrances.gd > test_the_return_point_is_clear_of_the_base_and_below_the_door PASSED 130ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance STARTED
+  res://tests/test_world_entrances.gd > test_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance PASSED 126ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it STARTED
+  res://tests/test_world_entrances.gd > test_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it PASSED 136ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 4 orphans | PASSED 776ms
+
+
+Overall Summary: 93 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 87 orphans |
+Executed test suites: (8/8)
+Executed test cases : (93/93)
+Total execution time: 22s 494ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_472/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_472/index.html
+Exit code: 101
+Run dispose test resources
+ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.
+ERROR: 3 RID allocations of type 'P11GodotArea2D' were leaked at exit.
+ERROR: 4 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy11MeshStorage14DummyMultiMeshE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 4 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

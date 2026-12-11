@@ -1,0 +1,338 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_touch_aim_router.gd
+  res://tests/test_touch_aim_router.gd > test_a_card_fires_only_on_release_outside_the_neutral_zone STARTED
+  res://tests/test_touch_aim_router.gd > test_a_card_fires_only_on_release_outside_the_neutral_zone PASSED 83ms
+
+  res://tests/test_touch_aim_router.gd > test_releasing_in_the_neutral_zone_cancels STARTED
+  res://tests/test_touch_aim_router.gd > test_releasing_in_the_neutral_zone_cancels PASSED 84ms
+
+  res://tests/test_touch_aim_router.gd > test_a_tap_without_dragging_cancels_and_aims_every_direction STARTED
+  res://tests/test_touch_aim_router.gd > test_a_tap_without_dragging_cancels_and_aims_every_direction PASSED 35ms
+
+  res://tests/test_touch_aim_router.gd > test_movement_and_a_card_work_at_the_same_time_with_their_own_fingers STARTED
+  res://tests/test_touch_aim_router.gd > test_movement_and_a_card_work_at_the_same_time_with_their_own_fingers PASSED 12ms
+
+  res://tests/test_touch_aim_router.gd > test_a_finger_stays_captured_by_its_control_wherever_it_goes STARTED
+  res://tests/test_touch_aim_router.gd > test_a_finger_stays_captured_by_its_control_wherever_it_goes PASSED 11ms
+
+  res://tests/test_touch_aim_router.gd > test_stray_fingers_produce_no_events STARTED
+  res://tests/test_touch_aim_router.gd > test_stray_fingers_produce_no_events PASSED 11ms
+
+  res://tests/test_touch_aim_router.gd > test_a_cancelled_touch_never_fires STARTED
+  res://tests/test_touch_aim_router.gd > test_a_cancelled_touch_never_fires PASSED 12ms
+
+  res://tests/test_touch_aim_router.gd > test_losing_focus_or_opening_a_menu_cancels_everything_and_stops_the_stick STARTED
+  res://tests/test_touch_aim_router.gd > test_losing_focus_or_opening_a_menu_cancels_everything_and_stops_the_stick PASSED 12ms
+
+  res://tests/test_touch_aim_router.gd > test_a_disabled_router_ignores_new_touches STARTED
+  res://tests/test_touch_aim_router.gd > test_a_disabled_router_ignores_new_touches PASSED 11ms
+
+  res://tests/test_touch_aim_router.gd > test_the_stick_has_a_dead_zone_and_ramps_without_a_jump STARTED
+  res://tests/test_touch_aim_router.gd > test_the_stick_has_a_dead_zone_and_ramps_without_a_jump PASSED 11ms
+
+  res://tests/test_touch_aim_router.gd > test_the_same_finger_cannot_hold_two_controls STARTED
+  res://tests/test_touch_aim_router.gd > test_the_same_finger_cannot_hold_two_controls PASSED 11ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 699ms
+
+
+Run Test Suite: res://tests/test_touch_combat.gd
+  res://tests/test_touch_combat.gd > test_pressing_and_dragging_never_fires_and_release_fires_exactly_once STARTED
+  res://tests/test_touch_combat.gd > test_pressing_and_dragging_never_fires_and_release_fires_exactly_once PASSED 357ms
+
+  res://tests/test_touch_combat.gd > test_returning_to_the_neutral_zone_cancels_without_spending STARTED
+  res://tests/test_touch_combat.gd > test_returning_to_the_neutral_zone_cancels_without_spending PASSED 27ms
+
+  res://tests/test_touch_combat.gd > test_prepaid_charges_fire_by_touch_with_zero_mana STARTED
+  res://tests/test_touch_combat.gd > test_prepaid_charges_fire_by_touch_with_zero_mana PASSED 35ms
+
+  res://tests/test_touch_combat.gd > test_the_cooldown_blocks_a_second_flick_without_spending_a_charge STARTED
+  res://tests/test_touch_combat.gd > test_the_cooldown_blocks_a_second_flick_without_spending_a_charge PASSED 34ms
+
+  res://tests/test_touch_combat.gd > test_movement_and_aiming_work_at_the_same_time STARTED
+  res://tests/test_touch_combat.gd > test_movement_and_aiming_work_at_the_same_time PASSED 35ms
+
+  res://tests/test_touch_combat.gd > test_an_open_menu_or_pause_never_fires_and_cancel_all_drops_the_preparation STARTED
+  res://tests/test_touch_combat.gd > test_an_open_menu_or_pause_never_fires_and_cancel_all_drops_the_preparation PASSED 29ms
+
+  res://tests/test_touch_combat.gd > test_a_targeted_or_ground_card_is_placed_by_the_drag_distance STARTED
+  res://tests/test_touch_combat.gd > test_a_targeted_or_ground_card_is_placed_by_the_drag_distance PASSED 28ms
+
+  res://tests/test_touch_combat.gd > test_each_card_is_its_own_control_and_there_is_no_basic_shot_button STARTED
+  res://tests/test_touch_combat.gd > test_each_card_is_its_own_control_and_there_is_no_basic_shot_button PASSED 45ms
+
+  res://tests/test_touch_combat.gd > test_touch_never_moves_the_mouse_aim STARTED
+  res://tests/test_touch_combat.gd > test_touch_never_moves_the_mouse_aim PASSED 27ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 770ms
+
+
+Run Test Suite: res://tests/test_touch_controls.gd
+  res://tests/test_touch_controls.gd > test_the_touch_hud_exists_and_there_is_no_independent_basic_shot_button STARTED
+  res://tests/test_touch_controls.gd > test_the_touch_hud_exists_and_there_is_no_independent_basic_shot_button PASSED 32ms
+
+  res://tests/test_touch_controls.gd > test_a_card_is_an_aim_control_press_drag_release_fires_once STARTED
+  res://tests/test_touch_controls.gd > test_a_card_is_an_aim_control_press_drag_release_fires_once PASSED 34ms
+
+  res://tests/test_touch_controls.gd > test_releasing_on_the_card_centre_cancels STARTED
+  res://tests/test_touch_controls.gd > test_releasing_on_the_card_centre_cancels PASSED 27ms
+
+  res://tests/test_touch_controls.gd > test_the_stick_moves_the_character_while_a_card_aims STARTED
+  res://tests/test_touch_controls.gd > test_the_stick_moves_the_character_while_a_card_aims PASSED 35ms
+
+  res://tests/test_touch_controls.gd > test_pause_or_focus_loss_drops_every_finger_without_a_shot STARTED
+  res://tests/test_touch_controls.gd > test_pause_or_focus_loss_drops_every_finger_without_a_shot PASSED 27ms
+
+  res://tests/test_touch_controls.gd > test_touches_are_ignored_while_the_game_is_paused STARTED
+  res://tests/test_touch_controls.gd > test_touches_are_ignored_while_the_game_is_paused PASSED 29ms
+
+  res://tests/test_touch_controls.gd > test_a_cancelled_system_touch_never_fires STARTED
+  res://tests/test_touch_controls.gd > test_a_cancelled_system_touch_never_fires PASSED 28ms
+
+  res://tests/test_touch_controls.gd > test_the_card_shows_its_charge_lights STARTED
+  res://tests/test_touch_controls.gd > test_the_card_shows_its_charge_lights PASSED 40ms
+
+  res://tests/test_touch_controls.gd > test_the_interact_and_ultimate_buttons_are_contextual STARTED
+  res://tests/test_touch_controls.gd > test_the_interact_and_ultimate_buttons_are_contextual PASSED 27ms
+
+  res://tests/test_touch_controls.gd > test_the_inventory_icon_is_the_android_button_and_the_old_labelled_buttons_are_gone STARTED
+  res://tests/test_touch_controls.gd > test_the_inventory_icon_is_the_android_button_and_the_old_labelled_buttons_are_gone PASSED 30ms
+
+Statistics: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 481ms
+
+
+Run Test Suite: res://tests/test_touch_layout.gd
+  res://tests/test_touch_layout.gd > test_no_two_controls_overlap_on_any_ratio STARTED
+  res://tests/test_touch_layout.gd > test_no_two_controls_overlap_on_any_ratio PASSED 17ms
+
+  res://tests/test_touch_layout.gd > test_every_control_stays_inside_the_safe_area_with_notch_insets STARTED
+  res://tests/test_touch_layout.gd > test_every_control_stays_inside_the_safe_area_with_notch_insets PASSED 14ms
+
+  res://tests/test_touch_layout.gd > test_the_cards_are_bottom_right_and_the_stick_zone_is_bottom_left_and_free_of_buttons STARTED
+  res://tests/test_touch_layout.gd > test_the_cards_are_bottom_right_and_the_stick_zone_is_bottom_left_and_free_of_buttons PASSED 15ms
+
+  res://tests/test_touch_layout.gd > test_cards_are_big_enough_to_touch STARTED
+  res://tests/test_touch_layout.gd > test_cards_are_big_enough_to_touch PASSED 12ms
+
+  res://tests/test_touch_layout.gd > test_insets_convert_physical_safe_area_to_viewport_units STARTED
+  res://tests/test_touch_layout.gd > test_insets_convert_physical_safe_area_to_viewport_units PASSED 11ms
+
+  res://tests/test_touch_layout.gd > test_no_safe_area_information_means_no_insets STARTED
+  res://tests/test_touch_layout.gd > test_no_safe_area_information_means_no_insets PASSED 13ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 191ms
+
+
+Run Test Suite: res://tests/test_ui_components.gd
+  res://tests/test_ui_components.gd > test_every_catalog_card_builds_a_correct_face STARTED
+  res://tests/test_ui_components.gd > test_every_catalog_card_builds_a_correct_face PASSED 58ms
+
+  res://tests/test_ui_components.gd > test_the_five_attack_originals_use_the_v03_face_art_and_life_falls_back_to_legacy STARTED
+  res://tests/test_ui_components.gd > test_the_five_attack_originals_use_the_v03_face_art_and_life_falls_back_to_legacy PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_basic_shows_its_short_name_and_the_full_name_stays_in_the_data STARTED
+  res://tests/test_ui_components.gd > test_basic_shows_its_short_name_and_the_full_name_stays_in_the_data PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_no_card_text_uses_the_old_mp_label STARTED
+  res://tests/test_ui_components.gd > test_no_card_text_uses_the_old_mp_label PASSED 16ms
+
+  res://tests/test_ui_components.gd > test_the_states_are_distinct_and_prioritised STARTED
+  res://tests/test_ui_components.gd > test_the_states_are_distinct_and_prioritised PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_the_cooldown_seconds_are_readable_at_any_length STARTED
+  res://tests/test_ui_components.gd > test_the_cooldown_seconds_are_readable_at_any_length PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_selection_is_a_state_independent_of_the_others STARTED
+  res://tests/test_ui_components.gd > test_selection_is_a_state_independent_of_the_others PASSED 12ms
+
+  res://tests/test_ui_components.gd > test_a_power_card_shows_poder_instead_of_a_cost STARTED
+  res://tests/test_ui_components.gd > test_a_power_card_shows_poder_instead_of_a_cost PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_the_pile_thickness_is_proportional_and_capped STARTED
+  res://tests/test_ui_components.gd > test_the_pile_thickness_is_proportional_and_capped PASSED 12ms
+
+  res://tests/test_ui_components.gd > test_the_layer_offsets_are_small_and_deterministic STARTED
+  res://tests/test_ui_components.gd > test_the_layer_offsets_are_small_and_deterministic PASSED 15ms
+
+  res://tests/test_ui_components.gd > test_the_top_of_the_pile_rises_one_pixel_per_card STARTED
+  res://tests/test_ui_components.gd > test_the_top_of_the_pile_rises_one_pixel_per_card PASSED 15ms
+
+  res://tests/test_ui_components.gd > test_the_riffle_always_ends_at_rest STARTED
+  res://tests/test_ui_components.gd > test_the_riffle_always_ends_at_rest PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_the_shuffle_button_is_one_component_with_two_states STARTED
+  res://tests/test_ui_components.gd > test_the_shuffle_button_is_one_component_with_two_states PASSED 14ms
+
+  res://tests/test_ui_components.gd > test_the_shuffle_rule_matches_the_run_state_rule STARTED
+  res://tests/test_ui_components.gd > test_the_shuffle_rule_matches_the_run_state_rule PASSED 12ms
+
+  res://tests/test_ui_components.gd > test_the_comparison_rows_carry_signed_deltas STARTED
+  res://tests/test_ui_components.gd > test_the_comparison_rows_carry_signed_deltas PASSED 16ms
+
+  res://tests/test_ui_components.gd > test_the_comparison_columns_have_fixed_widths_so_values_never_overlap STARTED
+  res://tests/test_ui_components.gd > test_the_comparison_columns_have_fixed_widths_so_values_never_overlap PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_without_a_target_the_panel_shows_plain_numbers STARTED
+  res://tests/test_ui_components.gd > test_without_a_target_the_panel_shows_plain_numbers PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_a_support_card_shows_its_effect_instead_of_damage STARTED
+  res://tests/test_ui_components.gd > test_a_support_card_shows_its_effect_instead_of_damage PASSED 13ms
+
+  res://tests/test_ui_components.gd > test_every_catalog_card_can_be_compared_with_every_original STARTED
+  res://tests/test_ui_components.gd > test_every_catalog_card_can_be_compared_with_every_original PASSED 78ms
+
+  res://tests/test_ui_components.gd > test_number_format_uses_comma_decimals_without_trailing_zeros STARTED
+  res://tests/test_ui_components.gd > test_number_format_uses_comma_decimals_without_trailing_zeros PASSED 22ms
+
+  res://tests/test_ui_components.gd > test_the_icons_and_face_parts_exist_at_their_native_sizes STARTED
+  res://tests/test_ui_components.gd > test_the_icons_and_face_parts_exist_at_their_native_sizes PASSED 220ms
+
+  res://tests/test_ui_components.gd > test_reduced_motion_collapses_durations STARTED
+  res://tests/test_ui_components.gd > test_reduced_motion_collapses_durations PASSED 24ms
+
+Statistics: 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 995ms
+
+
+Run Test Suite: res://tests/test_upgrade_activation.gd
+  res://tests/test_upgrade_activation.gd > test_vitality_adds_3_max_hp_and_heals_only_those_3 STARTED
+  res://tests/test_upgrade_activation.gd > test_vitality_adds_3_max_hp_and_heals_only_those_3 PASSED 28ms
+
+  res://tests/test_upgrade_activation.gd > test_vitality_at_full_health_ends_full_at_the_new_maximum_and_never_above STARTED
+  res://tests/test_upgrade_activation.gd > test_vitality_at_full_health_ends_full_at_the_new_maximum_and_never_above PASSED 22ms
+
+  res://tests/test_upgrade_activation.gd > test_arcane_expansion_adds_1_unit_of_capacity_that_starts_empty STARTED
+  res://tests/test_upgrade_activation.gd > test_arcane_expansion_adds_1_unit_of_capacity_that_starts_empty PASSED 26ms
+
+  res://tests/test_upgrade_activation.gd > test_agility_changes_only_the_walk_multiplier STARTED
+  res://tests/test_upgrade_activation.gd > test_agility_changes_only_the_walk_multiplier PASSED 26ms
+
+  res://tests/test_upgrade_activation.gd > test_the_card_leaves_the_deck_and_is_consumed_exactly_once STARTED
+  res://tests/test_upgrade_activation.gd > test_the_card_leaves_the_deck_and_is_consumed_exactly_once PASSED 23ms
+
+  res://tests/test_upgrade_activation.gd > test_applying_the_same_derived_stats_twice_grants_nothing_the_second_time STARTED
+  res://tests/test_upgrade_activation.gd > test_applying_the_same_derived_stats_twice_grants_nothing_the_second_time PASSED 16ms
+
+  res://tests/test_upgrade_activation.gd > test_an_unknown_or_unfound_card_changes_nothing STARTED
+  res://tests/test_upgrade_activation.gd > test_an_unknown_or_unfound_card_changes_nothing PASSED 14ms
+
+  res://tests/test_upgrade_activation.gd > test_a_failed_save_consumes_nothing_and_grants_nothing STARTED
+  res://tests/test_upgrade_activation.gd > test_a_failed_save_consumes_nothing_and_grants_nothing PASSED 97ms
+
+  res://tests/test_upgrade_activation.gd > test_the_profile_is_saved_before_the_benefit_is_applied STARTED
+  res://tests/test_upgrade_activation.gd > test_the_profile_is_saved_before_the_benefit_is_applied PASSED 14ms
+
+  res://tests/test_upgrade_activation.gd > test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived_from_the_saved_profile STARTED
+  res://tests/test_upgrade_activation.gd > test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived_from_the_saved_profile PASSED 58ms
+
+  res://tests/test_upgrade_activation.gd > test_the_attributes_survive_a_scene_change_without_accumulating STARTED
+  res://tests/test_upgrade_activation.gd > test_the_attributes_survive_a_scene_change_without_accumulating PASSED 42ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 555ms
+
+
+Run Test Suite: res://tests/test_upgrade_player.gd
+  res://tests/test_upgrade_player.gd > test_finding_the_card_records_it_saves_it_and_it_is_in_the_deck_but_not_used STARTED
+  res://tests/test_upgrade_player.gd > test_finding_the_card_records_it_saves_it_and_it_is_in_the_deck_but_not_used PASSED 57ms
+
+  res://tests/test_upgrade_player.gd > test_the_same_card_cannot_be_found_twice_in_any_spot STARTED
+  res://tests/test_upgrade_player.gd > test_the_same_card_cannot_be_found_twice_in_any_spot PASSED 54ms
+
+  res://tests/test_upgrade_player.gd > test_a_found_card_not_used_yet_comes_back_in_the_next_run STARTED
+  res://tests/test_upgrade_player.gd > test_a_found_card_not_used_yet_comes_back_in_the_next_run PASSED 67ms
+
+  res://tests/test_upgrade_player.gd > test_with_a_full_deck_the_card_stays_in_the_world_and_nothing_is_recorded STARTED
+  res://tests/test_upgrade_player.gd > test_with_a_full_deck_the_card_stays_in_the_world_and_nothing_is_recorded PASSED 33ms
+
+  res://tests/test_upgrade_player.gd > test_a_failed_pickup_save_leaves_the_card_in_the_world STARTED
+  res://tests/test_upgrade_player.gd > test_a_failed_pickup_save_leaves_the_card_in_the_world PASSED 46ms
+
+  res://tests/test_upgrade_player.gd > test_holding_the_key_applies_vitality_at_once_updates_the_hearts_and_consumes_the_card STARTED
+  res://tests/test_upgrade_player.gd > test_holding_the_key_applies_vitality_at_once_updates_the_hearts_and_consumes_the_card PASSED 576ms
+
+  res://tests/test_upgrade_player.gd > test_releasing_before_half_a_second_cancels_and_uses_nothing STARTED
+  res://tests/test_upgrade_player.gd > test_releasing_before_half_a_second_cancels_and_uses_nothing PASSED 809ms
+
+  res://tests/test_upgrade_player.gd > test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit STARTED
+  res://tests/test_upgrade_player.gd > test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit PASSED 669ms
+
+  res://tests/test_upgrade_player.gd > test_agility_speeds_the_walk_5_percent_and_never_touches_the_dash STARTED
+  res://tests/test_upgrade_player.gd > test_agility_speeds_the_walk_5_percent_and_never_touches_the_dash PASSED 642ms
+
+  res://tests/test_upgrade_player.gd > test_the_speed_is_not_reapplied_by_loading_scenes STARTED
+  res://tests/test_upgrade_player.gd > test_the_speed_is_not_reapplied_by_loading_scenes PASSED 707ms
+
+  res://tests/test_upgrade_player.gd > test_a_failed_save_while_using_consumes_nothing_and_the_retry_works STARTED
+  res://tests/test_upgrade_player.gd > test_a_failed_save_while_using_consumes_nothing_and_the_retry_works PASSED 1s 276ms
+
+  res://tests/test_upgrade_player.gd > test_the_benefit_persists_after_death_victory_and_a_new_journey STARTED
+  res://tests/test_upgrade_player.gd > test_the_benefit_persists_after_death_victory_and_a_new_journey PASSED 692ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 5s 829ms
+
+
+Run Test Suite: res://tests/test_upgrades.gd
+  res://tests/test_upgrades.gd > test_the_three_cards_have_stable_ids_and_are_registered_as_single_use STARTED
+  res://tests/test_upgrades.gd > test_the_three_cards_have_stable_ids_and_are_registered_as_single_use PASSED 12ms
+
+  res://tests/test_upgrades.gd > test_vitality_reuses_the_original_hp_icon_and_the_others_are_marked_as_placeholders STARTED
+  res://tests/test_upgrades.gd > test_vitality_reuses_the_original_hp_icon_and_the_others_are_marked_as_placeholders PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_a_profile_without_upgrades_derives_the_base_attributes STARTED
+  res://tests/test_upgrades.gd > test_a_profile_without_upgrades_derives_the_base_attributes PASSED 12ms
+
+  res://tests/test_upgrades.gd > test_each_consumed_upgrade_adds_its_own_bonus_once STARTED
+  res://tests/test_upgrades.gd > test_each_consumed_upgrade_adds_its_own_bonus_once PASSED 12ms
+
+  res://tests/test_upgrades.gd > test_deriving_twice_gives_the_same_numbers_nothing_accumulates STARTED
+  res://tests/test_upgrades.gd > test_deriving_twice_gives_the_same_numbers_nothing_accumulates PASSED 11ms
+
+  res://tests/test_upgrades.gd > test_arcane_expansion_is_independent_of_the_base_mana STARTED
+  res://tests/test_upgrades.gd > test_arcane_expansion_is_independent_of_the_base_mana PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_a_duplicated_or_unknown_id_in_the_file_is_not_counted_twice STARTED
+  res://tests/test_upgrades.gd > test_a_duplicated_or_unknown_id_in_the_file_is_not_counted_twice PASSED 12ms
+
+  res://tests/test_upgrades.gd > test_holding_the_key_for_half_a_second_completes_it_and_releasing_early_cancels STARTED
+  res://tests/test_upgrades.gd > test_holding_the_key_for_half_a_second_completes_it_and_releasing_early_cancels PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_releasing_another_key_or_blocked_controls_behave_correctly STARTED
+  res://tests/test_upgrades.gd > test_releasing_another_key_or_blocked_controls_behave_correctly PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_an_upgrade_pickup_is_found_once_and_never_again STARTED
+  res://tests/test_upgrades.gd > test_an_upgrade_pickup_is_found_once_and_never_again PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_an_upgrade_with_a_full_deck_stays_in_the_world STARTED
+  res://tests/test_upgrades.gd > test_an_upgrade_with_a_full_deck_stays_in_the_world PASSED 13ms
+
+  res://tests/test_upgrades.gd > test_an_unknown_upgrade_id_is_a_configuration_error STARTED
+  res://tests/test_upgrades.gd > test_an_unknown_upgrade_id_is_a_configuration_error PASSED 13ms
+
+Statistics: 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 356ms
+
+
+Overall Summary: 93 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (93/93)
+Total execution time: 9s 876ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_471/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_471/index.html
+Exit code: 0
+Run dispose test resources

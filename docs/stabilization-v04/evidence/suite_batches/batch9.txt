@@ -1,0 +1,307 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_projectile_trigger_areas.gd
+  res://tests/test_projectile_trigger_areas.gd > test_a_trigger_area_on_the_furniture_layer_does_not_destroy_a_projectile STARTED
+  res://tests/test_projectile_trigger_areas.gd > test_a_trigger_area_on_the_furniture_layer_does_not_destroy_a_projectile PASSED 86ms
+
+  res://tests/test_projectile_trigger_areas.gd > test_a_trigger_area_on_the_wall_layer_does_not_destroy_a_projectile STARTED
+  res://tests/test_projectile_trigger_areas.gd > test_a_trigger_area_on_the_wall_layer_does_not_destroy_a_projectile PASSED 82ms
+
+  res://tests/test_projectile_trigger_areas.gd > test_a_hurt_box_still_stops_the_projectile_as_an_enemy_hit STARTED
+  res://tests/test_projectile_trigger_areas.gd > test_a_hurt_box_still_stops_the_projectile_as_an_enemy_hit PASSED 35ms
+
+  res://tests/test_projectile_trigger_areas.gd > test_a_solid_body_still_stops_the_projectile_as_a_wall_hit STARTED
+  res://tests/test_projectile_trigger_areas.gd > test_a_solid_body_still_stops_the_projectile_as_a_wall_hit PASSED 660ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 160ms
+
+
+Run Test Suite: res://tests/test_ritual_drag.gd
+  res://tests/test_ritual_drag.gd > test_dragging_a_revealed_card_onto_an_equipped_card_swaps_them STARTED
+  res://tests/test_ritual_drag.gd > test_dragging_a_revealed_card_onto_an_equipped_card_swaps_them PASSED 399ms
+
+  res://tests/test_ritual_drag.gd > test_dragging_onto_an_empty_slot_equips_the_card_and_consumes_the_option STARTED
+  res://tests/test_ritual_drag.gd > test_dragging_onto_an_empty_slot_equips_the_card_and_consumes_the_option PASSED 38ms
+
+  res://tests/test_ritual_drag.gd > test_a_drop_on_nothing_cancels_the_transfer_and_changes_nothing STARTED
+  res://tests/test_ritual_drag.gd > test_a_drop_on_nothing_cancels_the_transfer_and_changes_nothing PASSED 42ms
+
+  res://tests/test_ritual_drag.gd > test_a_swap_that_would_leave_no_shot_card_in_hand_is_refused_and_the_card_returns STARTED
+  res://tests/test_ritual_drag.gd > test_a_swap_that_would_leave_no_shot_card_in_hand_is_refused_and_the_card_returns PASSED 554ms
+
+  res://tests/test_ritual_drag.gd > test_cooldowns_and_the_visible_set_survive_a_drag_swap STARTED
+  res://tests/test_ritual_drag.gd > test_cooldowns_and_the_visible_set_survive_a_drag_swap PASSED 48ms
+
+  res://tests/test_ritual_drag.gd > test_click_click_still_works_and_so_does_clicking_an_empty_slot STARTED
+  res://tests/test_ritual_drag.gd > test_click_click_still_works_and_so_does_clicking_an_empty_slot PASSED 37ms
+
+  res://tests/test_ritual_drag.gd > test_pointer_input_is_ignored_while_the_ritual_animation_plays STARTED
+  res://tests/test_ritual_drag.gd > test_pointer_input_is_ignored_while_the_ritual_animation_plays PASSED 33ms
+
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 294ms
+
+
+Run Test Suite: res://tests/test_run_card_state.gd
+  res://tests/test_run_card_state.gd > test_a_new_run_has_three_equipped_and_a_reserve_within_capacity STARTED
+  res://tests/test_run_card_state.gd > test_a_new_run_has_three_equipped_and_a_reserve_within_capacity PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_capacity_counts_the_equipped_cards_and_the_13th_is_refused STARTED
+  res://tests/test_run_card_state.gd > test_capacity_counts_the_equipped_cards_and_the_13th_is_refused PASSED 13ms
+
+  res://tests/test_run_card_state.gd > test_replace_when_full_loses_the_old_card_and_the_new_one_takes_its_role STARTED
+  res://tests/test_run_card_state.gd > test_replace_when_full_loses_the_old_card_and_the_new_one_takes_its_role PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_unknown_cards_are_rejected STARTED
+  res://tests/test_run_card_state.gd > test_unknown_cards_are_rejected PASSED 13ms
+
+  res://tests/test_run_card_state.gd > test_first_draw_is_free_and_gives_three_options_from_the_reserve STARTED
+  res://tests/test_run_card_state.gd > test_first_draw_is_free_and_gives_three_options_from_the_reserve PASSED 11ms
+
+  res://tests/test_run_card_state.gd > test_reopening_the_menu_never_renews_the_options STARTED
+  res://tests/test_run_card_state.gd > test_reopening_the_menu_never_renews_the_options PASSED 13ms
+
+  res://tests/test_run_card_state.gd > test_shuffle_costs_one_hp_and_changes_the_options_id STARTED
+  res://tests/test_run_card_state.gd > test_shuffle_costs_one_hp_and_changes_the_options_id PASSED 13ms
+
+  res://tests/test_run_card_state.gd > test_shuffle_is_blocked_at_one_hp_without_cost_or_change STARTED
+  res://tests/test_run_card_state.gd > test_shuffle_is_blocked_at_one_hp_without_cost_or_change PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_shuffle_before_the_free_draw_is_refused_not_a_second_free_draw STARTED
+  res://tests/test_run_card_state.gd > test_shuffle_before_the_free_draw_is_refused_not_a_second_free_draw PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_after_the_free_draw_a_fresh_state_cannot_get_another_free_one STARTED
+  res://tests/test_run_card_state.gd > test_after_the_free_draw_a_fresh_state_cannot_get_another_free_one PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_swap_is_a_permutation_the_hand_card_takes_the_options_place STARTED
+  res://tests/test_run_card_state.gd > test_swap_is_a_permutation_the_hand_card_takes_the_options_place PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_swap_back_restores_the_original_state STARTED
+  res://tests/test_run_card_state.gd > test_swap_back_restores_the_original_state PASSED 13ms
+
+  res://tests/test_run_card_state.gd > test_swap_validates_its_arguments STARTED
+  res://tests/test_run_card_state.gd > test_swap_validates_its_arguments PASSED 14ms
+
+  res://tests/test_run_card_state.gd > test_swapping_into_an_empty_hand_position_consumes_the_option STARTED
+  res://tests/test_run_card_state.gd > test_swapping_into_an_empty_hand_position_consumes_the_option PASSED 14ms
+
+  res://tests/test_run_card_state.gd > test_acquired_cards_enter_the_reserve_but_not_the_table STARTED
+  res://tests/test_run_card_state.gd > test_acquired_cards_enter_the_reserve_but_not_the_table PASSED 11ms
+
+  res://tests/test_run_card_state.gd > test_property_between_shuffles_at_most_six_cards_are_ever_seen STARTED
+  res://tests/test_run_card_state.gd > test_property_between_shuffles_at_most_six_cards_are_ever_seen PASSED 27ms
+
+  res://tests/test_run_card_state.gd > test_property_conservation_every_unit_is_in_exactly_one_place STARTED
+  res://tests/test_run_card_state.gd > test_property_conservation_every_unit_is_in_exactly_one_place PASSED 30ms
+
+  res://tests/test_run_card_state.gd > test_a_paid_shuffle_may_show_other_cards_and_never_the_hand STARTED
+  res://tests/test_run_card_state.gd > test_a_paid_shuffle_may_show_other_cards_and_never_the_hand PASSED 15ms
+
+  res://tests/test_run_card_state.gd > test_the_draw_is_a_pure_function_of_the_persisted_seed STARTED
+  res://tests/test_run_card_state.gd > test_the_draw_is_a_pure_function_of_the_persisted_seed PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_save_and_load_keep_the_draw_so_a_reload_cannot_reroll STARTED
+  res://tests/test_run_card_state.gd > test_save_and_load_keep_the_draw_so_a_reload_cannot_reroll PASSED 12ms
+
+  res://tests/test_run_card_state.gd > test_loading_corrupt_data_never_exceeds_capacity_or_references_missing_units STARTED
+  res://tests/test_run_card_state.gd > test_loading_corrupt_data_never_exceeds_capacity_or_references_missing_units PASSED 11ms
+
+  res://tests/test_run_card_state.gd > test_duplicate_cards_share_one_cooldown_so_they_give_no_extra_fire_rate STARTED
+  res://tests/test_run_card_state.gd > test_duplicate_cards_share_one_cooldown_so_they_give_no_extra_fire_rate PASSED 12ms
+
+Statistics: 22 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 654ms
+
+
+Run Test Suite: res://tests/test_run_state.gd
+  res://tests/test_run_state.gd > test_a_run_survives_the_transition_between_dungeons STARTED
+Health: Descreased Health by 3: current health: 6
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_run_state.gd > test_a_run_survives_the_transition_between_dungeons PASSED 52ms
+
+  res://tests/test_run_state.gd > test_after_a_transition_the_free_draw_stays_used_and_options_do_not_renew STARTED
+  res://tests/test_run_state.gd > test_after_a_transition_the_free_draw_stays_used_and_options_do_not_renew PASSED 53ms
+
+  res://tests/test_run_state.gd > test_the_lobby_starts_a_new_run_with_full_resources STARTED
+Health: Descreased Health by 4: current health: 5
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_run_state.gd > test_the_lobby_starts_a_new_run_with_full_resources PASSED 51ms
+
+  res://tests/test_run_state.gd > test_death_ends_the_run_and_the_next_dungeon_opens_a_fresh_one STARTED
+  res://tests/test_run_state.gd > test_death_ends_the_run_and_the_next_dungeon_opens_a_fresh_one PASSED 52ms
+
+  res://tests/test_run_state.gd > test_restarting_through_the_lobby_after_death_resets_everything STARTED
+  res://tests/test_run_state.gd > test_restarting_through_the_lobby_after_death_resets_everything PASSED 45ms
+
+  res://tests/test_run_state.gd > test_ending_a_run_is_idempotent_and_current_run_replaces_it STARTED
+  res://tests/test_run_state.gd > test_ending_a_run_is_idempotent_and_current_run_replaces_it PASSED 13ms
+
+  res://tests/test_run_state.gd > test_health_changes_are_remembered_by_the_run STARTED
+Health: Descreased Health by 2: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Increase Health by 1: current health: 8
+   At: res://player/character_components/health.gd:67:increase_health()
+  res://tests/test_run_state.gd > test_health_changes_are_remembered_by_the_run PASSED 31ms
+
+  res://tests/test_run_state.gd > test_upgrades_are_kept_and_applied STARTED
+  res://tests/test_run_state.gd > test_upgrades_are_kept_and_applied PASSED 41ms
+
+  res://tests/test_run_state.gd > test_a_new_run_clears_upgrades_and_the_reserved_extensions STARTED
+  res://tests/test_run_state.gd > test_a_new_run_clears_upgrades_and_the_reserved_extensions PASSED 14ms
+
+  res://tests/test_run_state.gd > test_production_runs_start_without_the_test_reserve STARTED
+  res://tests/test_run_state.gd > test_production_runs_start_without_the_test_reserve PASSED 13ms
+
+  res://tests/test_run_state.gd > test_the_deck_is_confirmed_once_with_any_number_of_cards STARTED
+  res://tests/test_run_state.gd > test_the_deck_is_confirmed_once_with_any_number_of_cards PASSED 17ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 570ms
+
+
+Run Test Suite: res://tests/test_run_telemetry.gd
+  res://tests/test_run_telemetry.gd > test_a_run_is_recorded_with_units_and_written_locally STARTED
+  res://tests/test_run_telemetry.gd > test_a_run_is_recorded_with_units_and_written_locally PASSED 21ms
+
+  res://tests/test_run_telemetry.gd > test_disabled_telemetry_is_inert STARTED
+  res://tests/test_run_telemetry.gd > test_disabled_telemetry_is_inert PASSED 13ms
+
+  res://tests/test_run_telemetry.gd > test_a_finished_run_is_not_recorded_twice STARTED
+  res://tests/test_run_telemetry.gd > test_a_finished_run_is_not_recorded_twice PASSED 18ms
+
+  res://tests/test_run_telemetry.gd > test_mana_counters_separate_natural_kill_and_wasted STARTED
+  res://tests/test_run_telemetry.gd > test_mana_counters_separate_natural_kill_and_wasted PASSED 12ms
+
+  res://tests/test_run_telemetry.gd > test_the_counters_do_not_change_the_mana_behaviour STARTED
+  res://tests/test_run_telemetry.gd > test_the_counters_do_not_change_the_mana_behaviour PASSED 14ms
+
+  res://tests/test_run_telemetry.gd > test_a_new_run_through_globals_and_an_end_run_write_one_record STARTED
+  res://tests/test_run_telemetry.gd > test_a_new_run_through_globals_and_an_end_run_write_one_record PASSED 19ms
+
+  res://tests/test_run_telemetry.gd > test_a_new_run_closes_the_previous_one_that_never_died STARTED
+  res://tests/test_run_telemetry.gd > test_a_new_run_closes_the_previous_one_that_never_died PASSED 22ms
+
+  res://tests/test_run_telemetry.gd > test_the_record_has_per_region_segments_and_the_boss_fight_time STARTED
+  res://tests/test_run_telemetry.gd > test_the_record_has_per_region_segments_and_the_boss_fight_time PASSED 19ms
+
+  res://tests/test_run_telemetry.gd > test_dying_during_the_boss_fight_closes_the_fight_as_player_died STARTED
+  res://tests/test_run_telemetry.gd > test_dying_during_the_boss_fight_closes_the_fight_as_player_died PASSED 30ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 326ms
+
+
+Run Test Suite: res://tests/test_tarot_ritual.gd
+  res://tests/test_tarot_ritual.gd > test_the_ritual_timings_are_the_specified_ones STARTED
+  res://tests/test_tarot_ritual.gd > test_the_ritual_timings_are_the_specified_ones PASSED 29ms
+
+  res://tests/test_tarot_ritual.gd > test_the_player_shares_the_run_state_and_mirrors_the_hand STARTED
+  res://tests/test_tarot_ritual.gd > test_the_player_shares_the_run_state_and_mirrors_the_hand PASSED 27ms
+
+  res://tests/test_tarot_ritual.gd > test_opening_really_pauses_the_game_and_closing_resumes_it STARTED
+  res://tests/test_tarot_ritual.gd > test_opening_really_pauses_the_game_and_closing_resumes_it PASSED 31ms
+
+  res://tests/test_tarot_ritual.gd > test_tab_and_esc_close_the_menu_and_the_pause_state_is_restored STARTED
+  res://tests/test_tarot_ritual.gd > test_tab_and_esc_close_the_menu_and_the_pause_state_is_restored PASSED 60ms
+
+  res://tests/test_tarot_ritual.gd > test_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number STARTED
+  res://tests/test_tarot_ritual.gd > test_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number PASSED 32ms
+
+  res://tests/test_tarot_ritual.gd > test_the_slow_motion_is_configurable_and_can_be_off STARTED
+  res://tests/test_tarot_ritual.gd > test_the_slow_motion_is_configurable_and_can_be_off PASSED 40ms
+
+  res://tests/test_tarot_ritual.gd > test_freeing_the_player_with_the_menu_open_never_leaves_the_game_paused STARTED
+  res://tests/test_tarot_ritual.gd > test_freeing_the_player_with_the_menu_open_never_leaves_the_game_paused PASSED 32ms
+
+  res://tests/test_tarot_ritual.gd > test_dying_closes_the_menu STARTED
+  res://tests/test_tarot_ritual.gd > test_dying_closes_the_menu PASSED 32ms
+
+  res://tests/test_tarot_ritual.gd > test_while_the_menu_is_open_nothing_can_be_fired_or_cast STARTED
+  res://tests/test_tarot_ritual.gd > test_while_the_menu_is_open_nothing_can_be_fired_or_cast PASSED 34ms
+
+  res://tests/test_tarot_ritual.gd > test_opening_and_closing_does_not_touch_mana_or_cooldowns STARTED
+  res://tests/test_tarot_ritual.gd > test_opening_and_closing_does_not_touch_mana_or_cooldowns PASSED 66ms
+
+  res://tests/test_tarot_ritual.gd > test_the_first_open_is_the_free_draw_and_reopening_never_rerolls STARTED
+  res://tests/test_tarot_ritual.gd > test_the_first_open_is_the_free_draw_and_reopening_never_rerolls PASSED 112ms
+
+  res://tests/test_tarot_ritual.gd > test_a_paid_shuffle_costs_one_hp_and_plays_the_ritual_again STARTED
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_tarot_ritual.gd > test_a_paid_shuffle_costs_one_hp_and_plays_the_ritual_again PASSED 43ms
+
+  res://tests/test_tarot_ritual.gd > test_shuffle_is_blocked_at_one_hp_and_changes_nothing STARTED
+  res://tests/test_tarot_ritual.gd > test_shuffle_is_blocked_at_one_hp_and_changes_nothing PASSED 33ms
+
+  res://tests/test_tarot_ritual.gd > test_swapping_keeps_cooldowns_and_the_hand_follows_into_the_loadout STARTED
+  res://tests/test_tarot_ritual.gd > test_swapping_keeps_cooldowns_and_the_hand_follows_into_the_loadout PASSED 37ms
+
+  res://tests/test_tarot_ritual.gd > test_a_swap_does_not_destroy_cards STARTED
+  res://tests/test_tarot_ritual.gd > test_a_swap_does_not_destroy_cards PASSED 41ms
+
+  res://tests/test_tarot_ritual.gd > test_a_full_inventory_asks_replace_or_refuse STARTED
+  res://tests/test_tarot_ritual.gd > test_a_full_inventory_asks_replace_or_refuse PASSED 58ms
+
+  res://tests/test_tarot_ritual.gd > test_a_card_found_with_room_goes_to_the_reserve_silently STARTED
+  res://tests/test_tarot_ritual.gd > test_a_card_found_with_room_goes_to_the_reserve_silently PASSED 30ms
+
+  res://tests/test_tarot_ritual.gd > test_unmapped_legacy_cards_are_ignored STARTED
+  res://tests/test_tarot_ritual.gd > test_unmapped_legacy_cards_are_ignored PASSED 30ms
+
+Statistics: 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 62ms
+
+
+Run Test Suite: res://tests/test_terrain_cache.gd
+  res://tests/test_terrain_cache.gd > test_the_second_visit_replays_exactly_what_the_solver_painted STARTED
+  res://tests/test_terrain_cache.gd > test_the_second_visit_replays_exactly_what_the_solver_painted PASSED 1s 250ms
+  Report:
+  WARNING: Detected 4 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_terrain_cache.gd > test_different_regions_never_share_an_entry STARTED
+  res://tests/test_terrain_cache.gd > test_different_regions_never_share_an_entry PASSED 674ms
+  Report:
+  WARNING: Detected 2 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans | PASSED 1s 990ms
+
+
+Run Test Suite: res://tests/test_tile_nav.gd
+  res://tests/test_tile_nav.gd > test_covered_cells_are_removed_from_the_lower_layer_and_the_rest_stays_walkable STARTED
+  res://tests/test_tile_nav.gd > test_covered_cells_are_removed_from_the_lower_layer_and_the_rest_stays_walkable PASSED 12ms
+
+  res://tests/test_tile_nav.gd > test_adjacent_cells_share_vertices STARTED
+  res://tests/test_tile_nav.gd > test_adjacent_cells_share_vertices PASSED 12ms
+
+  res://tests/test_tile_nav.gd > test_nothing_to_do_without_overlap STARTED
+  res://tests/test_tile_nav.gd > test_nothing_to_do_without_overlap PASSED 12ms
+
+  res://tests/test_tile_nav.gd > test_lobby_floor_over_grass_leaves_no_duplicate_polygons STARTED
+  res://tests/test_tile_nav.gd > test_lobby_floor_over_grass_leaves_no_duplicate_polygons PASSED 109ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 225ms
+
+
+Overall Summary: 77 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans |
+Executed test suites: (8/8)
+Executed test cases : (77/77)
+Total execution time: 7s 281ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_470/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_470/index.html
+Exit code: 101
+Run dispose test resources
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

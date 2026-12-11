@@ -1,0 +1,296 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_menus_and_build.gd
+  res://tests/test_menus_and_build.gd > test_the_deck_screen_is_asked_in_the_lobby_and_then_the_journey_continues STARTED
+  res://tests/test_menus_and_build.gd > test_the_deck_screen_is_asked_in_the_lobby_and_then_the_journey_continues PASSED 444ms
+
+  res://tests/test_menus_and_build.gd > test_the_deck_screen_restores_an_existing_pause STARTED
+  res://tests/test_menus_and_build.gd > test_the_deck_screen_restores_an_existing_pause PASSED 102ms
+
+  res://tests/test_menus_and_build.gd > test_escape_closes_the_deck_screen_without_starting_the_journey STARTED
+  res://tests/test_menus_and_build.gd > test_escape_closes_the_deck_screen_without_starting_the_journey PASSED 106ms
+
+  res://tests/test_menus_and_build.gd > test_other_scenes_never_ask_for_the_build STARTED
+  res://tests/test_menus_and_build.gd > test_other_scenes_never_ask_for_the_build PASSED 28ms
+
+  res://tests/test_menus_and_build.gd > test_an_active_dialog_blocks_attack_abilities_and_dash STARTED
+  res://tests/test_menus_and_build.gd > test_an_active_dialog_blocks_attack_abilities_and_dash PASSED 35ms
+
+  res://tests/test_menus_and_build.gd > test_the_draw_menu_does_not_open_during_a_dialog_and_closes_if_one_starts STARTED
+  res://tests/test_menus_and_build.gd > test_the_draw_menu_does_not_open_during_a_dialog_and_closes_if_one_starts PASSED 33ms
+
+  res://tests/test_menus_and_build.gd > test_closing_the_menu_restores_the_scale_found_and_respects_foreign_changes STARTED
+  res://tests/test_menus_and_build.gd > test_closing_the_menu_restores_the_scale_found_and_respects_foreign_changes PASSED 40ms
+
+  res://tests/test_menus_and_build.gd > test_changing_scene_with_the_menu_open_leaves_a_normal_clock_and_a_closed_menu STARTED
+  res://tests/test_menus_and_build.gd > test_changing_scene_with_the_menu_open_leaves_a_normal_clock_and_a_closed_menu PASSED 45ms
+
+  res://tests/test_menus_and_build.gd > test_slow_motion_scales_mana_and_cooldowns_with_the_game_clock STARTED
+  res://tests/test_menus_and_build.gd > test_slow_motion_scales_mana_and_cooldowns_with_the_game_clock PASSED 27ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 256ms
+
+
+Run Test Suite: res://tests/test_original_cards_migration.gd
+  res://tests/test_original_cards_migration.gd > test_the_six_originals_load_from_the_catalog_with_their_golden_attributes STARTED
+  res://tests/test_original_cards_migration.gd > test_the_six_originals_load_from_the_catalog_with_their_golden_attributes PASSED 90ms
+
+  res://tests/test_original_cards_migration.gd > test_there_is_one_source_of_truth_no_parallel_attribute_tables STARTED
+  res://tests/test_original_cards_migration.gd > test_there_is_one_source_of_truth_no_parallel_attribute_tables PASSED 71ms
+
+  res://tests/test_original_cards_migration.gd > test_the_basic_attack_casts_and_pays_its_cost STARTED
+  res://tests/test_original_cards_migration.gd > test_the_basic_attack_casts_and_pays_its_cost PASSED 91ms
+
+  res://tests/test_original_cards_migration.gd > test_the_support_card_heals_spends_mana_and_refuses_at_full_health STARTED
+Health: Increase Health by 3: current health: 7
+   At: res://player/character_components/health.gd:67:increase_health()
+  res://tests/test_original_cards_migration.gd > test_the_support_card_heals_spends_mana_and_refuses_at_full_health PASSED 82ms
+
+  res://tests/test_original_cards_migration.gd > test_the_experimental_cards_stay_out_of_a_release_and_the_originals_stay_in STARTED
+  res://tests/test_original_cards_migration.gd > test_the_experimental_cards_stay_out_of_a_release_and_the_originals_stay_in PASSED 68ms
+
+  res://tests/test_original_cards_migration.gd > test_saves_keep_working_with_the_original_ids STARTED
+  res://tests/test_original_cards_migration.gd > test_saves_keep_working_with_the_original_ids PASSED 62ms
+
+  res://tests/test_original_cards_migration.gd > test_the_legacy_pickups_still_map_to_the_original_ids STARTED
+  res://tests/test_original_cards_migration.gd > test_the_legacy_pickups_still_map_to_the_original_ids PASSED 65ms
+
+  res://tests/test_original_cards_migration.gd > test_every_original_registers_in_the_run_inventory_and_builds_its_hud_card STARTED
+  res://tests/test_original_cards_migration.gd > test_every_original_registers_in_the_run_inventory_and_builds_its_hud_card PASSED 74ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 740ms
+
+
+Run Test Suite: res://tests/test_pickups.gd
+  res://tests/test_pickups.gd > test_a_collected_key_and_card_stay_gone_while_the_run_lasts_and_return_with_a_new_run STARTED
+  res://tests/test_pickups.gd > test_a_collected_key_and_card_stay_gone_while_the_run_lasts_and_return_with_a_new_run PASSED 108ms
+
+  res://tests/test_pickups.gd > test_duplicate_or_missing_ids_never_hide_another_pickup STARTED
+  res://tests/test_pickups.gd > test_duplicate_or_missing_ids_never_hide_another_pickup PASSED 77ms
+
+  res://tests/test_pickups.gd > test_inventory_no_longer_writes_the_legacy_file STARTED
+  res://tests/test_pickups.gd > test_inventory_no_longer_writes_the_legacy_file PASSED 50ms
+
+  res://tests/test_pickups.gd > test_outcome_valid_card_is_granted_into_the_deck STARTED
+  res://tests/test_pickups.gd > test_outcome_valid_card_is_granted_into_the_deck PASSED 52ms
+
+  res://tests/test_pickups.gd > test_outcome_not_implemented_card_stays_in_the_world STARTED
+  res://tests/test_pickups.gd > test_outcome_not_implemented_card_stays_in_the_world PASSED 38ms
+
+  res://tests/test_pickups.gd > test_outcome_reserved_salsicha_is_recorded_in_the_profile_once STARTED
+  res://tests/test_pickups.gd > test_outcome_reserved_salsicha_is_recorded_in_the_profile_once PASSED 93ms
+
+  res://tests/test_pickups.gd > test_outcome_config_error_when_the_card_resource_is_missing STARTED
+  res://tests/test_pickups.gd > test_outcome_config_error_when_the_card_resource_is_missing PASSED 43ms
+
+  res://tests/test_pickups.gd > test_deck_full_refuse_leaves_the_pickup_in_the_world STARTED
+  res://tests/test_pickups.gd > test_deck_full_refuse_leaves_the_pickup_in_the_world PASSED 57ms
+
+  res://tests/test_pickups.gd > test_deck_full_replace_consumes_the_pickup_and_adds_the_card STARTED
+  res://tests/test_pickups.gd > test_deck_full_replace_consumes_the_pickup_and_adds_the_card PASSED 65ms
+
+  res://tests/test_pickups.gd > test_classify_covers_every_outcome_without_a_scene STARTED
+  res://tests/test_pickups.gd > test_classify_covers_every_outcome_without_a_scene PASSED 27ms
+
+Statistics: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 790ms
+
+
+Run Test Suite: res://tests/test_player_base_stats.gd
+  res://tests/test_player_base_stats.gd > test_the_base_max_health_is_three_hearts STARTED
+  res://tests/test_player_base_stats.gd > test_the_base_max_health_is_three_hearts PASSED 13ms
+
+  res://tests/test_player_base_stats.gd > test_the_scenario_hook_overrides_and_resets_the_base_max_health STARTED
+  res://tests/test_player_base_stats.gd > test_the_scenario_hook_overrides_and_resets_the_base_max_health PASSED 12ms
+
+  res://tests/test_player_base_stats.gd > test_a_new_run_binds_health_to_the_base_max STARTED
+  res://tests/test_player_base_stats.gd > test_a_new_run_binds_health_to_the_base_max PASSED 12ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 97ms
+
+
+Run Test Suite: res://tests/test_player_profile.gd
+  res://tests/test_player_profile.gd > test_new_profile_only_owns_the_basic_card_and_is_not_written_yet STARTED
+  res://tests/test_player_profile.gd > test_new_profile_only_owns_the_basic_card_and_is_not_written_yet PASSED 15ms
+
+  res://tests/test_player_profile.gd > test_save_and_load_round_trip STARTED
+  res://tests/test_player_profile.gd > test_save_and_load_round_trip PASSED 31ms
+
+  res://tests/test_player_profile.gd > test_new_run_does_not_touch_the_profile STARTED
+  res://tests/test_player_profile.gd > test_new_run_does_not_touch_the_profile PASSED 15ms
+
+  res://tests/test_player_profile.gd > test_unlock_card_is_idempotent_per_card_and_per_spot STARTED
+  res://tests/test_player_profile.gd > test_unlock_card_is_idempotent_per_card_and_per_spot PASSED 13ms
+
+  res://tests/test_player_profile.gd > test_single_use_card_found_then_consumed_exactly_once STARTED
+  res://tests/test_player_profile.gd > test_single_use_card_found_then_consumed_exactly_once PASSED 15ms
+
+  res://tests/test_player_profile.gd > test_corrupt_main_recovers_from_backup STARTED
+  res://tests/test_player_profile.gd > test_corrupt_main_recovers_from_backup PASSED 54ms
+
+  res://tests/test_player_profile.gd > test_corrupt_main_and_backup_quarantine_never_delete STARTED
+  res://tests/test_player_profile.gd > test_corrupt_main_and_backup_quarantine_never_delete PASSED 41ms
+
+  res://tests/test_player_profile.gd > test_wrong_structure_counts_as_corrupt STARTED
+  res://tests/test_player_profile.gd > test_wrong_structure_counts_as_corrupt PASSED 36ms
+
+  res://tests/test_player_profile.gd > test_unknown_ids_are_dropped_and_consumed_wins_over_found STARTED
+  res://tests/test_player_profile.gd > test_unknown_ids_are_dropped_and_consumed_wins_over_found PASSED 14ms
+
+  res://tests/test_player_profile.gd > test_migration_chain_runs_each_step_in_order STARTED
+  res://tests/test_player_profile.gd > test_migration_chain_runs_each_step_in_order PASSED 14ms
+
+  res://tests/test_player_profile.gd > test_old_version_file_is_migrated_on_load STARTED
+  res://tests/test_player_profile.gd > test_old_version_file_is_migrated_on_load PASSED 28ms
+
+  res://tests/test_player_profile.gd > test_future_version_is_read_only_and_file_untouched STARTED
+  res://tests/test_player_profile.gd > test_future_version_is_read_only_and_file_untouched PASSED 26ms
+
+  res://tests/test_player_profile.gd > test_write_failures_keep_the_previous_file_intact STARTED
+  res://tests/test_player_profile.gd > test_write_failures_keep_the_previous_file_intact PASSED 72ms
+
+  res://tests/test_player_profile.gd > test_save_to_an_unwritable_location_fails_cleanly STARTED
+  res://tests/test_player_profile.gd > test_save_to_an_unwritable_location_fails_cleanly PASSED 34ms
+
+  res://tests/test_player_profile.gd > test_reset_keeps_a_copy STARTED
+  res://tests/test_player_profile.gd > test_reset_keeps_a_copy PASSED 51ms
+
+  res://tests/test_player_profile.gd > test_legacy_files_are_copied_once_and_never_modified STARTED
+  res://tests/test_player_profile.gd > test_legacy_files_are_copied_once_and_never_modified PASSED 36ms
+
+  res://tests/test_player_profile.gd > test_globals_backs_up_the_real_legacy_files_at_startup_without_touching_them STARTED
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/_test_profile/profile.json
+  res://tests/test_player_profile.gd > test_globals_backs_up_the_real_legacy_files_at_startup_without_touching_them PASSED 16ms
+
+Statistics: 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 802ms
+
+
+Run Test Suite: res://tests/test_profile_rewards.gd
+  res://tests/test_profile_rewards.gd > test_a_common_card_found_again_at_the_same_spot_never_duplicates_the_unlock STARTED
+  res://tests/test_profile_rewards.gd > test_a_common_card_found_again_at_the_same_spot_never_duplicates_the_unlock PASSED 17ms
+
+  res://tests/test_profile_rewards.gd > test_a_consumed_single_use_card_never_grants_again STARTED
+  res://tests/test_profile_rewards.gd > test_a_consumed_single_use_card_never_grants_again PASSED 16ms
+
+  res://tests/test_profile_rewards.gd > test_a_new_card_is_marked_until_it_is_examined_and_the_mark_persists STARTED
+  res://tests/test_profile_rewards.gd > test_a_new_card_is_marked_until_it_is_examined_and_the_mark_persists PASSED 41ms
+
+  res://tests/test_profile_rewards.gd > test_a_profile_saved_before_the_marker_has_no_new_cards STARTED
+  res://tests/test_profile_rewards.gd > test_a_profile_saved_before_the_marker_has_no_new_cards PASSED 18ms
+
+  res://tests/test_profile_rewards.gd > test_a_named_profile_slot_uses_its_own_folder_and_never_the_real_profile STARTED
+  res://tests/test_profile_rewards.gd > test_a_named_profile_slot_uses_its_own_folder_and_never_the_real_profile PASSED 16ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 201ms
+
+
+Run Test Suite: res://tests/test_project_integrity.gd
+  res://tests/test_project_integrity.gd > test_known_broken_allowlist_has_no_stale_paths STARTED
+  res://tests/test_project_integrity.gd > test_known_broken_allowlist_has_no_stale_paths PASSED 13ms
+
+  res://tests/test_project_integrity.gd > test_all_game_scripts_load STARTED
+  res://tests/test_project_integrity.gd > test_all_game_scripts_load PASSED 1s 198ms
+
+  res://tests/test_project_integrity.gd > test_all_game_scenes_load STARTED
+  res://tests/test_project_integrity.gd > test_all_game_scenes_load PASSED 1s 195ms
+
+  res://tests/test_project_integrity.gd > test_all_game_resources_load STARTED
+  res://tests/test_project_integrity.gd > test_all_game_resources_load PASSED 622ms
+
+  res://tests/test_project_integrity.gd > test_all_shaders_load STARTED
+  res://tests/test_project_integrity.gd > test_all_shaders_load PASSED 318ms
+
+  res://tests/test_project_integrity.gd > test_autoloads_resolve STARTED
+  res://tests/test_project_integrity.gd > test_autoloads_resolve PASSED 15ms
+
+  res://tests/test_project_integrity.gd > test_main_scene_exists STARTED
+  res://tests/test_project_integrity.gd > test_main_scene_exists PASSED 11ms
+
+  res://tests/test_project_integrity.gd > test_required_input_actions_exist STARTED
+  res://tests/test_project_integrity.gd > test_required_input_actions_exist PASSED 13ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 3s 520ms
+
+
+Run Test Suite: res://tests/test_projectile_behavior.gd
+  res://tests/test_projectile_behavior.gd > test_a_conventional_projectile_hurts_only_one_of_two_overlapping_enemies STARTED
+HurtBox: Projectile: Take Damage 2.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 2: current health: 3
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_projectile_behavior.gd > test_a_conventional_projectile_hurts_only_one_of_two_overlapping_enemies PASSED 66ms
+
+  res://tests/test_projectile_behavior.gd > test_a_conventional_projectile_never_damages_the_same_target_twice STARTED
+HurtBox: Projectile: Take Damage 2.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 2: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_projectile_behavior.gd > test_a_conventional_projectile_never_damages_the_same_target_twice PASSED 33ms
+
+  res://tests/test_projectile_behavior.gd > test_a_piercing_projectile_hits_each_target_once_and_flies_on STARTED
+HurtBox: Projectile: Take Damage 1.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+HurtBox: Projectile: Take Damage 1.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_projectile_behavior.gd > test_a_piercing_projectile_hits_each_target_once_and_flies_on PASSED 33ms
+
+  res://tests/test_projectile_behavior.gd > test_an_area_projectile_hurts_every_target_in_the_radius_once STARTED
+HurtBox: Projectile: Take Damage 2.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 2: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+HurtBox: Projectile: Take Damage 2.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 2: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_projectile_behavior.gd > test_an_area_projectile_hurts_every_target_in_the_radius_once PASSED 51ms
+
+  res://tests/test_projectile_behavior.gd > test_earth_kills_a_three_hp_eye_with_one_hit STARTED
+HurtBox: Projectile: Take Damage 3.0, 1
+   At: res://player/character_components/hurt_box.gd:42:take_projectile()
+Health: Descreased Health by 3: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_projectile_behavior.gd > test_earth_kills_a_three_hp_eye_with_one_hit PASSED 63ms
+
+  res://tests/test_projectile_behavior.gd > test_the_experimental_card_numbers_of_the_final_refinement STARTED
+  res://tests/test_projectile_behavior.gd > test_the_experimental_card_numbers_of_the_final_refinement PASSED 13ms
+
+  res://tests/test_projectile_behavior.gd > test_projectile_speed_grew_15_percent_over_the_legacy_card_speeds STARTED
+  res://tests/test_projectile_behavior.gd > test_projectile_speed_grew_15_percent_over_the_legacy_card_speeds PASSED 12ms
+
+  res://tests/test_projectile_behavior.gd > test_speed_and_cadence_are_independent_numbers STARTED
+  res://tests/test_projectile_behavior.gd > test_speed_and_cadence_are_independent_numbers PASSED 12ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 418ms
+
+
+Overall Summary: 68 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (68/68)
+Total execution time: 7s 824ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_469/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_469/index.html
+Exit code: 0
+Run dispose test resources

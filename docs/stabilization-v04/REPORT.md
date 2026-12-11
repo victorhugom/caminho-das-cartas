@@ -78,3 +78,6 @@ por isso o APK é entregue como **candidato a playtest, sem declarar a etapa apr
 | Áudio de boot | **Resolvido e verificado** (`audio-boot-verification.md`). |
 | Baselines | não tocados; `visual-divergences/` com 22 comparativos baseline × atual × diff. |
 | Outros achados | INSTALL da V0.1 trazia comando ADB que falha; corrigido. A medição Android da região 01 no emulador era inválida (documentado em `performance-results.md`). |
+
+## Validação final (2026-12-11)
+Suíte completa em 11 lotes isolados: **853 casos, 0 erros, 0 falhas** (`evidence/suite_final_batches.md`). `check_export -Boot`: `WORLD_SMOKE_OK 9` e `REGION_SMOKE_OK 9`. A APK V0.4 preservada contém as 9 plantas. Os 6 assets burst/heavy foram reclassificados como RESERVADOS; os outros 6 candidatos seguem sem exclusão. Zoom do lobby, densidade, baselines e balanceamento não foram tocados. Limitações inalteradas: sem aparelho Android físico (FPS/memória/GPU real não verificados), causa da queda da V0.1 indeterminada, 22 divergências visuais com baselines intactos. Etapa tecnicamente encerrada; aprovação depende do playtest.

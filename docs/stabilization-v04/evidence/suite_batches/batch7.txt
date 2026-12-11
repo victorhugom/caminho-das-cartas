@@ -1,0 +1,291 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_main_menu.gd
+  res://tests/test_main_menu.gd > test_continue_needs_real_progress STARTED
+  res://tests/test_main_menu.gd > test_continue_needs_real_progress PASSED 14ms
+
+  res://tests/test_main_menu.gd > test_new_game_only_asks_confirmation_when_it_would_overwrite STARTED
+  res://tests/test_main_menu.gd > test_new_game_only_asks_confirmation_when_it_would_overwrite PASSED 14ms
+
+  res://tests/test_main_menu.gd > test_begin_new_profile_keeps_a_copy_and_starts_empty STARTED
+  res://tests/test_main_menu.gd > test_begin_new_profile_keeps_a_copy_and_starts_empty PASSED 76ms
+
+  res://tests/test_main_menu.gd > test_a_future_version_profile_is_never_overwritten STARTED
+  res://tests/test_main_menu.gd > test_a_future_version_profile_is_never_overwritten PASSED 15ms
+
+  res://tests/test_main_menu.gd > test_splash_hides_the_menu_until_the_player_confirms STARTED
+  res://tests/test_main_menu.gd > test_splash_hides_the_menu_until_the_player_confirms PASSED 124ms
+
+  res://tests/test_main_menu.gd > test_continue_is_disabled_without_progress_and_focus_starts_on_new_game STARTED
+  res://tests/test_main_menu.gd > test_continue_is_disabled_without_progress_and_focus_starts_on_new_game PASSED 41ms
+
+  res://tests/test_main_menu.gd > test_continue_is_enabled_and_first_with_progress STARTED
+  res://tests/test_main_menu.gd > test_continue_is_enabled_and_first_with_progress PASSED 35ms
+
+  res://tests/test_main_menu.gd > test_focus_neighbors_wrap_and_skip_the_disabled_continue STARTED
+  res://tests/test_main_menu.gd > test_focus_neighbors_wrap_and_skip_the_disabled_continue PASSED 32ms
+
+  res://tests/test_main_menu.gd > test_a_disabled_continue_reports_denied_instead_of_acting STARTED
+  res://tests/test_main_menu.gd > test_a_disabled_continue_reports_denied_instead_of_acting PASSED 31ms
+
+  res://tests/test_main_menu.gd > test_panels_trap_focus_and_cancel_returns_it_to_the_opener STARTED
+  res://tests/test_main_menu.gd > test_panels_trap_focus_and_cancel_returns_it_to_the_opener PASSED 68ms
+
+  res://tests/test_main_menu.gd > test_new_game_with_progress_asks_first_and_focuses_the_safe_button STARTED
+  res://tests/test_main_menu.gd > test_new_game_with_progress_asks_first_and_focuses_the_safe_button PASSED 42ms
+
+  res://tests/test_main_menu.gd > test_quit_asks_for_confirmation_and_back_does_not_quit STARTED
+  res://tests/test_main_menu.gd > test_quit_asks_for_confirmation_and_back_does_not_quit PASSED 36ms
+
+  res://tests/test_main_menu.gd > test_new_game_without_progress_starts_the_transition_and_blocks_input STARTED
+  res://tests/test_main_menu.gd > test_new_game_without_progress_starts_the_transition_and_blocks_input PASSED 39ms
+
+  res://tests/test_main_menu.gd > test_collection_lists_the_real_catalog_and_hides_unowned_cards STARTED
+  res://tests/test_main_menu.gd > test_collection_lists_the_real_catalog_and_hides_unowned_cards PASSED 31ms
+
+  res://tests/test_main_menu.gd > test_collection_describes_an_owned_card_with_real_data STARTED
+  res://tests/test_main_menu.gd > test_collection_describes_an_owned_card_with_real_data PASSED 20ms
+
+  res://tests/test_main_menu.gd > test_ranking_never_shows_invented_scores STARTED
+  res://tests/test_main_menu.gd > test_ranking_never_shows_invented_scores PASSED 23ms
+
+  res://tests/test_main_menu.gd > test_ranking_error_and_empty_states_have_their_own_message STARTED
+  res://tests/test_main_menu.gd > test_ranking_error_and_empty_states_have_their_own_message PASSED 20ms
+
+  res://tests/test_main_menu.gd > test_credits_are_real_and_not_empty STARTED
+  res://tests/test_main_menu.gd > test_credits_are_real_and_not_empty PASSED 16ms
+
+Statistics: 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 971ms
+
+
+Run Test Suite: res://tests/test_mana_economy.gd
+  res://tests/test_mana_economy.gd > test_a_profile_without_upgrades_starts_with_3_units_and_3_hearts STARTED
+  res://tests/test_mana_economy.gd > test_a_profile_without_upgrades_starts_with_3_units_and_3_hearts PASSED 47ms
+
+  res://tests/test_mana_economy.gd > test_arcane_expansion_starts_the_run_with_4_units_derived_from_the_profile STARTED
+  res://tests/test_mana_economy.gd > test_arcane_expansion_starts_the_run_with_4_units_derived_from_the_profile PASSED 58ms
+
+  res://tests/test_mana_economy.gd > test_saves_stay_compatible_the_capacity_never_exceeds_10_whatever_was_consumed STARTED
+  res://tests/test_mana_economy.gd > test_saves_stay_compatible_the_capacity_never_exceeds_10_whatever_was_consumed PASSED 16ms
+
+  res://tests/test_mana_economy.gd > test_a_new_unit_from_an_upgrade_mid_run_starts_empty_and_fills_by_regeneration STARTED
+  res://tests/test_mana_economy.gd > test_a_new_unit_from_an_upgrade_mid_run_starts_empty_and_fills_by_regeneration PASSED 299ms
+
+  res://tests/test_mana_economy.gd > test_natural_regeneration_is_half_a_unit_per_second_on_the_game_clock STARTED
+  res://tests/test_mana_economy.gd > test_natural_regeneration_is_half_a_unit_per_second_on_the_game_clock PASSED 14ms
+
+  res://tests/test_mana_economy.gd > test_a_paused_game_does_not_regenerate_mana STARTED
+  res://tests/test_mana_economy.gd > test_a_paused_game_does_not_regenerate_mana PASSED 82ms
+
+  res://tests/test_mana_economy.gd > test_kills_do_not_feed_mana_so_nothing_forces_farming STARTED
+Health: Descreased Health by 3: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_mana_economy.gd > test_kills_do_not_feed_mana_so_nothing_forces_farming PASSED 34ms
+
+  res://tests/test_mana_economy.gd > test_every_card_costs_a_whole_number_of_units_from_1_to_10 STARTED
+  res://tests/test_mana_economy.gd > test_every_card_costs_a_whole_number_of_units_from_1_to_10 PASSED 15ms
+
+  res://tests/test_mana_economy.gd > test_a_cast_pays_the_whole_cost_and_leaves_the_fraction_of_the_balance STARTED
+  res://tests/test_mana_economy.gd > test_a_cast_pays_the_whole_cost_and_leaves_the_fraction_of_the_balance PASSED 15ms
+
+  res://tests/test_mana_economy.gd > test_mana_survives_scene_changes_and_a_new_run_refills_it STARTED
+  res://tests/test_mana_economy.gd > test_mana_survives_scene_changes_and_a_new_run_refills_it PASSED 53ms
+
+  res://tests/test_mana_economy.gd > test_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only STARTED
+  res://tests/test_mana_economy.gd > test_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only PASSED 36ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 857ms
+
+
+Run Test Suite: res://tests/test_mana_orb_reward.gd
+  res://tests/test_mana_orb_reward.gd > test_a_fresh_spot_still_gives_the_card_not_the_orb STARTED
+  res://tests/test_mana_orb_reward.gd > test_a_fresh_spot_still_gives_the_card_not_the_orb PASSED 51ms
+
+  res://tests/test_mana_orb_reward.gd > test_the_taken_spot_shows_and_pays_an_orb_of_3_units_without_raising_the_capacity STARTED
+  res://tests/test_mana_orb_reward.gd > test_the_taken_spot_shows_and_pays_an_orb_of_3_units_without_raising_the_capacity PASSED 32ms
+
+  res://tests/test_mana_orb_reward.gd > test_a_nearly_full_pool_takes_only_what_fits STARTED
+  res://tests/test_mana_orb_reward.gd > test_a_nearly_full_pool_takes_only_what_fits PASSED 31ms
+
+  res://tests/test_mana_orb_reward.gd > test_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world STARTED
+  res://tests/test_mana_orb_reward.gd > test_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world PASSED 30ms
+
+  res://tests/test_mana_orb_reward.gd > test_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_next_run STARTED
+  res://tests/test_mana_orb_reward.gd > test_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_next_run PASSED 61ms
+
+  res://tests/test_mana_orb_reward.gd > test_the_message_and_the_catalog_of_outcomes_name_the_orb STARTED
+  res://tests/test_mana_orb_reward.gd > test_the_message_and_the_catalog_of_outcomes_name_the_orb PASSED 16ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 331ms
+
+
+Run Test Suite: res://tests/test_mana_orbs.gd
+  res://tests/test_mana_orbs.gd > test_one_sphere_per_unit_of_the_capacity STARTED
+  res://tests/test_mana_orbs.gd > test_one_sphere_per_unit_of_the_capacity PASSED 13ms
+
+  res://tests/test_mana_orbs.gd > test_spheres_are_empty_partial_or_full STARTED
+  res://tests/test_mana_orbs.gd > test_spheres_are_empty_partial_or_full PASSED 12ms
+
+  res://tests/test_mana_orbs.gd > test_the_frame_grows_in_ten_levels_from_the_real_balance STARTED
+  res://tests/test_mana_orbs.gd > test_the_frame_grows_in_ten_levels_from_the_real_balance PASSED 14ms
+
+  res://tests/test_mana_orbs.gd > test_a_full_orb_is_only_shown_when_the_unit_is_really_spendable STARTED
+  res://tests/test_mana_orbs.gd > test_a_full_orb_is_only_shown_when_the_unit_is_really_spendable PASSED 14ms
+
+  res://tests/test_mana_orbs.gd > test_the_screen_follows_the_real_balance_with_no_timer STARTED
+  res://tests/test_mana_orbs.gd > test_the_screen_follows_the_real_balance_with_no_timer PASSED 13ms
+
+  res://tests/test_mana_orbs.gd > test_the_atlas_is_the_native_v02_sheet STARTED
+  res://tests/test_mana_orbs.gd > test_the_atlas_is_the_native_v02_sheet PASSED 12ms
+
+  res://tests/test_mana_orbs.gd > test_natural_regeneration_grows_the_core_slowly_without_any_pulse STARTED
+  res://tests/test_mana_orbs.gd > test_natural_regeneration_grows_the_core_slowly_without_any_pulse PASSED 13ms
+
+  res://tests/test_mana_orbs.gd > test_a_reward_pulses_only_the_spheres_it_filled STARTED
+  res://tests/test_mana_orbs.gd > test_a_reward_pulses_only_the_spheres_it_filled PASSED 12ms
+
+  res://tests/test_mana_orbs.gd > test_spending_flashes_the_spheres_that_lost_mana_and_a_refusal_blinks_all STARTED
+  res://tests/test_mana_orbs.gd > test_spending_flashes_the_spheres_that_lost_mana_and_a_refusal_blinks_all PASSED 12ms
+
+  res://tests/test_mana_orbs.gd > test_a_new_sphere_materialises_when_the_maximum_grows_and_not_when_it_is_first_built STARTED
+  res://tests/test_mana_orbs.gd > test_a_new_sphere_materialises_when_the_maximum_grows_and_not_when_it_is_first_built PASSED 14ms
+
+  res://tests/test_mana_orbs.gd > test_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_the_value_label STARTED
+  res://tests/test_mana_orbs.gd > test_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_the_value_label PASSED 25ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 345ms
+
+
+Run Test Suite: res://tests/test_mana_pool.gd
+  res://tests/test_mana_pool.gd > test_a_new_pool_matches_the_approved_rules STARTED
+  res://tests/test_mana_pool.gd > test_a_new_pool_matches_the_approved_rules PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_regeneration_never_exceeds_the_unlocked_capacity_whatever_the_capacity_or_rate STARTED
+  res://tests/test_mana_pool.gd > test_regeneration_never_exceeds_the_unlocked_capacity_whatever_the_capacity_or_rate PASSED 153ms
+
+  res://tests/test_mana_pool.gd > test_regeneration_is_continuous_and_exactly_rate_times_time STARTED
+  res://tests/test_mana_pool.gd > test_regeneration_is_continuous_and_exactly_rate_times_time PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_a_cost_needs_the_whole_balance_all_or_nothing STARTED
+  res://tests/test_mana_pool.gd > test_a_cost_needs_the_whole_balance_all_or_nothing PASSED 14ms
+
+  res://tests/test_mana_pool.gd > test_whole_units_floor_the_balance STARTED
+  res://tests/test_mana_pool.gd > test_whole_units_floor_the_balance PASSED 11ms
+
+  res://tests/test_mana_pool.gd > test_capacity_grows_up_to_ten_and_the_new_unit_starts_empty STARTED
+  res://tests/test_mana_pool.gd > test_capacity_grows_up_to_ten_and_the_new_unit_starts_empty PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_lowering_the_capacity_clamps_the_balance_and_set_capacity_rounds_and_clamps STARTED
+  res://tests/test_mana_pool.gd > test_lowering_the_capacity_clamps_the_balance_and_set_capacity_rounds_and_clamps PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_regeneration_modifiers_combine_and_expire_on_the_game_clock STARTED
+  res://tests/test_mana_pool.gd > test_regeneration_modifiers_combine_and_expire_on_the_game_clock PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_changing_the_base_rate_applies_at_once STARTED
+  res://tests/test_mana_pool.gd > test_changing_the_base_rate_applies_at_once PASSED 13ms
+
+  res://tests/test_mana_pool.gd > test_instant_recovery_is_capped_and_reports_what_it_gave STARTED
+  res://tests/test_mana_pool.gd > test_instant_recovery_is_capped_and_reports_what_it_gave PASSED 12ms
+
+  res://tests/test_mana_pool.gd > test_spend_and_gain_signals_carry_the_real_amounts STARTED
+  res://tests/test_mana_pool.gd > test_spend_and_gain_signals_carry_the_real_amounts PASSED 13ms
+
+  res://tests/test_mana_pool.gd > test_the_hud_row_shows_exactly_the_unlocked_units_and_fills_them_in_order STARTED
+  res://tests/test_mana_pool.gd > test_the_hud_row_shows_exactly_the_unlocked_units_and_fills_them_in_order PASSED 13ms
+
+  res://tests/test_mana_pool.gd > test_the_hud_adds_a_sphere_when_the_capacity_grows_and_not_when_it_is_first_built STARTED
+  res://tests/test_mana_pool.gd > test_the_hud_adds_a_sphere_when_the_capacity_grows_and_not_when_it_is_first_built PASSED 12ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 508ms
+
+
+Run Test Suite: res://tests/test_menu_audio_feedback.gd
+  res://tests/test_menu_audio_feedback.gd > test_every_ui_cue_used_by_the_menu_is_registered_with_a_stream_on_the_ui_bus STARTED
+  res://tests/test_menu_audio_feedback.gd > test_every_ui_cue_used_by_the_menu_is_registered_with_a_stream_on_the_ui_bus PASSED 15ms
+
+  res://tests/test_menu_audio_feedback.gd > test_navigation_confirm_back_and_denied_play_their_own_cue STARTED
+  res://tests/test_menu_audio_feedback.gd > test_navigation_confirm_back_and_denied_play_their_own_cue PASSED 763ms
+
+  res://tests/test_menu_audio_feedback.gd > test_holding_down_the_navigation_key_never_stacks_voices STARTED
+  res://tests/test_menu_audio_feedback.gd > test_holding_down_the_navigation_key_never_stacks_voices PASSED 31ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 873ms
+
+
+Run Test Suite: res://tests/test_menu_presentation.gd
+  res://tests/test_menu_presentation.gd > test_video_and_motion_settings_persist_and_fall_back STARTED
+  res://tests/test_menu_presentation.gd > test_video_and_motion_settings_persist_and_fall_back PASSED 32ms
+
+  res://tests/test_menu_presentation.gd > test_changing_only_motion_never_takes_over_the_window_size STARTED
+  res://tests/test_menu_presentation.gd > test_changing_only_motion_never_takes_over_the_window_size PASSED 24ms
+
+  res://tests/test_menu_presentation.gd > test_options_panel_reads_the_real_state_and_sliders_drive_the_audio_buses STARTED
+  res://tests/test_menu_presentation.gd > test_options_panel_reads_the_real_state_and_sliders_drive_the_audio_buses PASSED 19ms
+
+  res://tests/test_menu_presentation.gd > test_parallax_is_layered_and_bounded STARTED
+  res://tests/test_menu_presentation.gd > test_parallax_is_layered_and_bounded PASSED 38ms
+
+  res://tests/test_menu_presentation.gd > test_reduced_motion_flattens_the_art_and_freezes_the_parallax STARTED
+  res://tests/test_menu_presentation.gd > test_reduced_motion_flattens_the_art_and_freezes_the_parallax PASSED 32ms
+
+  res://tests/test_menu_presentation.gd > test_decorative_layers_never_intercept_input STARTED
+  res://tests/test_menu_presentation.gd > test_decorative_layers_never_intercept_input PASSED 30ms
+
+  res://tests/test_menu_presentation.gd > test_art_covers_every_aspect_ratio_even_at_maximum_parallax STARTED
+  res://tests/test_menu_presentation.gd > test_art_covers_every_aspect_ratio_even_at_maximum_parallax PASSED 122ms
+
+  res://tests/test_menu_presentation.gd > test_floating_cards_move_smoothly_even_when_reacting_to_a_selection STARTED
+  res://tests/test_menu_presentation.gd > test_floating_cards_move_smoothly_even_when_reacting_to_a_selection PASSED 34ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 473ms
+
+
+Run Test Suite: res://tests/test_menu_touch.gd
+  res://tests/test_menu_touch.gd > test_a_tap_on_the_splash_reveals_the_menu STARTED
+  res://tests/test_menu_touch.gd > test_a_tap_on_the_splash_reveals_the_menu PASSED 28ms
+
+  res://tests/test_menu_touch.gd > test_menu_buttons_are_finger_sized_on_a_phone STARTED
+  res://tests/test_menu_touch.gd > test_menu_buttons_are_finger_sized_on_a_phone PASSED 37ms
+
+  res://tests/test_menu_touch.gd > test_the_mobile_default_is_reduced_graphics_and_desktop_keeps_full_effects STARTED
+  res://tests/test_menu_touch.gd > test_the_mobile_default_is_reduced_graphics_and_desktop_keeps_full_effects PASSED 14ms
+
+  res://tests/test_menu_touch.gd > test_desktop_window_settings_never_touch_a_mobile_window STARTED
+  res://tests/test_menu_touch.gd > test_desktop_window_settings_never_touch_a_mobile_window PASSED 12ms
+
+  res://tests/test_menu_touch.gd > test_the_splash_text_follows_the_input_device STARTED
+  res://tests/test_menu_touch.gd > test_the_splash_text_follows_the_input_device PASSED 26ms
+
+  res://tests/test_menu_touch.gd > test_the_pc_menu_keeps_its_keyboard_legend STARTED
+  res://tests/test_menu_touch.gd > test_the_pc_menu_keeps_its_keyboard_legend PASSED 26ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 250ms
+
+
+Overall Summary: 76 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (76/76)
+Total execution time: 4s 608ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_468/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_468/index.html
+Exit code: 0
+Run dispose test resources

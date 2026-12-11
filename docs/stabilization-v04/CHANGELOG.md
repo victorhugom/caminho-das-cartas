@@ -19,3 +19,4 @@ Base: `feature/technical-consolidation-v03`. Sem push, sem merge. Mecânicas, ar
 
 ## Versão
 Android `0.4-playtest`, versionCode 2 (arm64). Histórico completo: `evidence/commit_history.txt`.
+- 2026-12-11: validação final: suíte 853/0 em lotes, smokes 9/9, 6 assets reservados (ver REPORT.md).

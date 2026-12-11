@@ -1,0 +1,9 @@
+      171  2026-12-11 05:14   assets/world/layouts/s_santuario.txt
+      172  2026-12-11 05:14   assets/world/layouts/d_desafio.txt
+      495  2026-12-11 05:14   assets/world/layouts/06_encontro.txt
+      472  2026-12-11 05:14   assets/world/layouts/05_corrupcao.txt
+      420  2026-12-11 05:14   assets/world/layouts/04_travessia.txt
+      436  2026-12-11 05:14   assets/world/layouts/03_descoberta.txt
+      374  2026-12-11 05:14   assets/world/layouts/02_primeiro_contato.txt
+      256  2026-12-11 05:14   assets/world/layouts/01_despertar.txt
+       61  2026-12-11 05:14   assets/world/layouts/x_segredo.txt
