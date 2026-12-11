@@ -89,6 +89,9 @@ def main():
 
     reach = set()
     queue = ["project.godot"]
+    for f in files:  # run-time scanned folders / format strings are roots (their own references must be followed too)
+        if any(f.startswith(d + "/") for d in dyn_dirs) or any(p.match(f) for p in dyn_patterns):
+            queue.append(f)
     seen_text = set()
     while queue:
         f = queue.pop()
