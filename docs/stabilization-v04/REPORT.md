@@ -62,3 +62,19 @@ por isso o APK é entregue como **candidato a playtest, sem declarar a etapa apr
 3. Decisão da direção: zoom do lobby (2.0 × 2.5); `natural_density` das regiões 02–06; exclusão dos 12 candidatos "possivelmente obsoletos".
 4. 22 cenários visuais seguem FAIL por mudanças intencionais/estado (HUD de mana, enquadramento do lobby) até aprovação de baselines.
 5. Suíte completa e cenários rodados antes das últimas mudanças só de ferramentas/exportação (nenhum código de jogo mudou depois).
+
+---
+# Encerramento técnico V0.4 (adendo)
+
+| Item da diretriz | Resultado |
+|---|---|
+| Smoke test da versão desktop exportada entrando nas regiões | **FEITO.** `world/region_smoke.tscn` roda dentro do PCK exportado: entra nas 9 regiões pela cena real, confirma planta carregada, terreno e jogador → `REGION_SMOKE_OK 9` (`evidence/region_smoke_positive.txt`). Teste negativo: sem o filtro de layouts, `check_export` falha (`MISSING 9`, `evidence/region_smoke_negative_without_layouts.txt`). `WORLD_SMOKE_OK 9` e `REGION_SMOKE_OK 9` são requisitos obrigatórios de `check_export.ps1 -Boot`. |
+| Suíte isolada no estado final da branch | **NÃO EXECUTADA no estado final.** A última execução completa (853 casos, 0 falhas) foi antes do smoke de regiões, dos docs e das ferramentas; nesta rodada o sistema encerrou a execução por memória insuficiente. Nenhum código de jogo mudou depois dela (só `world/region_smoke.*`, `tools/*`, docs). Precisa ser reexecutada. |
+| APK V0.4 | Preservada, hash `c76e775e…01b5`. **Upload ao Drive impossível** (conector recusa por tamanho, testado nesta rodada). Pasta local: `D:\Dev\Gamedev\_tools\omdc-delivery-v04\apk\` (APK + `SHA256SUMS.txt` + 2 APKs de diagnóstico ARM64). Sem recompilação da V0.4. |
+| Roteiro Android físico | `android-device-diagnostics.md` + `tools/android/device_capture.ps1` (autoteste no emulador: 430 quadros, memória, erros) + sondas `-Device`. Causa da queda da V0.1: **indeterminada**. |
+| Lobby | zoom inalterado; `evidence/lobby_zoom/` (2.0 × 2.5). |
+| Ambientação | `natural_density` independente de `corruption`; demais regiões intocadas. |
+| 12 recursos possivelmente obsoletos | `obsolete-candidates-manifest.md` (tabela individual). Achado: 6 deles (burst/heavy) são arte V2.2 aprovada ainda não integrada → recomendo "reservado". Nada excluído. |
+| Áudio de boot | **Resolvido e verificado** (`audio-boot-verification.md`). |
+| Baselines | não tocados; `visual-divergences/` com 22 comparativos baseline × atual × diff. |
+| Outros achados | INSTALL da V0.1 trazia comando ADB que falha; corrigido. A medição Android da região 01 no emulador era inválida (documentado em `performance-results.md`). |

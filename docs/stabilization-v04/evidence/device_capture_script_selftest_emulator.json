@@ -1,0 +1,18 @@
+﻿{
+    "scenario":  "teste",
+    "seconds":  30,
+    "layer":  "SurfaceView[com.omdc.misteriodascartas/com.godot.game.GodotAppLauncher](BLAST)#213",
+    "frames_measured":  430,
+    "fps_avg":  19.7,
+    "frame_ms_p50":  40.61,
+    "frame_ms_p95":  102.48,
+    "frame_ms_p99":  441.7,
+    "frame_ms_max":  797.52,
+    "frames_over_33ms":  260,
+    "mem_pss_kb_first":  113191,
+    "mem_pss_kb_max":  224132,
+    "mem_pss_kb_last":  217542,
+    "battery_temp_c_first":  25,
+    "battery_temp_c_max":  25,
+    "error_lines":  70
+}

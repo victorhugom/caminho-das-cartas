@@ -1,0 +1,9 @@
+ok    gdlintrc                                 0
+ok    auth_token                               0
+ok    local.config.ps1                         0
+ok    .env                                     0
+ok    .godot/ resource named /gdunit/i         0
+ok    .godot/ resource named /godot_mcp/i      0
+ok    .godot/ resource named /mcp_auth/i       0
+ok    .godot/ resource named /scenario_driver/i 0
+FAIL: 9 runtime data file(s) missing from the package

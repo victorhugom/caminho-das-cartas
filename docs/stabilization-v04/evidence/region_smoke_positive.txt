@@ -1,0 +1,10 @@
+REGION_SMOKE_REGION 01_despertar layout=true ground_cells=779 player=true spawns=3
+REGION_SMOKE_REGION 02_primeiro_contato layout=true ground_cells=1286 player=true spawns=4
+REGION_SMOKE_REGION 03_descoberta layout=true ground_cells=1378 player=true spawns=6
+REGION_SMOKE_REGION 04_travessia layout=true ground_cells=1516 player=true spawns=6
+REGION_SMOKE_REGION 05_corrupcao layout=true ground_cells=1670 player=true spawns=8
+REGION_SMOKE_REGION 06_encontro layout=true ground_cells=1835 player=true spawns=8
+REGION_SMOKE_REGION d_desafio layout=true ground_cells=606 player=true spawns=3
+REGION_SMOKE_REGION s_santuario layout=true ground_cells=539 player=true spawns=0
+REGION_SMOKE_REGION x_segredo layout=true ground_cells=139 player=true spawns=0
+REGION_SMOKE_OK 9

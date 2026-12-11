@@ -1,0 +1,5 @@
+AUDIO_PROBE_OLD_FILE_EXISTS res://assets/sounds/music.mp3 false
+AUDIO_PROBE_OLD_FILE_EXISTS res://assets/sounds/forest_ambient_loop.wav false
+AUDIO_PROBE t=676ms f2 node=/root/GlobalAudio/Music/B stream=<runtime AudioStreamOggVorbis len=46.9s>
+AUDIO_PROBE_FRAMES 117
+AUDIO_PROBE_RESULT OK

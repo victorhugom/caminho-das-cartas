@@ -4,7 +4,7 @@
   Diagnostic only. Works on the TESTBED copy (never on the project): mirrors the project, overlays the probe, points
   run/main_scene at it and exports through export_apk.ps1 -NoSync. The deliverable APK is not affected.
 #>
-param([string]$OutFile = "", [string[]]$RenderingSettings = @(), [ValidateSet("shader_probe", "perf_probe")][string]$Probe = "shader_probe", [string]$RealGame = "")
+param([string]$OutFile = "", [string[]]$RenderingSettings = @(), [ValidateSet("shader_probe", "perf_probe")][string]$Probe = "shader_probe",  [switch]$Device)
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$project\tools\lib\config.ps1"
 if (-not $OutFile) { $OutFile = Join-Path $OMDC.Export "omdc-shader-probe.apk" }
@@ -19,4 +19,5 @@ $t = Get-Content $pg -Raw
 $t = $t -replace 'run/main_scene="[^"]*"', "run/main_scene=`"res://$Probe/probe.tscn`""
 if ($RenderingSettings.Count) { $t = $t.Replace("[rendering]", "[rendering]`n" + ($RenderingSettings -join "`n")) }
 [IO.File]::WriteAllText($pg, $t)
-& "$PSScriptRoot\export_apk.ps1" -NoSync -EmulatorBuild -OutFile $OutFile
+# -Device: ARM64 build for a PHYSICAL phone (default is the x86_64 emulator build)
+if ($Device) { & "$PSScriptRoot\export_apk.ps1" -NoSync -OutFile $OutFile } else { & "$PSScriptRoot\export_apk.ps1" -NoSync -EmulatorBuild -OutFile $OutFile }

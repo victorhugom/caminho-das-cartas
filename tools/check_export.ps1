@@ -65,4 +65,21 @@ if ($code -eq 0 -and $Boot) {
         $code = 1
     } else { Write-Host "[check_export] packaged game builds every region plan ($($wo[0]))" }
 }
+if ($code -eq 0 -and $Boot) {
+    # V0.4 closing: ENTER every region of the packaged game through the real Region scene (plan loaded + terrain + player)
+    $rs = Start-Process $Godot -ArgumentList @("--headless", "--main-pack", "`"$pck`"", "res://world/region_smoke.tscn", "--audio-driver", "Dummy") `
+        -WorkingDirectory $OutDir -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $OutDir "region_smoke.out") -RedirectStandardError (Join-Path $OutDir "region_smoke.err")
+    if (-not $rs.WaitForExit(180000)) { Stop-Process -Id $rs.Id -Force }
+    $rl = @(Get-Content (Join-Path $OutDir "region_smoke.out") -ErrorAction SilentlyContinue)
+    $rf = @($rl | Where-Object { $_ -like "REGION_SMOKE_FAIL*" })
+    $ro = @($rl | Where-Object { $_ -like "REGION_SMOKE_OK*" })
+    $re = @(Get-Content (Join-Path $OutDir "region_smoke.err") -ErrorAction SilentlyContinue | Select-String "sem planta|SCRIPT ERROR")
+    if ($rf.Count -or -not $ro.Count -or $re.Count) {
+        Write-Host "[check_export] region smoke test FAILED (packaged game):"
+        if ($rf.Count) { $rf | Select-Object -First 8 | ForEach-Object { "  $_" } }
+        if ($re.Count) { $re | Select-Object -First 5 | ForEach-Object { "  $_" } }
+        if (-not $ro.Count) { "  no result line (see region_smoke.out / .err)" }
+        $code = 1
+    } else { Write-Host "[check_export] packaged game ENTERS every region and builds it from its plan ($($ro[0]))" }
+}
 exit $code
