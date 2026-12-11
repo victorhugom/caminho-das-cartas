@@ -52,6 +52,8 @@ por marcador na rota principal; a região 06 tem 428 células e 10 marcadores.
     a árvore original sem uso. Tilesets/props de `assets/environment/` (vegetation, propsandbuildings) praticamente só
     aparecem nas dungeons e no Lobby.
 
+**Diretriz registrada (direção):** intensidade da corrupção e densidade de vegetação/decoração devem ser eixos independentes; região sem corrupção ≠ região sem elementos ambientais. O gerador **não** foi alterado.
+
 ## Viabilidade de uma ferramenta semiprocedural no editor do Godot
 **Viável e de baixo risco**, porque o desenho já é totalmente "dado + gerador determinístico" e puramente visual:
 - **Base já existente:** `CorruptionDecor` (seed determinística, teto de 480 instâncias, bloqueios por camada, raio livre de 72 px
