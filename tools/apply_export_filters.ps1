@@ -25,6 +25,9 @@ $required = @(
     "export_presets.cfg*"                                                    # the presets themselves (and any backup of them)
 )
 
+# Runtime data that is NOT a Godot resource: "all_resources" skips it, so a build boots but cannot build any region.
+$requiredInclude = @("world/layouts/*.txt")
+
 $raw = [IO.File]::ReadAllText($Path)
 $nl = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
 $presets = 0; $missing = New-Object System.Collections.Generic.List[string]
@@ -35,6 +38,14 @@ $new = [regex]::Replace($raw, '(?m)^exclude_filter="(?<v>[^"]*)"', {
     $add = @($required | Where-Object { $have -notcontains $_ })
     if ($add.Count) { [void]$missing.Add("preset #$($script:presets): +$($add.Count)") }
     'exclude_filter="' + ((@($have) + $add) -join ', ') + '"'
+})
+$inclMissing = 0
+$new = [regex]::Replace($new, '(?m)^include_filter="(?<v>[^"]*)"', {
+    param($m)
+    $have = @($m.Groups['v'].Value -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $add = @($requiredInclude | Where-Object { $have -notcontains $_ })
+    if ($add.Count) { $script:inclMissing++; [void]$missing.Add("include_filter +$($add.Count)") }
+    'include_filter="' + ((@($have) + $add) -join ', ') + '"'
 })
 if ($presets -eq 0) { Write-Host "No exclude_filter line found: is this a Godot 4 export_presets.cfg?"; exit 2 }
 

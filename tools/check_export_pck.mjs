@@ -4,6 +4,7 @@
 //   node check_export_pck.mjs <file.pck> [--show <n>] [--list]
 // Exit 0 = clean, 1 = development files present, 2 = error / unsupported format.
 import fs from 'node:fs';
+import path from 'node:path';
 
 // Source paths that must never ship (PCK v4 stores them without the res:// prefix).
 const FORBIDDEN_PREFIXES = ['addons/gdUnit4/', 'addons/godot_mcp/', 'tests/', 'tools/', 'docs/', '.claude/', '_probe/', 'export_presets.cfg', '.env'];
@@ -46,6 +47,18 @@ for (const p of files) {
   for (const f of FORBIDDEN_FILES) if (p === f) flag(f, p);
   if (p.startsWith('.godot/')) for (const re of FORBIDDEN_NAMES) if (re.test(base(p))) flag(`.godot/ resource named ${re}`, p);
 }
+// Non-resource runtime data is NOT exported by 'all_resources' unless include_filter lists it: it must be in the pack.
+const projectRoot = path.resolve(import.meta.dirname, '..');
+const REQUIRED_DIRS = ['world/layouts'];
+let missing = 0;
+for (const d of REQUIRED_DIRS) {
+  const dir = path.join(projectRoot, d);
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir)) {
+    if (f.endsWith('.uid') || f.endsWith('.import')) continue;
+    if (!files.includes(`${d}/${f}`)) { missing++; console.log(`MISSING ${d}/${f}  (runtime data absent from the package: add it to include_filter)`); }
+  }
+}
 console.log(`pck: ${(size / 1048576).toFixed(1)} MB, format v${version}, Godot ${godot}, ${files.length} files`);
 const rules = [...FORBIDDEN_PREFIXES, ...FORBIDDEN_FILES, ...FORBIDDEN_NAMES.map((re) => `.godot/ resource named ${re}`)];
 let total = 0;
@@ -54,5 +67,6 @@ for (const r of rules) {
   total += hits.length;
   console.log(`${hits.length ? 'LEAK' : 'ok  '}  ${r.padEnd(40)} ${hits.length}${hits.length ? '   e.g. ' + hits.slice(0, show).join(' | ') : ''}`);
 }
+if (missing) { console.log(`FAIL: ${missing} runtime data file(s) missing from the package`); process.exit(1); }
 console.log(total ? `FAIL: ${total} development file(s) would ship in the build` : 'PASS: no development-only file in the package');
 process.exit(total ? 1 : 0);

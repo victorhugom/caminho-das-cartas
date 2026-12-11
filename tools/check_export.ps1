@@ -51,4 +51,18 @@ if ($code -eq 0 -and $Boot) {
         $code = 1
     } else { Write-Host "[check_export] packaged game loads the production cards through the catalog ($($okLine[0]))" }
 }
+if ($code -eq 0 -and $Boot) {
+    # V0.4: the Void World's ASCII plans (world/layouts/*.txt) are not Godot resources and shipped nowhere until include_filter listed them
+    $ws = Start-Process $Godot -ArgumentList @("--headless", "--main-pack", "`"$pck`"", "-s", "res://world/world_smoke.gd") `
+        -WorkingDirectory $OutDir -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $OutDir "world_smoke.out") -RedirectStandardError (Join-Path $OutDir "world_smoke.err")
+    if (-not $ws.WaitForExit(90000)) { Stop-Process -Id $ws.Id -Force }
+    $wl = @(Get-Content (Join-Path $OutDir "world_smoke.out") -ErrorAction SilentlyContinue)
+    $wf = @($wl | Where-Object { $_ -like "WORLD_SMOKE_FAIL*" })
+    $wo = @($wl | Where-Object { $_ -like "WORLD_SMOKE_OK*" })
+    if ($wf.Count -or -not $wo.Count) {
+        Write-Host "[check_export] world smoke test FAILED (packaged game):"
+        if ($wf.Count) { $wf | Select-Object -First 8 | ForEach-Object { "  $_" } } else { "  no result line (see world_smoke.out / .err)" }
+        $code = 1
+    } else { Write-Host "[check_export] packaged game builds every region plan ($($wo[0]))" }
+}
 exit $code
