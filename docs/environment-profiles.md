@@ -23,7 +23,7 @@ Código: `environment/environment_controller.gd` (liga tudo; `EnvironmentControl
 `sky_space/nebula/nebula_high` · `Névoa`: `fog_enabled`, `fog_strength`, `fog_density`, `fog_dark/light`,
 `fog_clear_radius` (raio sem névoa ao redor do jogador) e `fog_outer_radius` · `Luz`: `light_color`, `light_energy`,
 `light_scale` · `Corrupção`: `corruption` (0–1), `corruption_region` ("01"–"06"), `props` (tipos de
-`CorruptionDecor.KINDS`: fissure membrane nodules roots flower flower_tall plant tree arch), `decor_density` ·
+`CorruptionDecor.KINDS`: fissure membrane nodules roots flower flower_tall plant tree arch), `decor_density`, `natural_density` (vegetação natural independente da corrupção; -1 = legado) ·
 `Partículas`: `particle_count`, `particle_color`, `particle_speed_min/max`.
 
 ## Criar ou modificar (sem editar `.tres` como texto)

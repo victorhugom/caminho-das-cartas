@@ -49,6 +49,11 @@ extends Resource
 @export var props: Array[StringName] = [&"fissure", &"roots", &"nodules"]
 ## decoracoes por 100x100 px caminhaveis com corrupcao = 1 (multiplicada por `corruption`)
 @export_range(0.0, 4.0) var decor_density := 0.8
+## Decoracao NATURAL (tipos com `natural` em CorruptionDecor.KINDS: roots, plant, tree), por 100x100 px e
+## INDEPENDENTE de `corruption` (V0.4: corrupcao 0 nao pode ser regiao sem vegetacao). Com valor >= 0 os naturais usam
+## so este numero e os corrompidos continuam em `decor_density * corruption`. -1 = comportamento legado (tudo escala com
+## a corrupcao); as regioes 02-06 seguem assim para o desenho aprovado nao mudar.
+@export_range(-1.0, 4.0) var natural_density := -1.0
 
 @export_group("Particulas")
 @export_range(0, 60) var particle_count := 18
@@ -83,6 +88,10 @@ static func blend_into(out: EnvironmentProfile, a: EnvironmentProfile, b: Enviro
 	out.light_scale = lerpf(a.light_scale, b.light_scale, t)
 	out.corruption = lerpf(a.corruption, b.corruption, t)
 	out.decor_density = lerpf(a.decor_density, b.decor_density, t)
+	if a.natural_density < 0.0 or b.natural_density < 0.0:
+		out.natural_density = source.natural_density  # legado nao se interpola
+	else:
+		out.natural_density = lerpf(a.natural_density, b.natural_density, t)
 	out.particle_count = roundi(lerpf(a.particle_count, b.particle_count, t))
 	out.particle_color = a.particle_color.lerp(b.particle_color, t)
 	out.particle_speed_min = lerpf(a.particle_speed_min, b.particle_speed_min, t)

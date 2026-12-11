@@ -15,16 +15,16 @@ const DIR := "res://assets/environment/corruption/%s/%s"
 const MAX_DECOR := 480
 const CLEAR_RADIUS := 72.0
 const MARGIN_CELLS := 1
-## tipo -> {files, flat (true = rasteiro), frames (hframes de planta), weight}
+## tipo -> {files, flat (true = rasteiro), frames (hframes de planta), weight, natural (vegetacao: sem corrupcao)}
 const KINDS := {
 	&"fissure": {"files": ["fissura_a.png", "fissura_b.png"], "flat": true, "weight": 3.0},
 	&"membrane": {"files": ["membrana.png"], "flat": true, "weight": 1.2},
 	&"nodules": {"files": ["nodulos.png"], "flat": true, "weight": 1.6},
-	&"roots": {"files": ["raizes_baixas.png"], "flat": false, "weight": 1.6},
+	&"roots": {"files": ["raizes_baixas.png"], "flat": false, "weight": 1.6, "natural": true},
 	&"flower": {"files": ["flor_corrompida.png"], "flat": false, "weight": 1.4},
 	&"flower_tall": {"files": ["flor_grande.png"], "flat": false, "weight": 0.6},
-	&"plant": {"files": ["planta_original_4frames.png"], "flat": false, "frames": 4, "weight": 1.4},
-	&"tree": {"files": ["arvore_original.png"], "flat": false, "weight": 0.12},
+	&"plant": {"files": ["planta_original_4frames.png"], "flat": false, "frames": 4, "weight": 1.4, "natural": true},
+	&"tree": {"files": ["arvore_original.png"], "flat": false, "weight": 0.12, "natural": true},
 	&"arch": {"files": ["arco_raizes.png"], "flat": false, "weight": 0.1},
 }
 ## camadas de chao (viram z -2) / camadas que contam como "ocupado" ou "caminho"
@@ -44,7 +44,13 @@ func build(level: Node2D, profile: EnvironmentProfile, seed_value := 1) -> void:
 	clear()
 	_level = level
 	_seed = seed_value
-	if profile == null or profile.corruption <= 0.0 or profile.decor_density <= 0.0 or profile.props.is_empty():
+	if profile == null or profile.props.is_empty():
+		return
+	var natural_mode := profile.natural_density >= 0.0
+	# legado (natural_density < 0): um saco so, tudo escala com a corrupcao. Novo: vegetacao natural independente.
+	var corrupt_level := profile.decor_density * profile.corruption
+	var natural_level := profile.natural_density if natural_mode else corrupt_level
+	if (not natural_mode and corrupt_level <= 0.0) or (natural_mode and corrupt_level <= 0.0 and natural_level <= 0.0):
 		return
 	var ground := _ground_layer(level)
 	if ground == null:
@@ -59,11 +65,29 @@ func build(level: Node2D, profile: EnvironmentProfile, seed_value := 1) -> void:
 			if layer != null:
 				layer.z_index = -2  # em memoria: o chao fica abaixo da decoracao rasteira
 	var cells := _free_cells(level, ground)
-	var per_cell := profile.decor_density * profile.corruption / 9.8  # 100x100 px ~ 9,8 celulas de 32 px
-	var budget := mini(roundi(cells.size() * per_cell), MAX_DECOR)
-	var bag := _weighted_bag(profile.props)
-	if bag.is_empty() or budget <= 0:
+	if not natural_mode:
+		count = _scatter(ground, cells, _weighted_bag(profile.props), corrupt_level, profile.corruption_region, null)
 		return
+	var used := {}
+	var natural: Array[StringName] = profile.props.filter(func(k: StringName) -> bool: return _is_natural(k))
+	var corrupt: Array[StringName] = profile.props.filter(func(k: StringName) -> bool: return not _is_natural(k))
+	var made := _scatter(ground, cells, _weighted_bag(natural), natural_level, profile.corruption_region, used)
+	made += _scatter(ground, cells, _weighted_bag(corrupt), corrupt_level, profile.corruption_region, used)
+	count = made
+
+
+static func _is_natural(kind: StringName) -> bool:
+	return KINDS.has(kind) and KINDS[kind].get("natural", false)
+
+
+## Espalha `bag` sobre `cells` com `level` decoracoes por 100x100 px. `used` (ou null) evita duas na mesma celula.
+func _scatter(
+	ground: TileMapLayer, cells: Array[Vector2i], bag: Array[StringName], level: float, region: String, used: Variant
+) -> int:
+	var per_cell := level / 9.8  # 100x100 px ~ 9,8 celulas de 32 px
+	var budget := mini(roundi(cells.size() * per_cell), MAX_DECOR)
+	if bag.is_empty() or budget <= 0:
+		return 0
 	var step := maxf(1.0, float(cells.size()) / float(budget))
 	var cursor := 0.0
 	var made := 0
@@ -71,10 +95,13 @@ func build(level: Node2D, profile: EnvironmentProfile, seed_value := 1) -> void:
 		var cell: Vector2i = cells[int(cursor)]
 		var h := _hash(cell)
 		var kind: StringName = bag[h % bag.size()]
-		if _place(ground, cell, h, kind, profile.corruption_region):
+		var taken: bool = used != null and (used as Dictionary).has(cell)
+		if not taken and _place(ground, cell, h, kind, region):
 			made += 1
+			if used != null:
+				(used as Dictionary)[cell] = true
 		cursor += step * (0.7 + 0.6 * float((h >> 8) % 100) / 100.0)  # espacamento irregular, nunca em grade
-	count = made
+	return made
 
 
 func clear() -> void:
@@ -95,6 +122,15 @@ func count_within(center: Vector2, radius: float) -> int:
 	var total := 0
 	for sprite: Node in _all():
 		if (sprite as Node2D).global_position.distance_to(center) <= radius:
+			total += 1
+	return total
+
+
+## Quantas decoracoes do tipo `natural` (true) ou corrompido (false) foram desenhadas.
+func count_kind(natural: bool) -> int:
+	var total := 0
+	for sprite: Node in _all():
+		if _is_natural(sprite.get_meta(&"decor_kind", &"")) == natural:
 			total += 1
 	return total
 
@@ -189,6 +225,7 @@ func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, regi
 		return false
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
+	sprite.set_meta(&"decor_kind", kind)  # leitura por testes/sondas (natural x corrompido)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var jitter := Vector2(float((h >> 10) % 25) - 12.0, float((h >> 16) % 25) - 12.0)
 	var pos := ground.to_global(ground.map_to_local(cell)) + jitter

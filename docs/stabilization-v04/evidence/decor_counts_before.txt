@@ -1,0 +1,6 @@
+DECOR region_01_despertar.tscn count=0 signature=0
+DECOR region_02_primeiro_contato.tscn count=9 signature=258236
+DECOR region_03_descoberta.tscn count=29 signature=892544
+DECOR region_04_travessia.tscn count=53 signature=1537594
+DECOR region_05_corrupcao.tscn count=112 signature=3490502
+DECOR region_06_encontro.tscn count=182 signature=6141955

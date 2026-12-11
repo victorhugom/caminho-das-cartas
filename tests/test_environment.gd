@@ -220,15 +220,49 @@ func _decor_for(profile: EnvironmentProfile, level: Node2D, seed_value := 7) -> 
 	return decor
 
 
-func test_corruption_zero_places_nothing_and_more_corruption_places_more() -> void:
+func test_corruption_zero_keeps_the_natural_decoration_and_more_corruption_places_more() -> void:
+	# V0.4: corruption 0 is a region WITHOUT corrupted manifestations, not a region without vegetation
 	var level := _make_level()
 	var none := _decor_for(_profile("01_despertar"), level)
-	assert_int(none.count).is_equal(0)
+	assert_int(none.count).is_greater(0)
+	assert_int(none.count_kind(false)).is_equal(0)  # nothing corrupted
+	assert_int(none.count_kind(true)).is_equal(none.count)
 	var mid := _decor_for(_profile("03_descoberta"), level)
 	var high := _decor_for(_profile("06_encontro"), level)
 	assert_int(mid.count).is_greater(0)
 	assert_int(high.count).is_greater(mid.count)
 	assert_int(high.count).is_less_equal(CorruptionDecor.MAX_DECOR)
+
+
+func test_natural_decoration_does_not_depend_on_corruption_but_corrupted_decoration_does() -> void:
+	var level := _make_level()
+	var profile := _profile("04_travessia").duplicate() as EnvironmentProfile
+	profile.natural_density = 0.6
+	profile.corruption = 0.0
+	var clean := _decor_for(profile, level)
+	profile.corruption = 0.9
+	var sick := _decor_for(profile, level)
+	assert_int(clean.count_kind(false)).is_equal(0)
+	assert_int(clean.count_kind(true)).is_greater(0)
+	assert_int(sick.count_kind(true)).is_equal(clean.count_kind(true))  # same natural composition
+	assert_int(sick.count_kind(false)).is_greater(0)  # plus the corrupted manifestations
+
+
+func test_a_legacy_profile_without_natural_density_still_scales_everything_with_corruption() -> void:
+	var level := _make_level()
+	var profile := _profile("04_travessia").duplicate() as EnvironmentProfile
+	assert_float(profile.natural_density).is_less(0.0)
+	profile.corruption = 0.0
+	assert_int(_decor_for(profile, level).count).is_equal(0)
+
+
+func test_every_outdoor_profile_without_corruption_declares_its_natural_decoration() -> void:
+	for profile_name in ["01_despertar", "01_ilha"]:
+		var profile := _profile(profile_name)
+		assert_float(profile.corruption).is_equal(0.0)
+		assert_float(profile.natural_density).is_greater(0.0)
+		var has_natural := profile.props.any(func(k: StringName) -> bool: return CorruptionDecor._is_natural(k))
+		assert_bool(has_natural).is_true()
 
 
 func test_the_decoration_is_deterministic_and_varies_with_the_seed() -> void:
