@@ -1,6 +1,13 @@
 extends Node
 
-var player: Node
+## The Player of the scene in progress. A scene change frees the old Player, and a stale reference would raise
+## "Trying to cast a freed object" at every `Globals.player as X` (every lobby -> region transition): it reads as null then.
+var player: Node:
+	get:
+		return _player if is_instance_valid(_player) else null
+	set(value):
+		_player = value
+var _player: Node
 
 var next_scence_path := "res://levels/main.tscn"
 var previous_scence_path:= "res://levels/main.tscn"
