@@ -1,0 +1,121 @@
+12-10 23:18:49.145  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:18:49.145  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:18:49.145  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:18:55.213  3134  3205 I godot   : PROBE_START gpu=Android Emulator OpenGL ES Translator (Google SwiftShader) api=OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+12-10 23:18:55.280  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:18:55.280  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:18:55.280  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:18:57.199  3134  3205 I godot   : PROBE_BEGIN blank
+12-10 23:18:59.703  3134  3205 I godot   : PROBE_END blank
+12-10 23:19:00.211  3134  3205 I godot   : PROBE_BEGIN colorrect_plain
+12-10 23:19:02.684  3134  3205 I godot   : PROBE_END colorrect_plain
+12-10 23:19:02.846  3134  3205 I godot   : PROBE_BEGIN light2d_point
+12-10 23:19:02.919  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:02.919  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:02.921  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:05.037  3134  3205 I godot   : PROBE_END light2d_point
+12-10 23:19:05.170  3134  3205 I godot   : PROBE_BEGIN light2d_shadow
+12-10 23:19:07.141  3134  3205 I godot   : PROBE_END light2d_shadow
+12-10 23:19:07.261  3134  3205 I godot   : PROBE_BEGIN canvas_modulate
+12-10 23:19:08.967  3134  3205 I godot   : PROBE_END canvas_modulate
+12-10 23:19:09.100  3134  3205 I godot   : PROBE_BEGIN mesh3d
+12-10 23:19:09.173  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.173  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.174  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:09.221  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.221  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.222  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:09.245  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.245  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.246  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:09.268  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.268  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.268  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:09.290  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.290  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.291  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:09.331  3134  3205 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-10 23:19:09.331  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:09.331  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:11.128  3134  3205 I godot   : PROBE_END mesh3d
+12-10 23:19:11.262  3134  3205 I godot   : PROBE_BEGIN shader acceleration.gdshader
+12-10 23:19:11.301  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:11.301  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:11.301  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:13.079  3134  3205 I godot   : PROBE_END shader acceleration.gdshader
+12-10 23:19:13.259  3134  3205 I godot   : PROBE_BEGIN shader burn_dissolver.gdshader
+12-10 23:19:13.304  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:13.304  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:13.304  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:15.384  3134  3205 I godot   : PROBE_END shader burn_dissolver.gdshader
+12-10 23:19:15.629  3134  3205 I godot   : PROBE_BEGIN shader crt.gdshader
+12-10 23:19:17.614  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:17.614  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:17.614  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:19.947  3134  3205 I godot   : PROBE_END shader crt.gdshader
+12-10 23:19:20.094  3134  3205 I godot   : PROBE_BEGIN shader shine.gdshader
+12-10 23:19:20.136  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:20.136  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:20.137  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:21.899  3134  3205 I godot   : PROBE_END shader shine.gdshader
+12-10 23:19:22.066  3134  3205 I godot   : PROBE_BEGIN shader stars.gdshader
+12-10 23:19:22.145  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:22.145  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:22.146  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:23.952  3134  3205 I godot   : PROBE_END shader stars.gdshader
+12-10 23:19:24.084  3134  3205 I godot   : PROBE_BEGIN shader wind.gdshader
+12-10 23:19:24.129  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:24.129  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:24.129  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:25.845  3134  3205 I godot   : PROBE_END shader wind.gdshader
+12-10 23:19:25.974  3134  3205 I godot   : PROBE_BEGIN shader cosmic_sky.gdshader
+12-10 23:19:26.021  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:26.021  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:26.021  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:27.769  3134  3205 I godot   : PROBE_END shader cosmic_sky.gdshader
+12-10 23:19:27.911  3134  3205 I godot   : PROBE_BEGIN shader fog_veil.gdshader
+12-10 23:19:27.954  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:27.954  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:27.954  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:29.823  3134  3205 I godot   : PROBE_END shader fog_veil.gdshader
+12-10 23:19:29.959  3134  3205 I godot   : PROBE_BEGIN shader menu_mist.gdshader
+12-10 23:19:30.000  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:30.000  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:30.000  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:31.707  3134  3205 I godot   : PROBE_END shader menu_mist.gdshader
+12-10 23:19:31.838  3134  3205 I godot   : PROBE_BEGIN shader menu_stars.gdshader
+12-10 23:19:31.880  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:31.880  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:31.880  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:33.567  3134  3205 I godot   : PROBE_END shader menu_stars.gdshader
+12-10 23:19:33.698  3134  3205 I godot   : PROBE_BEGIN scene main_menu.tscn
+12-10 23:19:36.757  3134  3205 I godot   : PROBE_END scene main_menu.tscn
+12-10 23:19:36.904  3134  3205 I godot   : PROBE_BEGIN scene HUD.tscn
+12-10 23:19:38.937  3134  3205 I godot   : PROBE_END scene HUD.tscn
+12-10 23:19:39.074  3134  3205 I godot   : PROBE_BEGIN scene pauseScreen.tscn
+12-10 23:19:39.209  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:39.209  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:39.209  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:41.283  3134  3205 I godot   : PROBE_END scene pauseScreen.tscn
+12-10 23:19:41.420  3134  3205 I godot   : PROBE_BEGIN scene deathScreen.tscn
+12-10 23:19:43.592  3134  3205 I godot   : PROBE_END scene deathScreen.tscn
+12-10 23:19:43.729  3134  3205 I godot   : PROBE_BEGIN scene card.tscn
+12-10 23:19:45.477  3134  3205 I godot   : PROBE_END scene card.tscn
+12-10 23:19:45.613  3134  3205 I godot   : PROBE_BEGIN scene lobby.tscn
+12-10 23:19:46.116  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:46.116  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:46.116  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:46.155  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:46.155  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:46.155  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:46.230  3134  3205 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+12-10 23:19:46.230  3134  3205 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-10 23:19:46.231  3134  3205 E godot   : ERROR: Method/function failed.
+12-10 23:19:49.367  3134  3205 I godot   : PROBE_END scene lobby.tscn
+12-10 23:19:49.592  3134  3205 I godot   : PROBE_BEGIN scene region_01_despertar.tscn
+12-10 23:19:49.593  3134  3205 E godot   : ERROR: Region '01_despertar': sem entrada no WorldMap ou sem planta
+12-10 23:19:51.266  3134  3205 I godot   : PROBE_END scene region_01_despertar.tscn
+12-10 23:19:51.413  3134  3205 I godot   : PROBE_BEGIN scene region_06_encontro.tscn
+12-10 23:19:51.413  3134  3205 E godot   : ERROR: Region '06_encontro': sem entrada no WorldMap ou sem planta
+12-10 23:19:53.126  3134  3205 I godot   : PROBE_END scene region_06_encontro.tscn
+12-10 23:19:53.263  3134  3205 I godot   : PROBE_DONE
