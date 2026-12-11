@@ -1,0 +1,5 @@
+[audio-bank] v03
+AUDIO_STRESS bank=v03
+AUDIO_STRESS max_voices=15 refused={ &"card.earth_hit": 40 } plays={ &"combat.hit_enemy": 84, &"combat.player_cast": 51, &"player.hurt": 8, &"card.water_hit": 29, &"enemy.death": 15, &"card.earth_hit": 10, &"card.fire_fall": 8, &"card.fire_hit": 8 }
+AUDIO_STRESS peaks_db={ &"Master": -3.19806313514709, &"Combat": -21.2555866241455, &"Player": -3.52466440200806, &"Music": -16.2442722320557, &"SFX": -3.40677738189697 }
+AUDIO_STRESS_RESULT DONE

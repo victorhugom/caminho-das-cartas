@@ -1,0 +1,235 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[audio-bank] current
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;0;191;255mSet write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_against_a_wall_no_direction_is_born_inside_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_against_a_wall_no_direction_is_born_inside_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 94ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_near_a_corner_no_direction_is_born_inside_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_character_near_a_corner_no_direction_is_born_inside_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_thin_pole_beside_the_path_does_not_kill_the_shot_at_birth[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_thin_pole_beside_the_path_does_not_kill_the_shot_at_birth[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 84ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_parallel_to_a_wall_leaves_and_flies_along_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_parallel_to_a_wall_leaves_and_flies_along_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_away_from_a_wall_is_born_at_the_normal_muzzle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_away_from_a_wall_is_born_at_the_normal_muzzle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_toward_a_wall_is_blocked_close_and_pulled_back_in_the_middle[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_toward_a_wall_is_blocked_close_and_pulled_back_in_the_middle[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_visually_inside_a_wall_never_spawns_the_projectile_inside_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_visually_inside_a_wall_never_spawns_the_projectile_inside_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_born_by_the_rule_really_survives_the_first_frames[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_born_by_the_rule_really_survives_the_first_frames[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 774ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_tells_an_enemy_hit_from_a_wall_hit_and_an_expiry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_tells_an_enemy_hit_from_a_wall_hit_and_an_expiry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 369ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hurt_box_area_counts_as_an_enemy_hit_and_a_body_as_a_wall[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hurt_box_area_counts_as_an_enemy_hit_and_a_body_as_a_wall[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_projectiles_keep_their_look_no_impact_fx[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_enemy_projectiles_keep_their_look_no_impact_fx[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_flash_brightens_then_restores_and_survives_repeats[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_wall_births_and_impacts.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hit_flash_brightens_then_restores_and_survives_repeats[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 163ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 12 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 92ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_world_bridges.gd[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_the_main_bridges_the_last_region_is_unreachable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_without_the_main_bridges_the_last_region_is_unreachable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 449ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m27[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 35ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m27[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 155ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 101ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_way_back_and_the_branches_only_close_during_combat[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_way_back_and_the_branches_only_close_during_combat[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 159ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_bridges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 138ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 58 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 259ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_world_encounters.gd[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 231ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_simultaneous_limits_are_1_3_5_8_12[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_simultaneous_limits_are_1_3_5_8_12[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_distribution_per_variant_matches_the_registered_table[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_distribution_per_variant_matches_the_registered_table[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_definition_is_reported[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_definition_is_reported[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_completion_needs_budget_spent_nobody_alive_and_nothing_pending[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_completion_needs_budget_spent_nobody_alive_and_nothing_pending[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_introduction_order_and_the_late_xama_rule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_introduction_order_and_the_late_xama_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_order_is_deterministic_for_the_same_seed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_order_is_deterministic_for_the_same_seed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_failed_reservation_returns_the_slot_without_spending_budget[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_failed_reservation_returns_the_slot_without_spending_budget[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_support_alive_is_detected_only_after_the_budget_is_spent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_only_support_alive_is_detected_only_after_the_budget_is_spent[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_world_state_belongs_to_the_run_and_a_new_run_starts_clean[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_world_state_belongs_to_the_run_and_a_new_run_starts_clean[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_route_table_is_consistent_and_has_no_shortcut[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_route_table_is_consistent_and_has_no_shortcut[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_lobby_door_target_is_redirected_to_region_01[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_lobby_door_target_is_redirected_to_region_01[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_layout_is_valid_and_every_marker_is_reachable_on_foot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_layout_is_valid_and_every_marker_is_reachable_on_foot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_bridge_of_the_table_has_both_ends_in_the_layouts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_bridge_of_the_table_has_both_ends_in_the_layouts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 21ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_controller_spawns_progressively_then_clears_once_and_never_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_controller_spawns_progressively_then_clears_once_and_never_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 97ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reward_is_delivered_once_per_run[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reward_is_delivered_once_per_run[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_spawn_point_is_used_on_top_of_the_player[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_spawn_point_is_used_on_top_of_the_player[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 140ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cleared_region_reentered_has_no_trigger_and_no_enemies[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_encounters.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cleared_region_reentered_has_no_trigger_and_no_enemies[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 131ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 23 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 2 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 327ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_world_entrances.gd[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_access_table_is_identical_to_the_legacy_key_doors[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_access_table_is_identical_to_the_legacy_key_doors[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_dungeon_has_exactly_one_entrance_with_the_matching_identity[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_dungeon_has_exactly_one_entrance_with_the_matching_identity[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_initial_gold_key_of_the_old_map_exists_once_in_the_world[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_initial_gold_key_of_the_old_map_exists_once_in_the_world[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 21ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_region_builds_the_real_door_with_the_legacy_requirements[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_region_builds_the_real_door_with_the_legacy_requirements[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 154ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_return_point_is_clear_of_the_base_and_below_the_door[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_return_point_is_clear_of_the_base_and_below_the_door[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 133ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 128ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_world_entrances.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 140ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 4 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 785ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 50 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 64 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (4/4)[0m
+[38;2;233;150;122mExecuted test cases : (50/50)[0m
+[38;2;233;150;122mTotal execution time: 10s 463ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_500/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_500/index.html[0m
+[38;2;218;165;32mExit code: 101[0m
+Run dispose test resources
+ERROR: 18 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy11MeshStorage14DummyMultiMeshE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

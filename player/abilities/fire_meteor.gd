@@ -170,6 +170,7 @@ func _begin_fall() -> void:
 	_meteor.z_index = 2
 	_meteor.position = Vector2(0.0, -fall_height)
 	_light(_meteor, 0.45, 0.9)
+	GlobalAudio.cue_if_defined(&"card.fire_fall", impact_point)  # Polish V0.3: so soa no banco v03 (no atual o evento nao existe)
 
 
 ## The one moment of damage: everything inside `radius` of the point that no wall protects.

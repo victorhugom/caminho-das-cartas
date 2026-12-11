@@ -1,0 +1,286 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[audio-bank] current
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;0;191;255mSet write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_lilia_guide.gd[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_player_is_told_there_is_only_the_basic_card[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_player_is_told_there_is_only_the_basic_card[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 124ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_player_with_new_cards_is_told_about_them[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_player_with_new_cards_is_told_about_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 81ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_found_power_card_is_explained[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_found_power_card_is_explained[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 86ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_conversation_keeps_the_authored_greeting_and_offers_the_deck_preparation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_lilia_guide.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_conversation_keeps_the_authored_greeting_and_offers_the_deck_preparation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 622ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_main_menu.gd[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_needs_real_progress[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_needs_real_progress[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_only_asks_confirmation_when_it_would_overwrite[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_only_asks_confirmation_when_it_would_overwrite[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_begin_new_profile_keeps_a_copy_and_starts_empty[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_begin_new_profile_keeps_a_copy_and_starts_empty[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_future_version_profile_is_never_overwritten[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_future_version_profile_is_never_overwritten[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_splash_hides_the_menu_until_the_player_confirms[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_splash_hides_the_menu_until_the_player_confirms[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_is_disabled_without_progress_and_focus_starts_on_new_game[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_is_disabled_without_progress_and_focus_starts_on_new_game[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 42ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_is_enabled_and_first_with_progress[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_continue_is_enabled_and_first_with_progress[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_focus_neighbors_wrap_and_skip_the_disabled_continue[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_focus_neighbors_wrap_and_skip_the_disabled_continue[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_disabled_continue_reports_denied_instead_of_acting[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_disabled_continue_reports_denied_instead_of_acting[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_panels_trap_focus_and_cancel_returns_it_to_the_opener[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_panels_trap_focus_and_cancel_returns_it_to_the_opener[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_with_progress_asks_first_and_focuses_the_safe_button[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_with_progress_asks_first_and_focuses_the_safe_button[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_quit_asks_for_confirmation_and_back_does_not_quit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_quit_asks_for_confirmation_and_back_does_not_quit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_without_progress_starts_the_transition_and_blocks_input[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_new_game_without_progress_starts_the_transition_and_blocks_input[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collection_lists_the_real_catalog_and_hides_unowned_cards[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collection_lists_the_real_catalog_and_hides_unowned_cards[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 39ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collection_describes_an_owned_card_with_real_data[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collection_describes_an_owned_card_with_real_data[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranking_never_shows_invented_scores[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranking_never_shows_invented_scores[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 21ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranking_error_and_empty_states_have_their_own_message[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_ranking_error_and_empty_states_have_their_own_message[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_credits_are_real_and_not_empty[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_main_menu.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_credits_are_real_and_not_empty[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 924ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_mana_economy.gd[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_profile_without_upgrades_starts_with_3_units_and_3_hearts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_profile_without_upgrades_starts_with_3_units_and_3_hearts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arcane_expansion_starts_the_run_with_4_units_derived_from_the_profile[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_arcane_expansion_starts_the_run_with_4_units_derived_from_the_profile[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_saves_stay_compatible_the_capacity_never_exceeds_10_whatever_was_consumed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_saves_stay_compatible_the_capacity_never_exceeds_10_whatever_was_consumed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_unit_from_an_upgrade_mid_run_starts_empty_and_fills_by_regeneration[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_unit_from_an_upgrade_mid_run_starts_empty_and_fills_by_regeneration[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 331ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_natural_regeneration_is_half_a_unit_per_second_on_the_game_clock[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_natural_regeneration_is_half_a_unit_per_second_on_the_game_clock[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 22ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_paused_game_does_not_regenerate_mana[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_paused_game_does_not_regenerate_mana[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 92ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kills_do_not_feed_mana_so_nothing_forces_farming[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 3: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_kills_do_not_feed_mana_so_nothing_forces_farming[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_costs_a_whole_number_of_units_from_1_to_10[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_costs_a_whole_number_of_units_from_1_to_10[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cast_pays_the_whole_cost_and_leaves_the_fraction_of_the_balance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cast_pays_the_whole_cost_and_leaves_the_fraction_of_the_balance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_survives_scene_changes_and_a_new_run_refills_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_survives_scene_changes_and_a_new_run_refills_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 62ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_economy.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_player_telemetry_counts_denied_casts_and_orbs_as_observation_only[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 38ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 901ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_fresh_spot_still_gives_the_card_not_the_orb[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_fresh_spot_still_gives_the_card_not_the_orb[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 55ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_taken_spot_shows_and_pays_an_orb_of_3_units_without_raising_the_capacity[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_taken_spot_shows_and_pays_an_orb_of_3_units_without_raising_the_capacity[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_nearly_full_pool_takes_only_what_fits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_nearly_full_pool_takes_only_what_fits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_with_full_mana_the_orb_is_not_consumed_and_waits_in_the_world[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_next_run[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_orb_does_not_come_back_when_the_scene_reloads_but_returns_in_the_next_run[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 64ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_message_and_the_catalog_of_outcomes_name_the_orb[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orb_reward.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_message_and_the_catalog_of_outcomes_name_the_orb[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 352ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_mana_orbs.gd[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_sphere_per_unit_of_the_capacity[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_sphere_per_unit_of_the_capacity[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spheres_are_empty_partial_or_full[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spheres_are_empty_partial_or_full[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_frame_grows_in_ten_levels_from_the_real_balance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_frame_grows_in_ten_levels_from_the_real_balance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_full_orb_is_only_shown_when_the_unit_is_really_spendable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_full_orb_is_only_shown_when_the_unit_is_really_spendable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_follows_the_real_balance_with_no_timer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_follows_the_real_balance_with_no_timer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_atlas_is_the_native_v02_sheet[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_atlas_is_the_native_v02_sheet[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_natural_regeneration_grows_the_core_slowly_without_any_pulse[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_natural_regeneration_grows_the_core_slowly_without_any_pulse[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reward_pulses_only_the_spheres_it_filled[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reward_pulses_only_the_spheres_it_filled[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spending_flashes_the_spheres_that_lost_mana_and_a_refusal_blinks_all[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spending_flashes_the_spheres_that_lost_mana_and_a_refusal_blinks_all[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_sphere_materialises_when_the_maximum_grows_and_not_when_it_is_first_built[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_sphere_materialises_when_the_maximum_grows_and_not_when_it_is_first_built[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_the_value_label[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_orbs.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_real_hud_shows_3_spheres_then_4_after_arcane_expansion_and_keeps_the_value_label[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 408ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_mana_pool.gd[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_pool_matches_the_approved_rules[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_new_pool_matches_the_approved_rules[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_never_exceeds_the_unlocked_capacity_whatever_the_capacity_or_rate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_never_exceeds_the_unlocked_capacity_whatever_the_capacity_or_rate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 157ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_is_continuous_and_exactly_rate_times_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_is_continuous_and_exactly_rate_times_time[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cost_needs_the_whole_balance_all_or_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cost_needs_the_whole_balance_all_or_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_whole_units_floor_the_balance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_whole_units_floor_the_balance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_capacity_grows_up_to_ten_and_the_new_unit_starts_empty[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_capacity_grows_up_to_ten_and_the_new_unit_starts_empty[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lowering_the_capacity_clamps_the_balance_and_set_capacity_rounds_and_clamps[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lowering_the_capacity_clamps_the_balance_and_set_capacity_rounds_and_clamps[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_modifiers_combine_and_expire_on_the_game_clock[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_regeneration_modifiers_combine_and_expire_on_the_game_clock[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changing_the_base_rate_applies_at_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changing_the_base_rate_applies_at_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_instant_recovery_is_capped_and_reports_what_it_gave[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_instant_recovery_is_capped_and_reports_what_it_gave[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spend_and_gain_signals_carry_the_real_amounts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spend_and_gain_signals_carry_the_real_amounts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hud_row_shows_exactly_the_unlocked_units_and_fills_them_in_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hud_row_shows_exactly_the_unlocked_units_and_fills_them_in_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hud_adds_a_sphere_when_the_capacity_grows_and_not_when_it_is_first_built[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_mana_pool.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hud_adds_a_sphere_when_the_capacity_grows_and_not_when_it_is_first_built[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 515ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ui_cue_used_by_the_menu_is_registered_with_a_stream_on_the_ui_bus[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_ui_cue_used_by_the_menu_is_registered_with_a_stream_on_the_ui_bus[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_navigation_confirm_back_and_denied_play_their_own_cue[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_navigation_confirm_back_and_denied_play_their_own_cue[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 768ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_holding_down_the_navigation_key_never_stacks_voices[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_audio_feedback.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_holding_down_the_navigation_key_never_stacks_voices[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 33ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 883ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_menu_presentation.gd[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_video_and_motion_settings_persist_and_fall_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_video_and_motion_settings_persist_and_fall_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changing_only_motion_never_takes_over_the_window_size[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_changing_only_motion_never_takes_over_the_window_size[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 24ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_options_panel_reads_the_real_state_and_sliders_drive_the_audio_buses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_options_panel_reads_the_real_state_and_sliders_drive_the_audio_buses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parallax_is_layered_and_bounded[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_parallax_is_layered_and_bounded[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reduced_motion_flattens_the_art_and_freezes_the_parallax[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_reduced_motion_flattens_the_art_and_freezes_the_parallax[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decorative_layers_never_intercept_input[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_decorative_layers_never_intercept_input[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 35ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_art_covers_every_aspect_ratio_even_at_maximum_parallax[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_art_covers_every_aspect_ratio_even_at_maximum_parallax[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 130ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floating_cards_move_smoothly_even_when_reacting_to_a_selection[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_menu_presentation.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_floating_cards_move_smoothly_even_when_reacting_to_a_selection[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 508ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 74 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (8/8)[0m
+[38;2;233;150;122mExecuted test cases : (74/74)[0m
+[38;2;233;150;122mTotal execution time: 5s 113ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_495/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_495/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources

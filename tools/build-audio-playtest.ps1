@@ -26,12 +26,15 @@ $launch = {
     "@echo off`r`ncd /d `"%~dp0`"`r`nstart `"`" `"$godot`" --main-pack `"%~dp0omdc_audio_m1.pck`" -- --profile=audio-m1 $extra`r`n"
 }
 Set-Content (Join-Path $out "Jogar.bat") (& $launch "") -Encoding ASCII
+Set-Content (Join-Path $out "Jogar_AB_v03.bat") (& $launch "--audio-bank=v03") -Encoding ASCII
 Set-Content (Join-Path $out "Jogar_painel_de_audio.bat") (& $launch "--audio-test") -Encoding ASCII
 Set-Content (Join-Path $out "Jogar_atalhos_de_teste.bat") (& $launch "--world-test") -Encoding ASCII
 $hash = (Get-FileHash (Join-Path $out "omdc_audio_m1.pck") -Algorithm SHA256).Hash
 @"
 OMDC - build de playtest de audio (AUDIO-M1)  |  commit $commit  |  PCK SHA-256 $hash
 Jogar.bat                    jogo normal (perfil separado 'audio-m1'; o perfil real nao e tocado).
+Jogar_AB_v03.bat             Audio Polish V0.3: comeca no banco V0.3; tecla FIM (End) alterna V0.3 <-> ATUAL (indicador pequeno no canto inferior esquerdo).
+                             Os outros .bat comecam no banco ATUAL (padrao); End tambem alterna neles.
 Jogar_painel_de_audio.bat    + overlay de audio (ultimos eventos/vozes/estado da musica; [ ] escolhe, \ toca, - = volume).
 Jogar_atalhos_de_teste.bat   + atalhos de depuracao do Mundo: F1-F6 saltam para as regioes 01-06, F8 enche vida/mana, F9 derrota o
                              encontro/chefe (apenas para chegar rapido aos sons; nao use para avaliar balanceamento).

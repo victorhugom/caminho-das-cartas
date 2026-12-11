@@ -1,0 +1,6 @@
+sfx_basic_cast_polish_01.mp3
+sfx_basic_hit_polish_01.mp3
+sfx_earth_spikes_rupture_01.mp3
+sfx_meteor_descent_01.mp3
+sfx_meteor_impact_01.mp3
+sfx_water_splash_hit_01.mp3

@@ -79,6 +79,7 @@ func _ready() -> void:
 	ambience.bus = &"Ambience"
 	add_child(ambience)
 	get_tree().node_added.connect(_on_node_added)
+	AudioBank.install(self)  # Polish V0.3: banco A/B (padrao = atual; so liga por opt-in)
 
 
 func _process(_delta: float) -> void:

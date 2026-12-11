@@ -1,0 +1,13 @@
+batch 1 files=8 exit= peakGodotMB=1084 minFreeGB=1.72 secs=58 :: test_abilities test_ability_player test_aim_crosshair test_audio_hooks test_audio_mix test_audio_polish_v03 test_audio_settings test_audio_system
+batch 2 files=8 exit= peakGodotMB=1037 minFreeGB=1.84 secs=55 :: test_card_aim test_card_art test_card_catalog test_card_charges test_card_depth test_card_discovery test_card_drops test_card_rules
+batch 3 files=8 exit= peakGodotMB=1097 minFreeGB=1.76 secs=49 :: test_card_targeted test_card_tools test_card_types test_collection test_combat_characterization test_combat_refinement test_dash_cooldown test_data_resources
+batch 4 files=8 exit= peakGodotMB=1001 minFreeGB=1.95 secs=64 :: test_deck_manager test_delivery_modules test_dungeon_decor test_dungeon_identity test_dungeon2_enemies test_earth_playtest test_earth_spikes test_enemy_materialization
+batch 5 files=8 exit= peakGodotMB=1131 minFreeGB=2.01 secs=55 :: test_enemy_speed test_enemy_support test_enemy_variants test_environment test_fire_meteor test_fire_meteor_player test_fire_playtest test_globals_player
+batch 6 files=8 exit= peakGodotMB=1028 minFreeGB=2.04 secs=44 :: test_health_bar test_hud_ritual_ui test_input_filters test_interaction_prompt_clicks test_inventory_icon test_isolation_guard test_item_ids test_journey_prep
+batch 7 files=8 exit= peakGodotMB=998 minFreeGB=2.03 secs=49 :: test_lilia_guide test_main_menu test_mana_economy test_mana_orb_reward test_mana_orbs test_mana_pool test_menu_audio_feedback test_menu_presentation
+batch 8 files=8 exit= peakGodotMB=1137 minFreeGB=1.89 secs=59 :: test_menu_touch test_menus_and_build test_original_cards_migration test_pickups test_player_base_stats test_player_profile test_profile_rewards test_project_integrity
+batch 9 files=8 exit= peakGodotMB=1036 minFreeGB=1.97 secs=46 :: test_projectile_behavior test_projectile_trigger_areas test_ritual_drag test_run_card_state test_run_state test_run_telemetry test_save_v05 test_save_v05_charges
+batch 10 files=8 exit= peakGodotMB=1113 minFreeGB=1.86 secs=59 :: test_save_v05_root_cause test_tarot_ritual test_terrain_cache test_tile_nav test_touch_aim_router test_touch_combat test_touch_controls test_touch_layout
+batch 11 files=8 exit= peakGodotMB=1101 minFreeGB=1.79 secs=58 :: test_ui_components test_upgrade_activation test_upgrade_player test_upgrades test_virtual_joystick test_visual_policy test_void_boss test_void_chromatic
+batch 12 files=4 exit= peakGodotMB=1137 minFreeGB=1.76 secs=51 :: test_wall_births_and_impacts test_world_bridges test_world_encounters test_world_entrances
+DONE

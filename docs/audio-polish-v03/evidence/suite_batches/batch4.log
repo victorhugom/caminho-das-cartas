@@ -1,0 +1,324 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[audio-bank] current
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;0;191;255mSet write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_deck_manager.gd[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_production_run_starts_with_only_the_basic_card_and_empty_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_production_run_starts_with_only_the_basic_card_and_empty_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 165ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_playtest_deck_keeps_the_existing_cards_available[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_playtest_deck_keeps_the_existing_cards_available[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 116ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_shows_one_widget_per_real_card_unit_and_the_capacity[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_shows_one_widget_per_real_card_unit_and_the_capacity[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 127ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_works_with_one_to_twelve_cards_and_empty_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_screen_works_with_one_to_twelve_cards_and_empty_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 75ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_fan_adapts_spacing_and_tilt_to_the_card_count[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_fan_adapts_spacing_and_tilt_to_the_card_count[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 39ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dragging_a_card_from_the_fan_to_a_slot_equips_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dragging_a_card_from_the_fan_to_a_slot_equips_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 327ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dragging_between_slots_swaps_and_back_to_the_fan_returns[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dragging_between_slots_swaps_and_back_to_the_fan_returns[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_transfer_is_cancelled_and_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_transfer_is_cancelled_and_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_is_an_ordinary_card_it_can_leave_the_hand_and_be_replaced[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_is_an_ordinary_card_it_can_leave_the_hand_and_be_replaced[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_journey_cannot_start_without_a_shot_card_but_no_card_is_mandatory[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_journey_cannot_start_without_a_shot_card_but_no_card_is_mandatory[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_click_to_equip_is_an_alternative_to_dragging[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_click_to_equip_is_an_alternative_to_dragging[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 44ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hovering_a_card_lifts_scales_straightens_and_fronts_it_with_a_tooltip[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hovering_a_card_lifts_scales_straightens_and_fronts_it_with_a_tooltip[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_tooltip_shows_name_rules_damage_mana_and_cooldown[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_tooltip_shows_name_rules_damage_mana_and_cooldown[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_deck_cannot_exceed_twelve_and_the_indicator_says_so[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_deck_cannot_exceed_twelve_and_the_indicator_says_so[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 53ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_in_run_rules_are_untouched_the_tarot_swap_still_only_offers_three_options[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_in_run_rules_are_untouched_the_tarot_swap_still_only_offers_three_options[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closing_with_escape_does_not_confirm_and_confirming_keeps_empty_slots[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_deck_manager.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_closing_with_escape_does_not_confirm_and_confirming_keeps_empty_slots[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 803ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_delivery_modules.gd[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_registry_knows_every_module_and_builds_independent_instances[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_registry_knows_every_module_and_builds_independent_instances[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_original_cards_run_through_modules_carrying_their_own_numbers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_original_cards_run_through_modules_carrying_their_own_numbers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_meteor_card_uses_its_own_timing_not_the_fire_constants[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_meteor_card_uses_its_own_timing_not_the_fire_constants[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_hurts_at_once_inside_its_radius_and_only_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_hurts_at_once_inside_its_radius_and_only_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_with_a_delay_waits_then_hurts[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_with_a_delay_waits_then_hurts[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_is_protected_by_walls_like_the_meteor[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_area_burst_is_protected_by_walls_like_the_meteor[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_sequential_card_uses_its_own_count_and_spacing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_sequential_card_uses_its_own_count_and_spacing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_card_copies_its_numbers_into_the_def[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_card_copies_its_numbers_into_the_def[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_generic_arena_draws_the_rings_of_the_card_under_test[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_delivery_modules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_generic_arena_draws_the_rings_of_the_card_under_test[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 323ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_dungeon_gets_most_of_its_recipe_and_never_more_than_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+DECOR dungeon_1.tscn { "urna": 3, "caixa": 2, "velas": 2, "entulho": 1 }
+DECOR dungeon_2.tscn { "obelisco": 2, "urna": 1, "fissura": 3 }
+DECOR dungeon_3.tscn { "estatua": 1, "urna": 2, "fissura": 4, "entulho": 2, "velas": 1 }
+DECOR dungeon_4.tscn { "caixa": 3, "urna": 2 }
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_dungeon_gets_most_of_its_recipe_and_never_more_than_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 926ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m12[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_props_keep_their_distance_from_anchors_and_from_each_other[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_props_keep_their_distance_from_anchors_and_from_each_other[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 613ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m12[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_props_stand_on_free_floor_against_a_wall_and_never_in_the_middle_of_a_room[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_props_stand_on_free_floor_against_a_wall_and_never_in_the_middle_of_a_room[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 965ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m12[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_plan_is_deterministic_and_the_two_castelinho_dungeons_differ[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_plan_is_deterministic_and_the_two_castelinho_dungeons_differ[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 883ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m4[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_solid_props_have_a_small_hand_written_base_on_the_wall_layer_and_ground_marks_none[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_decor.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_solid_props_have_a_small_hand_written_base_on_the_wall_layer_and_ground_marks_none[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 577ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m12[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 52 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 8s 107ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_identity_table_is_valid[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_identity_table_is_valid[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_four_real_dungeons_are_all_mapped_and_none_was_dropped[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_four_real_dungeons_are_all_mapped_and_none_was_dropped[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_identity_atlas_keeps_the_regional_atlas_size_alpha_and_everything_outside_the_two_rects[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_identity_atlas_keeps_the_regional_atlas_size_alpha_and_everything_outside_the_two_rects[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 420ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entrance_pngs_are_native_rgba_256_by_288_and_the_fortress_is_the_approved_v02[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entrance_pngs_are_native_rgba_256_by_288_and_the_fortress_is_the_approved_v02[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 56ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_three_entrances_are_visually_distinct_assets[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_three_entrances_are_visually_distinct_assets[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 23ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_dungeon_scene_gets_its_own_identity_atlas_and_gives_the_original_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_dungeon_scene_gets_its_own_identity_atlas_and_gives_the_original_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 46ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_dungeon_scene_uses_the_atlas_of_its_identity[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_dungeon_scene_uses_the_atlas_of_its_identity[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 89ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_region_or_the_lobby_has_no_identity_atlas[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_region_or_the_lobby_has_no_identity_atlas[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 49ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overlapping_skins_never_leak_a_swapped_texture_when_they_leave_in_any_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_overlapping_skins_never_leak_a_swapped_texture_when_they_leave_in_any_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_layouts_declare_one_entrance_each_in_regions_02_04_05_and_stay_reachable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_layouts_declare_one_entrance_each_in_regions_02_04_05_and_stay_reachable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_entrance_does_not_cover_spawns_bridges_the_reward_or_the_start[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_entrance_does_not_cover_spawns_bridges_the_reward_or_the_start[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 838ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m3[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entrance_is_a_nearest_filtered_native_sprite_with_hand_written_collision_on_the_wall_layer[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_entrance_is_a_nearest_filtered_native_sprite_with_hand_written_collision_on_the_wall_layer[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 205ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collision_blocks_the_base_and_leaves_the_south_door_free[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collision_blocks_the_base_and_leaves_the_south_door_free[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 492ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m2[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_region_06_stays_reserved_for_the_final_encounter_without_entrance_or_encounter[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon_identity.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_region_06_stays_reserved_for_the_final_encounter_without_entrance_or_encounter[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 3s 635ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_2_has_no_tri_eye_but_keeps_its_eyes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_2_has_no_tri_eye_but_keeps_its_eyes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 360ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_2_progression_does_not_depend_on_the_removed_enemy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dungeon_2_progression_does_not_depend_on_the_removed_enemy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 296ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m1[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_tri_eye_scene_is_preserved_and_still_used_elsewhere[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_dungeon2_enemies.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_tri_eye_scene_is_preserved_and_still_used_elsewhere[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 463ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m3[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 5 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 206ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_earth_playtest.gd[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_arena_builds_every_station[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_arena_builds_every_station[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dummies_never_chase_or_shoot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dummies_never_chase_or_shoot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_dead_dummy_comes_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_dead_dummy_comes_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 208ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_arena_is_off_unless_asked_for[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_playtest.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_arena_is_off_unless_asked_for[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 353ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_earth_spikes.gd[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_earth_is_ground_spikes_and_keeps_its_card_numbers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_earth_is_ground_spikes_and_keeps_its_card_numbers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_other_shot_cards_still_fire_projectiles[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_other_shot_cards_still_fire_projectiles[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_open_line_has_five_spikes_32_px_apart_along_the_aim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_open_line_has_five_spikes_32_px_apart_along_the_aim[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_first_wall_stops_the_line[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_first_wall_stops_the_line[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spikes_rise_one_after_another[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_spikes_rise_one_after_another[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 537ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hit_radius_of_a_spike_is_14_px[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hit_radius_of_a_spike_is_14_px[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 530ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_on_the_line_takes_the_card_damage_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_on_the_line_takes_the_card_damage_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 478ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_last_spike_bursts_over_the_area_but_middle_spikes_do_not[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_last_spike_bursts_over_the_area_but_middle_spikes_do_not[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 514ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_that_cannot_be_hurt_is_ignored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_enemy_that_cannot_be_hurt_is_ignored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 530ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cast_frees_itself_after_its_animation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cast_frees_itself_after_its_animation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 180ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_line_lies_on_the_ground_row_under_the_card[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_line_lies_on_the_ground_row_under_the_card[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 530ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_ground_row_decides_who_is_hit[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_ground_row_decides_who_is_hit[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 479ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wall_ray_runs_on_the_ground_row[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_earth_spikes.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_wall_ray_runs_on_the_ground_row[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 519ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 5s 577ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_ships_disabled_and_a_disabled_config_touches_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_ships_disabled_and_a_disabled_config_touches_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_emerging_enemy_is_inert_and_cannot_hurt_or_be_hurt[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_emerging_enemy_is_inert_and_cannot_hurt_or_be_hurt[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_after_the_emergence_everything_is_restored_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_after_the_emergence_everything_is_restored_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 127ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_sound_cue_and_the_impact_sync_point_fire_once_in_order[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_sound_cue_and_the_impact_sync_point_fire_once_in_order[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 296ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_never_starts_twice_on_the_same_enemy[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_never_starts_twice_on_the_same_enemy[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_delivered_animation_drives_the_emergence[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_enemy_materialization.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_delivered_animation_drives_the_emergence[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 157ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 750ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 70 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 63 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (8/8)[0m
+[38;2;233;150;122mExecuted test cases : (70/70)[0m
+[38;2;233;150;122mTotal execution time: 24s 754ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_492/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_492/index.html[0m
+[38;2;218;165;32mExit code: 101[0m
+Run dispose test resources
+ERROR: 17 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 17 RID allocations of type 'N13RendererDummy11MeshStorage14DummyMultiMeshE' were leaked at exit.
+ERROR: 17 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

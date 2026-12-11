@@ -1,0 +1,258 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[audio-bank] current
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;0;191;255mSet write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boot_default_is_the_real_collection_even_in_a_debug_build[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_boot_default_is_the_real_collection_even_in_a_debug_build[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 64ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fresh_profile_started_with_the_boot_default_owns_only_the_basic_card[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_fresh_profile_started_with_the_boot_default_owns_only_the_basic_card[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 126ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_extra_card_comes_only_from_the_profile[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_save_v05_root_cause.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_extra_card_comes_only_from_the_profile[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 24ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 449ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_ritual_timings_are_the_specified_ones[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_ritual_timings_are_the_specified_ones[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 53ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_player_shares_the_run_state_and_mirrors_the_hand[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_player_shares_the_run_state_and_mirrors_the_hand[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_really_pauses_the_game_and_closing_resumes_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_really_pauses_the_game_and_closing_resumes_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 324ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tab_and_esc_close_the_menu_and_the_pause_state_is_restored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_tab_and_esc_close_the_menu_and_the_pause_state_is_restored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 59ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_slow_motion_is_configurable_and_can_be_off[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_slow_motion_is_configurable_and_can_be_off[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 38ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_freeing_the_player_with_the_menu_open_never_leaves_the_game_paused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_freeing_the_player_with_the_menu_open_never_leaves_the_game_paused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dying_closes_the_menu[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_dying_closes_the_menu[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 31ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_while_the_menu_is_open_nothing_can_be_fired_or_cast[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_while_the_menu_is_open_nothing_can_be_fired_or_cast[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 35ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_and_closing_does_not_touch_mana_or_cooldowns[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_opening_and_closing_does_not_touch_mana_or_cooldowns[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_first_open_is_the_free_draw_and_reopening_never_rerolls[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_first_open_is_the_free_draw_and_reopening_never_rerolls[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 117ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_paid_shuffle_costs_one_hp_and_plays_the_ritual_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_paid_shuffle_costs_one_hp_and_plays_the_ritual_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 55ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shuffle_is_blocked_at_one_hp_and_changes_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shuffle_is_blocked_at_one_hp_and_changes_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 54ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_swapping_keeps_cooldowns_and_the_hand_follows_into_the_loadout[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_swapping_keeps_cooldowns_and_the_hand_follows_into_the_loadout[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 49ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_swap_does_not_destroy_cards[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_swap_does_not_destroy_cards[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_full_inventory_asks_replace_or_refuse[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_full_inventory_asks_replace_or_refuse[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 69ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_found_with_room_goes_to_the_reserve_silently[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_found_with_room_goes_to_the_reserve_silently[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmapped_legacy_cards_are_ignored[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tarot_ritual.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_unmapped_legacy_cards_are_ignored[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 434ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_terrain_cache.gd[0m
+  [38;2;250;235;215mres://tests/test_terrain_cache.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_second_visit_replays_exactly_what_the_solver_painted[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_terrain_cache.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_second_visit_replays_exactly_what_the_solver_painted[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 392ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m4[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_terrain_cache.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_different_regions_never_share_an_entry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_terrain_cache.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_different_regions_never_share_an_entry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 748ms[0m
+  [38;2;0;206;209m[1m[4mReport:[0m
+  [38;2;128;128;128m[38;2;184;134;11mWARNING:[0m Detected [38;2;30;144;255m2[0m possible orphan nodes.
+	[38;2;184;134;11m⚠️No details available. Run tests in debug mode to collect details.[0m[0m[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 202ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_tile_nav.gd[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_covered_cells_are_removed_from_the_lower_layer_and_the_rest_stays_walkable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_covered_cells_are_removed_from_the_lower_layer_and_the_rest_stays_walkable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_adjacent_cells_share_vertices[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_adjacent_cells_share_vertices[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 19ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_nothing_to_do_without_overlap[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_nothing_to_do_without_overlap[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lobby_floor_over_grass_leaves_no_duplicate_polygons[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_tile_nav.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_lobby_floor_over_grass_leaves_no_duplicate_polygons[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 121ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 273ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_fires_only_on_release_outside_the_neutral_zone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_fires_only_on_release_outside_the_neutral_zone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_releasing_in_the_neutral_zone_cancels[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_releasing_in_the_neutral_zone_cancels[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_tap_without_dragging_cancels_and_aims_every_direction[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_tap_without_dragging_cancels_and_aims_every_direction[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_movement_and_a_card_work_at_the_same_time_with_their_own_fingers[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_movement_and_a_card_work_at_the_same_time_with_their_own_fingers[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_finger_stays_captured_by_its_control_wherever_it_goes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_finger_stays_captured_by_its_control_wherever_it_goes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stray_fingers_produce_no_events[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_stray_fingers_produce_no_events[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cancelled_touch_never_fires[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cancelled_touch_never_fires[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 16ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_losing_focus_or_opening_a_menu_cancels_everything_and_stops_the_stick[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_losing_focus_or_opening_a_menu_cancels_everything_and_stops_the_stick[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_disabled_router_ignores_new_touches[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_disabled_router_ignores_new_touches[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_stick_has_a_dead_zone_and_ramps_without_a_jump[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_stick_has_a_dead_zone_and_ramps_without_a_jump[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 72ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_same_finger_cannot_hold_two_controls[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_aim_router.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_same_finger_cannot_hold_two_controls[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 17ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 492ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_touch_combat.gd[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pressing_and_dragging_never_fires_and_release_fires_exactly_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pressing_and_dragging_never_fires_and_release_fires_exactly_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_returning_to_the_neutral_zone_cancels_without_spending[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_returning_to_the_neutral_zone_cancels_without_spending[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_prepaid_charges_fire_by_touch_with_zero_mana[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_prepaid_charges_fire_by_touch_with_zero_mana[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cooldown_blocks_a_second_flick_without_spending_a_charge[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cooldown_blocks_a_second_flick_without_spending_a_charge[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_movement_and_aiming_work_at_the_same_time[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_movement_and_aiming_work_at_the_same_time[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 51ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_open_menu_or_pause_never_fires_and_cancel_all_drops_the_preparation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_open_menu_or_pause_never_fires_and_cancel_all_drops_the_preparation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_targeted_or_ground_card_is_placed_by_the_drag_distance[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_targeted_or_ground_card_is_placed_by_the_drag_distance[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_card_is_its_own_control_and_there_is_no_basic_shot_button[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_each_card_is_its_own_control_and_there_is_no_basic_shot_button[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 43ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_touch_never_moves_the_mouse_aim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_combat.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_touch_never_moves_the_mouse_aim[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 32ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 497ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_touch_controls.gd[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_touch_hud_exists_and_there_is_no_independent_basic_shot_button[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_touch_hud_exists_and_there_is_no_independent_basic_shot_button[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_is_an_aim_control_press_drag_release_fires_once[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_is_an_aim_control_press_drag_release_fires_once[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_releasing_on_the_card_centre_cancels[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_releasing_on_the_card_centre_cancels[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 31ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_stick_moves_the_character_while_a_card_aims[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_stick_moves_the_character_while_a_card_aims[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 38ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pause_or_focus_loss_drops_every_finger_without_a_shot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pause_or_focus_loss_drops_every_finger_without_a_shot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 61ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_touches_are_ignored_while_the_game_is_paused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_touches_are_ignored_while_the_game_is_paused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 39ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cancelled_system_touch_never_fires[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_cancelled_system_touch_never_fires[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_card_shows_its_charge_lights[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_card_shows_its_charge_lights[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_interact_and_ultimate_buttons_are_contextual[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_interact_and_ultimate_buttons_are_contextual[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 37ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_inventory_icon_is_the_android_button_and_the_old_labelled_buttons_are_gone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_controls.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_inventory_icon_is_the_android_button_and_the_old_labelled_buttons_are_gone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 40ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 595ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_touch_layout.gd[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_two_controls_overlap_on_any_ratio[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_two_controls_overlap_on_any_ratio[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 18ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_control_stays_inside_the_safe_area_with_notch_insets[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_control_stays_inside_the_safe_area_with_notch_insets[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cards_are_bottom_right_and_the_stick_zone_is_bottom_left_and_free_of_buttons[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cards_are_bottom_right_and_the_stick_zone_is_bottom_left_and_free_of_buttons[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cards_are_big_enough_to_touch[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cards_are_big_enough_to_touch[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_insets_convert_physical_safe_area_to_viewport_units[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_insets_convert_physical_safe_area_to_viewport_units[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_safe_area_information_means_no_insets[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_touch_layout.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_safe_area_information_means_no_insets[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 212ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 63 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (8/8)[0m
+[38;2;233;150;122mExecuted test cases : (63/63)[0m
+[38;2;233;150;122mTotal execution time: 6s 154ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_498/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_498/index.html[0m
+[38;2;218;165;32mExit code: 101[0m
+Run dispose test resources
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

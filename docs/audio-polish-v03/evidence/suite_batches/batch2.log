@@ -1,0 +1,309 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[audio-bank] current
+[2J[H[38;2;233;150;122m
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------[0m
+[38;2;0;191;255mDisabled fail fast![0m
+[38;2;0;191;255mSet write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports[0m
+[38;2;218;165;32m
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+[0m
+[38;2;100;149;237mInstalling GdUnit4 session system hooks.[0m
+[38;2;100;149;237mSession hook 'GdUnitHtmlTestReporter' installed.[0m
+[38;2;100;149;237mSession hook 'GdUnitXMLTestReporter' installed.[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_aim.gd[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_angle_points_the_card_and_the_muzzle_exactly[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_angle_points_the_card_and_the_muzzle_exactly[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 149ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_the_mouse_is_used_the_hint_is_the_aim_then_the_mouse_takes_over[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_before_the_mouse_is_used_the_hint_is_the_aim_then_the_mouse_takes_over[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 66ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cursor_over_the_pivot_keeps_the_last_direction_without_jitter[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_cursor_over_the_pivot_keeps_the_last_direction_without_jitter[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sources_are_independent[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_sources_are_independent[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_aim_is_correct_for_any_resolution_zoom_and_camera_position[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mouse_aim_is_correct_for_any_resolution_zoom_and_camera_position[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 283ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aim_follows_a_moving_camera_with_the_mouse_standing_still[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_aim_follows_a_moving_camera_with_the_mouse_standing_still[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 27ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_uses_the_cursor_as_rendered_not_a_half_updated_frame[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_uses_the_cursor_as_rendered_not_a_half_updated_frame[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_free_space_spawns_at_the_card_tip[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_free_space_spawns_at_the_card_tip[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_inside_the_orbit_pulls_the_muzzle_back_so_the_whole_projectile_fits[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_inside_the_orbit_pulls_the_muzzle_back_so_the_whole_projectile_fits[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_just_past_the_card_tip_also_pulls_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_wall_just_past_the_card_tip_also_pulls_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_point_blank_wall_blocks_the_shot[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_point_blank_wall_blocks_the_shot[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_wall_behind_or_beyond_the_tip_does_not_matter[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_wall_behind_or_beyond_the_tip_does_not_matter[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_obstacle_below_the_aim_line_does_not_block_a_shot_that_flies_above_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_obstacle_below_the_aim_line_does_not_block_a_shot_that_flies_above_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 21ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_volley_keeps_its_direction_when_solved_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_volley_keeps_its_direction_when_solved_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shooter_vector_shot_origin_direction_and_rotation[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shooter_vector_shot_origin_direction_and_rotation[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shooter_volley_follows_the_resolver_and_skips_when_it_returns_null[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_aim.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shooter_volley_follows_the_resolver_and_skips_when_it_returns_null[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 296ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 504ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_art.gd[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_shot_card_has_orbital_layers_at_native_size[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_shot_card_has_orbital_layers_at_native_size[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 209ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_orbiting_card_keeps_its_pre_v03_on_screen_size[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_orbiting_card_keeps_its_pre_v03_on_screen_size[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_map_to_their_pack_weapon[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_map_to_their_pack_weapon[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_rarity_has_a_border_and_a_tintable_aura[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_rarity_has_a_border_and_a_tintable_aura[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 125ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_rarity_is_clamped_not_an_error[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_out_of_range_rarity_is_clamped_not_an_error[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 14ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_cards_point_at_complete_strips[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_projectile_cards_point_at_complete_strips[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_basic_water_and_wind_use_the_v22_strips[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_basic_water_and_wind_use_the_v22_strips[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 11ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_strip_projectile_loops_then_plays_its_impact_once_and_frees_itself[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_strip_projectile_loops_then_plays_its_impact_once_and_frees_itself[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 15ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_muzzle_flash_is_one_shot_and_frees_itself[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_art.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_muzzle_flash_is_one_shot_and_frees_itself[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 594ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_catalog.gd[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_catalog_loads_without_errors[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_catalog_loads_without_errors[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_is_valid_and_its_id_is_stable_and_unique[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_is_valid_and_its_id_is_stable_and_unique[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 65ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_references_assets_that_exist[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_card_references_assets_that_exist[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 67ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_delivery_module_is_registered_and_compatible[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_delivery_module_is_registered_and_compatible[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 68ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_catalog_cards_reach_the_consumers_and_only_through_their_flags[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_catalog_cards_reach_the_consumers_and_only_through_their_flags[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 79ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_are_ordinary_catalog_cards_that_keep_their_ids_and_progression[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_are_ordinary_catalog_cards_that_keep_their_ids_and_progression[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 68ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_valid_probe_card_passes[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_valid_probe_card_passes[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 64ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_costs_must_be_whole_units_from_1_to_10[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_costs_must_be_whole_units_from_1_to_10[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 71ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_invalid_configurations_are_detected[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_invalid_configurations_are_detected[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 73ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_card_needs_a_projectile_config[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_projectile_card_needs_a_projectile_config[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 66ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_duplicate_id_is_refused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_duplicate_id_is_refused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 68ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_catalog_shot_casts_through_the_player_and_costs_what_it_says[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_every_catalog_shot_casts_through_the_player_and_costs_what_it_says[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 517ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_still_cast_through_the_module_path[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_catalog.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_original_cards_still_cast_through_the_module_path[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 112ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 595ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_charges.gd[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_is_configured_for_five_shots_per_mana[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_is_configured_for_five_shots_per_mana[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 53ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_mana_pays_exactly_five_shots_and_the_sixth_pays_again[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_one_mana_pays_exactly_five_shots_and_the_sixth_pays_again[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 35ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_prepaid_charges_work_with_zero_mana[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_prepaid_charges_work_with_zero_mana[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 36ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_attempt_spends_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_invalid_attempt_spends_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cooldown_stops_early_shots_from_burning_charges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_cooldown_stops_early_shots_from_burning_charges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 38ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_swapped_out_card_loses_its_charges_and_does_not_get_them_back[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_swapped_out_card_loses_its_charges_and_does_not_get_them_back[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 41ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_replacing_a_unit_never_inherits_charges[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_replacing_a_unit_never_inherits_charges[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 34ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_charges_are_per_unit_not_per_shared_definition[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_charges_are_per_unit_not_per_shared_definition[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_granting_replaces_the_batch_so_charges_never_accumulate[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_granting_replaces_the_batch_so_charges_never_accumulate[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 29ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reload_restores_paid_charges_but_cannot_duplicate_or_inflate_them[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_reload_restores_paid_charges_but_cannot_duplicate_or_inflate_them[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_removing_a_unit_shifts_the_charges_of_the_others[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_removing_a_unit_shifts_the_charges_of_the_others[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_with_one_charge_keeps_its_classic_behaviour[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_with_one_charge_keeps_its_classic_behaviour[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 31ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_can_be_replaced_and_a_build_can_do_without_it[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_charges.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_basic_card_can_be_replaced_and_a_build_can_do_without_it[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 657ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_depth.gd[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_depth_in_the_four_quadrants_and_the_diagonals[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_depth_in_the_four_quadrants_and_the_diagonals[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 59ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_depth_changes_only_at_the_horizontal_extremes_without_flicker[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_depth_changes_only_at_the_horizontal_extremes_without_flicker[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 954ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hysteresis_stops_flicker_at_the_extreme[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_hysteresis_stops_flicker_at_the_extreme[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 49ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_stays_upright_and_on_the_aim_ray_at_the_ellipse_radius[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_card_stays_upright_and_on_the_aim_ray_at_the_ellipse_radius[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 188ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_orbit_extremes_match_the_inspector_radii[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_orbit_extremes_match_the_inspector_radii[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defaults_keep_the_approved_horizontal_geometry[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_defaults_keep_the_approved_horizontal_geometry[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_muzzle_and_shot_direction_are_unchanged_by_the_orbit_shape[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_muzzle_and_shot_direction_are_unchanged_by_the_orbit_shape[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 137ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_depth_reordering_leaves_every_other_sibling_and_the_parents_place_alone[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_depth_reordering_leaves_every_other_sibling_and_the_parents_place_alone[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 48ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_sound_is_the_original_asset_the_attack_animations_used[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_shot_sound_is_the_original_asset_the_attack_animations_used[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_attack_animations_no_longer_play_so_the_sound_cannot_double[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_attack_animations_no_longer_play_so_the_sound_cannot_double[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 12ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_inspector_orbit_parameters_reach_the_card_aim[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_depth.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_player_inspector_orbit_parameters_reach_the_card_aim[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 1s 698ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_discovery.gd[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_never_collected_before_is_revealed_and_pauses_the_combat[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_card_never_collected_before_is_revealed_and_pauses_the_combat[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 967ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reveal_swallows_taps_so_nothing_leaks_to_the_game[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reveal_swallows_taps_so_nothing_leaks_to_the_game[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_known_card_only_shows_a_toast_and_never_pauses[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_a_known_card_only_shows_a_toast_and_never_pauses[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 947ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_after_save_and_load_the_first_discovery_is_not_replayed[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_after_save_and_load_the_first_discovery_is_not_replayed[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 991ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_simultaneous_discoveries_are_revealed_one_at_a_time_and_none_is_lost[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_simultaneous_discoveries_are_revealed_one_at_a_time_and_none_is_lost[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 2s 957ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_never_unpauses_a_tree_someone_else_paused[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_it_never_unpauses_a_tree_someone_else_paused[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 981ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pausing_the_combat_is_configurable[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_pausing_the_combat_is_configurable[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 26ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reveal_does_not_touch_mana_or_the_deck[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_reveal_does_not_touch_mana_or_the_deck[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 950ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_beats_always_add_up_to_the_configured_duration[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_beats_always_add_up_to_the_configured_duration[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_unknown_id_shows_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_unknown_id_shows_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collecting_a_drop_reveals_it_once_then_only_notifies_without_spending_anything[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_discovery.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_collecting_a_drop_reveals_it_once_then_only_notifies_without_spending_anything[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 936ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 9s 5ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_drops.gd[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_prompt_never_names_the_card[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_prompt_never_names_the_card[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_all_drops_share_the_same_back_sprite[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_all_drops_share_the_same_back_sprite[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 20ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blocked_pickups_do_not_reveal_the_card_either[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_drops.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_blocked_pickups_do_not_reveal_the_card_either[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 13ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 114ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;0;206;209mRun Test Suite: [0m[38;2;250;235;215mres://tests/test_card_rules.gd[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_there_are_four_card_categories_and_unlock_is_reserved_for_m5[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_there_are_four_card_categories_and_unlock_is_reserved_for_m5[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 27ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_unlock_card_only_starts_a_hold_and_spends_nothing[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_an_unlock_card_only_starts_a_hold_and_spends_nothing[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 30ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hand_always_keeps_a_shot_card_during_the_journey[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_hand_always_keeps_a_shot_card_during_the_journey[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_particular_card_is_mandatory_any_shot_card_satisfies_the_rule[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_no_particular_card_is_mandatory_any_shot_card_satisfies_the_rule[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_selected_shot_falls_back_to_another_shot_card_never_to_an_outside_attack[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_the_selected_shot_falls_back_to_another_shot_card_never_to_an_outside_attack[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 27ms[0m
+[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_can_never_block_the_game_every_card_is_affordable_and_regenerates[0m[38;2;34;139;34m STARTED[0m[38;2;128;128;128m[0m
+  [38;2;250;235;215mres://tests/test_card_rules.gd[0m[38;2;128;128;128m > [0m[38;2;250;235;215mtest_mana_can_never_block_the_game_every_card_is_affordable_and_regenerates[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 28ms[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mStatistics:[0m[38;2;128;128;128m 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m[38;2;34;139;34m PASSED[0m[38;2;100;149;237m 274ms[0m
+[38;2;128;128;128m[0m
+[38;2;128;128;128m[0m
+[38;2;30;144;255mOverall Summary:[0m[38;2;255;255;255m 83 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |[0m
+[38;2;233;150;122mExecuted test suites: (8/8)[0m
+[38;2;233;150;122mExecuted test cases : (83/83)[0m
+[38;2;233;150;122mTotal execution time: 15s 441ms[0m
+[38;2;255;255;255m [0m[38;2;100;149;237mOpen XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_490/results.xml[0m
+[38;2;100;149;237mOpen HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_490/index.html[0m
+[38;2;233;150;122mExit code: 0[0m
+Run dispose test resources
