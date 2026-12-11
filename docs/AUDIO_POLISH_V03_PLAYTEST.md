@@ -2,7 +2,7 @@
 
 **Estado: BLOQUEADO NA RECUPERAÇÃO DOS BINÁRIOS. Nada integrado, nenhuma build preparada, NÃO APROVADO.** A aprovação final depende da escuta de Mateos.
 
-Fontes lidas (Drive): `OMDC_Audio_Combat_Polish_V03.md`, `OMDC_Audio_Polish_Manifesto_37.csv` (cópia em `docs/audio-polish-v03/`), `OMDC_Audio_Polish_V02_R02.md` (referenciado; escopo V0.2 já descrito no manifesto), `00B_ATUALIZACAO_AUDIO_114_VERIFICADOS.md`, trecho de exportação do `OMDC_Audio_Handoff_V07.md`.
+Fontes lidas (Drive): `OMDC_Audio_Combat_Polish_V03.md`, `OMDC_Audio_Polish_Manifesto_37.csv` (cópia em `docs/audio-polish-v03/`), `OMDC_Audio_Polish_V02_R02.md` (**não li o conteúdo**: as 31 linhas V0.2 vieram só do manifesto CSV; sem binários, a leitura não mudaria o resultado desta rodada), `00B_ATUALIZACAO_AUDIO_114_VERIFICADOS.md`, trecho de exportação do `OMDC_Audio_Handoff_V07.md`.
 
 ## 1. Bloqueio: por que os 6 (e os 31) takes não foram recuperados
 
