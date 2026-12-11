@@ -10,6 +10,8 @@
 param([int]$Repeats = 2, [int]$TimeoutSec = 300)
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\lib\config.ps1"
+. "$PSScriptRoot\lib\isolation.ps1"
+$null = Enter-IsolatedUserData -Name "perf-env"   # automated run: never the player's real user data
 . "$PSScriptRoot\lib\godot_import.ps1"
 $project = Split-Path -Parent $PSScriptRoot
 $run = Join-Path $OMDC.Tools "omdc-playtest"

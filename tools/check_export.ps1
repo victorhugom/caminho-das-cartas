@@ -13,6 +13,8 @@ param([string]$Preset = "Windows Desktop", [switch]$Boot, [switch]$NoSync, [int]
 $ErrorActionPreference = "Continue"
 $project = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\lib\config.ps1"
+. "$PSScriptRoot\lib\isolation.ps1"
+$null = Enter-IsolatedUserData -Name "check-export"   # automated run: never the player's real user data
 if (-not $Testbed) { $Testbed = $OMDC.Testbed }
 if (-not $OutDir) { $OutDir = $OMDC.Export }
 if (-not $Godot) { $Godot = $OMDC.Godot }

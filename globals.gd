@@ -145,6 +145,11 @@ func end_run(cause := "ended") -> void:
 			RunTelemetry.finish(cause, run.mana)
 		run.end()
 
+
+func _init() -> void:
+	TestIsolationGuard.enforce()  # automated runs never touch the player's real user:// data
+
+
 func _ready() -> void:
 	# M4.1: the legacy save files are copied ONCE to user://legacy_backup/ at startup (never read, migrated or deleted)
 	profile_store.backup_legacy()

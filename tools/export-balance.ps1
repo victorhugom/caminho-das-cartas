@@ -12,6 +12,8 @@ $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $PSScriptRoot
 Set-Location $project
 . "$PSScriptRoot\lib\config.ps1"
+. "$PSScriptRoot\lib\isolation.ps1"
+$null = Enter-IsolatedUserData -Name "diag-balance"   # automated run: never the player's real user data
 . "$PSScriptRoot\lib\godot_import.ps1"
 function Fail([string]$msg, [int]$code = 1) { Write-Host "[export-balance] $msg"; exit $code }
 if (-not $Out) { $Out = Join-Path $project "tools\balance\data\catalog.json" }

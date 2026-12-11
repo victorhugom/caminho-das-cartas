@@ -14,6 +14,8 @@ param(
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\..\lib\config.ps1"
+. "$PSScriptRoot\..\lib\isolation.ps1"
+$null = Enter-IsolatedUserData -Name "perf"   # automated run: never the player's real user data
 $testbed = $OMDC.Testbed; $godot = $OMDC.Godot
 if ($testbed -notmatch "testbed") { throw "Testbed path must contain 'testbed'." }
 $outDir = Join-Path $OMDC.Runs "menu_perf"; New-Item -ItemType Directory -Force $outDir | Out-Null

@@ -194,6 +194,7 @@ func test_a_theme_with_several_layers_builds_a_synchronized_stream() -> void:
 
 
 func test_user_volumes_are_clamped_persisted_and_only_for_the_player_buses() -> void:
+	await _wait_ducks_settled()  # a previous test's pause duck may still be easing back (not measured here)
 	var saved := GlobalAudio.get_user_volume(&"Music")
 	GlobalAudio.set_user_volume(&"Music", 0.3)
 	assert_float(GlobalAudio.get_user_volume(&"Music")).is_equal(0.3)
@@ -230,3 +231,16 @@ func test_events_are_edited_as_data_without_touching_code() -> void:
 	GlobalAudio.override_events[&"combat.hit_enemy"] = event
 	GlobalAudio.cue(&"combat.hit_enemy")
 	assert_float((GlobalAudio._voices[-1]["node"] as Node).get("volume_db")).is_less_equal(-19.0)
+
+
+## Pause/narrative ducks ease in 0.18 s; a test that ran right after a paused one would see a residual -0.2 dB.
+func _wait_ducks_settled() -> void:
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 1500:
+		var settled := true
+		for key: String in GlobalAudio._duck:
+			if absf(float(GlobalAudio._duck[key])) > 0.001:
+				settled = false
+		if settled:
+			return
+		await get_tree().process_frame

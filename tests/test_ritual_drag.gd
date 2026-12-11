@@ -93,7 +93,11 @@ func test_a_swap_that_would_leave_no_shot_card_in_hand_is_refused_and_the_card_r
 	assert_array(_player.run_cards.equipped_ids()).is_equal([&"fire", &"", &""])
 	assert_int(_ritual.swaps_done).is_equal(0)
 	assert_int(_ritual.cancels_done).is_equal(1)
-	await await_millis(400)  # the refused card glides back to its place on the table
+	# the refused card glides back to its place. NOT await_millis(): its Timer is pausable and the open ritual pauses the
+	# tree, so it never fires (the old suite-wide hang). The UI tween runs in real time: wait real frames.
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 500:
+		await get_tree().process_frame
 	_drag(0, _mid(_ritual.hand_position(1)))  # an empty slot is fine: the shot card stays
 	assert_array(_player.run_cards.equipped_ids()).is_equal([&"fire", &"life", &""])
 

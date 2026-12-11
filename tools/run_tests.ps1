@@ -20,6 +20,8 @@ param(
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\lib\config.ps1"
+. "$PSScriptRoot\lib\isolation.ps1"
+$null = Enter-IsolatedUserData -Name "tests"   # automated run: never the player's real user data
 if (-not $Testbed) { $Testbed = $OMDC.Testbed }
 if (-not $Godot) { $Godot = $OMDC.Godot }
 
