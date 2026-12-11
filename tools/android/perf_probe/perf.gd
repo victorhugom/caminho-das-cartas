@@ -20,6 +20,15 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+func _detach() -> void:
+	# the probe must outlive scene changes: move it to the root and leave a placeholder as the current scene
+	var root := get_tree().root
+	var placeholder := Node.new()
+	root.add_child(placeholder)
+	get_tree().current_scene = placeholder
+	reparent(root)
+
+
 func _pct(sorted: PackedFloat64Array, q: float) -> float:
 	return sorted[mini(sorted.size() - 1, int(q * sorted.size()))] if sorted.size() > 0 else 0.0
 
@@ -38,6 +47,7 @@ func _run() -> void:
 		DisplayServer.screen_get_size()
 	)
 	await get_tree().create_timer(1.5).timeout
+	_detach()
 	for entry: Array in SCENES:
 		await _measure(entry[0], entry[1])
 	print("ANDROID_PERF_DONE")
@@ -45,14 +55,22 @@ func _run() -> void:
 
 func _measure(label: String, path: String) -> void:
 	var t0 := Time.get_ticks_msec()
-	_cur = (load(path) as PackedScene).instantiate()
-	get_tree().root.add_child(_cur)
-	get_tree().current_scene = _cur
+	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
+	while get_tree().current_scene == null or not get_tree().current_scene.is_node_ready():
+		await get_tree().process_frame
+	_cur = get_tree().current_scene
 	var load_ms := Time.get_ticks_msec() - t0
 	var warm_end := Time.get_ticks_msec() + int(WARMUP_SEC * 1000.0)
 	while Time.get_ticks_msec() < warm_end:
 		await get_tree().process_frame
+	var vp := get_tree().root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	var proc := 0.0
+	var phys := 0.0
+	var nav := 0.0
+	var rcpu := 0.0
+	var rgpu := 0.0
 	var samples := PackedFloat64Array()
 	var end := Time.get_ticks_msec() + int(SAMPLE_SEC * 1000.0)
 	var last := Time.get_ticks_usec()
@@ -61,6 +79,11 @@ func _measure(label: String, path: String) -> void:
 		var now := Time.get_ticks_usec()
 		samples.append((now - last) / 1000.0)
 		last = now
+		proc += Performance.get_monitor(Performance.TIME_PROCESS)
+		phys += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+		nav += Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS)
+		rcpu += RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu()
+		rgpu += RenderingServer.viewport_get_measured_render_time_gpu(vp)
 	var sorted := samples.duplicate()
 	sorted.sort()
 	var sum := 0.0
@@ -77,12 +100,15 @@ func _measure(label: String, path: String) -> void:
 		"p95_ms": snappedf(_pct(sorted, 0.95), 0.01),
 		"p99_ms": snappedf(_pct(sorted, 0.99), 0.01),
 		"max_ms": snappedf(sorted[sorted.size() - 1], 0.01),
+		"script_ms": snappedf(proc * 1000.0 / maxf(1.0, samples.size()), 0.01),
+		"physics_ms": snappedf(phys * 1000.0 / maxf(1.0, samples.size()), 0.01),
+		"nav_ms": snappedf(nav * 1000.0 / maxf(1.0, samples.size()), 0.01),
+		"render_cpu_ms": snappedf(rcpu / maxf(1.0, samples.size()), 0.01),
+		"gpu_ms": snappedf(rgpu / maxf(1.0, samples.size()), 0.01),
 		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
 		"static_mb": snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1),
 		"video_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
 	}
 	print("ANDROID_PERF ", JSON.stringify(row))
-	_cur.queue_free()
-	_cur = null
 	await get_tree().create_timer(0.5).timeout
