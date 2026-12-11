@@ -113,11 +113,14 @@ func _build_terrain() -> void:
 				for dy in range(-1, 2):
 					no_decor[tile + Vector2i(dx, dy)] = true
 	set_meta("no_decor_cells", no_decor)
-	ground.set_cells_terrain_connect(floor_tiles, GROUND_TERRAIN_SET, GROUND_TERRAIN, true)
-	if not trail_tiles.is_empty():
-		ground.set_cells_terrain_connect(trail_tiles, GROUND_TERRAIN_SET, TRAIL_TERRAIN, true)
-	if not wall_tiles.is_empty():
-		walls.set_cells_terrain_connect(wall_tiles, WALL_TERRAIN_SET, WALL_TERRAIN, true)
+	var cache_key := TerrainCache.key_for(region_id, [floor_tiles, trail_tiles, wall_tiles])
+	if not TerrainCache.apply(cache_key, ground, walls):  # the solver is ~280 ms per region: later visits replay its result
+		ground.set_cells_terrain_connect(floor_tiles, GROUND_TERRAIN_SET, GROUND_TERRAIN, true)
+		if not trail_tiles.is_empty():
+			ground.set_cells_terrain_connect(trail_tiles, GROUND_TERRAIN_SET, TRAIL_TERRAIN, true)
+		if not wall_tiles.is_empty():
+			walls.set_cells_terrain_connect(wall_tiles, WALL_TERRAIN_SET, WALL_TERRAIN, true)
+		TerrainCache.store(cache_key, ground, walls)
 	arena_rect = Rect2(Vector2(island.position) * TILE, Vector2(island.size) * TILE)  # so a ilha (as pontes ficam fora)
 
 
