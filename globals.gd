@@ -24,11 +24,12 @@ var profile: PlayerProfile
 ## its backups. Only [A-Za-z0-9_-] names are accepted; anything else falls back to the default profile.
 var profile_slot := _profile_slot_from_environment()
 var profile_store := ProfileStore.new(profile_path_for(profile_slot))
-## How a run starts (M4.3). DEV_DECK = the playtest deck (debug builds only: every ability at hand to try the draw
-## and the inventory); REAL_COLLECTION = the player's permanent collection (what release builds always do, and what the
-## instrumented balance playtests use). Debug builds default to DEV_DECK; choose explicitly with the environment
-## variable OMDC_START_MODE=real|dev, the user argument `-- --real-collection` / `-- --dev-deck`, or the toggle
-## button of the journey-preparation screen (debug builds).
+## How a run starts (M4.3). DEV_DECK = the playtest deck (every ability at hand to try the draw and the inventory, it
+## ignores the profile); REAL_COLLECTION = the player's permanent collection (the campaign). Save V0.5: EVERY build
+## defaults to REAL_COLLECTION. The dev deck used to be the default of debug builds, and the Android playtest APK is a
+## debug export, so a "Novo jogo" started with every card unlocked (root cause, tests/test_save_v05_root_cause.gd).
+## DEV_DECK is now an explicit opt-in: environment variable OMDC_START_MODE=dev, the user argument `-- --dev-deck`, or
+## the toggle button of the journey-preparation screen (debug builds).
 enum StartMode { DEV_DECK, REAL_COLLECTION }
 
 ## true = DEV_DECK. Kept under this name because the tests and the scenarios set it; `start_mode` is the readable view.
@@ -127,7 +128,7 @@ static func _dev_deck_default() -> bool:
 		return false
 	if chosen == "dev" or args.has("--dev-deck"):
 		return true
-	return OS.is_debug_build()
+	return false
 
 
 ## The permanent profile, loaded from disk on first use. Legacy files are copied once to `user://legacy_backup/`
@@ -144,6 +145,17 @@ func current_profile() -> PlayerProfile:
 ## Writes the profile after a change. Returns OK or an Error code (the game keeps going on failure).
 func save_profile() -> Error:
 	return profile_store.save(current_profile())
+
+
+## Starts a NEW CAMPAIGN in memory (the file side is `ProfileStore.reset_progress`): drops the run in progress and the
+## loaded profile reference, and returns the start mode to its boot default (a dev-deck toggle from an earlier session
+## must not leak into the new campaign). Personal settings (audio, controls, graphics) live in their own files and
+## are not touched.
+func reset_campaign_state(fresh_profile: PlayerProfile) -> void:
+	end_run("new_campaign")
+	run = null
+	profile = fresh_profile
+	playtest_reserve = _dev_deck_default()
 
 
 func end_run(cause := "ended") -> void:

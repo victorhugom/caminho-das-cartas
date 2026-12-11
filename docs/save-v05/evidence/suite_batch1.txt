@@ -1,0 +1,350 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_abilities.gd
+  res://tests/test_abilities.gd > test_tuning_table_matches_the_spec STARTED
+  res://tests/test_abilities.gd > test_tuning_table_matches_the_spec PASSED 101ms
+
+  res://tests/test_abilities.gd > test_the_basic_attack_costs_one_unit_and_keeps_the_m1_numbers STARTED
+  res://tests/test_abilities.gd > test_the_basic_attack_costs_one_unit_and_keeps_the_m1_numbers PASSED 88ms
+
+  res://tests/test_abilities.gd > test_a_cast_total_is_split_across_its_projectiles STARTED
+  res://tests/test_abilities.gd > test_a_cast_total_is_split_across_its_projectiles PASSED 19ms
+
+  res://tests/test_abilities.gd > test_mana_starts_full_and_spends_all_or_nothing STARTED
+  res://tests/test_abilities.gd > test_mana_starts_full_and_spends_all_or_nothing PASSED 18ms
+
+  res://tests/test_abilities.gd > test_mana_regenerates_half_a_unit_per_second_and_caps STARTED
+  res://tests/test_abilities.gd > test_mana_regenerates_half_a_unit_per_second_and_caps PASSED 17ms
+
+  res://tests/test_abilities.gd > test_regeneration_follows_the_game_clock STARTED
+  res://tests/test_abilities.gd > test_regeneration_follows_the_game_clock PASSED 19ms
+
+  res://tests/test_abilities.gd > test_a_reward_is_capped_at_the_unlocked_capacity STARTED
+  res://tests/test_abilities.gd > test_a_reward_is_capped_at_the_unlocked_capacity PASSED 17ms
+
+  res://tests/test_abilities.gd > test_cooldowns_are_individual_and_tick_down STARTED
+  res://tests/test_abilities.gd > test_cooldowns_are_individual_and_tick_down PASSED 18ms
+
+  res://tests/test_abilities.gd > test_cooldown_belongs_to_the_ability_not_to_the_slot STARTED
+  res://tests/test_abilities.gd > test_cooldown_belongs_to_the_ability_not_to_the_slot PASSED 19ms
+
+  res://tests/test_abilities.gd > test_the_default_loadout_has_three_slots STARTED
+  res://tests/test_abilities.gd > test_the_default_loadout_has_three_slots PASSED 16ms
+
+  res://tests/test_abilities.gd > test_whole_damage_behaves_like_before STARTED
+Health: Descreased Health by 1: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_abilities.gd > test_whole_damage_behaves_like_before PASSED 20ms
+
+  res://tests/test_abilities.gd > test_fractional_damage_is_carried_between_hits STARTED
+Health: Descreased Health by 2: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 3: current health: 5
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 4
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_abilities.gd > test_fractional_damage_is_carried_between_hits PASSED 29ms
+
+  res://tests/test_abilities.gd > test_the_killing_blow_rewards_the_source_once STARTED
+Health: Descreased Health by 2: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: -1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Try Descreased Health: No health to loose
+   At: res://player/character_components/health.gd:20:decrease_health()
+  res://tests/test_abilities.gd > test_the_killing_blow_rewards_the_source_once PASSED 29ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 854ms
+
+
+Run Test Suite: res://tests/test_ability_player.gd
+  res://tests/test_ability_player.gd > test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown STARTED
+  res://tests/test_ability_player.gd > test_each_ability_spends_its_own_mana_and_starts_only_its_own_cooldown PASSED 336ms
+
+  res://tests/test_ability_player.gd > test_pressing_again_during_the_cooldown_does_nothing STARTED
+  res://tests/test_ability_player.gd > test_pressing_again_during_the_cooldown_does_nothing PASSED 33ms
+
+  res://tests/test_ability_player.gd > test_not_enough_mana_refuses_without_side_effects STARTED
+  res://tests/test_ability_player.gd > test_not_enough_mana_refuses_without_side_effects PASSED 34ms
+
+  res://tests/test_ability_player.gd > test_exactly_enough_mana_casts_and_leaves_zero STARTED
+  res://tests/test_ability_player.gd > test_exactly_enough_mana_casts_and_leaves_zero PASSED 35ms
+
+  res://tests/test_ability_player.gd > test_the_basic_card_costs_one_unit_and_is_the_cheapest_way_to_fight STARTED
+  res://tests/test_ability_player.gd > test_the_basic_card_costs_one_unit_and_is_the_cheapest_way_to_fight PASSED 40ms
+
+  res://tests/test_ability_player.gd > test_the_basic_card_is_independent_of_other_cards_cooldowns STARTED
+  res://tests/test_ability_player.gd > test_the_basic_card_is_independent_of_other_cards_cooldowns PASSED 42ms
+
+  res://tests/test_ability_player.gd > test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_cooldown STARTED
+  res://tests/test_ability_player.gd > test_rapid_switching_between_abilities_is_limited_only_by_mana_and_each_cooldown PASSED 50ms
+
+  res://tests/test_ability_player.gd > test_a_menu_pause_blocks_casts_and_does_not_start_cooldowns_or_spend_mana STARTED
+  res://tests/test_ability_player.gd > test_a_menu_pause_blocks_casts_and_does_not_start_cooldowns_or_spend_mana PASSED 42ms
+
+  res://tests/test_ability_player.gd > test_a_dead_player_cannot_cast STARTED
+  res://tests/test_ability_player.gd > test_a_dead_player_cannot_cast PASSED 37ms
+
+  res://tests/test_ability_player.gd > test_empty_or_invalid_slots_do_nothing STARTED
+  res://tests/test_ability_player.gd > test_empty_or_invalid_slots_do_nothing PASSED 37ms
+
+  res://tests/test_ability_player.gd > test_fire_meteor_carries_the_ability_damage STARTED
+  res://tests/test_ability_player.gd > test_fire_meteor_carries_the_ability_damage PASSED 79ms
+
+  res://tests/test_ability_player.gd > test_killing_a_common_enemy_pays_mana_once_and_the_boss_pays_none STARTED
+Health: Descreased Health by 1: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Try Descreased Health: No health to loose
+   At: res://player/character_components/health.gd:20:decrease_health()
+  res://tests/test_ability_player.gd > test_killing_a_common_enemy_pays_mana_once_and_the_boss_pays_none PASSED 52ms
+
+  res://tests/test_ability_player.gd > test_fractional_ability_damage_kills_an_eye_in_two_fire_hits STARTED
+Health: Descreased Health by 2: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 3: current health: -2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_ability_player.gd > test_fractional_ability_damage_kills_an_eye_in_two_fire_hits PASSED 42ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 171ms
+
+
+Run Test Suite: res://tests/test_aim_crosshair.gd
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_visible_at_the_real_mouse_position_during_gameplay STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_visible_at_the_real_mouse_position_during_gameplay PASSED 17ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_does_not_depend_on_the_orbit_card_or_the_camera STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_does_not_depend_on_the_orbit_card_or_the_camera PASSED 17ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_hotspot_is_the_exact_centre_and_the_cross_is_symmetric STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_hotspot_is_the_exact_centre_and_the_cross_is_symmetric PASSED 16ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_and_restores_the_cursor_when_paused STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_and_restores_the_cursor_when_paused PASSED 37ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_during_a_dialog STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_during_a_dialog PASSED 26ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_while_dying_and_when_the_mouse_is_outside_the_view STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_hides_while_dying_and_when_the_mouse_is_outside_the_view PASSED 40ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_not_shown_on_touch_and_a_real_mouse_brings_it_back STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_not_shown_on_touch_and_a_real_mouse_brings_it_back PASSED 24ms
+
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_off_for_non_mouse_aim_sources STARTED
+  res://tests/test_aim_crosshair.gd > test_crosshair_is_off_for_non_mouse_aim_sources PASSED 22ms
+
+  res://tests/test_aim_crosshair.gd > test_a_scripted_run_never_touches_the_real_os_cursor STARTED
+  res://tests/test_aim_crosshair.gd > test_a_scripted_run_never_touches_the_real_os_cursor PASSED 18ms
+
+  res://tests/test_aim_crosshair.gd > test_no_second_cursor_system_remains STARTED
+  res://tests/test_aim_crosshair.gd > test_no_second_cursor_system_remains PASSED 18ms
+
+Statistics: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 483ms
+
+
+Run Test Suite: res://tests/test_audio_hooks.gd
+  res://tests/test_audio_hooks.gd > test_an_undefined_event_is_silent_and_never_a_placeholder STARTED
+  res://tests/test_audio_hooks.gd > test_an_undefined_event_is_silent_and_never_a_placeholder PASSED 36ms
+
+  res://tests/test_audio_hooks.gd > test_real_damage_plays_hurt_and_the_voice_when_it_exists STARTED
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_audio_hooks.gd > test_real_damage_plays_hurt_and_the_voice_when_it_exists PASSED 36ms
+
+  res://tests/test_audio_hooks.gd > test_the_shuffle_sacrifice_is_not_a_hit STARTED
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_audio_hooks.gd > test_the_shuffle_sacrifice_is_not_a_hit PASSED 42ms
+
+  res://tests/test_audio_hooks.gd > test_a_fatal_hit_plays_death_and_no_hurt_on_top_of_it STARTED
+Health: Descreased Health by 1: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_audio_hooks.gd > test_a_fatal_hit_plays_death_and_no_hurt_on_top_of_it PASSED 36ms
+
+  res://tests/test_audio_hooks.gd > test_the_ritual_shuffle_pays_life_with_the_sacrifice_reason STARTED
+  res://tests/test_audio_hooks.gd > test_the_ritual_shuffle_pays_life_with_the_sacrifice_reason PASSED 36ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 322ms
+
+
+Run Test Suite: res://tests/test_audio_mix.gd
+  res://tests/test_audio_mix.gd > test_intense_combat_burst_stays_inside_the_voice_budget STARTED
+  res://tests/test_audio_mix.gd > test_intense_combat_burst_stays_inside_the_voice_budget PASSED 22ms
+
+  res://tests/test_audio_mix.gd > test_physical_bridges_never_use_the_portal_traverse_sound STARTED
+  res://tests/test_audio_mix.gd > test_physical_bridges_never_use_the_portal_traverse_sound PASSED 18ms
+
+  res://tests/test_audio_mix.gd > test_gameplay_scripts_carry_event_ids_not_file_paths STARTED
+  res://tests/test_audio_mix.gd > test_gameplay_scripts_carry_event_ids_not_file_paths PASSED 22ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 152ms
+
+
+Run Test Suite: res://tests/test_audio_settings.gd
+  res://tests/test_audio_settings.gd > test_the_panel_has_the_four_controls_and_starts_hidden STARTED
+  res://tests/test_audio_settings.gd > test_the_panel_has_the_four_controls_and_starts_hidden PASSED 39ms
+
+  res://tests/test_audio_settings.gd > test_the_audio_button_opens_the_panel_inside_the_open_inventory_and_closing_hides_it STARTED
+  res://tests/test_audio_settings.gd > test_the_audio_button_opens_the_panel_inside_the_open_inventory_and_closing_hides_it PASSED 46ms
+
+  res://tests/test_audio_settings.gd > test_moving_a_slider_changes_only_its_bus_and_is_persisted STARTED
+  res://tests/test_audio_settings.gd > test_moving_a_slider_changes_only_its_bus_and_is_persisted PASSED 48ms
+
+  res://tests/test_audio_settings.gd > test_each_slider_drives_its_own_bus STARTED
+  res://tests/test_audio_settings.gd > test_each_slider_drives_its_own_bus PASSED 55ms
+
+  res://tests/test_audio_settings.gd > test_the_mute_switch_uses_the_global_mute_and_the_music_is_not_restarted STARTED
+  res://tests/test_audio_settings.gd > test_the_mute_switch_uses_the_global_mute_and_the_music_is_not_restarted PASSED 54ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 387ms
+
+
+Run Test Suite: res://tests/test_audio_system.gd
+  res://tests/test_audio_system.gd > test_the_catalog_is_whole_and_every_stream_loads STARTED
+  res://tests/test_audio_system.gd > test_the_catalog_is_whole_and_every_stream_loads PASSED 37ms
+
+  res://tests/test_audio_system.gd > test_valid_buses_match_the_real_bus_layout STARTED
+  res://tests/test_audio_system.gd > test_valid_buses_match_the_real_bus_layout PASSED 19ms
+
+  res://tests/test_audio_system.gd > test_a_cue_plays_exactly_once_and_unknown_ids_play_nothing STARTED
+  res://tests/test_audio_system.gd > test_a_cue_plays_exactly_once_and_unknown_ids_play_nothing PASSED 28ms
+
+  res://tests/test_audio_system.gd > test_cooldown_refuses_the_same_event_inside_its_window_and_counts_the_refusal STARTED
+  res://tests/test_audio_system.gd > test_cooldown_refuses_the_same_event_inside_its_window_and_counts_the_refusal PASSED 20ms
+
+  res://tests/test_audio_system.gd > test_variants_never_repeat_back_to_back_and_pitch_stays_in_range STARTED
+  res://tests/test_audio_system.gd > test_variants_never_repeat_back_to_back_and_pitch_stays_in_range PASSED 30ms
+
+  res://tests/test_audio_system.gd > test_voice_limit_per_event_stops_the_oldest_voice STARTED
+  res://tests/test_audio_system.gd > test_voice_limit_per_event_stops_the_oldest_voice PASSED 22ms
+
+  res://tests/test_audio_system.gd > test_global_voice_cap_protects_important_sounds STARTED
+  res://tests/test_audio_system.gd > test_global_voice_cap_protects_important_sounds PASSED 27ms
+
+  res://tests/test_audio_system.gd > test_pausable_world_sounds_freeze_but_interface_sounds_keep_playing STARTED
+  res://tests/test_audio_system.gd > test_pausable_world_sounds_freeze_but_interface_sounds_keep_playing PASSED 20ms
+
+  res://tests/test_audio_system.gd > test_pausing_ducks_music_and_ambience_but_never_restarts_the_music STARTED
+  res://tests/test_audio_system.gd > test_pausing_ducks_music_and_ambience_but_never_restarts_the_music PASSED 203ms
+
+  res://tests/test_audio_system.gd > test_playing_the_same_theme_again_does_not_restart_it STARTED
+  res://tests/test_audio_system.gd > test_playing_the_same_theme_again_does_not_restart_it PASSED 19ms
+
+  res://tests/test_audio_system.gd > test_music_state_is_the_highest_request_and_descends_only_after_the_hold STARTED
+  res://tests/test_audio_system.gd > test_music_state_is_the_highest_request_and_descends_only_after_the_hold PASSED 27ms
+
+  res://tests/test_audio_system.gd > test_state_gain_is_conservative_and_the_loop_points_are_wired STARTED
+  res://tests/test_audio_system.gd > test_state_gain_is_conservative_and_the_loop_points_are_wired PASSED 20ms
+
+  res://tests/test_audio_system.gd > test_a_theme_with_several_layers_builds_a_synchronized_stream STARTED
+  res://tests/test_audio_system.gd > test_a_theme_with_several_layers_builds_a_synchronized_stream PASSED 20ms
+
+  res://tests/test_audio_system.gd > test_user_volumes_are_clamped_persisted_and_only_for_the_player_buses STARTED
+  res://tests/test_audio_system.gd > test_user_volumes_are_clamped_persisted_and_only_for_the_player_buses PASSED 36ms
+
+  res://tests/test_audio_system.gd > test_scene_players_with_the_default_bus_are_routed_not_left_on_master STARTED
+  res://tests/test_audio_system.gd > test_scene_players_with_the_default_bus_are_routed_not_left_on_master PASSED 18ms
+
+  res://tests/test_audio_system.gd > test_events_are_edited_as_data_without_touching_code STARTED
+  res://tests/test_audio_system.gd > test_events_are_edited_as_data_without_touching_code PASSED 20ms
+
+  res://tests/test_audio_system.gd > test_no_player_starts_by_itself_at_boot STARTED
+  res://tests/test_audio_system.gd > test_no_player_starts_by_itself_at_boot PASSED 21ms
+
+Statistics: 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 43ms
+
+
+Run Test Suite: res://tests/test_card_aim.gd
+  res://tests/test_card_aim.gd > test_every_angle_points_the_card_and_the_muzzle_exactly STARTED
+  res://tests/test_card_aim.gd > test_every_angle_points_the_card_and_the_muzzle_exactly PASSED 102ms
+
+  res://tests/test_card_aim.gd > test_before_the_mouse_is_used_the_hint_is_the_aim_then_the_mouse_takes_over STARTED
+  res://tests/test_card_aim.gd > test_before_the_mouse_is_used_the_hint_is_the_aim_then_the_mouse_takes_over PASSED 23ms
+
+  res://tests/test_card_aim.gd > test_cursor_over_the_pivot_keeps_the_last_direction_without_jitter STARTED
+  res://tests/test_card_aim.gd > test_cursor_over_the_pivot_keeps_the_last_direction_without_jitter PASSED 21ms
+
+  res://tests/test_card_aim.gd > test_sources_are_independent STARTED
+  res://tests/test_card_aim.gd > test_sources_are_independent PASSED 19ms
+
+  res://tests/test_card_aim.gd > test_mouse_aim_is_correct_for_any_resolution_zoom_and_camera_position STARTED
+  res://tests/test_card_aim.gd > test_mouse_aim_is_correct_for_any_resolution_zoom_and_camera_position PASSED 294ms
+
+  res://tests/test_card_aim.gd > test_aim_follows_a_moving_camera_with_the_mouse_standing_still STARTED
+  res://tests/test_card_aim.gd > test_aim_follows_a_moving_camera_with_the_mouse_standing_still PASSED 37ms
+
+  res://tests/test_card_aim.gd > test_shot_uses_the_cursor_as_rendered_not_a_half_updated_frame STARTED
+  res://tests/test_card_aim.gd > test_shot_uses_the_cursor_as_rendered_not_a_half_updated_frame PASSED 20ms
+
+  res://tests/test_card_aim.gd > test_free_space_spawns_at_the_card_tip STARTED
+  res://tests/test_card_aim.gd > test_free_space_spawns_at_the_card_tip PASSED 20ms
+
+  res://tests/test_card_aim.gd > test_wall_inside_the_orbit_pulls_the_muzzle_back_so_the_whole_projectile_fits STARTED
+  res://tests/test_card_aim.gd > test_wall_inside_the_orbit_pulls_the_muzzle_back_so_the_whole_projectile_fits PASSED 22ms
+
+  res://tests/test_card_aim.gd > test_wall_just_past_the_card_tip_also_pulls_back STARTED
+  res://tests/test_card_aim.gd > test_wall_just_past_the_card_tip_also_pulls_back PASSED 20ms
+
+  res://tests/test_card_aim.gd > test_point_blank_wall_blocks_the_shot STARTED
+  res://tests/test_card_aim.gd > test_point_blank_wall_blocks_the_shot PASSED 21ms
+
+  res://tests/test_card_aim.gd > test_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it STARTED
+  res://tests/test_card_aim.gd > test_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it PASSED 24ms
+
+  res://tests/test_card_aim.gd > test_a_wall_behind_or_beyond_the_tip_does_not_matter STARTED
+  res://tests/test_card_aim.gd > test_a_wall_behind_or_beyond_the_tip_does_not_matter PASSED 30ms
+
+  res://tests/test_card_aim.gd > test_an_obstacle_below_the_aim_line_does_not_block_a_shot_that_flies_above_it STARTED
+  res://tests/test_card_aim.gd > test_an_obstacle_below_the_aim_line_does_not_block_a_shot_that_flies_above_it PASSED 21ms
+
+  res://tests/test_card_aim.gd > test_a_volley_keeps_its_direction_when_solved_again STARTED
+  res://tests/test_card_aim.gd > test_a_volley_keeps_its_direction_when_solved_again PASSED 19ms
+
+  res://tests/test_card_aim.gd > test_shooter_vector_shot_origin_direction_and_rotation STARTED
+  res://tests/test_card_aim.gd > test_shooter_vector_shot_origin_direction_and_rotation PASSED 96ms
+
+  res://tests/test_card_aim.gd > test_shooter_volley_follows_the_resolver_and_skips_when_it_returns_null STARTED
+  res://tests/test_card_aim.gd > test_shooter_volley_follows_the_resolver_and_skips_when_it_returns_null PASSED 187ms
+
+Statistics: 17 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 443ms
+
+
+Overall Summary: 83 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (83/83)
+Total execution time: 5s 855ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_476/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_476/index.html
+Exit code: 0
+Run dispose test resources

@@ -1,0 +1,230 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_hud_ritual_ui.gd
+  res://tests/test_hud_ritual_ui.gd > test_the_hand_shows_the_three_cards_from_their_definitions STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_hand_shows_the_three_cards_from_their_definitions PASSED 86ms
+
+  res://tests/test_hud_ritual_ui.gd > test_a_new_catalog_card_appears_in_the_hand_with_no_ui_code STARTED
+  res://tests/test_hud_ritual_ui.gd > test_a_new_catalog_card_appears_in_the_hand_with_no_ui_code PASSED 143ms
+
+  res://tests/test_hud_ritual_ui.gd > test_mana_shortage_is_written_on_the_card_not_only_coloured STARTED
+  res://tests/test_hud_ritual_ui.gd > test_mana_shortage_is_written_on_the_card_not_only_coloured PASSED 105ms
+
+  res://tests/test_hud_ritual_ui.gd > test_cooldown_shows_seconds_and_differs_from_the_mana_shortage STARTED
+  res://tests/test_hud_ritual_ui.gd > test_cooldown_shows_seconds_and_differs_from_the_mana_shortage PASSED 63ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_selected_shot_is_marked STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_selected_shot_is_marked PASSED 28ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_hud_has_no_permanent_noise_and_the_badge_shows_the_inventory STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_hud_has_no_permanent_noise_and_the_badge_shows_the_inventory PASSED 29ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_mana_units_are_the_24_px_art_and_only_the_unlocked_ones STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_mana_units_are_the_24_px_art_and_only_the_unlocked_ones PASSED 29ms
+
+  res://tests/test_hud_ritual_ui.gd > test_a_refused_cast_shakes_the_card_and_blinks_the_units STARTED
+  res://tests/test_hud_ritual_ui.gd > test_a_refused_cast_shakes_the_card_and_blinks_the_units PASSED 28ms
+
+  res://tests/test_hud_ritual_ui.gd > test_critical_life_turns_the_vignette_on_and_healing_turns_it_off STARTED
+Health: Descreased Health by 7: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Increase Health by 5: current health: 7
+   At: res://player/character_components/health.gd:67:increase_health()
+  res://tests/test_hud_ritual_ui.gd > test_critical_life_turns_the_vignette_on_and_healing_turns_it_off PASSED 300ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_control_legend_fades_after_the_first_minute STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_control_legend_fades_after_the_first_minute PASSED 33ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_pile_and_its_exact_count_follow_the_reserve STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_pile_and_its_exact_count_follow_the_reserve PASSED 40ms
+
+  res://tests/test_hud_ritual_ui.gd > test_an_empty_reserve_is_shown_as_empty STARTED
+  res://tests/test_hud_ritual_ui.gd > test_an_empty_reserve_is_shown_as_empty PASSED 34ms
+
+  res://tests/test_hud_ritual_ui.gd > test_one_card_in_the_reserve_reads_in_the_singular STARTED
+  res://tests/test_hud_ritual_ui.gd > test_one_card_in_the_reserve_reads_in_the_singular PASSED 31ms
+
+  res://tests/test_hud_ritual_ui.gd > test_cards_are_dealt_from_the_top_of_the_pile STARTED
+  res://tests/test_hud_ritual_ui.gd > test_cards_are_dealt_from_the_top_of_the_pile PASSED 32ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_shuffle_button_follows_life_and_blocks_at_one_hp STARTED
+Health: Descreased Health by 8: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_hud_ritual_ui.gd > test_the_shuffle_button_follows_life_and_blocks_at_one_hp PASSED 37ms
+
+  res://tests/test_hud_ritual_ui.gd > test_every_shuffle_button_line_fits_inside_the_button_in_both_states STARTED
+  res://tests/test_hud_ritual_ui.gd > test_every_shuffle_button_line_fits_inside_the_button_in_both_states PASSED 30ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_comparison_panel_shows_the_hovered_card_against_the_target_space STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_comparison_panel_shows_the_hovered_card_against_the_target_space PASSED 42ms
+
+  res://tests/test_hud_ritual_ui.gd > test_a_drop_target_is_a_dashed_frame STARTED
+  res://tests/test_hud_ritual_ui.gd > test_a_drop_target_is_a_dashed_frame PASSED 46ms
+
+  res://tests/test_hud_ritual_ui.gd > test_hand_cards_on_the_table_carry_their_position_key STARTED
+  res://tests/test_hud_ritual_ui.gd > test_hand_cards_on_the_table_carry_their_position_key PASSED 38ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_layout_fits_the_native_ui_space STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_layout_fits_the_native_ui_space PASSED 35ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_unified_playtest_resizes_the_reserve_without_touching_the_hand STARTED
+[UiPlaytest] reserve: 0 cards
+[UiPlaytest] reserve: 1 cards
+[UiPlaytest] reserve: 3 cards
+[UiPlaytest] reserve: 7 cards
+[UiPlaytest] reserve: 9 cards
+[UiPlaytest] reserve: 5 cards
+  res://tests/test_hud_ritual_ui.gd > test_the_unified_playtest_resizes_the_reserve_without_touching_the_hand PASSED 40ms
+
+  res://tests/test_hud_ritual_ui.gd > test_the_revealed_cards_are_centred_on_the_whole_screen_with_uniform_gaps STARTED
+  res://tests/test_hud_ritual_ui.gd > test_the_revealed_cards_are_centred_on_the_whole_screen_with_uniform_gaps PASSED 36ms
+
+  res://tests/test_hud_ritual_ui.gd > test_pile_left_panel_right_and_opening_the_panel_does_not_move_the_row STARTED
+  res://tests/test_hud_ritual_ui.gd > test_pile_left_panel_right_and_opening_the_panel_does_not_move_the_row PASSED 37ms
+
+Statistics: 23 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 978ms
+
+
+Run Test Suite: res://tests/test_input_filters.gd
+  res://tests/test_input_filters.gd > test_mouse_emulated_from_touch_is_detected STARTED
+  res://tests/test_input_filters.gd > test_mouse_emulated_from_touch_is_detected PASSED 11ms
+
+  res://tests/test_input_filters.gd > test_real_mouse_click_is_not_filtered STARTED
+  res://tests/test_input_filters.gd > test_real_mouse_click_is_not_filtered PASSED 11ms
+
+  res://tests/test_input_filters.gd > test_other_events_are_not_filtered STARTED
+  res://tests/test_input_filters.gd > test_other_events_are_not_filtered PASSED 13ms
+
+  res://tests/test_input_filters.gd > test_ui_attack_is_still_bound_to_space_and_left_mouse STARTED
+  res://tests/test_input_filters.gd > test_ui_attack_is_still_bound_to_space_and_left_mouse PASSED 12ms
+
+  res://tests/test_input_filters.gd > test_emulation_setting_stays_enabled_for_touch_ui STARTED
+  res://tests/test_input_filters.gd > test_emulation_setting_stays_enabled_for_touch_ui PASSED 12ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 150ms
+
+
+Run Test Suite: res://tests/test_interaction_prompt_clicks.gd
+  res://tests/test_interaction_prompt_clicks.gd > test_no_visible_prompt_control_consumes_clicks STARTED
+  res://tests/test_interaction_prompt_clicks.gd > test_no_visible_prompt_control_consumes_clicks PASSED 14ms
+
+  res://tests/test_interaction_prompt_clicks.gd > test_the_prompt_text_is_still_shown STARTED
+  res://tests/test_interaction_prompt_clicks.gd > test_the_prompt_text_is_still_shown PASSED 12ms
+
+Statistics: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 75ms
+
+
+Run Test Suite: res://tests/test_inventory_icon.gd
+  res://tests/test_inventory_icon.gd > test_the_icon_has_no_label_with_text STARTED
+  res://tests/test_inventory_icon.gd > test_the_icon_has_no_label_with_text PASSED 12ms
+
+  res://tests/test_inventory_icon.gd > test_touch_mode_never_shows_the_key_hint STARTED
+  res://tests/test_inventory_icon.gd > test_touch_mode_never_shows_the_key_hint PASSED 11ms
+
+  res://tests/test_inventory_icon.gd > test_the_icon_uses_the_approved_back_texture STARTED
+  res://tests/test_inventory_icon.gd > test_the_icon_uses_the_approved_back_texture PASSED 12ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 94ms
+
+
+Run Test Suite: res://tests/test_isolation_guard.gd
+  res://tests/test_isolation_guard.gd > test_a_normal_game_session_is_never_restricted STARTED
+  res://tests/test_isolation_guard.gd > test_a_normal_game_session_is_never_restricted PASSED 15ms
+
+  res://tests/test_isolation_guard.gd > test_an_automated_run_in_the_isolated_directory_is_allowed STARTED
+  res://tests/test_isolation_guard.gd > test_an_automated_run_in_the_isolated_directory_is_allowed PASSED 13ms
+
+  res://tests/test_isolation_guard.gd > test_an_automated_run_without_isolation_is_refused STARTED
+  res://tests/test_isolation_guard.gd > test_an_automated_run_without_isolation_is_refused PASSED 13ms
+
+  res://tests/test_isolation_guard.gd > test_an_automated_run_pointing_at_the_real_profile_is_refused STARTED
+  res://tests/test_isolation_guard.gd > test_an_automated_run_pointing_at_the_real_profile_is_refused PASSED 11ms
+
+  res://tests/test_isolation_guard.gd > test_this_very_run_is_isolated STARTED
+  res://tests/test_isolation_guard.gd > test_this_very_run_is_isolated PASSED 11ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 159ms
+
+
+Run Test Suite: res://tests/test_item_ids.gd
+  res://tests/test_item_ids.gd > test_the_scanner_finds_the_known_pickups STARTED
+  res://tests/test_item_ids.gd > test_the_scanner_finds_the_known_pickups PASSED 746ms
+
+  res://tests/test_item_ids.gd > test_every_pickup_has_a_unique_valid_id_except_the_known_scene_defects STARTED
+  res://tests/test_item_ids.gd > test_every_pickup_has_a_unique_valid_id_except_the_known_scene_defects PASSED 759ms
+
+Statistics: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 557ms
+
+
+Run Test Suite: res://tests/test_journey_prep.gd
+  res://tests/test_journey_prep.gd > test_the_collection_panel_takes_cards_in_and_out_of_the_journey_without_losing_any STARTED
+  res://tests/test_journey_prep.gd > test_the_collection_panel_takes_cards_in_and_out_of_the_journey_without_losing_any PASSED 61ms
+
+  res://tests/test_journey_prep.gd > test_the_collection_panel_marks_new_cards_and_examining_clears_them STARTED
+  res://tests/test_journey_prep.gd > test_the_collection_panel_marks_new_cards_and_examining_clears_them PASSED 63ms
+
+  res://tests/test_journey_prep.gd > test_the_journey_deck_refuses_cards_beyond_its_capacity_and_says_so STARTED
+  res://tests/test_journey_prep.gd > test_the_journey_deck_refuses_cards_beyond_its_capacity_and_says_so PASSED 53ms
+
+  res://tests/test_journey_prep.gd > test_removing_a_card_from_the_journey_empties_its_slot_and_keeps_the_others STARTED
+  res://tests/test_journey_prep.gd > test_removing_a_card_from_the_journey_empties_its_slot_and_keeps_the_others PASSED 49ms
+
+  res://tests/test_journey_prep.gd > test_the_three_slots_are_filled_from_the_collection_and_the_journey_is_remembered STARTED
+  res://tests/test_journey_prep.gd > test_the_three_slots_are_filled_from_the_collection_and_the_journey_is_remembered PASSED 70ms
+
+  res://tests/test_journey_prep.gd > test_the_collection_is_only_reachable_while_preparing_the_journey STARTED
+  res://tests/test_journey_prep.gd > test_the_collection_is_only_reachable_while_preparing_the_journey PASSED 38ms
+
+  res://tests/test_journey_prep.gd > test_the_ritual_still_draws_only_from_the_journey_deck STARTED
+  res://tests/test_journey_prep.gd > test_the_ritual_still_draws_only_from_the_journey_deck PASSED 41ms
+
+  res://tests/test_journey_prep.gd > test_the_start_mode_is_explicit_and_the_toggle_rebuilds_an_unstarted_run STARTED
+  res://tests/test_journey_prep.gd > test_the_start_mode_is_explicit_and_the_toggle_rebuilds_an_unstarted_run PASSED 26ms
+
+  res://tests/test_journey_prep.gd > test_the_telemetry_record_tells_the_start_mode_and_the_profile_state STARTED
+  res://tests/test_journey_prep.gd > test_the_telemetry_record_tells_the_start_mode_and_the_profile_state PASSED 31ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 596ms
+
+
+Run Test Suite: res://tests/test_lilia_guide.gd
+  res://tests/test_lilia_guide.gd > test_a_new_player_is_told_there_is_only_the_basic_card STARTED
+  res://tests/test_lilia_guide.gd > test_a_new_player_is_told_there_is_only_the_basic_card PASSED 12ms
+
+  res://tests/test_lilia_guide.gd > test_a_player_with_new_cards_is_told_about_them STARTED
+  res://tests/test_lilia_guide.gd > test_a_player_with_new_cards_is_told_about_them PASSED 11ms
+
+  res://tests/test_lilia_guide.gd > test_a_found_power_card_is_explained STARTED
+  res://tests/test_lilia_guide.gd > test_a_found_power_card_is_explained PASSED 12ms
+
+  res://tests/test_lilia_guide.gd > test_the_conversation_keeps_the_authored_greeting_and_offers_the_deck_preparation STARTED
+  res://tests/test_lilia_guide.gd > test_the_conversation_keeps_the_authored_greeting_and_offers_the_deck_preparation PASSED 15ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 124ms
+
+
+Overall Summary: 53 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (53/53)
+Total execution time: 4s 733ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_481/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_481/index.html
+Exit code: 0
+Run dispose test resources

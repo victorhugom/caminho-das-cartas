@@ -1,0 +1,284 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_delivery_modules.gd
+  res://tests/test_delivery_modules.gd > test_the_registry_knows_every_module_and_builds_independent_instances STARTED
+  res://tests/test_delivery_modules.gd > test_the_registry_knows_every_module_and_builds_independent_instances PASSED 70ms
+
+  res://tests/test_delivery_modules.gd > test_original_cards_run_through_modules_carrying_their_own_numbers STARTED
+  res://tests/test_delivery_modules.gd > test_original_cards_run_through_modules_carrying_their_own_numbers PASSED 104ms
+
+  res://tests/test_delivery_modules.gd > test_a_meteor_card_uses_its_own_timing_not_the_fire_constants STARTED
+  res://tests/test_delivery_modules.gd > test_a_meteor_card_uses_its_own_timing_not_the_fire_constants PASSED 348ms
+
+  res://tests/test_delivery_modules.gd > test_area_burst_hurts_at_once_inside_its_radius_and_only_once STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_delivery_modules.gd > test_area_burst_hurts_at_once_inside_its_radius_and_only_once PASSED 14ms
+
+  res://tests/test_delivery_modules.gd > test_area_burst_with_a_delay_waits_then_hurts STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_delivery_modules.gd > test_area_burst_with_a_delay_waits_then_hurts PASSED 14ms
+
+  res://tests/test_delivery_modules.gd > test_area_burst_is_protected_by_walls_like_the_meteor STARTED
+  res://tests/test_delivery_modules.gd > test_area_burst_is_protected_by_walls_like_the_meteor PASSED 13ms
+
+  res://tests/test_delivery_modules.gd > test_a_sequential_card_uses_its_own_count_and_spacing STARTED
+  res://tests/test_delivery_modules.gd > test_a_sequential_card_uses_its_own_count_and_spacing PASSED 19ms
+
+  res://tests/test_delivery_modules.gd > test_a_projectile_card_copies_its_numbers_into_the_def STARTED
+  res://tests/test_delivery_modules.gd > test_a_projectile_card_copies_its_numbers_into_the_def PASSED 13ms
+
+  res://tests/test_delivery_modules.gd > test_the_generic_arena_draws_the_rings_of_the_card_under_test STARTED
+  res://tests/test_delivery_modules.gd > test_the_generic_arena_draws_the_rings_of_the_card_under_test PASSED 12ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 970ms
+
+
+Run Test Suite: res://tests/test_dungeon_decor.gd
+  res://tests/test_dungeon_decor.gd > test_every_dungeon_gets_most_of_its_recipe_and_never_more_than_it STARTED
+DECOR dungeon_1.tscn { "urna": 3, "caixa": 2, "velas": 2, "entulho": 1 }
+DECOR dungeon_2.tscn { "obelisco": 2, "urna": 1, "fissura": 3 }
+DECOR dungeon_3.tscn { "estatua": 1, "urna": 2, "fissura": 4, "entulho": 2, "velas": 1 }
+DECOR dungeon_4.tscn { "caixa": 3, "urna": 2 }
+  res://tests/test_dungeon_decor.gd > test_every_dungeon_gets_most_of_its_recipe_and_never_more_than_it PASSED 1s 593ms
+  Report:
+  WARNING: Detected 12 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_decor.gd > test_props_keep_their_distance_from_anchors_and_from_each_other STARTED
+  res://tests/test_dungeon_decor.gd > test_props_keep_their_distance_from_anchors_and_from_each_other PASSED 1s 532ms
+  Report:
+  WARNING: Detected 12 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_decor.gd > test_props_stand_on_free_floor_against_a_wall_and_never_in_the_middle_of_a_room STARTED
+  res://tests/test_dungeon_decor.gd > test_props_stand_on_free_floor_against_a_wall_and_never_in_the_middle_of_a_room PASSED 1s 531ms
+  Report:
+  WARNING: Detected 12 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_decor.gd > test_the_plan_is_deterministic_and_the_two_castelinho_dungeons_differ STARTED
+  res://tests/test_dungeon_decor.gd > test_the_plan_is_deterministic_and_the_two_castelinho_dungeons_differ PASSED 845ms
+  Report:
+  WARNING: Detected 4 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_decor.gd > test_solid_props_have_a_small_hand_written_base_on_the_wall_layer_and_ground_marks_none STARTED
+  res://tests/test_dungeon_decor.gd > test_solid_props_have_a_small_hand_written_base_on_the_wall_layer_and_ground_marks_none PASSED 1s 554ms
+  Report:
+  WARNING: Detected 12 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 52 orphans | PASSED 7s 202ms
+
+
+Run Test Suite: res://tests/test_dungeon_identity.gd
+  res://tests/test_dungeon_identity.gd > test_the_identity_table_is_valid STARTED
+  res://tests/test_dungeon_identity.gd > test_the_identity_table_is_valid PASSED 13ms
+
+  res://tests/test_dungeon_identity.gd > test_the_four_real_dungeons_are_all_mapped_and_none_was_dropped STARTED
+  res://tests/test_dungeon_identity.gd > test_the_four_real_dungeons_are_all_mapped_and_none_was_dropped PASSED 15ms
+
+  res://tests/test_dungeon_identity.gd > test_each_identity_atlas_keeps_the_regional_atlas_size_alpha_and_everything_outside_the_two_rects STARTED
+  res://tests/test_dungeon_identity.gd > test_each_identity_atlas_keeps_the_regional_atlas_size_alpha_and_everything_outside_the_two_rects PASSED 379ms
+
+  res://tests/test_dungeon_identity.gd > test_entrance_pngs_are_native_rgba_256_by_288_and_the_fortress_is_the_approved_v02 STARTED
+  res://tests/test_dungeon_identity.gd > test_entrance_pngs_are_native_rgba_256_by_288_and_the_fortress_is_the_approved_v02 PASSED 32ms
+
+  res://tests/test_dungeon_identity.gd > test_the_three_entrances_are_visually_distinct_assets STARTED
+  res://tests/test_dungeon_identity.gd > test_the_three_entrances_are_visually_distinct_assets PASSED 18ms
+
+  res://tests/test_dungeon_identity.gd > test_a_dungeon_scene_gets_its_own_identity_atlas_and_gives_the_original_back STARTED
+  res://tests/test_dungeon_identity.gd > test_a_dungeon_scene_gets_its_own_identity_atlas_and_gives_the_original_back PASSED 37ms
+
+  res://tests/test_dungeon_identity.gd > test_each_dungeon_scene_uses_the_atlas_of_its_identity STARTED
+  res://tests/test_dungeon_identity.gd > test_each_dungeon_scene_uses_the_atlas_of_its_identity PASSED 112ms
+
+  res://tests/test_dungeon_identity.gd > test_a_region_or_the_lobby_has_no_identity_atlas STARTED
+  res://tests/test_dungeon_identity.gd > test_a_region_or_the_lobby_has_no_identity_atlas PASSED 35ms
+
+  res://tests/test_dungeon_identity.gd > test_overlapping_skins_never_leak_a_swapped_texture_when_they_leave_in_any_order STARTED
+  res://tests/test_dungeon_identity.gd > test_overlapping_skins_never_leak_a_swapped_texture_when_they_leave_in_any_order PASSED 67ms
+
+  res://tests/test_dungeon_identity.gd > test_layouts_declare_one_entrance_each_in_regions_02_04_05_and_stay_reachable STARTED
+  res://tests/test_dungeon_identity.gd > test_layouts_declare_one_entrance_each_in_regions_02_04_05_and_stay_reachable PASSED 23ms
+
+  res://tests/test_dungeon_identity.gd > test_the_entrance_does_not_cover_spawns_bridges_the_reward_or_the_start STARTED
+  res://tests/test_dungeon_identity.gd > test_the_entrance_does_not_cover_spawns_bridges_the_reward_or_the_start PASSED 1s 389ms
+  Report:
+  WARNING: Detected 3 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_identity.gd > test_entrance_is_a_nearest_filtered_native_sprite_with_hand_written_collision_on_the_wall_layer STARTED
+  res://tests/test_dungeon_identity.gd > test_entrance_is_a_nearest_filtered_native_sprite_with_hand_written_collision_on_the_wall_layer PASSED 190ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_identity.gd > test_collision_blocks_the_base_and_leaves_the_south_door_free STARTED
+  res://tests/test_dungeon_identity.gd > test_collision_blocks_the_base_and_leaves_the_south_door_free PASSED 486ms
+  Report:
+  WARNING: Detected 2 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon_identity.gd > test_region_06_stays_reserved_for_the_final_encounter_without_entrance_or_encounter STARTED
+  res://tests/test_dungeon_identity.gd > test_region_06_stays_reserved_for_the_final_encounter_without_entrance_or_encounter PASSED 16ms
+
+Statistics: 14 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 6 orphans | PASSED 3s 64ms
+
+
+Run Test Suite: res://tests/test_dungeon2_enemies.gd
+  res://tests/test_dungeon2_enemies.gd > test_dungeon_2_has_no_tri_eye_but_keeps_its_eyes STARTED
+  res://tests/test_dungeon2_enemies.gd > test_dungeon_2_has_no_tri_eye_but_keeps_its_eyes PASSED 282ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon2_enemies.gd > test_dungeon_2_progression_does_not_depend_on_the_removed_enemy STARTED
+  res://tests/test_dungeon2_enemies.gd > test_dungeon_2_progression_does_not_depend_on_the_removed_enemy PASSED 285ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_dungeon2_enemies.gd > test_the_tri_eye_scene_is_preserved_and_still_used_elsewhere STARTED
+  res://tests/test_dungeon2_enemies.gd > test_the_tri_eye_scene_is_preserved_and_still_used_elsewhere PASSED 1s 439ms
+  Report:
+  WARNING: Detected 3 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 5 orphans | PASSED 2s 97ms
+
+
+Run Test Suite: res://tests/test_earth_playtest.gd
+  res://tests/test_earth_playtest.gd > test_the_arena_builds_every_station STARTED
+  res://tests/test_earth_playtest.gd > test_the_arena_builds_every_station PASSED 25ms
+
+  res://tests/test_earth_playtest.gd > test_dummies_never_chase_or_shoot STARTED
+  res://tests/test_earth_playtest.gd > test_dummies_never_chase_or_shoot PASSED 26ms
+
+  res://tests/test_earth_playtest.gd > test_a_dead_dummy_comes_back STARTED
+  res://tests/test_earth_playtest.gd > test_a_dead_dummy_comes_back PASSED 2s 208ms
+
+  res://tests/test_earth_playtest.gd > test_the_arena_is_off_unless_asked_for STARTED
+  res://tests/test_earth_playtest.gd > test_the_arena_is_off_unless_asked_for PASSED 15ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 352ms
+
+
+Run Test Suite: res://tests/test_earth_spikes.gd
+  res://tests/test_earth_spikes.gd > test_earth_is_ground_spikes_and_keeps_its_card_numbers STARTED
+  res://tests/test_earth_spikes.gd > test_earth_is_ground_spikes_and_keeps_its_card_numbers PASSED 15ms
+
+  res://tests/test_earth_spikes.gd > test_the_other_shot_cards_still_fire_projectiles STARTED
+  res://tests/test_earth_spikes.gd > test_the_other_shot_cards_still_fire_projectiles PASSED 15ms
+
+  res://tests/test_earth_spikes.gd > test_an_open_line_has_five_spikes_32_px_apart_along_the_aim STARTED
+  res://tests/test_earth_spikes.gd > test_an_open_line_has_five_spikes_32_px_apart_along_the_aim PASSED 13ms
+
+  res://tests/test_earth_spikes.gd > test_the_first_wall_stops_the_line STARTED
+  res://tests/test_earth_spikes.gd > test_the_first_wall_stops_the_line PASSED 14ms
+
+  res://tests/test_earth_spikes.gd > test_spikes_rise_one_after_another STARTED
+  res://tests/test_earth_spikes.gd > test_spikes_rise_one_after_another PASSED 520ms
+
+  res://tests/test_earth_spikes.gd > test_the_hit_radius_of_a_spike_is_14_px STARTED
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_earth_spikes.gd > test_the_hit_radius_of_a_spike_is_14_px PASSED 524ms
+
+  res://tests/test_earth_spikes.gd > test_an_enemy_on_the_line_takes_the_card_damage_once STARTED
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_earth_spikes.gd > test_an_enemy_on_the_line_takes_the_card_damage_once PASSED 485ms
+
+  res://tests/test_earth_spikes.gd > test_the_last_spike_bursts_over_the_area_but_middle_spikes_do_not STARTED
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_earth_spikes.gd > test_the_last_spike_bursts_over_the_area_but_middle_spikes_do_not PASSED 526ms
+
+  res://tests/test_earth_spikes.gd > test_an_enemy_that_cannot_be_hurt_is_ignored STARTED
+  res://tests/test_earth_spikes.gd > test_an_enemy_that_cannot_be_hurt_is_ignored PASSED 524ms
+
+  res://tests/test_earth_spikes.gd > test_the_cast_frees_itself_after_its_animation STARTED
+  res://tests/test_earth_spikes.gd > test_the_cast_frees_itself_after_its_animation PASSED 1s 200ms
+
+  res://tests/test_earth_spikes.gd > test_the_line_lies_on_the_ground_row_under_the_card STARTED
+  res://tests/test_earth_spikes.gd > test_the_line_lies_on_the_ground_row_under_the_card PASSED 512ms
+
+  res://tests/test_earth_spikes.gd > test_the_ground_row_decides_who_is_hit STARTED
+Health: Descreased Health by 3: current health: 47
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_earth_spikes.gd > test_the_ground_row_decides_who_is_hit PASSED 528ms
+
+  res://tests/test_earth_spikes.gd > test_the_wall_ray_runs_on_the_ground_row STARTED
+  res://tests/test_earth_spikes.gd > test_the_wall_ray_runs_on_the_ground_row PASSED 508ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 5s 602ms
+
+
+Run Test Suite: res://tests/test_enemy_materialization.gd
+  res://tests/test_enemy_materialization.gd > test_it_ships_disabled_and_a_disabled_config_touches_nothing STARTED
+  res://tests/test_enemy_materialization.gd > test_it_ships_disabled_and_a_disabled_config_touches_nothing PASSED 18ms
+
+  res://tests/test_enemy_materialization.gd > test_an_emerging_enemy_is_inert_and_cannot_hurt_or_be_hurt STARTED
+  res://tests/test_enemy_materialization.gd > test_an_emerging_enemy_is_inert_and_cannot_hurt_or_be_hurt PASSED 18ms
+
+  res://tests/test_enemy_materialization.gd > test_after_the_emergence_everything_is_restored_exactly STARTED
+  res://tests/test_enemy_materialization.gd > test_after_the_emergence_everything_is_restored_exactly PASSED 127ms
+
+  res://tests/test_enemy_materialization.gd > test_the_sound_cue_and_the_impact_sync_point_fire_once_in_order STARTED
+  res://tests/test_enemy_materialization.gd > test_the_sound_cue_and_the_impact_sync_point_fire_once_in_order PASSED 297ms
+
+  res://tests/test_enemy_materialization.gd > test_it_never_starts_twice_on_the_same_enemy STARTED
+  res://tests/test_enemy_materialization.gd > test_it_never_starts_twice_on_the_same_enemy PASSED 18ms
+
+  res://tests/test_enemy_materialization.gd > test_a_delivered_animation_drives_the_emergence STARTED
+  res://tests/test_enemy_materialization.gd > test_a_delivered_animation_drives_the_emergence PASSED 151ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 741ms
+
+
+Run Test Suite: res://tests/test_enemy_speed.gd
+  res://tests/test_enemy_speed.gd > test_eye_real_speed_is_its_declared_speed STARTED
+  res://tests/test_enemy_speed.gd > test_eye_real_speed_is_its_declared_speed PASSED 1s 119ms
+
+  res://tests/test_enemy_speed.gd > test_tri_eye_real_speed_is_preserved_by_the_single_slide_fix STARTED
+  res://tests/test_enemy_speed.gd > test_tri_eye_real_speed_is_preserved_by_the_single_slide_fix PASSED 1s 128ms
+
+  res://tests/test_enemy_speed.gd > test_tri_eye_script_slides_once_per_physics_frame STARTED
+  res://tests/test_enemy_speed.gd > test_tri_eye_script_slides_once_per_physics_frame PASSED 14ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 329ms
+
+
+Overall Summary: 57 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 63 orphans |
+Executed test suites: (8/8)
+Executed test cases : (57/57)
+Total execution time: 24s 357ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_479/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_479/index.html
+Exit code: 101
+Run dispose test resources
+ERROR: 17 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 17 RID allocations of type 'N13RendererDummy11MeshStorage14DummyMultiMeshE' were leaked at exit.
+ERROR: 17 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

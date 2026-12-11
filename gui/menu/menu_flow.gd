@@ -26,8 +26,7 @@ static func needs_overwrite_confirmation(profile: PlayerProfile) -> bool:
 static func begin_new_profile() -> bool:
 	if Globals.profile_store.read_only:
 		return false  # arquivo de versao futura: nunca sobrescrever
-	Globals.profile = Globals.profile_store.reset_progress()
-	Globals.run = null
+	Globals.reset_campaign_state(Globals.profile_store.reset_progress())
 	return true
 
 

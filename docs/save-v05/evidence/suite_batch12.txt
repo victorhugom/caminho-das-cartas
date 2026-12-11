@@ -1,0 +1,194 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_world_bridges.gd
+  res://tests/test_world_bridges.gd > test_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches STARTED
+  res://tests/test_world_bridges.gd > test_the_bridge_table_keeps_the_topology_of_the_six_regions_and_branches PASSED 80ms
+
+  res://tests/test_world_bridges.gd > test_without_the_main_bridges_the_last_region_is_unreachable STARTED
+  res://tests/test_world_bridges.gd > test_without_the_main_bridges_the_last_region_is_unreachable PASSED 83ms
+
+  res://tests/test_world_bridges.gd > test_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance STARTED
+  res://tests/test_world_bridges.gd > test_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance PASSED 3s 479ms
+  Report:
+  WARNING: Detected 27 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge STARTED
+  res://tests/test_world_bridges.gd > test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge PASSED 1s 78ms
+  Report:
+  WARNING: Detected 27 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam STARTED
+  res://tests/test_world_bridges.gd > test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_its_seam PASSED 222ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared STARTED
+  res://tests/test_world_bridges.gd > test_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared PASSED 122ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_way_back_and_the_branches_only_close_during_combat STARTED
+  res://tests/test_world_bridges.gd > test_the_way_back_and_the_branches_only_close_during_combat PASSED 166ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_bridges.gd > test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it STARTED
+  res://tests/test_world_bridges.gd > test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it PASSED 125ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 58 orphans | PASSED 6s 231ms
+
+
+Run Test Suite: res://tests/test_world_encounters.gd
+  res://tests/test_world_encounters.gd > test_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution STARTED
+  res://tests/test_world_encounters.gd > test_every_shipped_encounter_is_valid_and_the_totals_match_the_distribution PASSED 211ms
+
+  res://tests/test_world_encounters.gd > test_the_simultaneous_limits_are_1_3_5_8_12 STARTED
+  res://tests/test_world_encounters.gd > test_the_simultaneous_limits_are_1_3_5_8_12 PASSED 12ms
+
+  res://tests/test_world_encounters.gd > test_the_distribution_per_variant_matches_the_registered_table STARTED
+  res://tests/test_world_encounters.gd > test_the_distribution_per_variant_matches_the_registered_table PASSED 15ms
+
+  res://tests/test_world_encounters.gd > test_an_invalid_definition_is_reported STARTED
+  res://tests/test_world_encounters.gd > test_an_invalid_definition_is_reported PASSED 26ms
+
+  res://tests/test_world_encounters.gd > test_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit STARTED
+  res://tests/test_world_encounters.gd > test_the_plan_never_exceeds_the_budget_nor_the_simultaneous_limit PASSED 13ms
+
+  res://tests/test_world_encounters.gd > test_completion_needs_budget_spent_nobody_alive_and_nothing_pending STARTED
+  res://tests/test_world_encounters.gd > test_completion_needs_budget_spent_nobody_alive_and_nothing_pending PASSED 13ms
+
+  res://tests/test_world_encounters.gd > test_the_introduction_order_and_the_late_xama_rule STARTED
+  res://tests/test_world_encounters.gd > test_the_introduction_order_and_the_late_xama_rule PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_the_order_is_deterministic_for_the_same_seed STARTED
+  res://tests/test_world_encounters.gd > test_the_order_is_deterministic_for_the_same_seed PASSED 13ms
+
+  res://tests/test_world_encounters.gd > test_a_failed_reservation_returns_the_slot_without_spending_budget STARTED
+  res://tests/test_world_encounters.gd > test_a_failed_reservation_returns_the_slot_without_spending_budget PASSED 12ms
+
+  res://tests/test_world_encounters.gd > test_only_support_alive_is_detected_only_after_the_budget_is_spent STARTED
+  res://tests/test_world_encounters.gd > test_only_support_alive_is_detected_only_after_the_budget_is_spent PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_world_state_belongs_to_the_run_and_a_new_run_starts_clean STARTED
+  res://tests/test_world_encounters.gd > test_world_state_belongs_to_the_run_and_a_new_run_starts_clean PASSED 13ms
+
+  res://tests/test_world_encounters.gd > test_the_route_table_is_consistent_and_has_no_shortcut STARTED
+  res://tests/test_world_encounters.gd > test_the_route_table_is_consistent_and_has_no_shortcut PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_the_lobby_door_target_is_redirected_to_region_01 STARTED
+  res://tests/test_world_encounters.gd > test_the_lobby_door_target_is_redirected_to_region_01 PASSED 14ms
+
+  res://tests/test_world_encounters.gd > test_every_layout_is_valid_and_every_marker_is_reachable_on_foot STARTED
+  res://tests/test_world_encounters.gd > test_every_layout_is_valid_and_every_marker_is_reachable_on_foot PASSED 33ms
+
+  res://tests/test_world_encounters.gd > test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start STARTED
+  res://tests/test_world_encounters.gd > test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start PASSED 21ms
+
+  res://tests/test_world_encounters.gd > test_every_bridge_of_the_table_has_both_ends_in_the_layouts STARTED
+  res://tests/test_world_encounters.gd > test_every_bridge_of_the_table_has_both_ends_in_the_layouts PASSED 20ms
+
+  res://tests/test_world_encounters.gd > test_the_controller_spawns_progressively_then_clears_once_and_never_again STARTED
+  res://tests/test_world_encounters.gd > test_the_controller_spawns_progressively_then_clears_once_and_never_again PASSED 97ms
+
+  res://tests/test_world_encounters.gd > test_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget STARTED
+  res://tests/test_world_encounters.gd > test_a_reentry_of_a_half_done_encounter_restarts_it_from_the_full_budget PASSED 17ms
+
+  res://tests/test_world_encounters.gd > test_the_reward_is_delivered_once_per_run STARTED
+  res://tests/test_world_encounters.gd > test_the_reward_is_delivered_once_per_run PASSED 21ms
+
+  res://tests/test_world_encounters.gd > test_no_spawn_point_is_used_on_top_of_the_player STARTED
+  res://tests/test_world_encounters.gd > test_no_spawn_point_is_used_on_top_of_the_player PASSED 20ms
+
+  res://tests/test_world_encounters.gd > test_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block STARTED
+  res://tests/test_world_encounters.gd > test_an_enemy_that_leaves_the_scene_without_dying_does_not_pay_a_kill_but_does_not_block PASSED 27ms
+
+  res://tests/test_world_encounters.gd > test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared STARTED
+  res://tests/test_world_encounters.gd > test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared PASSED 97ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_encounters.gd > test_a_cleared_region_reentered_has_no_trigger_and_no_enemies STARTED
+  res://tests/test_world_encounters.gd > test_a_cleared_region_reentered_has_no_trigger_and_no_enemies PASSED 126ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 23 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 2 orphans | PASSED 1s 257ms
+
+
+Run Test Suite: res://tests/test_world_entrances.gd
+  res://tests/test_world_entrances.gd > test_the_access_table_is_identical_to_the_legacy_key_doors STARTED
+  res://tests/test_world_entrances.gd > test_the_access_table_is_identical_to_the_legacy_key_doors PASSED 17ms
+
+  res://tests/test_world_entrances.gd > test_every_dungeon_has_exactly_one_entrance_with_the_matching_identity STARTED
+  res://tests/test_world_entrances.gd > test_every_dungeon_has_exactly_one_entrance_with_the_matching_identity PASSED 23ms
+
+  res://tests/test_world_entrances.gd > test_the_initial_gold_key_of_the_old_map_exists_once_in_the_world STARTED
+  res://tests/test_world_entrances.gd > test_the_initial_gold_key_of_the_old_map_exists_once_in_the_world PASSED 23ms
+
+  res://tests/test_world_entrances.gd > test_the_region_builds_the_real_door_with_the_legacy_requirements STARTED
+  res://tests/test_world_entrances.gd > test_the_region_builds_the_real_door_with_the_legacy_requirements PASSED 160ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_the_return_point_is_clear_of_the_base_and_below_the_door STARTED
+  res://tests/test_world_entrances.gd > test_the_return_point_is_clear_of_the_base_and_below_the_door PASSED 129ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance STARTED
+  res://tests/test_world_entrances.gd > test_leaving_the_dungeon_returns_the_player_in_front_of_the_same_entrance PASSED 129ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_world_entrances.gd > test_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it STARTED
+  res://tests/test_world_entrances.gd > test_the_baked_navigation_excludes_the_facade_base_and_keeps_the_floor_around_it PASSED 145ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+Statistics: 7 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 4 orphans | PASSED 788ms
+
+
+Overall Summary: 38 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 64 orphans |
+Executed test suites: (3/3)
+Executed test cases : (38/38)
+Total execution time: 8s 276ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_487/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_487/index.html
+Exit code: 101
+Run dispose test resources
+ERROR: 18 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy11MeshStorage14DummyMultiMeshE' were leaked at exit.
+ERROR: 18 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

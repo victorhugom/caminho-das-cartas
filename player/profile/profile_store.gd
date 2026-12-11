@@ -140,13 +140,22 @@ func _replace_main() -> Error:
 	return failure
 
 
-## Keeps a copy (`profile.reset-<stamp>.json`) and starts over. Returns the new profile.
+## Keeps a copy (`profile.reset-<stamp>.json`, never overwriting an earlier one) and starts over. Returns the new
+## profile. Save V0.5: the backup is realigned with the new campaign. `save` backs the previous file up, so right after
+## a reset `.bak` would hold the ARCHIVED campaign, and a later corruption of the main file would silently resurrect it
+## (every card unlocked again). The archived campaign stays safe in the reset copy.
 func reset_progress() -> PlayerProfile:
 	read_only = false
 	if FileAccess.file_exists(path):
-		DirAccess.copy_absolute(path, _sibling("profile.reset-%s.json" % _stamp()))
+		var archive := _sibling("profile.reset-%s.json" % _stamp())
+		var n := 1
+		while FileAccess.file_exists(archive):
+			n += 1
+			archive = _sibling("profile.reset-%s-%d.json" % [_stamp(), n])
+		DirAccess.copy_absolute(path, archive)
 	var fresh := PlayerProfile.create_new()
-	save(fresh)
+	if save(fresh) == OK and FileAccess.file_exists(_bak()):
+		DirAccess.copy_absolute(path, _bak())
 	return fresh
 
 

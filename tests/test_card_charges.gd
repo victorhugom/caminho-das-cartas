@@ -127,11 +127,14 @@ func test_granting_replaces_the_batch_so_charges_never_accumulate() -> void:
 	assert_bool(state.charges.consume(2)).is_false()
 
 
-func test_charges_are_not_saved_and_a_reload_cannot_duplicate_them() -> void:
+func test_a_reload_restores_paid_charges_but_cannot_duplicate_or_inflate_them() -> void:
+	# Save V0.5: the paid, partly used batch survives save/load (details in tests/test_save_v05_charges.gd)
 	var state := RunCardState.new_run([&"basic", &"fire", &"water"], [])
-	state.charges.grant(0, 5)
+	state.charges.grant(0, 4)
 	var loaded := RunCardState.from_dict(state.to_dict())
-	assert_int(loaded.charges.of(0)).is_equal(0)
+	assert_int(loaded.charges.of(0)).is_equal(4)
+	state.charges.grant(0, 5)  # a whole unused batch is not a state a paid use can leave: it is never restored above it
+	assert_int(RunCardState.from_dict(state.to_dict()).charges.of(0)).is_equal(4)
 
 
 func test_removing_a_unit_shifts_the_charges_of_the_others() -> void:

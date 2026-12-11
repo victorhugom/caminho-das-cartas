@@ -1,0 +1,281 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_card_art.gd
+  res://tests/test_card_art.gd > test_every_shot_card_has_orbital_layers_at_native_size STARTED
+  res://tests/test_card_art.gd > test_every_shot_card_has_orbital_layers_at_native_size PASSED 126ms
+
+  res://tests/test_card_art.gd > test_the_orbiting_card_keeps_its_pre_v03_on_screen_size STARTED
+  res://tests/test_card_art.gd > test_the_orbiting_card_keeps_its_pre_v03_on_screen_size PASSED 65ms
+
+  res://tests/test_card_art.gd > test_the_original_cards_map_to_their_pack_weapon STARTED
+  res://tests/test_card_art.gd > test_the_original_cards_map_to_their_pack_weapon PASSED 13ms
+
+  res://tests/test_card_art.gd > test_every_rarity_has_a_border_and_a_tintable_aura STARTED
+  res://tests/test_card_art.gd > test_every_rarity_has_a_border_and_a_tintable_aura PASSED 27ms
+
+  res://tests/test_card_art.gd > test_an_out_of_range_rarity_is_clamped_not_an_error STARTED
+  res://tests/test_card_art.gd > test_an_out_of_range_rarity_is_clamped_not_an_error PASSED 13ms
+
+  res://tests/test_card_art.gd > test_projectile_cards_point_at_complete_strips STARTED
+  res://tests/test_card_art.gd > test_projectile_cards_point_at_complete_strips PASSED 31ms
+
+  res://tests/test_card_art.gd > test_basic_water_and_wind_use_the_v22_strips STARTED
+  res://tests/test_card_art.gd > test_basic_water_and_wind_use_the_v22_strips PASSED 13ms
+
+  res://tests/test_card_art.gd > test_a_strip_projectile_loops_then_plays_its_impact_once_and_frees_itself STARTED
+  res://tests/test_card_art.gd > test_a_strip_projectile_loops_then_plays_its_impact_once_and_frees_itself PASSED 17ms
+
+  res://tests/test_card_art.gd > test_the_muzzle_flash_is_one_shot_and_frees_itself STARTED
+  res://tests/test_card_art.gd > test_the_muzzle_flash_is_one_shot_and_frees_itself PASSED 14ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 609ms
+
+
+Run Test Suite: res://tests/test_card_catalog.gd
+  res://tests/test_card_catalog.gd > test_the_catalog_loads_without_errors STARTED
+  res://tests/test_card_catalog.gd > test_the_catalog_loads_without_errors PASSED 65ms
+
+  res://tests/test_card_catalog.gd > test_every_card_is_valid_and_its_id_is_stable_and_unique STARTED
+  res://tests/test_card_catalog.gd > test_every_card_is_valid_and_its_id_is_stable_and_unique PASSED 68ms
+
+  res://tests/test_card_catalog.gd > test_every_card_references_assets_that_exist STARTED
+  res://tests/test_card_catalog.gd > test_every_card_references_assets_that_exist PASSED 66ms
+
+  res://tests/test_card_catalog.gd > test_every_delivery_module_is_registered_and_compatible STARTED
+  res://tests/test_card_catalog.gd > test_every_delivery_module_is_registered_and_compatible PASSED 69ms
+
+  res://tests/test_card_catalog.gd > test_catalog_cards_reach_the_consumers_and_only_through_their_flags STARTED
+  res://tests/test_card_catalog.gd > test_catalog_cards_reach_the_consumers_and_only_through_their_flags PASSED 66ms
+
+  res://tests/test_card_catalog.gd > test_the_original_cards_are_ordinary_catalog_cards_that_keep_their_ids_and_progression STARTED
+  res://tests/test_card_catalog.gd > test_the_original_cards_are_ordinary_catalog_cards_that_keep_their_ids_and_progression PASSED 66ms
+
+  res://tests/test_card_catalog.gd > test_a_valid_probe_card_passes STARTED
+  res://tests/test_card_catalog.gd > test_a_valid_probe_card_passes PASSED 74ms
+
+  res://tests/test_card_catalog.gd > test_mana_costs_must_be_whole_units_from_1_to_10 STARTED
+  res://tests/test_card_catalog.gd > test_mana_costs_must_be_whole_units_from_1_to_10 PASSED 69ms
+
+  res://tests/test_card_catalog.gd > test_invalid_configurations_are_detected STARTED
+  res://tests/test_card_catalog.gd > test_invalid_configurations_are_detected PASSED 69ms
+
+  res://tests/test_card_catalog.gd > test_a_projectile_card_needs_a_projectile_config STARTED
+  res://tests/test_card_catalog.gd > test_a_projectile_card_needs_a_projectile_config PASSED 63ms
+
+  res://tests/test_card_catalog.gd > test_a_duplicate_id_is_refused STARTED
+  res://tests/test_card_catalog.gd > test_a_duplicate_id_is_refused PASSED 63ms
+
+  res://tests/test_card_catalog.gd > test_every_catalog_shot_casts_through_the_player_and_costs_what_it_says STARTED
+  res://tests/test_card_catalog.gd > test_every_catalog_shot_casts_through_the_player_and_costs_what_it_says PASSED 476ms
+
+  res://tests/test_card_catalog.gd > test_the_original_cards_still_cast_through_the_module_path STARTED
+  res://tests/test_card_catalog.gd > test_the_original_cards_still_cast_through_the_module_path PASSED 92ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 522ms
+
+
+Run Test Suite: res://tests/test_card_charges.gd
+  res://tests/test_card_charges.gd > test_the_basic_card_is_configured_for_five_shots_per_mana STARTED
+  res://tests/test_card_charges.gd > test_the_basic_card_is_configured_for_five_shots_per_mana PASSED 59ms
+
+  res://tests/test_card_charges.gd > test_one_mana_pays_exactly_five_shots_and_the_sixth_pays_again STARTED
+  res://tests/test_card_charges.gd > test_one_mana_pays_exactly_five_shots_and_the_sixth_pays_again PASSED 41ms
+
+  res://tests/test_card_charges.gd > test_prepaid_charges_work_with_zero_mana STARTED
+  res://tests/test_card_charges.gd > test_prepaid_charges_work_with_zero_mana PASSED 35ms
+
+  res://tests/test_card_charges.gd > test_an_invalid_attempt_spends_nothing STARTED
+  res://tests/test_card_charges.gd > test_an_invalid_attempt_spends_nothing PASSED 34ms
+
+  res://tests/test_card_charges.gd > test_the_cooldown_stops_early_shots_from_burning_charges STARTED
+  res://tests/test_card_charges.gd > test_the_cooldown_stops_early_shots_from_burning_charges PASSED 34ms
+
+  res://tests/test_card_charges.gd > test_a_swapped_out_card_loses_its_charges_and_does_not_get_them_back STARTED
+  res://tests/test_card_charges.gd > test_a_swapped_out_card_loses_its_charges_and_does_not_get_them_back PASSED 33ms
+
+  res://tests/test_card_charges.gd > test_replacing_a_unit_never_inherits_charges STARTED
+  res://tests/test_card_charges.gd > test_replacing_a_unit_never_inherits_charges PASSED 35ms
+
+  res://tests/test_card_charges.gd > test_charges_are_per_unit_not_per_shared_definition STARTED
+  res://tests/test_card_charges.gd > test_charges_are_per_unit_not_per_shared_definition PASSED 27ms
+
+  res://tests/test_card_charges.gd > test_granting_replaces_the_batch_so_charges_never_accumulate STARTED
+  res://tests/test_card_charges.gd > test_granting_replaces_the_batch_so_charges_never_accumulate PASSED 28ms
+
+  res://tests/test_card_charges.gd > test_a_reload_restores_paid_charges_but_cannot_duplicate_or_inflate_them STARTED
+  res://tests/test_card_charges.gd > test_a_reload_restores_paid_charges_but_cannot_duplicate_or_inflate_them PASSED 29ms
+
+  res://tests/test_card_charges.gd > test_removing_a_unit_shifts_the_charges_of_the_others STARTED
+  res://tests/test_card_charges.gd > test_removing_a_unit_shifts_the_charges_of_the_others PASSED 32ms
+
+  res://tests/test_card_charges.gd > test_a_card_with_one_charge_keeps_its_classic_behaviour STARTED
+  res://tests/test_card_charges.gd > test_a_card_with_one_charge_keeps_its_classic_behaviour PASSED 28ms
+
+  res://tests/test_card_charges.gd > test_the_basic_card_can_be_replaced_and_a_build_can_do_without_it STARTED
+  res://tests/test_card_charges.gd > test_the_basic_card_can_be_replaced_and_a_build_can_do_without_it PASSED 30ms
+
+Statistics: 13 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 668ms
+
+
+Run Test Suite: res://tests/test_card_depth.gd
+  res://tests/test_card_depth.gd > test_card_depth_in_the_four_quadrants_and_the_diagonals STARTED
+  res://tests/test_card_depth.gd > test_card_depth_in_the_four_quadrants_and_the_diagonals PASSED 67ms
+
+  res://tests/test_card_depth.gd > test_depth_changes_only_at_the_horizontal_extremes_without_flicker STARTED
+  res://tests/test_card_depth.gd > test_depth_changes_only_at_the_horizontal_extremes_without_flicker PASSED 952ms
+
+  res://tests/test_card_depth.gd > test_hysteresis_stops_flicker_at_the_extreme STARTED
+  res://tests/test_card_depth.gd > test_hysteresis_stops_flicker_at_the_extreme PASSED 48ms
+
+  res://tests/test_card_depth.gd > test_card_stays_upright_and_on_the_aim_ray_at_the_ellipse_radius STARTED
+  res://tests/test_card_depth.gd > test_card_stays_upright_and_on_the_aim_ray_at_the_ellipse_radius PASSED 189ms
+
+  res://tests/test_card_depth.gd > test_orbit_extremes_match_the_inspector_radii STARTED
+  res://tests/test_card_depth.gd > test_orbit_extremes_match_the_inspector_radii PASSED 12ms
+
+  res://tests/test_card_depth.gd > test_defaults_keep_the_approved_horizontal_geometry STARTED
+  res://tests/test_card_depth.gd > test_defaults_keep_the_approved_horizontal_geometry PASSED 13ms
+
+  res://tests/test_card_depth.gd > test_muzzle_and_shot_direction_are_unchanged_by_the_orbit_shape STARTED
+  res://tests/test_card_depth.gd > test_muzzle_and_shot_direction_are_unchanged_by_the_orbit_shape PASSED 135ms
+
+  res://tests/test_card_depth.gd > test_depth_reordering_leaves_every_other_sibling_and_the_parents_place_alone STARTED
+  res://tests/test_card_depth.gd > test_depth_reordering_leaves_every_other_sibling_and_the_parents_place_alone PASSED 52ms
+
+  res://tests/test_card_depth.gd > test_shot_sound_is_the_original_asset_the_attack_animations_used STARTED
+  res://tests/test_card_depth.gd > test_shot_sound_is_the_original_asset_the_attack_animations_used PASSED 14ms
+
+  res://tests/test_card_depth.gd > test_the_attack_animations_no_longer_play_so_the_sound_cannot_double STARTED
+  res://tests/test_card_depth.gd > test_the_attack_animations_no_longer_play_so_the_sound_cannot_double PASSED 13ms
+
+  res://tests/test_card_depth.gd > test_player_inspector_orbit_parameters_reach_the_card_aim STARTED
+  res://tests/test_card_depth.gd > test_player_inspector_orbit_parameters_reach_the_card_aim PASSED 12ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 1s 707ms
+
+
+Run Test Suite: res://tests/test_card_discovery.gd
+  res://tests/test_card_discovery.gd > test_a_card_never_collected_before_is_revealed_and_pauses_the_combat STARTED
+  res://tests/test_card_discovery.gd > test_a_card_never_collected_before_is_revealed_and_pauses_the_combat PASSED 975ms
+
+  res://tests/test_card_discovery.gd > test_the_reveal_swallows_taps_so_nothing_leaks_to_the_game STARTED
+  res://tests/test_card_discovery.gd > test_the_reveal_swallows_taps_so_nothing_leaks_to_the_game PASSED 24ms
+
+  res://tests/test_card_discovery.gd > test_a_known_card_only_shows_a_toast_and_never_pauses STARTED
+  res://tests/test_card_discovery.gd > test_a_known_card_only_shows_a_toast_and_never_pauses PASSED 958ms
+
+  res://tests/test_card_discovery.gd > test_after_save_and_load_the_first_discovery_is_not_replayed STARTED
+  res://tests/test_card_discovery.gd > test_after_save_and_load_the_first_discovery_is_not_replayed PASSED 978ms
+
+  res://tests/test_card_discovery.gd > test_simultaneous_discoveries_are_revealed_one_at_a_time_and_none_is_lost STARTED
+  res://tests/test_card_discovery.gd > test_simultaneous_discoveries_are_revealed_one_at_a_time_and_none_is_lost PASSED 2s 961ms
+
+  res://tests/test_card_discovery.gd > test_it_never_unpauses_a_tree_someone_else_paused STARTED
+  res://tests/test_card_discovery.gd > test_it_never_unpauses_a_tree_someone_else_paused PASSED 983ms
+
+  res://tests/test_card_discovery.gd > test_pausing_the_combat_is_configurable STARTED
+  res://tests/test_card_discovery.gd > test_pausing_the_combat_is_configurable PASSED 24ms
+
+  res://tests/test_card_discovery.gd > test_the_reveal_does_not_touch_mana_or_the_deck STARTED
+  res://tests/test_card_discovery.gd > test_the_reveal_does_not_touch_mana_or_the_deck PASSED 943ms
+
+  res://tests/test_card_discovery.gd > test_the_beats_always_add_up_to_the_configured_duration STARTED
+  res://tests/test_card_discovery.gd > test_the_beats_always_add_up_to_the_configured_duration PASSED 13ms
+
+  res://tests/test_card_discovery.gd > test_an_unknown_id_shows_nothing STARTED
+  res://tests/test_card_discovery.gd > test_an_unknown_id_shows_nothing PASSED 12ms
+
+  res://tests/test_card_discovery.gd > test_collecting_a_drop_reveals_it_once_then_only_notifies_without_spending_anything STARTED
+  res://tests/test_card_discovery.gd > test_collecting_a_drop_reveals_it_once_then_only_notifies_without_spending_anything PASSED 954ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 9s 11ms
+
+
+Run Test Suite: res://tests/test_card_drops.gd
+  res://tests/test_card_drops.gd > test_the_prompt_never_names_the_card STARTED
+  res://tests/test_card_drops.gd > test_the_prompt_never_names_the_card PASSED 21ms
+
+  res://tests/test_card_drops.gd > test_all_drops_share_the_same_back_sprite STARTED
+  res://tests/test_card_drops.gd > test_all_drops_share_the_same_back_sprite PASSED 19ms
+
+  res://tests/test_card_drops.gd > test_blocked_pickups_do_not_reveal_the_card_either STARTED
+  res://tests/test_card_drops.gd > test_blocked_pickups_do_not_reveal_the_card_either PASSED 11ms
+
+Statistics: 3 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 113ms
+
+
+Run Test Suite: res://tests/test_card_rules.gd
+  res://tests/test_card_rules.gd > test_there_are_four_card_categories_and_unlock_is_reserved_for_m5 STARTED
+  res://tests/test_card_rules.gd > test_there_are_four_card_categories_and_unlock_is_reserved_for_m5 PASSED 27ms
+
+  res://tests/test_card_rules.gd > test_an_unlock_card_only_starts_a_hold_and_spends_nothing STARTED
+  res://tests/test_card_rules.gd > test_an_unlock_card_only_starts_a_hold_and_spends_nothing PASSED 27ms
+
+  res://tests/test_card_rules.gd > test_the_hand_always_keeps_a_shot_card_during_the_journey STARTED
+  res://tests/test_card_rules.gd > test_the_hand_always_keeps_a_shot_card_during_the_journey PASSED 29ms
+
+  res://tests/test_card_rules.gd > test_no_particular_card_is_mandatory_any_shot_card_satisfies_the_rule STARTED
+  res://tests/test_card_rules.gd > test_no_particular_card_is_mandatory_any_shot_card_satisfies_the_rule PASSED 32ms
+
+  res://tests/test_card_rules.gd > test_the_selected_shot_falls_back_to_another_shot_card_never_to_an_outside_attack STARTED
+  res://tests/test_card_rules.gd > test_the_selected_shot_falls_back_to_another_shot_card_never_to_an_outside_attack PASSED 31ms
+
+  res://tests/test_card_rules.gd > test_mana_can_never_block_the_game_every_card_is_affordable_and_regenerates STARTED
+  res://tests/test_card_rules.gd > test_mana_can_never_block_the_game_every_card_is_affordable_and_regenerates PASSED 29ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 287ms
+
+
+Run Test Suite: res://tests/test_card_targeted.gd
+  res://tests/test_card_targeted.gd > test_a_targeted_ability_opens_a_preparation_that_spends_nothing STARTED
+  res://tests/test_card_targeted.gd > test_a_targeted_ability_opens_a_preparation_that_spends_nothing PASSED 30ms
+
+  res://tests/test_card_targeted.gd > test_confirming_executes_spends_and_returns_to_the_previous_shooting_card STARTED
+  res://tests/test_card_targeted.gd > test_confirming_executes_spends_and_returns_to_the_previous_shooting_card PASSED 29ms
+
+  res://tests/test_card_targeted.gd > test_the_confirming_click_does_not_also_fire_the_selected_card STARTED
+  res://tests/test_card_targeted.gd > test_the_confirming_click_does_not_also_fire_the_selected_card PASSED 28ms
+
+  res://tests/test_card_targeted.gd > test_cancelling_by_the_key_escape_or_right_button_costs_nothing STARTED
+  res://tests/test_card_targeted.gd > test_cancelling_by_the_key_escape_or_right_button_costs_nothing PASSED 66ms
+
+  res://tests/test_card_targeted.gd > test_an_invalid_target_keeps_the_preparation_and_spends_nothing STARTED
+  res://tests/test_card_targeted.gd > test_an_invalid_target_keeps_the_preparation_and_spends_nothing PASSED 42ms
+
+  res://tests/test_card_targeted.gd > test_a_targeted_ability_cannot_be_prepared_without_mana_or_during_its_cooldown STARTED
+  res://tests/test_card_targeted.gd > test_a_targeted_ability_cannot_be_prepared_without_mana_or_during_its_cooldown PASSED 29ms
+
+  res://tests/test_card_targeted.gd > test_selecting_another_card_while_preparing_cancels_the_preparation STARTED
+  res://tests/test_card_targeted.gd > test_selecting_another_card_while_preparing_cancels_the_preparation PASSED 28ms
+
+  res://tests/test_card_targeted.gd > test_a_card_swapped_out_during_preparation_cancels_it STARTED
+  res://tests/test_card_targeted.gd > test_a_card_swapped_out_during_preparation_cancels_it PASSED 32ms
+
+Statistics: 8 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 426ms
+
+
+Overall Summary: 74 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (8/8)
+Executed test cases : (74/74)
+Total execution time: 14s 343ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_477/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_477/index.html
+Exit code: 0
+Run dispose test resources

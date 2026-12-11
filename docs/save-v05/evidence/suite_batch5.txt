@@ -1,0 +1,618 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+[profile] slot='' file=D:/Dev/Gamedev/_tools/omdc-userdata/tests/Godot/app_userdata/O Misterio das Cartas/profile.json
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Set write reports to D:\Dev\Gamedev\_tools\omdc-testbed\reports
+
+Headless mode is ignored by option '--ignoreHeadlessMode'"
+
+Please note that tests that use UI interaction do not work correctly in headless mode.
+Godot 'InputEvents' are not transported by the Godot engine in headless mode and therefore
+have no effect in the test!
+
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_enemy_support.gd
+  res://tests/test_enemy_support.gd > test_buff_applies_and_original_attributes_are_restored STARTED
+  res://tests/test_enemy_support.gd > test_buff_applies_and_original_attributes_are_restored PASSED 131ms
+
+  res://tests/test_enemy_support.gd > test_buff_duration_and_renewal_do_not_stack STARTED
+  res://tests/test_enemy_support.gd > test_buff_duration_and_renewal_do_not_stack PASSED 92ms
+
+  res://tests/test_enemy_support.gd > test_two_xamas_do_not_multiply_intensity_and_one_death_keeps_the_effect STARTED
+  res://tests/test_enemy_support.gd > test_two_xamas_do_not_multiply_intensity_and_one_death_keeps_the_effect PASSED 50ms
+
+  res://tests/test_enemy_support.gd > test_ended_signal_reports_reason STARTED
+  res://tests/test_enemy_support.gd > test_ended_signal_reports_reason PASSED 60ms
+
+  res://tests/test_enemy_support.gd > test_freed_source_is_cleaned_without_dangling_references STARTED
+  res://tests/test_enemy_support.gd > test_freed_source_is_cleaned_without_dangling_references PASSED 52ms
+
+  res://tests/test_enemy_support.gd > test_ally_death_frees_buffs_and_restores_multiplier STARTED
+  res://tests/test_enemy_support.gd > test_ally_death_frees_buffs_and_restores_multiplier PASSED 63ms
+
+  res://tests/test_enemy_support.gd > test_fractional_damage_stays_fractional_with_buff STARTED
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 6
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 5
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 3
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_enemy_support.gd > test_fractional_damage_stays_fractional_with_buff PASSED 77ms
+
+  res://tests/test_enemy_support.gd > test_originals_without_a_buff_are_untouched STARTED
+  res://tests/test_enemy_support.gd > test_originals_without_a_buff_are_untouched PASSED 81ms
+
+  res://tests/test_enemy_support.gd > test_xama_definition_matches_the_approved_values STARTED
+  res://tests/test_enemy_support.gd > test_xama_definition_matches_the_approved_values PASSED 42ms
+
+  res://tests/test_enemy_support.gd > test_xama_sprite_frames_follow_the_addendum STARTED
+  res://tests/test_enemy_support.gd > test_xama_sprite_frames_follow_the_addendum PASSED 39ms
+
+  res://tests/test_enemy_support.gd > test_xama_never_buffs_xamas_or_itself_and_respects_the_radius STARTED
+  res://tests/test_enemy_support.gd > test_xama_never_buffs_xamas_or_itself_and_respects_the_radius PASSED 71ms
+
+  res://tests/test_enemy_support.gd > test_a_real_physics_tick_starts_the_cast_and_keeps_the_attack_animation STARTED
+  res://tests/test_enemy_support.gd > test_a_real_physics_tick_starts_the_cast_and_keeps_the_attack_animation PASSED 69ms
+
+  res://tests/test_enemy_support.gd > test_xama_releases_once_per_cast_at_the_configured_frame STARTED
+  res://tests/test_enemy_support.gd > test_xama_releases_once_per_cast_at_the_configured_frame PASSED 64ms
+
+  res://tests/test_enemy_support.gd > test_xama_death_interrupts_the_cast_and_dispels_its_effects STARTED
+Health: Descreased Health by 7: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 7: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_enemy_support.gd > test_xama_death_interrupts_the_cast_and_dispels_its_effects PASSED 71ms
+
+  res://tests/test_enemy_support.gd > test_xama_is_removed_only_after_the_death_animation STARTED
+Health: Descreased Health by 7: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_enemy_support.gd > test_xama_is_removed_only_after_the_death_animation PASSED 44ms
+
+  res://tests/test_enemy_support.gd > test_xama_shared_effect_survives_when_another_xama_still_sustains_it STARTED
+Health: Descreased Health by 7: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 7: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_enemy_support.gd > test_xama_shared_effect_survives_when_another_xama_still_sustains_it PASSED 61ms
+
+  res://tests/test_enemy_support.gd > test_position_choice_prefers_covering_allies_away_from_the_player STARTED
+  res://tests/test_enemy_support.gd > test_position_choice_prefers_covering_allies_away_from_the_player PASSED 19ms
+
+  res://tests/test_enemy_support.gd > test_position_choice_rejects_blocked_points STARTED
+  res://tests/test_enemy_support.gd > test_position_choice_rejects_blocked_points PASSED 19ms
+
+  res://tests/test_enemy_support.gd > test_alone_xama_stays_near_its_anchor_and_close_to_the_player STARTED
+  res://tests/test_enemy_support.gd > test_alone_xama_stays_near_its_anchor_and_close_to_the_player PASSED 18ms
+
+  res://tests/test_enemy_support.gd > test_retreat_is_bounded_and_ends_in_hold STARTED
+  res://tests/test_enemy_support.gd > test_retreat_is_bounded_and_ends_in_hold PASSED 59ms
+
+  res://tests/test_enemy_support.gd > test_tier_art_comes_from_the_approved_pack_not_from_the_rejected_recolors STARTED
+  res://tests/test_enemy_support.gd > test_tier_art_comes_from_the_approved_pack_not_from_the_rejected_recolors PASSED 75ms
+
+  res://tests/test_enemy_support.gd > test_only_medium_and_advanced_have_an_aura_and_it_follows_the_body_layering STARTED
+  res://tests/test_enemy_support.gd > test_only_medium_and_advanced_have_an_aura_and_it_follows_the_body_layering PASSED 130ms
+
+  res://tests/test_enemy_support.gd > test_the_aura_is_switched_off_when_the_enemy_dies STARTED
+Health: Descreased Health by 9: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_enemy_support.gd > test_the_aura_is_switched_off_when_the_enemy_dies PASSED 285ms
+
+  res://tests/test_enemy_support.gd > test_xama_art_is_the_v02_2_basic_atlas STARTED
+  res://tests/test_enemy_support.gd > test_xama_art_is_the_v02_2_basic_atlas PASSED 69ms
+
+  res://tests/test_enemy_support.gd > test_the_green_mark_is_shown_above_an_enchanted_ally_and_hidden_when_it_ends STARTED
+  res://tests/test_enemy_support.gd > test_the_green_mark_is_shown_above_an_enchanted_ally_and_hidden_when_it_ends PASSED 58ms
+
+Statistics: 25 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 470ms
+
+
+Run Test Suite: res://tests/test_enemy_variants.gd
+  res://tests/test_enemy_variants.gd > test_eye_and_melee_have_three_tiers_and_the_xama_only_the_basic STARTED
+  res://tests/test_enemy_variants.gd > test_eye_and_melee_have_three_tiers_and_the_xama_only_the_basic PASSED 258ms
+
+  res://tests/test_enemy_variants.gd > test_every_definition_is_valid_and_its_assets_exist STARTED
+  res://tests/test_enemy_variants.gd > test_every_definition_is_valid_and_its_assets_exist PASSED 113ms
+
+  res://tests/test_enemy_variants.gd > test_tier_one_reproduces_the_original_scenes STARTED
+  res://tests/test_enemy_variants.gd > test_tier_one_reproduces_the_original_scenes PASSED 131ms
+
+  res://tests/test_enemy_variants.gd > test_the_original_scenes_still_have_no_definition STARTED
+  res://tests/test_enemy_variants.gd > test_the_original_scenes_still_have_no_definition PASSED 32ms
+
+  res://tests/test_enemy_variants.gd > test_every_variant_applies_its_numbers_to_the_base_scene STARTED
+  res://tests/test_enemy_variants.gd > test_every_variant_applies_its_numbers_to_the_base_scene PASSED 144ms
+
+  res://tests/test_enemy_variants.gd > test_the_requested_values_of_each_tier_are_configured STARTED
+  res://tests/test_enemy_variants.gd > test_the_requested_values_of_each_tier_are_configured PASSED 94ms
+
+  res://tests/test_enemy_variants.gd > test_homing_variants_never_chase_forever_and_have_a_readable_cadence STARTED
+  res://tests/test_enemy_variants.gd > test_homing_variants_never_chase_forever_and_have_a_readable_cadence PASSED 71ms
+
+  res://tests/test_enemy_variants.gd > test_a_new_variant_built_only_from_data_works_without_code_changes STARTED
+  res://tests/test_enemy_variants.gd > test_a_new_variant_built_only_from_data_works_without_code_changes PASSED 27ms
+
+  res://tests/test_enemy_variants.gd > test_invalid_definitions_are_reported STARTED
+  res://tests/test_enemy_variants.gd > test_invalid_definitions_are_reported PASSED 21ms
+
+  res://tests/test_enemy_variants.gd > test_melee_tiers_move_at_120_and_140_percent_of_the_original_speed STARTED
+  res://tests/test_enemy_variants.gd > test_melee_tiers_move_at_120_and_140_percent_of_the_original_speed PASSED 55ms
+  Report:
+  WARNING: Detected 14 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_curves_toward_the_target_with_a_limited_turn_rate STARTED
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_curves_toward_the_target_with_a_limited_turn_rate PASSED 29ms
+
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_waits_before_steering_and_without_a_target_flies_straight STARTED
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_waits_before_steering_and_without_a_target_flies_straight PASSED 41ms
+
+  res://tests/test_enemy_variants.gd > test_the_player_can_dodge_a_homing_shot_by_moving_sideways STARTED
+  res://tests/test_enemy_variants.gd > test_the_player_can_dodge_a_homing_shot_by_moving_sideways PASSED 33ms
+
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_expires_by_lifetime_and_is_freed STARTED
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_expires_by_lifetime_and_is_freed PASSED 214ms
+
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_stops_at_walls STARTED
+  res://tests/test_enemy_variants.gd > test_a_homing_shot_stops_at_walls PASSED 458ms
+
+  res://tests/test_enemy_variants.gd > test_every_homing_variant_fires_the_configured_burst_with_the_homing_setup STARTED
+  res://tests/test_enemy_variants.gd > test_every_homing_variant_fires_the_configured_burst_with_the_homing_setup PASSED 896ms
+
+  res://tests/test_enemy_variants.gd > test_the_original_eye_still_fires_one_plain_non_homing_shot STARTED
+  res://tests/test_enemy_variants.gd > test_the_original_eye_still_fires_one_plain_non_homing_shot PASSED 19ms
+
+  res://tests/test_enemy_variants.gd > test_player_projectiles_are_not_affected_by_homing_state STARTED
+  res://tests/test_enemy_variants.gd > test_player_projectiles_are_not_affected_by_homing_state PASSED 18ms
+
+  res://tests/test_enemy_variants.gd > test_fractional_melee_damage_accumulates_to_the_configured_average STARTED
+Health: Descreased Health by 1: current health: 998
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 997
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 996
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 994
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 993
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 992
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 990
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 989
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 988
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 986
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_enemy_variants.gd > test_fractional_melee_damage_accumulates_to_the_configured_average PASSED 58ms
+
+  res://tests/test_enemy_variants.gd > test_telegraph_is_cancelled_when_the_eye_is_hit_and_resets_its_look STARTED
+  res://tests/test_enemy_variants.gd > test_telegraph_is_cancelled_when_the_eye_is_hit_and_resets_its_look PASSED 50ms
+
+Statistics: 20 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 14 orphans | PASSED 3s 243ms
+
+
+Run Test Suite: res://tests/test_environment.gd
+  res://tests/test_environment.gd > test_every_profile_is_valid STARTED
+  res://tests/test_environment.gd > test_every_profile_is_valid PASSED 38ms
+
+  res://tests/test_environment.gd > test_every_registered_scene_points_to_an_existing_profile STARTED
+  res://tests/test_environment.gd > test_every_registered_scene_points_to_an_existing_profile PASSED 26ms
+
+  res://tests/test_environment.gd > test_the_chromatic_progression_goes_from_cold_to_warm_and_corruption_only_grows STARTED
+  res://tests/test_environment.gd > test_the_chromatic_progression_goes_from_cold_to_warm_and_corruption_only_grows PASSED 36ms
+
+  res://tests/test_environment.gd > test_the_dungeon_profile_has_no_sky_or_outdoor_fog STARTED
+  res://tests/test_environment.gd > test_the_dungeon_profile_has_no_sky_or_outdoor_fog PASSED 22ms
+
+  res://tests/test_environment.gd > test_blending_two_profiles_is_exact_at_the_ends_and_between_in_the_middle STARTED
+  res://tests/test_environment.gd > test_blending_two_profiles_is_exact_at_the_ends_and_between_in_the_middle PASSED 21ms
+
+  res://tests/test_environment.gd > test_a_broken_profile_is_reported STARTED
+  res://tests/test_environment.gd > test_a_broken_profile_is_reported PASSED 22ms
+
+  res://tests/test_environment.gd > test_the_region_atlases_keep_the_original_dimensions STARTED
+  res://tests/test_environment.gd > test_the_region_atlases_keep_the_original_dimensions PASSED 103ms
+
+  res://tests/test_environment.gd > test_the_atmosphere_layers_sit_between_the_world_and_the_hud STARTED
+  res://tests/test_environment.gd > test_the_atmosphere_layers_sit_between_the_world_and_the_hud PASSED 26ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_environment.gd > test_scenes_outside_the_registry_get_no_atmosphere STARTED
+  res://tests/test_environment.gd > test_scenes_outside_the_registry_get_no_atmosphere PASSED 21ms
+
+  res://tests/test_environment.gd > test_the_fog_changes_opacity_smoothly_and_never_jumps STARTED
+  res://tests/test_environment.gd > test_the_fog_changes_opacity_smoothly_and_never_jumps PASSED 32ms
+
+  res://tests/test_environment.gd > test_fog_off_and_dungeon_profile_hide_the_fog_layer STARTED
+  res://tests/test_environment.gd > test_fog_off_and_dungeon_profile_hide_the_fog_layer PASSED 26ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_environment.gd > test_the_light_follows_the_player_as_a_child_and_uses_the_approved_texture STARTED
+  res://tests/test_environment.gd > test_the_light_follows_the_player_as_a_child_and_uses_the_approved_texture PASSED 379ms
+
+  res://tests/test_environment.gd > test_particles_stay_few_and_small STARTED
+  res://tests/test_environment.gd > test_particles_stay_few_and_small PASSED 88ms
+  Report:
+  WARNING: Detected 1 possible orphan nodes.
+	⚠️No details available. Run tests in debug mode to collect details.
+
+  res://tests/test_environment.gd > test_corruption_zero_keeps_the_natural_decoration_and_more_corruption_places_more STARTED
+  res://tests/test_environment.gd > test_corruption_zero_keeps_the_natural_decoration_and_more_corruption_places_more PASSED 66ms
+
+  res://tests/test_environment.gd > test_natural_decoration_does_not_depend_on_corruption_but_corrupted_decoration_does STARTED
+  res://tests/test_environment.gd > test_natural_decoration_does_not_depend_on_corruption_but_corrupted_decoration_does PASSED 36ms
+
+  res://tests/test_environment.gd > test_a_legacy_profile_without_natural_density_still_scales_everything_with_corruption STARTED
+  res://tests/test_environment.gd > test_a_legacy_profile_without_natural_density_still_scales_everything_with_corruption PASSED 17ms
+
+  res://tests/test_environment.gd > test_every_outdoor_profile_without_corruption_declares_its_natural_decoration STARTED
+  res://tests/test_environment.gd > test_every_outdoor_profile_without_corruption_declares_its_natural_decoration PASSED 16ms
+
+  res://tests/test_environment.gd > test_the_decoration_is_deterministic_and_varies_with_the_seed STARTED
+  res://tests/test_environment.gd > test_the_decoration_is_deterministic_and_varies_with_the_seed PASSED 43ms
+
+  res://tests/test_environment.gd > test_the_decoration_never_touches_obstacles_actors_or_collision STARTED
+  res://tests/test_environment.gd > test_the_decoration_never_touches_obstacles_actors_or_collision PASSED 51ms
+
+  res://tests/test_environment.gd > test_flat_decoration_goes_below_the_actors_and_standing_decoration_is_y_sorted STARTED
+  res://tests/test_environment.gd > test_flat_decoration_goes_below_the_actors_and_standing_decoration_is_y_sorted PASSED 40ms
+
+  res://tests/test_environment.gd > test_every_decoration_kind_has_its_sprite_in_every_region STARTED
+  res://tests/test_environment.gd > test_every_decoration_kind_has_its_sprite_in_every_region PASSED 105ms
+
+Statistics: 21 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 3 orphans | PASSED 2s 36ms
+
+
+Run Test Suite: res://tests/test_fire_meteor.gd
+  res://tests/test_fire_meteor.gd > test_fire_is_a_meteor_and_keeps_its_card_numbers STARTED
+  res://tests/test_fire_meteor.gd > test_fire_is_a_meteor_and_keeps_its_card_numbers PASSED 51ms
+
+  res://tests/test_fire_meteor.gd > test_nothing_is_hurt_before_the_impact_and_the_impact_is_at_058_s STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_nothing_is_hurt_before_the_impact_and_the_impact_is_at_058_s PASSED 22ms
+
+  res://tests/test_fire_meteor.gd > test_the_damage_is_the_card_damage_once_per_enemy STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_the_damage_is_the_card_damage_once_per_enemy PASSED 14ms
+
+  res://tests/test_fire_meteor.gd > test_every_enemy_inside_the_radius_is_hurt_and_the_ones_outside_are_not STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_every_enemy_inside_the_radius_is_hurt_and_the_ones_outside_are_not PASSED 20ms
+
+  res://tests/test_fire_meteor.gd > test_the_damage_radius_is_32_px STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_the_damage_radius_is_32_px PASSED 15ms
+
+  res://tests/test_fire_meteor.gd > test_a_wall_between_the_centre_and_an_enemy_protects_it STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_a_wall_between_the_centre_and_an_enemy_protects_it PASSED 15ms
+
+  res://tests/test_fire_meteor.gd > test_the_wall_is_judged_on_the_ground_plane_where_the_feet_are STARTED
+  res://tests/test_fire_meteor.gd > test_the_wall_is_judged_on_the_ground_plane_where_the_feet_are PASSED 13ms
+
+  res://tests/test_fire_meteor.gd > test_a_wall_beside_the_area_does_not_protect_anyone STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_a_wall_beside_the_area_does_not_protect_anyone PASSED 18ms
+
+  res://tests/test_fire_meteor.gd > test_an_enemy_that_walks_in_before_the_impact_is_hurt_and_one_that_leaves_is_not STARTED
+Health: Descreased Health by 2: current health: 48
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_fire_meteor.gd > test_an_enemy_that_walks_in_before_the_impact_is_hurt_and_one_that_leaves_is_not PASSED 17ms
+
+  res://tests/test_fire_meteor.gd > test_the_point_is_fixed_and_the_meteor_falls_straight_down_onto_it STARTED
+  res://tests/test_fire_meteor.gd > test_the_point_is_fixed_and_the_meteor_falls_straight_down_onto_it PASSED 15ms
+
+  res://tests/test_fire_meteor.gd > test_the_impact_art_is_2x_and_matches_the_damage_area STARTED
+  res://tests/test_fire_meteor.gd > test_the_impact_art_is_2x_and_matches_the_damage_area PASSED 15ms
+
+  res://tests/test_fire_meteor.gd > test_the_cast_frees_itself_after_the_impact_animation STARTED
+  res://tests/test_fire_meteor.gd > test_the_cast_frees_itself_after_the_impact_animation PASSED 1s 780ms
+
+  res://tests/test_fire_meteor.gd > test_an_enemy_that_cannot_be_hurt_is_ignored STARTED
+  res://tests/test_fire_meteor.gd > test_an_enemy_that_cannot_be_hurt_is_ignored PASSED 35ms
+
+  res://tests/test_fire_meteor.gd > test_a_point_inside_a_wall_is_not_a_legal_target STARTED
+  res://tests/test_fire_meteor.gd > test_a_point_inside_a_wall_is_not_a_legal_target PASSED 32ms
+
+  res://tests/test_fire_meteor.gd > test_a_point_behind_a_wall_is_not_reachable_from_the_caster STARTED
+  res://tests/test_fire_meteor.gd > test_a_point_behind_a_wall_is_not_reachable_from_the_caster PASSED 14ms
+
+  res://tests/test_fire_meteor.gd > test_a_wall_beyond_the_point_does_not_matter STARTED
+  res://tests/test_fire_meteor.gd > test_a_wall_beyond_the_point_does_not_matter PASSED 21ms
+
+Statistics: 16 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 350ms
+
+
+Run Test Suite: res://tests/test_fire_meteor_player.gd
+  res://tests/test_fire_meteor_player.gd > test_a_cast_spends_its_4_mana_and_starts_the_090_s_cooldown_and_fires_no_projectile STARTED
+  res://tests/test_fire_meteor_player.gd > test_a_cast_spends_its_4_mana_and_starts_the_090_s_cooldown_and_fires_no_projectile PASSED 52ms
+
+  res://tests/test_fire_meteor_player.gd > test_the_point_is_confirmed_at_the_click_and_stays_fixed STARTED
+  res://tests/test_fire_meteor_player.gd > test_the_point_is_confirmed_at_the_click_and_stays_fixed PASSED 34ms
+
+  res://tests/test_fire_meteor_player.gd > test_pressing_again_during_the_cooldown_does_nothing STARTED
+  res://tests/test_fire_meteor_player.gd > test_pressing_again_during_the_cooldown_does_nothing PASSED 37ms
+
+  res://tests/test_fire_meteor_player.gd > test_without_mana_nothing_is_cast_and_nothing_starts STARTED
+  res://tests/test_fire_meteor_player.gd > test_without_mana_nothing_is_cast_and_nothing_starts PASSED 31ms
+
+  res://tests/test_fire_meteor_player.gd > test_a_point_behind_a_wall_is_refused_with_no_mana_no_cooldown_and_no_cast STARTED
+  res://tests/test_fire_meteor_player.gd > test_a_point_behind_a_wall_is_refused_with_no_mana_no_cooldown_and_no_cast PASSED 55ms
+
+  res://tests/test_fire_meteor_player.gd > test_a_point_inside_a_wall_is_refused_too STARTED
+  res://tests/test_fire_meteor_player.gd > test_a_point_inside_a_wall_is_refused_too PASSED 47ms
+
+  res://tests/test_fire_meteor_player.gd > test_the_target_never_goes_beyond_192_px_nor_closer_than_48_px STARTED
+  res://tests/test_fire_meteor_player.gd > test_the_target_never_goes_beyond_192_px_nor_closer_than_48_px PASSED 30ms
+
+  res://tests/test_fire_meteor_player.gd > test_the_aim_shows_the_meteor_ring_only_while_fire_is_selected STARTED
+  res://tests/test_fire_meteor_player.gd > test_the_aim_shows_the_meteor_ring_only_while_fire_is_selected PASSED 32ms
+
+  res://tests/test_fire_meteor_player.gd > test_the_ring_turns_red_when_the_click_would_be_refused STARTED
+  res://tests/test_fire_meteor_player.gd > test_the_ring_turns_red_when_the_click_would_be_refused PASSED 54ms
+
+  res://tests/test_fire_meteor_player.gd > test_the_other_cards_are_left_alone STARTED
+  res://tests/test_fire_meteor_player.gd > test_the_other_cards_are_left_alone PASSED 49ms
+
+Statistics: 10 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 592ms
+
+
+Run Test Suite: res://tests/test_fire_playtest.gd
+  res://tests/test_fire_playtest.gd > test_the_arena_builds_every_station STARTED
+  res://tests/test_fire_playtest.gd > test_the_arena_builds_every_station PASSED 29ms
+
+  res://tests/test_fire_playtest.gd > test_dummies_never_chase_or_shoot STARTED
+  res://tests/test_fire_playtest.gd > test_dummies_never_chase_or_shoot PASSED 29ms
+
+  res://tests/test_fire_playtest.gd > test_a_dead_dummy_and_a_dead_mover_come_back STARTED
+  res://tests/test_fire_playtest.gd > test_a_dead_dummy_and_a_dead_mover_come_back PASSED 2s 297ms
+
+  res://tests/test_fire_playtest.gd > test_the_closed_room_cannot_be_targeted_from_outside STARTED
+  res://tests/test_fire_playtest.gd > test_the_closed_room_cannot_be_targeted_from_outside PASSED 33ms
+
+  res://tests/test_fire_playtest.gd > test_the_arena_is_off_unless_asked_for STARTED
+  res://tests/test_fire_playtest.gd > test_the_arena_is_off_unless_asked_for PASSED 14ms
+
+Statistics: 5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 2s 496ms
+
+
+Run Test Suite: res://tests/test_globals_player.gd
+  res://tests/test_globals_player.gd > test_a_freed_player_reads_as_null_instead_of_a_dangling_reference STARTED
+  res://tests/test_globals_player.gd > test_a_freed_player_reads_as_null_instead_of_a_dangling_reference PASSED 13ms
+
+  res://tests/test_globals_player.gd > test_a_live_player_is_returned_unchanged_and_can_be_cleared STARTED
+  res://tests/test_globals_player.gd > test_a_live_player_is_returned_unchanged_and_can_be_cleared PASSED 14ms
+
+Statistics: 2 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 74ms
+
+
+Run Test Suite: res://tests/test_health_bar.gd
+  res://tests/test_health_bar.gd > test_heart_count_matches_max_health STARTED
+  res://tests/test_health_bar.gd > test_heart_count_matches_max_health PASSED 34ms
+
+  res://tests/test_health_bar.gd > test_full_health_is_displayed_for_every_max STARTED
+  res://tests/test_health_bar.gd > test_full_health_is_displayed_for_every_max PASSED 34ms
+
+  res://tests/test_health_bar.gd > test_damage_step_by_step_matches_expected_hearts STARTED
+  res://tests/test_health_bar.gd > test_damage_step_by_step_matches_expected_hearts PASSED 20ms
+
+  res://tests/test_health_bar.gd > test_real_damage_through_health_signal STARTED
+Health: Descreased Health by 1: current health: 4
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 3
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 6
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 5
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 4
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 3
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 1: current health: 11
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 10
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 9
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 7
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 6
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 5
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 4
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 3
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 1: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_health_bar.gd > test_real_damage_through_health_signal PASSED 76ms
+
+  res://tests/test_health_bar.gd > test_healing_step_by_step_matches_expected_hearts STARTED
+Health: Descreased Health by 5: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Increase Health by 1: current health: 1
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 2
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 3
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 4
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 5
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Descreased Health by 9: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Increase Health by 1: current health: 1
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 2
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 3
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 4
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 5
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 6
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 7
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 8
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 9
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Descreased Health by 12: current health: 0
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Increase Health by 1: current health: 1
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 2
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 3
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 4
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 5
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 6
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 7
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 8
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 9
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 10
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 11
+   At: res://player/character_components/health.gd:67:increase_health()
+Health: Increase Health by 1: current health: 12
+   At: res://player/character_components/health.gd:67:increase_health()
+  res://tests/test_health_bar.gd > test_healing_step_by_step_matches_expected_hearts PASSED 72ms
+
+  res://tests/test_health_bar.gd > test_overkill_damage_does_not_break_the_bar STARTED
+Health: Descreased Health by 4: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 3: current health: -2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 8: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 3: current health: -2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+Health: Descreased Health by 11: current health: 1
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 3: current health: -2
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Empty
+   At: res://player/character_components/health.gd:29:decrease_health()
+  res://tests/test_health_bar.gd > test_overkill_damage_does_not_break_the_bar PASSED 34ms
+
+  res://tests/test_health_bar.gd > test_values_out_of_range_are_clamped STARTED
+  res://tests/test_health_bar.gd > test_values_out_of_range_are_clamped PASSED 16ms
+
+  res://tests/test_health_bar.gd > test_bar_follows_a_new_health_with_another_max STARTED
+  res://tests/test_health_bar.gd > test_bar_follows_a_new_health_with_another_max PASSED 22ms
+
+  res://tests/test_health_bar.gd > test_default_nine_hp_visuals_are_unchanged STARTED
+Health: Descreased Health by 1: current health: 8
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 2: current health: 6
+   At: res://player/character_components/health.gd:24:decrease_health()
+Health: Descreased Health by 4: current health: 2
+   At: res://player/character_components/health.gd:24:decrease_health()
+  res://tests/test_health_bar.gd > test_default_nine_hp_visuals_are_unchanged PASSED 20ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 487ms
+
+
+Overall Summary: 108 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 17 orphans |
+Executed test suites: (8/8)
+Executed test cases : (108/108)
+Total execution time: 13s 748ms
+ Open XML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_480/results.xml
+Open HTML Report at: file:///D:%5CDev/Gamedev/_tools/omdc-testbed/reports/report_480/index.html
+Exit code: 101
+Run dispose test resources
+ERROR: 1 RID allocations of type '10NavAgent2D' were leaked at exit.
+ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.
+ERROR: 2 RID allocations of type 'P11GodotArea2D' were leaked at exit.
+ERROR: 3 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

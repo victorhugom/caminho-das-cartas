@@ -44,8 +44,11 @@ var owned: Array[StringName] = []
 var equipped: Array[int] = []
 var draw := DrawState.new()
 ## Remaining prepaid charges per card UNIT (Android playtest V0.1): runtime state of the instance, never of the shared
-## Resource. Only equipped units can hold charges (_prune), they are never saved, and a unit that leaves the hand loses
-## them, so no swap / shuffle / save-load can duplicate or resurrect charges.
+## Resource. Only equipped units can hold charges (_prune) and a unit that leaves the hand loses them, so no swap /
+## shuffle can duplicate or resurrect charges. Save V0.5: `to_dict` records them by HAND SLOT + card id and `from_dict`
+## only accepts an entry whose slot still holds that card, with at most `charges_per_activation - 1` left (a batch
+## already paid and partly used): a save/load can neither duplicate a charge, move it to another card or slot, nor
+## refund mana (mana is not part of this state).
 var charges := CardCharges.new()
 
 
@@ -295,7 +298,19 @@ func to_dict() -> Dictionary:
 	var ids: Array = []
 	for id in owned:
 		ids.append(String(id))
-	return {"version": 1, "capacity": capacity, "owned": ids, "equipped": equipped.duplicate(), "draw": draw.to_dict()}
+	var saved_charges: Array = []
+	for slot in HAND_SIZE:
+		var unit := equipped[slot]
+		if unit >= 0 and unit < owned.size() and charges.of(unit) > 0:
+			saved_charges.append({"slot": slot, "card": String(owned[unit]), "left": charges.of(unit)})
+	return {
+		"version": 2,
+		"capacity": capacity,
+		"owned": ids,
+		"equipped": equipped.duplicate(),
+		"draw": draw.to_dict(),
+		"charges": saved_charges,
+	}
 
 
 static func from_dict(data: Dictionary) -> RunCardState:
@@ -314,4 +329,29 @@ static func from_dict(data: Dictionary) -> RunCardState:
 		if unit >= 0 and unit < state.owned.size() and not state.equipped.has(unit):
 			valid.append(unit)
 	state.draw.options = valid
+	state._restore_charges(data.get("charges", []))  # a version 1 file has none: charges start empty
 	return state
+
+
+## Accepts only what the rules could have produced (see `charges`): anything else is ignored, never repaired upward.
+func _restore_charges(raw: Variant) -> void:
+	if not raw is Array:
+		return
+	var seen_slots := {}
+	for entry: Variant in raw:
+		if not entry is Dictionary:
+			continue
+		var slot := int((entry as Dictionary).get("slot", -1))
+		var left := int((entry as Dictionary).get("left", 0))
+		if slot < 0 or slot >= HAND_SIZE or seen_slots.has(slot):
+			continue
+		var unit := equipped[slot]
+		if unit < 0 or unit >= owned.size() or str((entry as Dictionary).get("card", "")) != String(owned[unit]):
+			continue
+		var def := AbilityTuning.get_def(owned[unit])
+		if def == null:
+			continue
+		seen_slots[slot] = true
+		var most := maxi(def.charges_per_activation - 1, 0)
+		if left > 0 and most > 0:
+			charges.grant(unit, mini(left, most))

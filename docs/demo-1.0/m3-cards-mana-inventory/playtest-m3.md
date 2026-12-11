@@ -1,3 +1,5 @@
+>**SUPERADO (2026-12-11):** o passo 1 abaixo ("Escolha suas 3 cartas iniciais") descreve o fluxo do M3, anterior ao perfil permanente. Pela decisão D-105 uma campanha nova começa **somente com a carta Básica**; a mão tem 3 slots, mas isso não significa 3 cartas disponíveis. Ver `docs/save-v05/OMDC_Save_System_V05.md`.
+
 # Playtest integrado do M3 — roteiro
 
 Branch `demo/m3-cards-mana-inventory` (commit integrado `2bcb447` + trabalho posterior). Abra o projeto no editor (build de depuração: a reserva de teste fica ativa).

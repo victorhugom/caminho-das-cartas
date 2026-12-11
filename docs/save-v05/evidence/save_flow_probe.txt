@@ -1,0 +1,9 @@
+SAVE_FLOW user_dir=D:/Dev/Gamedev/_tools/omdc-userdata/save-flow/Godot/app_userdata/O Misterio das Cartas
+SAVE_FLOW debug_build=true dev_deck_default=false
+SAVE_FLOW 1 boot sem save | collection=[&"basic"] | found=[] consumed=[] | can_continue=false | start_mode=REAL | run_cards=[&"basic"] | files: 
+SAVE_FLOW 2 descobriu fire + achou upg_arcane_1 | collection=[&"basic", &"fire"] | found=["upg_arcane_1"] consumed=[] | can_continue=true | start_mode=REAL | run_cards=[&"basic", &"fire", &"upg_arcane_1"] | files: profile.json(412 B), profile.json.bak(360 B)
+SAVE_FLOW 3 Continuar (recarregado do disco) | collection=[&"basic", &"fire"] | found=["upg_arcane_1"] consumed=[] | can_continue=true | start_mode=REAL | run_cards=[&"basic", &"fire", &"upg_arcane_1"] | files: profile.json(412 B), profile.json.bak(360 B)
+SAVE_FLOW needs_confirmation=true
+SAVE_FLOW 4 Novo jogo (apos confirmar) | collection=[&"basic"] | found=[] consumed=[] | can_continue=false | start_mode=REAL | run_cards=[&"basic"] | files: profile.json(320 B), profile.json.bak(320 B), profile.reset-2026-12-11T13-22-22.json(412 B)
+SAVE_FLOW 5 fire descoberta de novo na nova campanha | collection=[&"basic", &"fire"] | found=[] consumed=[] | can_continue=true | start_mode=REAL | run_cards=[&"basic", &"fire"] | files: profile.json(360 B), profile.json.bak(320 B), profile.reset-2026-12-11T13-22-22.json(412 B)
+SAVE_FLOW_RESULT OK
