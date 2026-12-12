@@ -16,8 +16,9 @@ const ARCANE := &"upg_arcane_1"
 const AGILITY := &"upg_agility_1"
 
 ## id -> [name, stat, amount, effect line, rules text, art background, art icon, art is a placeholder]
-## Art: ORIGINAL textures only. The special-card frame marks the power cards; Vitalidade reuses `hpicon` (approved
-## prototype); the other two icons are placeholders until the final illustrations (see the art briefing).
+## Art: the V03 face (76x76, FACE_DIR) of each card is shown by the HUD/ritual; the legacy background + icon stay as the
+## fallback of the views that still draw a small icon (Vitalidade reuses `hpicon`; the other two icons are the old
+## stand-ins, flag `art is a placeholder` = true only while a card has NO V03 face).
 const _ROWS := {
 	VITALITY:
 	[
@@ -36,10 +37,10 @@ const _ROWS := {
 		Stat.MANA,
 		1.0,
 		"+1 unidade de mana máxima",
-		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente. [arte provisória]",
+		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente.",
 		"especial/specialcardbg",
 		"neutral/neutralshooticon",
-		true,
+		false,
 	],
 	AGILITY:
 	[
@@ -47,12 +48,15 @@ const _ROWS := {
 		Stat.SPEED,
 		0.05,
 		"+5% de velocidade de movimento (experimental)",
-		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente. A esquiva não muda. [arte provisória]",
+		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente. A esquiva não muda.",
 		"especial/specialcardbg",
 		"neutral/neutralshooticon",
-		true,
+		false,
 	],
 }
+## id -> face of the V03 pack (assets/cards/face_v03/art/<name>.png, 76x76 opaque; no rarity is decided here)
+const _FACE := {VITALITY: "vitalidade", ARCANE: "expansao_arcana", AGILITY: "agilidade"}
+const FACE_DIR := "res://assets/cards/face_v03/art/"
 ## Highest total bonus per stat once the whole catalog exists: 4 hearts, 5 orbs, 2 speed levels.
 const BONUS_CAP := {Stat.HEALTH: 12.0, Stat.MANA: 7.0, Stat.SPEED: 0.10}
 
@@ -114,6 +118,7 @@ static func ability_def(id: StringName) -> AbilityDef:
 	def.cooldown = 0.0
 	def.card_art = load("res://assets/cards/%s.png" % row[5])
 	def.card_icon = load("res://assets/cards/%s.png" % row[6])
+	def.face_art = load("%s%s.png" % [FACE_DIR, _FACE[id]]) as Texture2D
 	var line := UpgradeLine.new()
 	line.text = row[3]
 	def.effect = line

@@ -26,10 +26,17 @@ func test_the_three_cards_have_stable_ids_and_are_registered_as_single_use() -> 
 		assert_bool(key == &"unlock_monster" or UpgradeCatalog.has(key)).is_true()
 
 
-func test_vitality_reuses_the_original_hp_icon_and_the_others_are_marked_as_placeholders() -> void:
-	assert_bool(UpgradeCatalog.is_placeholder_art(UpgradeCatalog.VITALITY)).is_false()
-	assert_bool(UpgradeCatalog.is_placeholder_art(UpgradeCatalog.ARCANE)).is_true()
-	assert_bool(UpgradeCatalog.is_placeholder_art(UpgradeCatalog.AGILITY)).is_true()
+func test_every_upgrade_has_its_v03_face_and_none_is_marked_as_a_placeholder() -> void:
+	# art V03 (2026-12-12): the stand-in icons of Expansão Arcana and Agilidade were replaced by the delivered faces
+	for id in UpgradeCatalog.ids():
+		assert_bool(UpgradeCatalog.is_placeholder_art(id)).is_false()
+		var face := AbilityTuning.get_def(id).face_art
+		assert_object(face).is_not_null()
+		assert_vector(face.get_size()).is_equal(Vector2(76, 76))
+		assert_str(AbilityTuning.get_def(id).description).not_contains("provisória")
+	assert_str(AbilityTuning.get_def(UpgradeCatalog.VITALITY).face_art.resource_path).contains("vitalidade")
+	assert_str(AbilityTuning.get_def(UpgradeCatalog.ARCANE).face_art.resource_path).contains("expansao_arcana")
+	assert_str(AbilityTuning.get_def(UpgradeCatalog.AGILITY).face_art.resource_path).contains("agilidade")
 	assert_str(AbilityTuning.get_def(UpgradeCatalog.VITALITY).card_icon.resource_path).contains("hpicon")
 
 
