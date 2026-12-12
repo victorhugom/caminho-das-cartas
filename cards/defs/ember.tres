@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="CardDefinition" format=3]
 
 [ext_resource type="Script" path="res://player/abilities/delivery/meteor_delivery.gd" id="1_0cpbv"]
+[ext_resource type="Texture2D" path="res://assets/cards/fire/brasa_cardbg_v03.png" id="1_gmfof"]
+[ext_resource type="Texture2D" path="res://assets/cards/fire/brasa_icon_64.png" id="2_ul2v1"]
 [ext_resource type="Script" path="res://cards/card_definition.gd" id="2_va5x6"]
+[ext_resource type="Texture2D" path="res://assets/cards/face_v03/art/brasa.png" id="4_mpgmj"]
 
 [sub_resource type="Resource" id="Resource_a0u1u"]
 script = ExtResource("1_0cpbv")
@@ -14,20 +17,28 @@ impact_scale = 1.5
 script = ExtResource("2_va5x6")
 id = &"ember"
 display_name = "Brasa"
+short_name = ""
 description = "Experimental: meteoro pequeno e rapido."
 element = 3
 rarity = 0
+kind = 0
+sort_order = 100
 damage_mult = 1.5
 mana_cost = 8.0
 cooldown = 1.2
+charges_per_activation = 1
 range_min = 40.0
 range_max = 150.0
 area_radius = 24.0
 uses = 0
 delivery = SubResource("Resource_a0u1u")
-sheet_dir = ""
+card_bg = ExtResource("1_gmfof")
+card_icon = ExtResource("2_ul2v1")
+face_art = ExtResource("4_mpgmj")
+sheet_dir = "res://assets/props/projectile/ember_v01"
+orbit_key = &"brasa"
 experimental = true
-placeholder = true
+placeholder = false
 provisional = true
 in_collection = false
 playtest_reserve = false
