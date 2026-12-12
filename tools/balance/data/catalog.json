@@ -221,8 +221,8 @@
 			"art": {
 				"card_bg": "res://assets/cards/neutral/neutralcardbg.png",
 				"card_icon": "res://assets/cards/neutral/hpicon.png",
-				"face_art": "",
-				"orbit_key": "",
+				"face_art": "res://assets/cards/face_v03/art/vida.png",
+				"orbit_key": "vida",
 				"sheet_dir": ""
 			},
 			"charges": 1,
@@ -258,11 +258,11 @@
 		{
 			"area_radius": 24.0,
 			"art": {
-				"card_bg": "",
-				"card_icon": "",
-				"face_art": "",
-				"orbit_key": "",
-				"sheet_dir": ""
+				"card_bg": "res://assets/cards/fire/brasa_cardbg_v03.png",
+				"card_icon": "res://assets/cards/fire/brasa_icon_64.png",
+				"face_art": "res://assets/cards/face_v03/art/brasa.png",
+				"orbit_key": "brasa",
+				"sheet_dir": "res://assets/props/projectile/ember_v01"
 			},
 			"charges": 1,
 			"cooldown": 1.2,
@@ -282,7 +282,7 @@
 				"height": 120.0,
 				"impact_scale": 1.5
 			},
-			"placeholder": true,
+			"placeholder": false,
 			"playtest_reserve": false,
 			"provisional": true,
 			"range_max": 150.0,
@@ -300,10 +300,10 @@
 		{
 			"area_radius": 32.0,
 			"art": {
-				"card_bg": "res://assets/cards/water/watercardbg.png",
-				"card_icon": "res://assets/cards/water/watershooticon.png",
-				"face_art": "",
-				"orbit_key": "",
+				"card_bg": "res://assets/cards/water/lanca_agua_cardbg_v03.png",
+				"card_icon": "res://assets/cards/water/lanca_agua_icon_64.png",
+				"face_art": "res://assets/cards/face_v03/art/lanca_agua.png",
+				"orbit_key": "lanca_agua",
 				"sheet_dir": ""
 			},
 			"charges": 1,

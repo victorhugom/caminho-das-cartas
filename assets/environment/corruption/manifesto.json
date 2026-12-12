@@ -925,5 +925,312 @@
     "nodulos",
     "membrana"
   ],
-  "note": "No collisions, damage, or lighting baked into assets. 01-02 corruption variants optional and not intended for early gameplay."
+  "note": "No collisions, damage, or lighting baked into assets. 01-02 corruption variants optional and not intended for early gameplay.",
+  "visual_refinement_v03": {
+    "bundle": "OMDC_Props_Refinados_V02",
+    "date": "2026-12-12",
+    "status": "exportado_e_revisado_em_arquivo; aprovacao_visual_em_jogo_pendente",
+    "applied_ids": [
+      "fissura_a",
+      "fissura_b",
+      "raizes_baixas",
+      "arco_raizes",
+      "flor_corrompida",
+      "flor_grande",
+      "nodulos",
+      "membrana"
+    ],
+    "unchanged_ids": [
+      "arvore_original",
+      "arvore_folhagem_nova",
+      "planta_original_4frames"
+    ],
+    "palette_usage": "As chaves palette_roles/palettes acima preservam a base V02 e continuam válidas para as árvores e a planta original. Somente os oito applied_ids usam as funções e cores finais desta seção. As cores de 04–06 partem da paleta V02 com saturação atenuada uma única vez; os atlas regionais e inimigos não foram alterados.",
+    "source_manifest_sha256": "3774b1a704bb50e91349e249c404a9e812bd2789df4eca8ca78d4f9ec57e3f40",
+    "method": "Desenhos via imagegen; exportação nativa em Godot Image, Nearest, alfa binário e quantização por material sem dithering. Canvases, âncoras e layout de atlas preservados.",
+    "body_saturation_factor_once": {
+      "01": 1.0,
+      "02": 1.0,
+      "03": 1.0,
+      "04": 0.8,
+      "05": 0.5,
+      "06": 0.42
+    },
+    "energy_saturation_factor_once": {
+      "01": 1.0,
+      "02": 1.0,
+      "03": 1.0,
+      "04": 0.95,
+      "05": 0.65,
+      "06": 0.55
+    },
+    "final_palettes_by_role": {
+      "01": {
+        "energy_shade": "#2e6674ff",
+        "energy_transition_65": "#5ea6a9ff",
+        "outline": "#16182cff",
+        "stone_highlight": "#627f94ff",
+        "stone_light": "#536c88ff",
+        "stone_mid": "#334762ff",
+        "stone_transition_50": "#435a75ff",
+        "wood_light": "#4c454dff",
+        "wood_mid": "#343040ff",
+        "wood_shadow": "#292738ff"
+      },
+      "02": {
+        "energy_shade": "#455f90ff",
+        "energy_transition_65": "#768ec1ff",
+        "outline": "#19192eff",
+        "stone_highlight": "#747da1ff",
+        "stone_light": "#656e92ff",
+        "stone_mid": "#3b4365ff",
+        "stone_transition_50": "#50587cff",
+        "wood_light": "#575269ff",
+        "wood_mid": "#3e364dff",
+        "wood_shadow": "#302a40ff"
+      },
+      "03": {
+        "energy_shade": "#67477eff",
+        "energy_transition_65": "#946eadff",
+        "outline": "#21192fff",
+        "stone_highlight": "#866e9cff",
+        "stone_light": "#76618fff",
+        "stone_mid": "#493a60ff",
+        "stone_transition_50": "#604e78ff",
+        "wood_light": "#695478ff",
+        "wood_mid": "#4b385aff",
+        "wood_shadow": "#392a45ff"
+      },
+      "04": {
+        "energy_shade": "#834073ff",
+        "energy_transition_65": "#b26497ff",
+        "outline": "#241727ff",
+        "stone_highlight": "#917388ff",
+        "stone_light": "#81677bff",
+        "stone_mid": "#543e50ff",
+        "stone_transition_50": "#6a5265ff",
+        "wood_light": "#78586fff",
+        "wood_mid": "#5b3d55ff",
+        "wood_shadow": "#422e43ff"
+      },
+      "05": {
+        "energy_shade": "#965864ff",
+        "energy_transition_65": "#bf7c86ff",
+        "outline": "#281522ff",
+        "stone_highlight": "#9a7e84ff",
+        "stone_light": "#897077ff",
+        "stone_mid": "#59464dff",
+        "stone_transition_50": "#715b62ff",
+        "wood_light": "#896d77ff",
+        "wood_mid": "#654c57ff",
+        "wood_shadow": "#493741ff"
+      },
+      "06": {
+        "energy_shade": "#ab6c74ff",
+        "energy_transition_65": "#d19495ff",
+        "outline": "#28131fff",
+        "stone_highlight": "#a08b8dff",
+        "stone_light": "#907c80ff",
+        "stone_mid": "#5d4c50ff",
+        "stone_transition_50": "#766468ff",
+        "wood_light": "#94787cff",
+        "wood_mid": "#71575fff",
+        "wood_shadow": "#4e3c42ff"
+      }
+    },
+    "files": [
+      {
+        "file": "01/fissura_a.png",
+        "sha256": "0789ab109fed8efb4b31c50ffc0a1c8489b5c967dbcc80f3c0119e5709635e0c"
+      },
+      {
+        "file": "01/fissura_b.png",
+        "sha256": "cd02e2c00c56cde9881ca6d4aeb11b76ae8b026b1a87d921bcf29ca19b34bfd5"
+      },
+      {
+        "file": "01/raizes_baixas.png",
+        "sha256": "61b7cea62bb4f15044567bc3b8e1f78d90f0cdadf81f9a8dbf01624cb2e0204e"
+      },
+      {
+        "file": "01/arco_raizes.png",
+        "sha256": "0894b5057030d2c3924660037d0f1f8aa323d7bb6fe01c1789212bb1c4d08812"
+      },
+      {
+        "file": "01/flor_corrompida.png",
+        "sha256": "b6b70ed279da9a1a721fd304b790069097b49d9a2ed8992073b569c9d063f3bc"
+      },
+      {
+        "file": "01/flor_grande.png",
+        "sha256": "6f6bdafa5921bb175afe4b0d234c85f295b9aa48cd0ff5071dd68de391133c2e"
+      },
+      {
+        "file": "01/nodulos.png",
+        "sha256": "7d4fffced5044666c25d22cf3de7e83cdc4632e056889a551ea60dd0e1b32d3f"
+      },
+      {
+        "file": "01/membrana.png",
+        "sha256": "00cc8d3fac4ca24266d8d34a4c6b52a8810aa59b84ca01bebb531381e8194838"
+      },
+      {
+        "file": "02/fissura_a.png",
+        "sha256": "316d1ec52c003cd1d9693cae6cc42d94cce6f85895365a7e1c974155b871c561"
+      },
+      {
+        "file": "02/fissura_b.png",
+        "sha256": "4b8e42292b5c893e6d650e2da1e7e58d6ad650028bf93282bfc541a14935e615"
+      },
+      {
+        "file": "02/raizes_baixas.png",
+        "sha256": "0b5f34c5d195fe33f9f7c302cc77d2b2ec88d6b1b74cb3a2041d5faadc7abbf2"
+      },
+      {
+        "file": "02/arco_raizes.png",
+        "sha256": "fb1029c6996448dded5fa85506a89315d5dcb06426c4314e76adf59ca0d3c2d7"
+      },
+      {
+        "file": "02/flor_corrompida.png",
+        "sha256": "39ab30443a47124bafa52490cd3bf2dbf330ab2ba364371a0a5c6a7009519b49"
+      },
+      {
+        "file": "02/flor_grande.png",
+        "sha256": "3677a92d28a81b29c55f31aab3b0028279d6de0838b638ef599f8e41693071e4"
+      },
+      {
+        "file": "02/nodulos.png",
+        "sha256": "1e974d2fe7077c2110817a3b4deb38a6a1683d316d4862d44aa657241efafa7a"
+      },
+      {
+        "file": "02/membrana.png",
+        "sha256": "523ce70728cbb229475f7b9c4ac30537571031e4fc90e89500a9173a7ab7750a"
+      },
+      {
+        "file": "03/fissura_a.png",
+        "sha256": "94766985b399c4e5019bd83c53f76e93110cd58e3e2de905878128fcc9e25108"
+      },
+      {
+        "file": "03/fissura_b.png",
+        "sha256": "ddd727b3ae3a4fd0b76d46fbc14431a15efd993c0186d7770e3ed2b956d81574"
+      },
+      {
+        "file": "03/raizes_baixas.png",
+        "sha256": "226923e37e71e65953fa7625ffeab288fcd2b605b8989a752daa052da502611b"
+      },
+      {
+        "file": "03/arco_raizes.png",
+        "sha256": "d3d6b460bc805ecf3ed46ccb96bbf5870978b21d28a181c053344374b74efda7"
+      },
+      {
+        "file": "03/flor_corrompida.png",
+        "sha256": "3b67280ba1a2f92a957c7f183462044a1d51f0c6dc0cf10100e04153d2ed452c"
+      },
+      {
+        "file": "03/flor_grande.png",
+        "sha256": "3019e19919227dc40e0d791edf8288fbcfce4f9e042e79f9c29eb6366a5d2156"
+      },
+      {
+        "file": "03/nodulos.png",
+        "sha256": "6adefb3ef69c0896f07490d646fbe34ab9f02b51f190056cc9060b15b3b1db3e"
+      },
+      {
+        "file": "03/membrana.png",
+        "sha256": "ebeadf733715d6e37fb37ee41d243476373225736e6bc82716da3f5c1db87e9b"
+      },
+      {
+        "file": "04/fissura_a.png",
+        "sha256": "04506cb2a2471cfe0f1ae95bcc646d18c97b36d2e293579e01d845197e817a67"
+      },
+      {
+        "file": "04/fissura_b.png",
+        "sha256": "8b39f948db597f26f3060125c3a895b83bdc5e9b949b1fd07062464f83d67663"
+      },
+      {
+        "file": "04/raizes_baixas.png",
+        "sha256": "d9950dc5d04c62eaecc4bd77062c6f57847b4033c7b364988bd732deb8e2e815"
+      },
+      {
+        "file": "04/arco_raizes.png",
+        "sha256": "bdb4fb941e46241f959fa6e4d054c0ce6029dbea0a70966fea1afcdb6837a44f"
+      },
+      {
+        "file": "04/flor_corrompida.png",
+        "sha256": "906ce53459a19c41adaf08004044e6f21452535025320a07537aef16123a8ae4"
+      },
+      {
+        "file": "04/flor_grande.png",
+        "sha256": "65f948de1477ebaf81a199a2c8f2d6b36ad53f10f35ebb8861517a1f537e8b73"
+      },
+      {
+        "file": "04/nodulos.png",
+        "sha256": "0dffab9534d2ecb98d790aefaa1da69595438327cf06a3ecf875e9b8de69a614"
+      },
+      {
+        "file": "04/membrana.png",
+        "sha256": "7d56773e1705a0fbf542745c8b2d63a622e727a22cbfacf5e6d323c06ee600cc"
+      },
+      {
+        "file": "05/fissura_a.png",
+        "sha256": "bcf659d6f069b5e3e8a396fa2fe83b84ce779c875a16610c7128f1acba00a1d4"
+      },
+      {
+        "file": "05/fissura_b.png",
+        "sha256": "17fe1cf03f7130cc8ddf204308cb8f4daa2110abb7ae5f194b523c2c12a3492e"
+      },
+      {
+        "file": "05/raizes_baixas.png",
+        "sha256": "cff5677c604898dcd23e8270cad60979bb737eaed9e34011aa2bee97964386e4"
+      },
+      {
+        "file": "05/arco_raizes.png",
+        "sha256": "758dd9880a7b2c796f78760112f3f5e129a6d51214957a33603fe6d5e953d834"
+      },
+      {
+        "file": "05/flor_corrompida.png",
+        "sha256": "2a1fbf2817729d7271e740c2711f608993e427e288bd01ba6f1052a1a37196dd"
+      },
+      {
+        "file": "05/flor_grande.png",
+        "sha256": "6856fb41e6f77fd5596b0abf036044b5e0f4ed23f2f46b68675fd165256492ef"
+      },
+      {
+        "file": "05/nodulos.png",
+        "sha256": "07ad9d4b36bfe137ede665428786c05f998d5f8292165922a82923af42b9bfa9"
+      },
+      {
+        "file": "05/membrana.png",
+        "sha256": "51f69c716f5cbdaed03ac0398eca057783e4be0c779bd1f62cdb1d4bfdbfe409"
+      },
+      {
+        "file": "06/fissura_a.png",
+        "sha256": "bbede40de938d3e0a59096d462cc916414ef9f9a24ed77741ce3a60b7bea1938"
+      },
+      {
+        "file": "06/fissura_b.png",
+        "sha256": "fef2f0ff89c021732505b315ba06dd376dd825c397facd4594f952d7d5a27e0e"
+      },
+      {
+        "file": "06/raizes_baixas.png",
+        "sha256": "415eb1e93e596df5162a3a06894b5cb98e589378e6d56a2e2b9d6c6eeafe93b0"
+      },
+      {
+        "file": "06/arco_raizes.png",
+        "sha256": "529d999350181645e238e427c96499cc9bd21512f1729641ae207e61399258e4"
+      },
+      {
+        "file": "06/flor_corrompida.png",
+        "sha256": "ecb331352409aa2ee5cce785fa1012a23ecd5fdb655c751bb529ad5af12ca5ba"
+      },
+      {
+        "file": "06/flor_grande.png",
+        "sha256": "b6424902e26a5cd78ef1bd140dd77aa9b9a2af0b06ab4d9587c9dc33d41c2142"
+      },
+      {
+        "file": "06/nodulos.png",
+        "sha256": "9ede279d9514b17cd930f5a0b0824a5a8fef1baa9686a7f91910984ff2c5ffeb"
+      },
+      {
+        "file": "06/membrana.png",
+        "sha256": "327e03d36055a5ef9f53ff894a8608b1f0e813f7ffb459405a9569f109599a7a"
+      }
+    ]
+  }
 }

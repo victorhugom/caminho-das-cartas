@@ -7,8 +7,8 @@ extends Node2D
 ## spends nothing), and an enemy separated from the centre of the impact by a wall takes no damage.
 ## Numbers: the defaults below are the module's own; each card sets its own through its MeteorDelivery (Sprint 03), the
 ## Fire card's numbers live in AbilityTuning (FIRE_METEOR_*). Art: the approved Fogo V04 sheets (8 frames 32x32,
-## pivot (16,16), head towards +X: the falling sheet is turned 90 degrees). There is no telegraph art: the marker is
-## procedural.
+## pivot (16,16), head towards +X: the falling sheet is turned 90 degrees). Anticipation: the V03 telegraph art when the
+## cast radius is the 32 px of the art (the Fire card), the procedural ring otherwise (see `telegraph_art_fits`).
 ## The cast runs on its own clock (_process), so it follows Engine.time_scale and pauses with the tree.
 
 signal impacted
@@ -26,6 +26,11 @@ const WALL_LAYERS := 12
 const HEAT := Color(1.0, 0.5, 0.12)
 ## the project's soft light texture (the Eyes' glow): a warm light travels with the meteor and flashes at the impact
 const LIGHT_TEXTURE := "res://assets/lights/light.png"
+## art V03 of the anticipation (see `telegraph_art_fits`)
+const TELEGRAPH_FRAMES := preload("res://assets/props/projectile/fire_v04/telegrafia_spriteframes.tres")
+const TELEGRAPH_LIMIT := preload("res://assets/props/projectile/fire_v04/telegrafia_r32.png")
+const TELEGRAPH_RADIUS := 32.0
+const TELEGRAPH_SECONDS := 0.58
 
 static var _frames_cache := {}
 
@@ -119,6 +124,8 @@ func _ready() -> void:
 	_marker.owner_cast = self
 	_marker.z_index = 1
 	add_child(_marker)
+	if telegraph_art_fits():
+		_build_telegraph_art(_marker)
 	if conjure_art and conjure_time > 0.0:
 		_conjure = _sprite("conjuracao", FRAMES / conjure_time, false)
 		_conjure.name = "Conjure"
@@ -127,6 +134,39 @@ func _ready() -> void:
 
 func total_time() -> float:
 	return conjure_time + fall_time
+
+
+## Art V03 of the anticipation (72x72 canvas, pivot (36,36), visual radius 32): a static limit + a 29-frame count ring
+## (50 FPS = 0.58 s at speed 1). It only fits a cast whose area is the 32 px of the art (the Fire card): any other
+## would need a non-integer scale (blurred pixels), so those casts keep the procedural ring. The count is stretched
+## to the REAL time of the cast (conjure + fall), never the other way round: damage area and impact time are untouched.
+static func telegraph_art_fits_radius(cast_radius: float) -> bool:
+	return absf(cast_radius - TELEGRAPH_RADIUS) < 0.01
+
+
+func telegraph_art_fits() -> bool:
+	return telegraph_art_fits_radius(radius) and total_time() > 0.0
+
+
+## Playback speed that makes the count of the art last exactly `seconds` (the real anticipation of the cast).
+static func telegraph_speed_for(seconds: float) -> float:
+	return TELEGRAPH_SECONDS / maxf(seconds, 0.0001)
+
+
+func _build_telegraph_art(host: Node2D) -> void:
+	var limit := Sprite2D.new()
+	limit.name = "TelegraphLimit"
+	limit.texture = TELEGRAPH_LIMIT
+	limit.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	host.add_child(limit)
+	var count := AnimatedSprite2D.new()
+	count.name = "TelegraphCount"
+	count.sprite_frames = TELEGRAPH_FRAMES
+	count.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	count.speed_scale = telegraph_speed_for(total_time())
+	host.add_child(count)
+	count.play(&"antecipacao")
+	host.art_on = true
 
 
 func _process(delta: float) -> void:
@@ -301,9 +341,10 @@ static func _frames(path: String, fps: float, looped: bool) -> SpriteFrames:
 class _Marker:
 	extends Node2D
 	var owner_cast: FireMeteor
+	var art_on := false  # true = the V03 art draws the anticipation; the procedural ring stays off
 
 	func _draw() -> void:
-		if owner_cast == null:
+		if owner_cast == null or art_on:
 			return
 		var progress := clampf(owner_cast.elapsed / maxf(owner_cast.total_time(), 0.0001), 0.0, 1.0)
 		var r := owner_cast.radius

@@ -23,12 +23,11 @@ func test_every_catalog_card_builds_a_correct_face() -> void:
 		card.free()
 
 
-func test_the_five_attack_originals_use_the_v03_face_art_and_life_falls_back_to_legacy() -> void:
-	for id: StringName in [&"basic", &"water", &"earth", &"fire", &"wind"]:
+func test_the_six_originals_use_the_v03_face_art() -> void:
+	for id: StringName in [&"basic", &"water", &"earth", &"fire", &"wind", &"life"]:
 		assert_object(AbilityTuning.get_def(id).face_art).override_failure_message("face_art of %s" % id).is_not_null()
-	assert_object(AbilityTuning.get_def(&"life").face_art).is_null()
 	var life := CardView.build(&"life")
-	assert_object(life.art_texture()).is_same(AbilityTuning.get_def(&"life").card_art)  # legacy art in the V03 frame
+	assert_object(life.art_texture()).is_same(AbilityTuning.get_def(&"life").face_art)  # Vidinha V03 face
 	life.free()
 
 

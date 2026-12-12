@@ -2,14 +2,24 @@ class_name RegionPedestal
 extends Node2D
 ## Ponto de interacao de uso unico da regiao (Sprint 09C): CARD (escolha de uma carta entre varias), HEAL (santuario) ou
 ## REWARD (recompensa do encontro, aparece quando ele termina). Entrega via EncounterRewards (mecanismos existentes) e
-## guarda a escolha em RunState.world: reentrar na regiao nao devolve nem duplica nada. Marcador funcional desenhado em
-## codigo (sem arte nova); a arte definitiva de pedestal e um pedido a direcao de arte.
+## guarda a escolha em RunState.world: reentrar na regiao nao devolve nem duplica nada. A base e o overlay de cura
+## reutilizam a arte aprovada; cartas mantem o verso compartilhado e ocultam sua identidade ate a coleta.
 
 signal claimed(pedestal: RegionPedestal)
 
 enum Kind { CARD, HEAL, REWARD }
 
-var kind: Kind = Kind.CARD
+const PEDESTAL_BASE: Texture2D = preload("res://assets/world/pedestais/pedestal_base_64.png")
+const HEAL_OVERLAY: Texture2D = preload("res://assets/world/pedestais/cura_esfera_overlay_64.png")
+const MANA_ORB: Texture2D = preload("res://assets/props/pickups_v03/mana_estatico.png")
+const ART_POSITION := Vector2(0, -28)  # canvas 64x64, pivo de apoio (32, 60) na origem fisica
+const MARKER_POSITION := Vector2(0, -52)  # verso 39,6 px: borda inferior em y=-32, como a cura
+const MANA_POSITION := Vector2(0, -45)  # sprite 64x64: alfa termina em y=45, apoio em y=-32
+
+var kind: Kind = Kind.CARD:
+	set(value):
+		kind = value
+		_sync_marker()
 var value := ""  # id da carta / vida / (REWARD) vem do encontro
 var claim_key := ""
 var group_key := ""  # "" = independente; senao so UMA delas pode ser escolhida
@@ -24,6 +34,9 @@ var interactable: Interactable
 var _age := 0.0
 var _taken := false
 var _toast: Label
+var _base_sprite: Sprite2D
+var _heal_sprite: Sprite2D
+var _mana_sprite: Sprite2D
 
 
 func setup(
@@ -42,7 +55,8 @@ func _ready() -> void:
 	if _already_taken():
 		queue_free()
 		return
-	z_index = 1
+	z_index = 0  # mesmo plano do jogador; Region ordena o pedestal pela origem no pe
+	y_sort_enabled = false  # a base e seus filhos compartilham esta ancora, sem ordenar pela altura da arte
 	interactable = preload("res://interactable/interactable.tscn").instantiate() as Interactable
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -68,33 +82,91 @@ func _already_taken() -> bool:
 
 
 func _process(delta: float) -> void:
-	_age += delta
+	if UiTokens.motion_on():
+		_age += delta
 	queue_redraw()
 
 
-## Card rewards show the tarot back (once); the encounter reward is only known after `encounter` is assigned.
+## A arte fica no mesmo apoio; somente o marcador muda quando a recompensa passa a ser conhecida.
 func _sync_marker() -> void:
-	if drop_view == null and is_inside_tree() and kind != Kind.HEAL and _is_card_reward():
-		drop_view = CardDropView.attach(self)
+	if not is_inside_tree():
+		return
+	if _base_sprite == null:
+		_base_sprite = Sprite2D.new()
+		_base_sprite.name = "PedestalBase"
+		_base_sprite.texture = PEDESTAL_BASE
+		_base_sprite.offset = ART_POSITION
+		_base_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_base_sprite.show_behind_parent = true
+		add_child(_base_sprite)
+	if _heal_sprite == null:
+		_heal_sprite = Sprite2D.new()
+		_heal_sprite.name = "HealOverlay"
+		_heal_sprite.texture = HEAL_OVERLAY
+		_heal_sprite.offset = ART_POSITION
+		_heal_sprite.z_index = 1
+		_heal_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_heal_sprite)
+	if _mana_sprite == null:
+		_mana_sprite = Sprite2D.new()
+		_mana_sprite.name = "ManaOrb"
+		_mana_sprite.texture = MANA_ORB
+		_mana_sprite.offset = MANA_POSITION
+		_mana_sprite.z_index = 1
+		_mana_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(_mana_sprite)
+	_heal_sprite.visible = _is_heal_reward()
+	_mana_sprite.visible = _is_mana_reward()
+	if _is_card_reward():
+		if drop_view == null:
+			drop_view = CardDropView.attach(self, MARKER_POSITION)
+	elif drop_view != null:
+		# Remove ja da arvore para uma troca no mesmo quadro nao sobrepor dois marcadores.
+		remove_child(drop_view)
+		drop_view.queue_free()
+		drop_view = null
+	queue_redraw()
 
 
-## true when what this pedestal pays is a card (so it looks like every card drop); a heal/orb keeps the marker.
+## CARD/UPGRADE usam o mesmo verso; o eventual orbe alternativo de uma melhoria so se resolve na coleta.
 func _is_card_reward() -> bool:
 	if kind == Kind.CARD:
 		return true
-	if encounter != null and encounter.definition != null:
+	if kind == Kind.REWARD and encounter != null and encounter.definition != null:
 		var reward := encounter.definition.reward
 		return reward == EncounterDefinition.Reward.CARD or reward == EncounterDefinition.Reward.UPGRADE
 	return false
 
 
+func _is_heal_reward() -> bool:
+	if kind == Kind.HEAL:
+		return true
+	return (
+		kind == Kind.REWARD
+		and encounter != null
+		and encounter.definition != null
+		and encounter.definition.reward == EncounterDefinition.Reward.HEAL
+	)
+
+
+func _is_mana_reward() -> bool:
+	return (
+		kind == Kind.REWARD
+		and encounter != null
+		and encounter.definition != null
+		and encounter.definition.reward == EncounterDefinition.Reward.MANA_ORB
+	)
+
+
 func _draw() -> void:
-	if drop_view != null:
-		return  # the tarot back (CardDropView) is the marker
-	var pulse := 0.5 + 0.5 * sin(_age * 3.0)
-	var color := Color(0.62, 0.85, 1.0, 0.55 + 0.35 * pulse)
+	if drop_view != null or _is_heal_reward() or _is_mana_reward():
+		return
+	# Recompensa ainda desconhecida: marcador discreto, sem antecipar cura, mana ou identidade de carta.
+	var pulse: float = 0.5 + 0.5 * sin(_age * 3.0) if UiTokens.motion_on() else 0.5
+	var color := Color(0.62, 0.85, 1.0, 0.35 + 0.15 * pulse)
+	draw_set_transform(MARKER_POSITION)
 	draw_colored_polygon(PackedVector2Array([Vector2(0, -12), Vector2(8, 0), Vector2(0, 12), Vector2(-8, 0)]), color)
-	draw_arc(Vector2.ZERO, 15.0 + 2.0 * pulse, 0.0, TAU, 20, Color(0.8, 0.95, 1.0, 0.5), 1.0)
+	draw_arc(Vector2.ZERO, 15.0 + 2.0 * pulse, 0.0, TAU, 20, Color(0.8, 0.95, 1.0, 0.25), 1.0)
 
 
 func _on_interact(body: Node2D) -> void:
@@ -126,11 +198,13 @@ func _show(text: String) -> void:
 	_toast = Label.new()
 	_toast.text = text
 	_toast.add_theme_font_size_override("font_size", 8)
-	_toast.position = Vector2(-60, -44)
+	_toast.position = MARKER_POSITION + Vector2(-60, -44)
 	_toast.size = Vector2(120, 12)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.z_index = 20
 	add_child(_toast)
+	if not UiTokens.motion_on():
+		return
 	var tween := create_tween()
-	tween.tween_property(_toast, "position:y", -64.0, 1.4)
+	tween.tween_property(_toast, "position:y", MARKER_POSITION.y - 64.0, 1.4)
 	tween.parallel().tween_property(_toast, "modulate:a", 0.0, 1.4)
