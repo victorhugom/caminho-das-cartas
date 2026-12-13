@@ -1,56 +1,71 @@
-# Integração artística V03 + props V02/V03 — relatório (2026-12-12)
+# Integração artística V03 + props V02/V03 — relatório (atualizado 2026-12-12)
 
-Branch `feature/art-v03-integration` (base `a41d754f`; HEAD ao iniciar `5aa8d8aa`). Nada foi enviado (`push`) nem mesclado.
-Baselines e goldens: **nenhum alterado**.
+Branch `feature/art-v03-integration` (base `a41d754f`). Commits locais: `37b2af01`, `5aa8d8aa`, `46ac9121` (props V02/V03 +
+etapa 3), `3d43a02d` (portal, tela final, consolidação de testes) e o commit de documentação deste relatório.
+Nada foi enviado (`push`) nem mesclado. **Baselines e goldens: nenhum alterado**, exceto a linha autorizada
+`life.orbit_key = "vida"` no golden das cartas originais.
+**Este material é uma CANDIDATA DE PLAYTEST, não uma release aprovada.**
 
 ## 1. Estado inicial e preservação
 Worktree com ~380 entradas de outras frentes (áudio, menu, `project.godot`, `levels/lobby.tscn`, `.import`, `.uid`).
-Todas preservadas: o commit seletivo usa só caminhos explícitos (lista em `paths_props.txt`, fora do repo).
+Todas preservadas: os commits usam só caminhos explícitos.
 
 ## 2. Pacotes aplicados
-| Pacote | SHA-256 conferido | Pendentes | Trocados | Reaplicação |
+| Pacote | SHA-256 | Pendentes | Trocados | Reaplicação |
 |---|---|---|---|---|
-| Artes complementares V03 (cartas/VFX/UI) | sim | 125 arquivos importados sem sobrescrever | — | — |
+| Artes complementares V03 (cartas/VFX/UI) | conferido | 125 arquivos importados sem sobrescrever | — | — |
 | Props V02 (corrupção + pedestal) | `402a9b0d…170f` | 104 | 104 | 104 já aplicados, 0 pendentes |
 | Props antigos V03 | `91898080…247a` | 70 (40 dependências OK) | 70 | 70 já aplicados, 0 pendentes |
 
-Backups e recibos: `D:\Dev\Gamedev\_tools\omdc-v03-props\backups\props_v02_…` e `props_legados_v03_…`.
-Sem conflitos; hashes e manifestos intactos. As 36 cópias regionais das árvores seguem a V03 (não restauradas).
+Backups/recibos: `D:\Dev\Gamedev\_tools\omdc-v03-props\backups\`. Sem conflitos. As 36 cópias regionais das árvores seguem a V03.
 
-## 3. Código e testes alterados (esta frente)
-`player/abilities/anim_fx.gd` (novo), `heal_effect.gd` (aura de cura), `fire_meteor.gd` (telegrafia V03 só quando o raio é 32;
-a Brasa, raio 24, mantém o anel procedural), `world/region_pedestal.gd` (V02), `player/upgrades/upgrade_catalog.gd`,
-`cards/defs/{life,ember,water_lance}.tres` (via `edit-card.ps1`), `tools/balance/data/catalog.json` (regenerado por
-`export-catalog.ps1`), `tests/test_art_v03.gd` (novo), `tests/test_upgrades.gd`, `tests/test_ui_components.gd`.
-Mecânicas, dano, custos, raridades e flags `experimental` **inalterados**.
+## 3. Estado por item (implementado / testado / pendente)
+| Item | Implementado | Testado | Pendente |
+|---|---|---|---|
+| Props V02 + V03 (174 caminhos) | sim | aplicador (hash), cenários em janela real, sem erro de motor | aprovação artística |
+| Corrupção V02 | sim (provisória) | capturas das 6 regiões | aprovação artística |
+| **Pedestais V03** | **sim — via `world/region_pedestal.gd` da V02, que já usa `assets/world/pedestais/*` e `pickups_v03/mana_estatico`** (correção: relatórios anteriores diziam "não ligados") | `test_card_drops`, `polish_card_drops` | aprovação artística; `mana_idle` animado não ligado ao pedestal |
+| Cura (aura) | sim (`anim_fx.gd`, `heal_effect.gd`) | `test_art_v03`, cenário `art_heal_aura` (aura visível, vida 3→6) | aprovação artística |
+| Telegrafia do meteoro | sim (só raio 32; Brasa mantém anel procedural) | `test_art_v03`, `ability_fire_meteor` | aprovação artística |
+| Portal V03 (saída da demo) | sim (`boss_encounter.gd`; nunca liga regiões, que seguem por pontes) | `test_art_v03`, cenário `art_portal_end` | aprovação artística |
+| Tela final | sim (`gui/demo_end.gd`, arte 3× exata) | cenário `art_portal_end` | aprovação artística |
+| Ultimate | atual mantida; candidata importada, **não ligada** | comparação visual em `ultimate_comparacao.png` | **decisão da direção** |
+| Faces/orbitais Vidinha, Brasa, Lança d'Água, upgrades | sim | testes de catálogo/arte | aprovação artística |
+| Pickups animados vida/mana, desbloqueio da esfera de mana | **não** (sem ponto de ligação encontrado) | — | **pendente de correção/decisão** |
+| Toast de upgrade (ícone legado) | não | — | pendente de correção |
 
 ## 4. Testes
-* `validate.ps1 -Mode Quick` (test_art_v03): check PASS, 8/8, engine PASS.
-* Suíte gdUnit completa: 903 casos, 0 erros, 6 falhas — **todas causadas pela arte de cartas (etapas 1–2), nenhuma pelos props V02/V03**:
-  3 × `catalog.json` desatualizado (regenerado), 2 × `test_ui_components` (descrevia a Vidinha sem face; atualizado),
-  1 × `test_original_cards_migration` (golden espera `life.orbit_key` vazio; hoje `vida`).
-* **Pendente de decisão:** o golden `tests/data/original_cards_golden.json` NÃO foi alterado. Enquanto não for aprovado, esse
-  teste falha de propósito.
-* Erro de motor `material null` em `void_chromatic.gd:186` (teste de decoração das dungeons, renderer dummy headless): não
-  relacionado à arte; registrar no backlog técnico.
-* `tools/m2_chromatic/test_recolor.py` (M2): NÃO EXECUTADO; usa referências do fluxo antigo e não é declarado aprovado.
-* Validação completa (`-Mode Full`/gate): NÃO EXECUTADA; os cenários exigem baselines que não existem/aguardam aprovação.
+* gdUnit completo: **904 casos, 0 erros, 0 falhas** (exit 101 = avisos de nós órfãos, igual ao checkout base).
+* `material null` em `void_chromatic.gd:186`: **preexistente** (318 ocorrências também em `5aa8d8aa`, antes da V02/V03).
+* `test_audio_hooks:58`: falha intermitente na suíte completa causada pelo meu teste de cura (som de dano real deixava a voz
+  ocupada). Reproduzida em par, corrigida (vida por atribuição direta), revalidada em par e na suíte completa.
+* **M2 `test_recolor.py`: 2 falhas, ambas `vegetation.png`** (`stale committed output` e `stale installed atlas`). Divergência
+  esperada: a V03 redesenhou a vegetação e o M2 compara com os hashes do fluxo antigo. **Goldens do M2 intactos; pendente de
+  aprovação específica.**
+* `-Mode Full`/gate G5–G6: **NÃO EXECUTADO** (cenários sem baseline aprovado: `NO-BASELINE`).
+* Lobby: `lobby_idle` e `lobby_walk` divergem do baseline (SSIM ≈ 0,27; estado igual, sem erro novo). Causa: props V03
+  redesenhados + `camera_zoom` removido em `levels/lobby.tscn` por outra frente. **Baseline não atualizado.**
 
-## 5. Validação visual (janela real)
-11 cenários rodaram sem erro de motor: regiões 01–06, `polish_card_drops`, `ability_fire_meteor`, `world_bridge_gate_01`,
-`boss_fight_region_06`, `world_encounter_r01`. Resultado do suite: `NO-BASELINE` (esses cenários nunca tiveram baseline aprovado).
-Capturas (45 PNGs): `D:\Dev\Gamedev\_tools\omdc-v03-props\capturas\`.
-Observações: paleta coerente de azul a vinho entre as regiões; contornos limpos, sem halo; pedestais atrás do Maguinho com o
-verso visível; ponte contínua; anel de telegrafia V03 no meteoro.
-**Não observado:** animação de cura (sem cenário), portal legado (fora de quadro), interiores das dungeons, baús/portões/alavancas
-em todos os estados, desempenho em combate intenso. Isto é inspeção por capturas, **não** aprovação artística.
+## 5. Validação em janela real (capturas, não aprovação artística)
+Rodaram sem erro de motor: regiões 01–06, pedestais, ponte, meteoro, encontro, 4 dungeons (decoração), 3 entradas, ida e volta,
+lobby, cura, portal, tela final. Evidências no Drive (pasta "OMDC - Evidências Arte V03") e em
+`D:\Dev\Gamedev\_tools\omdc-v03-props\capturas\`.
+**Desempenho** (janela real, vsync off, `perf-game.ps1`, 1 repetição): ocioso 0,77–0,87 ms médios; combate intenso (região 04,
+8 inimigos) 0,92 ms médio, p99 2,6 ms, 0 picos > 20 ms; textura 154 MB (era 150), sem piora frente às rodadas anteriores.
+**Não observado:** baús/alavancas/portões em todos os estados (não há cenário dedicado; grade e portas aparecem nas dungeons),
+contraste sob neblina medido, teste em aparelho Android.
 
-## 6. Decisões pendentes da direção
-1. Golden das originais (`life.orbit_key` = `vida`).
-2. Ultimate: manter a composição atual (88×132); o candidato 40×60 está importado, não ligado.
-3. Corrupção V02: aprovação artística provisória.
-4. Pedestais/portal/tela final V03 (`assets/world/pedestais`, `portal`, `assets/ui/tela_final`) importados, não ligados.
-5. Pickups animados e animação de desbloqueio da esfera de mana: importados, sem ponto de ligação encontrado.
-6. Toast de upgrade ainda usa o ícone legado.
+## 6. Builds (candidatas de playtest)
+* Desktop: `D:\Dev\Gamedev\_tools\omdc-playtest-art-v03\` (PCK + `Jogar.bat`; `check_export -Boot` passou: nenhum arquivo de
+  desenvolvimento, boot sem erro, 6 cartas, 9 regiões). Não há templates do Windows: o pacote roda com o Godot 4.7.2 instalado.
+* Android: `D:\Dev\Gamedev\_tools\omdc-export\O-Misterio-das-Cartas-Android-Playtest-art-v03.apk` (78,9 MB, debug assinado,
+  assinatura v2/v3 verificada). **Não instalado/testado em aparelho nem emulador.**
+* As builds vêm da árvore de trabalho e incluem alterações locais de outras frentes (áudio, lobby).
 
-Inventário: `art-pendencias.csv` (colunas de produção/importação/integração/validação).
+## 7. Decisões pendentes da direção
+1. Ultimate: manter a atual (88×132) ou adotar a candidata (40×60).
+2. Corrupção V02 (provisória) e demais artes: aprovação artística.
+3. Divergência M2 da vegetação; baselines do lobby e dos cenários novos.
+4. Pickups animados / desbloqueio da esfera de mana: onde ligar.
+
+Inventário: `art-pendencias.csv`.
