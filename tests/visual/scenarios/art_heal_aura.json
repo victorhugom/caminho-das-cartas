@@ -1,0 +1,32 @@
+{
+  "name": "art_heal_aura",
+  "description": "Art V03: the life card is cast on a wounded player in the generic arena; the heal aura (cura_v01, 8 frames at 16 FPS) must play at the player while the heal happens. Frames are evidence for the art review.",
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "seed": 4425,
+  "window": [960, 540],
+  "fps": 30,
+  "frames": 90,
+  "user_data": {"max_health": 9},
+  "inputs": [
+    {"op": "call", "frame": 2, "node": "Player", "method": "debug_card_arena", "args": ["life"]},
+    {"op": "call", "frame": 10, "node": "Player", "method": "debug_set_hp", "args": [3]},
+    {"op": "call", "frame": 12, "node": "Player", "method": "debug_set_mana", "args": [30]},
+    {"op": "key", "frame": 30, "keycode": 50, "pressed": true},
+    {"op": "key", "frame": 31, "keycode": 50, "pressed": false}
+  ],
+  "snapshots": [
+    {"frame": 28, "name": "a_wounded_before"},
+    {"frame": 33, "name": "b_aura_start"},
+    {"frame": 36, "name": "c_aura_mid"},
+    {"frame": 39, "name": "d_aura_late"},
+    {"frame": 60, "name": "e_after"}
+  ],
+  "probes": [
+    {"name": "casts", "node": "Player", "prop": "abilities_cast"},
+    {"name": "ability", "node": "Player", "prop": "last_ability"}
+  ],
+  "expect": [
+    {"name": "one cast of the life card", "probe": "casts", "final": "1"},
+    {"no_errors": true}
+  ]
+}

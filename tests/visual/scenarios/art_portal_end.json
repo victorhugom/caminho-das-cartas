@@ -1,0 +1,29 @@
+{
+  "name": "art_portal_end",
+  "description": "Art V03: the legacy-exit portal (96x96, base fixed, 3 energy frames) of region 06 shown next to the player, then the end-of-demo screen (3x art, text on the free left half). Evidence for the art review; the real flow is covered by boss_fight_region_06.",
+  "scene": "res://levels/world/region_06_encontro.tscn",
+  "seed": 4426,
+  "window": [960, 540],
+  "fps": 30,
+  "frames": 170,
+  "user_data": {"max_health": 9},
+  "inputs": [
+    {"op": "set", "frame": 2, "node": "Player", "prop": "global_position", "value": "Vector2(800, 310)"},
+    {"op": "call", "frame": 6, "node": "BossEncounter", "method": "_make_portal", "args": []},
+    {"op": "call", "frame": 60, "node": "BossEncounter", "method": "end_demo", "args": []}
+  ],
+  "snapshots": [
+    {"frame": 20, "name": "a_portal_frame_a"},
+    {"frame": 26, "name": "b_portal_frame_b"},
+    {"frame": 32, "name": "c_portal_frame_c"},
+    {"frame": 75, "name": "d_end_screen_fading"},
+    {"frame": 160, "name": "e_end_screen_final"}
+  ],
+  "probes": [
+    {"name": "ended", "node": "BossEncounter", "prop": "ended"}
+  ],
+  "expect": [
+    {"name": "the demo ends through the portal flow", "probe": "ended", "final": "true"},
+    {"no_errors": true}
+  ]
+}

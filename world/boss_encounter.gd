@@ -3,6 +3,12 @@ extends Node
 
 const INTERACTABLE_SCENE := preload("res://interactable/interactable.tscn")
 const BLUE_LIGHT := preload("res://assets/lights/lbluelight.png")
+const PORTAL_ART := [
+	preload("res://assets/world/portal/portal_mundos_ativo_01_96.png"),
+	preload("res://assets/world/portal/portal_mundos_ativo_02_96.png"),
+	preload("res://assets/world/portal/portal_mundos_ativo_03_96.png"),
+]
+const PORTAL_FPS := 6.0
 ## O encontro com a Sombra na regiao 06 (Sprint 10): apresentacao, chefe, derrota, purificacao, INTEGRACAO da sombra
 ## (o Maguinho nao a destroi), desbloqueio da Ultimate, prova opcional da transformacao, portal para o Mundo da Terra
 ## e encerramento da demo. Conduzido por este no (que sobrevive ao chefe) e guardado em RunState.world.claimed:
@@ -411,33 +417,28 @@ func debug_defeat() -> bool:
 	return true
 
 
-## Marca do portal desenhada em codigo (sem arte nova): a arte definitiva e um pedido a direcao de arte.
+## Portal para o Mundo da Terra: arte V03 (96x96, base fixa, 3 quadros de energia). E a saida da demo, nunca uma
+## ligacao entre regioes (essas sao pontes). O brilho azul e a interacao seguem os mesmos.
 class _PortalMark:
 	extends Node2D
-	var _age := 0.0
+	var sprite: AnimatedSprite2D
 
 	func _ready() -> void:
 		z_index = 1
+		var frames := SpriteFrames.new()
+		frames.add_animation(&"ativo")
+		frames.set_animation_speed(&"ativo", PORTAL_FPS)
+		frames.set_animation_loop(&"ativo", true)
+		for tex: Texture2D in PORTAL_ART:
+			frames.add_frame(&"ativo", tex)
+		sprite = AnimatedSprite2D.new()
+		sprite.name = "PortalArt"
+		sprite.sprite_frames = frames
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(sprite)
+		sprite.play(&"ativo")
 		var light := PointLight2D.new()
 		light.texture = BLUE_LIGHT
 		light.energy = 0.9
 		light.texture_scale = 0.9
 		add_child(light)
-
-	func _process(delta: float) -> void:
-		_age += delta
-		queue_redraw()
-
-	func _draw() -> void:
-		for i in 3:
-			var radius := 26.0 + 9.0 * i + 3.0 * sin(_age * 2.0 + i)
-			draw_arc(
-				Vector2.ZERO,
-				radius,
-				_age * (1.0 + i * 0.4),
-				_age * (1.0 + i * 0.4) + TAU * 0.78,
-				28,
-				Color(0.62, 0.9, 1.0, 0.85 - 0.2 * i),
-				2.0
-			)
-		draw_circle(Vector2.ZERO, 14.0 + 2.0 * sin(_age * 3.0), Color(0.85, 0.97, 1.0, 0.55))

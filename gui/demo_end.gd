@@ -5,6 +5,7 @@ extends CanvasLayer
 
 signal back_pressed
 
+const ART := preload("res://assets/ui/tela_final/vazio_conclusao_demo_1152x648.png")  # 3x exato de 384x216
 const TITLE := "FIM DA DEMONSTRAÇÃO"
 const BODY := (
 	"O Maguinho não destruiu a sombra: aprendeu a carregá-la.\n" + "Adiante, o portal se abre para o Mundo da Terra."
@@ -20,9 +21,22 @@ func _ready() -> void:
 	dim.color = Color(0.0, 0.0, 0.04, 0.0)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
+	var art := TextureRect.new()  # a arte entrega a metade esquerda livre para titulo e botao
+	art.name = "EndArt"
+	art.texture = ART
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.modulate.a = 0.0
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(art)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	box.name = "EndBox"
+	box.anchor_left = 0.04
+	box.anchor_right = 0.46
+	box.anchor_top = 0.5
+	box.anchor_bottom = 0.5
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	box.add_theme_constant_override("separation", 18)
 	box.modulate.a = 0.0
@@ -41,7 +55,8 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	var tween := create_tween()
-	tween.tween_property(dim, "color:a", 0.92, 1.2)
+	tween.tween_property(dim, "color:a", 0.92, 0.6)
+	tween.parallel().tween_property(art, "modulate:a", 1.0, 1.6).set_delay(0.4)
 	tween.parallel().tween_property(box, "modulate:a", 1.0, 1.6)
 
 

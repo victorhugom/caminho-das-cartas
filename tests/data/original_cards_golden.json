@@ -132,7 +132,7 @@
 			},
 			"kind": "projectile"
 		},
-		"orbit_key": "",
+		"orbit_key": "vida",
 		"placeholder": false,
 		"rarity": 0,
 		"sheet_dir": "",

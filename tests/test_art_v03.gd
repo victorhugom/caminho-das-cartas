@@ -147,7 +147,7 @@ func test_the_heal_card_plays_the_aura_once_with_the_life_and_never_at_full_heal
 	assert_int(_auras()).is_equal(0)
 	player.press_slot(0)  # full health: refused, nothing is spent and nothing plays
 	assert_int(_auras()).is_equal(0)
-	player.health.apply_damage(2, null)
+	player.health.current_health = player.health.max_health - 2  # no hurt cue (keeps audio free)
 	var before := player.health.current_health
 	assert_bool(player.press_slot(0)).is_true()
 	assert_int(player.health.current_health).is_greater(before)  # the grant is the same as before the art
@@ -168,3 +168,14 @@ func _aura() -> AnimFx:
 		if child is AnimFx:
 			return child
 	return null
+
+
+# ---- portal and final screen ----
+
+
+func test_the_portal_and_the_final_screen_use_the_delivered_art_at_its_native_scale() -> void:
+	assert_int(BossEncounter.PORTAL_ART.size()).is_equal(3)
+	for tex: Texture2D in BossEncounter.PORTAL_ART:
+		assert_vector(tex.get_size()).is_equal(Vector2(96, 96))
+	var end_art: Texture2D = DemoEnd.ART
+	assert_vector(end_art.get_size()).is_equal(Vector2(1152, 648))  # exactly 3x the 384x216 source: no resampling
