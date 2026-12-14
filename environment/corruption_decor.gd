@@ -12,7 +12,10 @@ extends Node2D
 ## arvores e arcos so se o perfil pedir, e sempre em baixa quantidade.
 
 const DIR := "res://assets/environment/corruption/%s/%s"
+const RIM_DIR := "res://assets/dungeons/%s/props/"
 const MAX_DECOR := 480
+const MAX_RIM := 160
+const RIM_BRIDGE_CLEAR_CELLS := 4  # cabeceira da ponte livre: nada de borda a menos de 4 celulas dela
 const CLEAR_RADIUS := 72.0
 const MARGIN_CELLS := 1
 ## tipo -> {files, flat (true = rasteiro), frames (hframes de planta), weight, natural (vegetacao: sem corrupcao)}
@@ -26,6 +29,13 @@ const KINDS := {
 	&"plant": {"files": ["planta_original_4frames.png"], "flat": false, "frames": 4, "weight": 1.4, "natural": true},
 	&"tree": {"files": ["arvore_original.png"], "flat": false, "weight": 0.12, "natural": true},
 	&"arch": {"files": ["arco_raizes.png"], "flat": false, "weight": 0.1},
+	# Acabamento das bordas (Mapa Vazio V03): fragmentos de ruina com os props NATIVOS das dungeons (`rim_style` do perfil
+	# escolhe a pasta). "dir" + "outside": ficam FORA da borda da ilha (vazio), nunca no piso andavel.
+	&"rim_rubble": {"dir": RIM_DIR, "files": ["entulho.png"], "flat": false, "weight": 2.0, "outside": true},
+	&"rim_merlon": {"dir": RIM_DIR, "files": ["ameia.png"], "flat": false, "weight": 1.2, "outside": true},
+	&"rim_wall": {"dir": RIM_DIR, "files": ["ruina_parede.png"], "flat": false, "weight": 0.9, "outside": true},
+	&"rim_obelisk": {"dir": RIM_DIR, "files": ["obelisco.png"], "flat": false, "weight": 0.35, "outside": true},
+	&"rim_arch": {"dir": RIM_DIR, "files": ["arco_passagem.png"], "flat": false, "weight": 0.22, "outside": true},
 }
 ## camadas de chao (viram z -2) / camadas que contam como "ocupado" ou "caminho"
 const GROUND_LAYERS: Array[String] = ["BG", "Ground", "Grass", "Floor"]
@@ -37,6 +47,7 @@ var _flat: Node2D
 var _standing: Array[Node] = []
 var _level: Node2D
 var _seed := 1
+var _style := ""
 
 
 ## Desenha para `profile`. Chamar de novo reconstroi (troca de perfil).
@@ -44,7 +55,16 @@ func build(level: Node2D, profile: EnvironmentProfile, seed_value := 1) -> void:
 	clear()
 	_level = level
 	_seed = seed_value
-	if profile == null or profile.props.is_empty():
+	if profile == null:
+		return
+	_style = profile.rim_style
+	_build_scatter(level, profile)
+	if profile.rim_density > 0.0 and not profile.rim_props.is_empty():
+		_build_rim(level, profile)
+
+
+func _build_scatter(level: Node2D, profile: EnvironmentProfile) -> void:
+	if profile.props.is_empty():
 		return
 	var natural_mode := profile.natural_density >= 0.0
 	# legado (natural_density < 0): um saco so, tudo escala com a corrupcao. Novo: vegetacao natural independente.
@@ -55,15 +75,7 @@ func build(level: Node2D, profile: EnvironmentProfile, seed_value := 1) -> void:
 	var ground := _ground_layer(level)
 	if ground == null:
 		return
-	if _flat == null:
-		_flat = Node2D.new()
-		_flat.name = "FlatDecor"
-		_flat.z_index = -1
-		add_child(_flat)
-		for layer_name in GROUND_LAYERS:
-			var layer := level.get_node_or_null(layer_name) as CanvasItem
-			if layer != null:
-				layer.z_index = -2  # em memoria: o chao fica abaixo da decoracao rasteira
+	_ensure_flat(level)
 	var cells := _free_cells(level, ground)
 	if not natural_mode:
 		count = _scatter(ground, cells, _weighted_bag(profile.props), corrupt_level, profile.corruption_region, null)
@@ -85,7 +97,13 @@ func _scatter(
 	ground: TileMapLayer, cells: Array[Vector2i], bag: Array[StringName], level: float, region: String, used: Variant
 ) -> int:
 	var per_cell := level / 9.8  # 100x100 px ~ 9,8 celulas de 32 px
-	var budget := mini(roundi(cells.size() * per_cell), MAX_DECOR)
+	return _scatter_budget(ground, cells, bag, mini(roundi(cells.size() * per_cell), MAX_DECOR), region, used)
+
+
+## Espalha ate `budget` decoracoes de `bag` sobre `cells` (espacamento irregular, deterministico).
+func _scatter_budget(
+	ground: TileMapLayer, cells: Array[Vector2i], bag: Array[StringName], budget: int, region: String, used: Variant
+) -> int:
 	if bag.is_empty() or budget <= 0:
 		return 0
 	var step := maxf(1.0, float(cells.size()) / float(budget))
@@ -102,6 +120,79 @@ func _scatter(
 				(used as Dictionary)[cell] = true
 		cursor += step * (0.7 + 0.6 * float((h >> 8) % 100) / 100.0)  # espacamento irregular, nunca em grade
 	return made
+
+
+func _ensure_flat(level: Node2D) -> void:
+	if _flat != null:
+		return
+	_flat = Node2D.new()
+	_flat.name = "FlatDecor"
+	_flat.z_index = -1
+	add_child(_flat)
+	for layer_name in GROUND_LAYERS:
+		var layer := level.get_node_or_null(layer_name) as CanvasItem
+		if layer != null:
+			layer.z_index = -2  # em memoria: o chao fica abaixo da decoracao rasteira
+
+
+## Acabamento das bordas (so visual): tipos `outside` nas celulas VAZIAS coladas na borda; os demais tipos, na faixa
+## interna de 1 celula da borda (ja filtrada por obstaculos/props do mapa). Longe das cabeceiras das pontes; o centro
+## da ilha nunca recebe nada daqui.
+func _build_rim(level: Node2D, profile: EnvironmentProfile) -> void:
+	var ground := _ground_layer(level)
+	if ground == null:
+		return
+	_ensure_flat(level)
+	var floor_cells := {}
+	for cell in ground.get_used_cells():
+		floor_cells[cell] = true
+	var no_decor: Dictionary = level.get_meta("no_decor_cells", {})
+	var outer: Array[Vector2i] = []
+	var edge := {}
+	var seen := {}
+	for cell: Vector2i in floor_cells:
+		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + dir
+			if floor_cells.has(next):
+				continue
+			edge[cell] = true
+			if not seen.has(next) and not _near_bridge(next, no_decor):
+				seen[next] = true
+				outer.append(next)
+	outer.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.x < b.x or (a.x == b.x and a.y < b.y))
+	var inner: Array[Vector2i] = []
+	for cell in _free_cells(level, ground):
+		if edge.has(cell) and not _near_bridge(cell, no_decor):
+			inner.append(cell)
+	var outside_bag: Array[StringName] = []
+	var inside_bag: Array[StringName] = []
+	for kind in profile.rim_props:
+		if not KINDS.has(kind):
+			continue
+		(outside_bag if KINDS[kind].has("outside") else inside_bag).append(kind)
+	var per_cell := profile.rim_density / 3.125  # 100 px de borda ~ 3,125 celulas de 32 px
+	var made := _scatter_budget(
+		ground, outer, _weighted_bag(outside_bag), mini(roundi(outer.size() * per_cell), MAX_RIM), "", null
+	)
+	made += _scatter_budget(
+		ground,
+		inner,
+		_weighted_bag(inside_bag),
+		mini(roundi(inner.size() * per_cell), MAX_RIM),
+		profile.corruption_region,
+		null
+	)
+	count += made
+
+
+func _near_bridge(cell: Vector2i, no_decor: Dictionary) -> bool:
+	if no_decor.is_empty():
+		return false
+	for dx in range(-RIM_BRIDGE_CLEAR_CELLS, RIM_BRIDGE_CLEAR_CELLS + 1):
+		for dy in range(-RIM_BRIDGE_CLEAR_CELLS, RIM_BRIDGE_CLEAR_CELLS + 1):
+			if no_decor.has(cell + Vector2i(dx, dy)):
+				return true
+	return false
 
 
 func clear() -> void:
@@ -220,6 +311,8 @@ func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, regi
 	var info: Dictionary = KINDS[kind]
 	var files: Array = info["files"]
 	var path := DIR % [region, files[(h >> 4) % files.size()]]
+	if info.has("dir"):
+		path = (info["dir"] as String) % _style + str(files[(h >> 4) % files.size()])
 	var texture := load(path) as Texture2D
 	if texture == null:
 		return false

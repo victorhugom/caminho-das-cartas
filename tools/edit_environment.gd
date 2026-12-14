@@ -93,7 +93,7 @@ func _set_all(profile: EnvironmentProfile, values: Dictionary) -> Array[String]:
 			value = int(raw)
 		elif current is float:
 			value = float(raw)
-		elif key == "props":
+		elif key == "props" or key == "rim_props":
 			var list: Array[StringName] = []
 			for item in raw:
 				list.append(StringName(str(item)))

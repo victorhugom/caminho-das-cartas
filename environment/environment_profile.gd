@@ -55,6 +55,15 @@ extends Resource
 ## a corrupcao); as regioes 02-06 seguem assim para o desenho aprovado nao mudar.
 @export_range(-1.0, 4.0) var natural_density := -1.0
 
+@export_group("Bordas")
+## Acabamento das bordas das ilhas (so visual, sem colisao): fragmentos de ruina FORA da borda e, para os tipos de
+## corrupcao listados, na faixa interna da borda. 0 = desligado (legado). Unidade: pecas por 100 px de borda.
+@export_range(0.0, 6.0) var rim_density := 0.0
+## pasta de props de dungeon usada nos fragmentos: "castelinho", "alcapao" ou "fortaleza" (assets/dungeons/<x>/props/)
+@export var rim_style := ""
+## tipos de CorruptionDecor.KINDS: `rim_*` (arquitetura, fora da borda) e/ou corrupcao/vegetacao (faixa interna)
+@export var rim_props: Array[StringName] = []
+
 @export_group("Particulas")
 @export_range(0, 60) var particle_count := 18
 @export var particle_color := Color(0.62, 0.86, 0.9, 0.55)
@@ -73,6 +82,9 @@ static func blend_into(out: EnvironmentProfile, a: EnvironmentProfile, b: Enviro
 	out.fog_enabled = b.fog_enabled
 	out.corruption_region = source.corruption_region
 	out.props = source.props
+	out.rim_density = source.rim_density  # bordas: discretas (refazem a decoracao, nao se interpolam)
+	out.rim_style = source.rim_style
+	out.rim_props = source.rim_props
 	out.ambient_color = a.ambient_color.lerp(b.ambient_color, t)
 	out.sky_space = a.sky_space.lerp(b.sky_space, t)
 	out.sky_nebula = a.sky_nebula.lerp(b.sky_nebula, t)
@@ -115,4 +127,11 @@ func problems() -> Array[String]:
 	for kind in props:
 		if not CorruptionDecor.KINDS.has(kind):
 			out.append("tipo de prop desconhecido: %s" % kind)
+	for kind in rim_props:
+		if not CorruptionDecor.KINDS.has(kind):
+			out.append("tipo de borda desconhecido: %s" % kind)
+		elif CorruptionDecor.KINDS[kind].has("dir") and not DirAccess.dir_exists_absolute(
+			(CorruptionDecor.KINDS[kind]["dir"] as String) % rim_style
+		):
+			out.append("rim_style sem props de dungeon: '%s'" % rim_style)
 	return out

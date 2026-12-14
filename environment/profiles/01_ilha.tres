@@ -20,4 +20,7 @@ light_scale = 3.5
 props = Array[StringName]([&"roots", &"plant"])
 decor_density = 0.5
 natural_density = 0.6
+rim_density = 1.0
+rim_style = "castelinho"
+rim_props = Array[StringName]([&"rim_rubble", &"rim_merlon"])
 particle_color = Color(0.47058824, 0.7882353, 0.77254903, 0.5647059)

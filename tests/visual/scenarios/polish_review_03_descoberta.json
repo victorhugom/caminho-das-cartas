@@ -1,0 +1,125 @@
+{
+    "name":  "polish_review_03_descoberta",
+    "description":  "Revisao do acabamento das bordas (Mapa Vazio V03, rodada de polimento): mesma ilha sem borda (antes), com borda sem nevoa (composicao) e com borda e nevoa normal. O gancho que desliga a nevoa e so de captura; o jogo mantem a nevoa.",
+    "seed":  7100,
+    "frames":  72,
+    "scene":  "res://levels/world/region_03_descoberta.tscn",
+    "window":  [
+                   960,
+                   540
+               ],
+    "fps":  30,
+    "user_data":  {
+                      "max_health":  9
+                  },
+    "inputs":  [
+                   {
+                       "op":  "set",
+                       "frame":  2,
+                       "node":  "Player",
+                       "prop":  "global_position",
+                       "value":  "Vector2(608, 544)"
+                   },
+                   {
+                       "op":  "set",
+                       "frame":  3,
+                       "node":  "/root/Globals",
+                       "prop":  "camera_zoom",
+                       "value":  "0.4"
+                   },
+                   {
+                       "op":  "call",
+                       "frame":  4,
+                       "node":  "EnvironmentController",
+                       "method":  "debug_switches",
+                       "args":  [
+                                    false,
+                                    1,
+                                    true,
+                                    true
+                                ]
+                   },
+                   {
+                       "op":  "set",
+                       "frame":  5,
+                       "node":  "EnvironmentController",
+                       "prop":  "live:rim_density",
+                       "value":  "0.0"
+                   },
+                   {
+                       "op":  "call",
+                       "frame":  6,
+                       "node":  "EnvironmentController",
+                       "method":  "_rebuild_decor",
+                       "args":  [
+
+                                ]
+                   },
+                   {
+                       "op":  "set",
+                       "frame":  26,
+                       "node":  "EnvironmentController",
+                       "prop":  "live:rim_density",
+                       "value":  "1.5"
+                   },
+                   {
+                       "op":  "call",
+                       "frame":  27,
+                       "node":  "EnvironmentController",
+                       "method":  "_rebuild_decor",
+                       "args":  [
+
+                                ]
+                   },
+                   {
+                       "op":  "call",
+                       "frame":  28,
+                       "node":  "EnvironmentController",
+                       "method":  "debug_switches",
+                       "args":  [
+                                    false,
+                                    1,
+                                    true,
+                                    true
+                                ]
+                   },
+                   {
+                       "op":  "call",
+                       "frame":  48,
+                       "node":  "EnvironmentController",
+                       "method":  "debug_switches",
+                       "args":  [
+                                    true,
+                                    1,
+                                    true,
+                                    true
+                                ]
+                   }
+               ],
+    "snapshots":  [
+                      {
+                          "frame":  20,
+                          "name":  "a_antes_sem_nevoa"
+                      },
+                      {
+                          "frame":  44,
+                          "name":  "b_depois_sem_nevoa"
+                      },
+                      {
+                          "frame":  68,
+                          "name":  "c_depois_com_nevoa"
+                      }
+                  ],
+    "probes":  [
+                   {
+                       "name":  "decor",
+                       "node":  "EnvironmentController",
+                       "prop":  "decor_count"
+                   }
+               ],
+    "expect":  [
+                   {
+                       "no_errors":  true
+                   }
+               ]
+}
