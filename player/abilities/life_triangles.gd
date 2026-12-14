@@ -11,6 +11,8 @@ const EMPTY := preload("res://assets/gui/hud_leque_v01/vida/vazia_14x14.png")
 
 @export var health: Health:
 	set(value):
+		if health != null and health.health_changed.is_connected(update_hearts):
+			health.health_changed.disconnect(update_hearts)  # a transformation swaps the Health: never listen to two
 		health = value
 		health.health_changed.connect(update_hearts)
 		set_max_hearts(health.max_health)

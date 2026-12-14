@@ -220,3 +220,16 @@ func test_no_part_of_the_fan_hud_intercepts_the_mouse() -> void:
 	var wings: HudBase = auto_free(HudBase.new())
 	add_child(wings)
 	assert_bool(_all_ignore_mouse(wings)).is_true()
+
+
+func test_life_triangles_listen_to_one_health_at_a_time() -> void:
+	var bar := _bar(9)
+	var first := bar.health
+	var second: Health = auto_free(Health.new())
+	second.max_health = 6
+	add_child(second)
+	bar.health = second  # the transformation hands the bar to another Health
+	assert_bool(first.health_changed.is_connected(bar.update_hearts)).is_false()
+	bar.health = second  # and re-assigning the same one never connects twice (no engine error)
+	assert_int(second.health_changed.get_connections().size()).is_equal(1)
+	assert_int(bar.get_child_count()).is_equal(2)
