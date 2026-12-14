@@ -15,6 +15,7 @@ const SEAM_TILES := 10  # distancia da cabeceira (borda da ilha) ate a costura
 const MODULE_TILES := 5
 const ARRIVAL_BACK := 2.0  # tiles em direcao a ilha, a partir da costura
 const GATE_COLOR := Color(0.62, 0.3, 0.95, 0.42)
+const GLOW_TEXTURE := preload("res://assets/environment/atmosphere/luz_radial_128.png")
 const TEX_VERTICAL := preload("res://assets/world/bridges/ponte_vertical.png")
 const TEX_HORIZONTAL := preload("res://assets/world/bridges/ponte_horizontal.png")
 
@@ -73,6 +74,7 @@ func arrival_position() -> Vector2:
 
 func _ready() -> void:
 	z_index = -1  # sobre o chao (z -2), sob o jogador e os props
+	_build_glow()
 	y_sort_enabled = false
 	_build_art()
 	_build_gate()
@@ -82,6 +84,19 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_grace = maxf(_grace - delta, 0.0)
+
+
+## Luz fria e discreta na cabeceira (Mapa Vazio V03: a ponte tem de ser lida dentro da nevoa). So visual.
+func _build_glow() -> void:
+	var glow := PointLight2D.new()
+	glow.name = "HeadGlow"
+	glow.texture = GLOW_TEXTURE
+	glow.color = Color("#9fb8e8")
+	glow.energy = 0.32
+	glow.texture_scale = 1.8
+	glow.shadow_enabled = false
+	glow.position = axis_point(1.5)
+	add_child(glow)
 
 
 func _build_art() -> void:

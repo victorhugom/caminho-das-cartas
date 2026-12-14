@@ -12,6 +12,13 @@ extends Node2D
 
 const DOOR_SCENE := preload("res://props/door.tscn")
 const RETURN_DROP := 44.0  # px ao sul da soleira: fora da base e dos degraus, em piso livre
+const GLOW_TEXTURE := preload("res://assets/environment/atmosphere/luz_radial_128.png")
+## brilho da porta por identidade (so visual; destaca a entrada na nevoa sem mudar colisao nem acesso)
+const GLOW_COLOR := {
+	"castelinho": Color("#8fc4ff"),
+	"alcapao": Color("#d27ad8"),
+	"fortaleza": Color("#e0806f"),
+}
 
 var sprite: Sprite2D
 var body: StaticBody2D
@@ -51,6 +58,22 @@ func _ready() -> void:
 		body.add_child(shape)
 	if dungeon_scene != "":
 		_build_door()
+	_build_glow(data)
+
+
+## Luz local discreta no vao de acesso (Mapa Vazio V03: a entrada tem de ser lida a distancia, dentro da nevoa).
+func _build_glow(data: Dictionary) -> void:
+	var door_rect: Rect2 = data["door"]
+	var glow := PointLight2D.new()
+	glow.name = "EntranceGlow"
+	glow.texture = GLOW_TEXTURE
+	glow.color = GLOW_COLOR.get(identity, Color("#8fc4ff"))
+	glow.energy = 0.45
+	glow.texture_scale = 2.6
+	glow.shadow_enabled = false
+	var base_y: float = data["base_y"]
+	glow.position = Vector2(door_rect.get_center().x - sprite.texture.get_width() / 2.0, door_rect.end.y - base_y - 10.0)
+	add_child(glow)
 
 
 func _build_door() -> void:
