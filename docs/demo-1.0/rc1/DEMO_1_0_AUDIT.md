@@ -57,3 +57,15 @@ Legenda de estado: **P**lanejado · **I**mplementado · **T**estado (automático
 ## 6. Testes não executados (NOT RUN)
 
 Playtest humano; Android em aparelho/emulador; `gate.ps1` completo e aprovação de baselines; região quente/corrompida; audição de áudio; mutação. (Suíte gdUnit completa **pós-correção: 924/924, 0 falhas**, 173 órfãos em suítes de mundo/dungeon — exit 101 por órfãos, pré-existente.)
+
+## 7. Atualização pós-aprovação (fechamento)
+* **Re-entrada pós-fim (P1, documentado, sem correção):** `DemoEnd` pausa o jogo e só oferece "Voltar ao início" (`gui/.../DemoEnd`: `change_scene_to_packed(loading_screen)`); não há caminho do jogador de volta à região 06→05 após o fim. Antes do fim, o jogador pode voltar normalmente (a ponte reabre em `_on_boss_defeated`). Logo as 4 falhas do piloto só ocorrem porque o piloto remove a tela final e continua jogando → não é softlock nem quebra de progressão acessível. Testes não alterados.
+* **Diffs não commitados auditados** (backup integral em `D:\Dev\Gamedev\_tools\backups\editor-reserialization-2026-12-14\`):
+  | Arquivo | Natureza | Ação |
+  |---|---|---|
+  | 21 `.import` | só chaves novas do formato 4.8 (`uastc`, `rdo`, `channel_remap`…); nenhuma opção existente mudou | restaurados (reformatação) |
+  | `xama_sprite_frames.tres` | reserialização (uid adicionado, ids de ext_resource, `duration`); 1046 linhas | restaurado |
+  | `project.godot` | `features` 4.7→4.8; `Shaker` uid→caminho; plugin `godot_mcp` ligado (ferramental local); mapa de input **idêntico** (comparado sem espaços); `orientation=0` removido = **valor padrão do Godot (paisagem)**, sem efeito funcional | restaurado; Android continua paisagem |
+  | `levels/lobby.tscn` | (a) **`camera_zoom = 2.5` removido** → o script `level.gd` tem padrão 2, então o Lobby passaria de 2,5 para 2 (**mudança funcional**); (b) `only_exit/requires_key/required_quantity = null` em `DoorMain` (artefato; o script espera bool/int) | **MANTIDO modificado, não commitado — decisão sua**: o zoom 2.5 foi mudança intencional sua? Se não, `git restore levels/lobby.tscn`. |
+* **Build reproduzível:** `git archive HEAD` (19021bf6, só docs diferem de 77b4aa2e) → `omdc-testbed-clean` + apenas o `export_presets.cfg` local (por desenho não versionado) → `check_export -Boot` PASS (CATALOG 6, WORLD 9, REGION 9, sem arquivos de dev). PCK limpo SHA-256 `BF043D0798BCDAE38375F2FCD3E58EB93F376AD1571668CAE096A554CE3683FB`. Nenhum arquivo local não versionado além do preset foi necessário. Esse PCK usa o Lobby commitado (zoom 2.5). APK limpo e exportação definitiva: após o seu veredito sobre o lobby e a validação final.
+* Novos: `PROPOSTA_CAMADA_ARTISTICA.md`, `DEMO_1_0_PLAYTEST_CHECKLIST.md`, `AUDIO_LICENSE_INVENTORY.csv` (148 arquivos, todas as licenças NÃO VERIFICADAS).
