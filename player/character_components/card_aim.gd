@@ -251,14 +251,18 @@ func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 	if world == null or obstacle_mask == 0:
 		return shot
 	var space := world.direct_space_state
-	# Where does the path start? Normally at the orbit centre. A tall wall collider can contain the centre itself
-	# (standing right below it): then it starts at the body anchor (the feet), so shooting AWAY still works.
+	# Where does the path start? Normally at the orbit centre. A wall collider can contain the centre itself (the
+	# player stands flush under a wall whose collider reaches chest height, RC2 playtest): then the WHOLE shot is
+	# solved from the body anchor (the feet side), not just its ray, so shooting AWAY from the wall still works.
 	var anchor := center
 	var point := PhysicsPointQueryParameters2D.new()
 	point.position = center
 	point.collision_mask = obstacle_mask
 	if not space.intersect_point(point, 1).is_empty():
-		anchor += body_anchor_offset
+		anchor = _first_clear_below(space, center) + Vector2(0.0, projectile_half_width + wall_margin + 0.5)
+		center = anchor
+		tip = center + shot.direction * tip_distance
+		shot.origin = tip
 	if _spawn_clear(space, anchor, center, shot.direction, tip_distance, TIP_MARGIN):
 		return shot
 	# The tip is not a legal birth place. Look for the largest distance (card tip first, then closer) at which the
@@ -285,6 +289,19 @@ func solve_shot(forced_direction := Vector2.ZERO) -> AimShot:
 	shot.origin = center + shot.direction * low
 	shot.pulled_back = true
 	return shot
+
+
+## The first point straight below `from` that is outside every obstacle (the face of the wall the player is flush
+## under), at most `body_anchor_offset.y + 10` px down; the full offset when none is found.
+func _first_clear_below(space: PhysicsDirectSpaceState2D, from: Vector2) -> Vector2:
+	var limit := int(body_anchor_offset.y) + 10
+	var query := PhysicsPointQueryParameters2D.new()
+	query.collision_mask = obstacle_mask
+	for step in range(1, limit + 1):
+		query.position = from + Vector2(0.0, step)
+		if space.intersect_point(query, 1).is_empty():
+			return query.position
+	return from + body_anchor_offset
 
 
 ## Can a projectile be born `distance` along `direction` from the orbit centre? Two conditions, both against the real

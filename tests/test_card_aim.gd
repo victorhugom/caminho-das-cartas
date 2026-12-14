@@ -237,23 +237,27 @@ func test_point_blank_wall_blocks_the_shot() -> void:
 	assert_bool(aim.solve_shot().ok).is_false()
 
 
-func test_pivot_inside_a_tall_collider_blocks_toward_the_wall_but_not_away_from_it() -> void:
+func test_pivot_inside_a_tall_collider_blocks_toward_the_wall_only() -> void:
 	# standing right below a tall wall: the collider spans from 47 px above the pivot to 9 px below it (the player's own
 	# collision capsule ends 11 px below the pivot, so this is as close as a wall can get), so it contains the pivot
-	# while the feet are free
+	# while the feet are free. RC2 (human playtest): every direction that is FREE must fire, sideways included (it used
+	# to be blocked "along the wall"); only the shot INTO the wall stays blocked. A sideways shot is born below the
+	# wall face, never inside it.
 	var aim := _aim()
 	_wall(FAR + Vector2(0, -19), Vector2(60, 56))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	aim.aim_override = Vector2.DOWN
-	assert_bool(aim.solve_shot().ok).override_failure_message("shooting away from the wall must work").is_true()
-	for deg in [0.0, 180.0, 270.0]:
+	for deg in [0.0, 90.0, 180.0]:
 		aim.aim_override = Vector2.from_angle(deg_to_rad(deg))
+		var shot := aim.solve_shot()
 		(
-			assert_bool(aim.solve_shot().ok)
-			. override_failure_message("toward/along the wall @%s must be blocked" % deg)
-			. is_false()
+			assert_bool(shot.ok)
+			. override_failure_message("a free direction must fire next to the wall @%s" % deg)
+			. is_true()
 		)
+		assert_float(shot.origin.y - FAR.y).override_failure_message("born below the wall face").is_greater(9.0)
+	aim.aim_override = Vector2.UP
+	assert_bool(aim.solve_shot().ok).override_failure_message("into the wall must stay blocked").is_false()
 
 
 func test_a_wall_behind_or_beyond_the_tip_does_not_matter() -> void:
