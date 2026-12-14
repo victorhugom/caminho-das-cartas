@@ -126,6 +126,90 @@
       ]
     },
     {
+      "glob": "player/abilities/hud_*.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
+      "glob": "player/abilities/life_triangles.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
+      "glob": "player/abilities/hand_fan.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
+      "glob": "player/abilities/ammo_row.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
+      "glob": "player/abilities/ability_hud.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
+      "glob": "player/abilities/card_widget.gd",
+      "scenarios": [
+        "hud_leque_states",
+        "combat_click_over_ui",
+        "combat_shot_in_deck_area",
+        "combat_click_over_prompt",
+        "damage_taken",
+        "health_save_max_low",
+        "health_save_max_high",
+        "card_select_fire",
+        "touch_hud_20x9"
+      ]
+    },
+    {
       "glob": "gui/hud*",
       "scenarios": [
         "hud_pause",
@@ -441,6 +525,10 @@
     }
   ],
   "scenario_policy": {
+    "hud_leque_states": {
+      "category": "expectations_only",
+      "reason": "HUD em leque V01 (2026-12-14): the exact probe state (mana units 3..10, ammo row bound to the selected card, hover vs selection, padlock/unlock, life groups) proves the rules; the screenshots are evidence for the director's visual review. No pixel baseline until the layout is approved in play."
+    },
     "polish_card_discovery": {
       "category": "expectations_only",
       "reason": "Polish V0.3: the reveal choreography is evidence for the ART review (frame sequence); its rules (first discovery vs known, pause restore, queue, no replay after reload) are proven by tests/test_card_discovery.gd. No pixel baseline until the animation is approved."

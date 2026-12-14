@@ -1,7 +1,10 @@
 class_name AbilityHud
 extends CanvasLayer
-## Gameplay HUD "Altar de tarô" (Sprint 07): mana units under the hearts (top-left), the inventory badge (top-right) and
-## the hand of 3 CardWidgets (bottom centre). Nothing else is permanent: no "cards x/12", no "shot: ..." line, no
+## Gameplay HUD "Altar de tarô" (Sprint 07), recomposed as the FAN HUD (V01, approved 2026-12-14): on desktop
+## the hand of 3 CardWidgets rests as a fan behind a foreground base, the mana units sit centred under it, ONE
+## ammunition row above it (bound to the selected card) and the Ultimate stands apart on the right; the life
+## (triangles + portrait) lives in the `Hud` autoload next to it. On touch the previous arrangement is kept (cards on the right thumb, mana top-left).
+## The inventory badge stays top-right. Nothing else is permanent: no "cards x/12", no "shot: ..." line, no
 ## control legend (the HUD scene shows those for the first minute only, or while H is held).
 ##
 ## Everything shown is read from the player's runtime state and from each card's AbilityDef (= its CardDefinition): a
@@ -30,6 +33,18 @@ var ultimate_card: Control
 var ultimate_fill: ColorRect
 var ultimate_key: Label
 var critical := false
+## fan HUD (desktop): the hand as a fan, the foreground base, the single ammunition row, the Ultimate frame and lock
+var fan: HandFan
+var base_center: HudBase
+var ammo: AmmoRow
+var ultimate_frame: TextureRect
+var ultimate_lock: TextureRect
+## the approved previews show the Ultimate BEFORE its narrative unlock (darkened + padlock); false = hidden
+const SHOW_LOCKED_ULTIMATE := true
+const ULT_FRAME_TEX := preload("res://assets/gui/hud_leque_v01/ultimate/moldura_44x64.png")
+const ULT_LOCK_TEX := preload("res://assets/gui/hud_leque_v01/ultimate/bloqueada_14x14.png")
+var _view := Vector2.ZERO
+var _mana_x := INF
 ## hand position a finger is aiming right now (touch); -1 = none. Shown as the "preparing" brackets.
 var touch_aim_slot := -1
 ## Android: the hand is laid out by TouchLayout (absolute, bigger cards) and the touch controls exist
@@ -56,9 +71,19 @@ func _ready() -> void:
 	add_child(root)
 	_vignette = _build_vignette()
 	root.add_child(_vignette)
-	root.add_child(_build_mana_block())
 	root.add_child(_build_badge())
 	root.add_child(_build_hand())
+	if not touch_layout:
+		base_center = HudBase.new()
+		base_center.name = "BaseCenter"
+		base_center.part = HudBase.Part.CENTER
+		root.add_child(base_center)  # in front of the hand: it hides the lower part of the cards
+		fan.base = base_center
+		fan.pointer_source = _pointer_position
+	root.add_child(_build_mana_block())
+	ammo = AmmoRow.new()
+	ammo.name = "AmmoRow"
+	root.add_child(ammo)
 	transformation_slot = Control.new()
 	transformation_slot.name = "TransformationSlot"
 	transformation_slot.custom_minimum_size = Vector2(88, 132)
@@ -127,19 +152,44 @@ func _build_ultimate_card() -> void:
 	ultimate_key.position = Vector2(34, -18)
 	ultimate_card.add_child(ultimate_key)
 	transformation_slot.add_child(ultimate_card)
+	if not touch_layout:  # gold frame (independent of the hand's rarity) and the padlock of the locked state
+		ultimate_frame = TextureRect.new()
+		ultimate_frame.name = "Frame"
+		ultimate_frame.texture = ULT_FRAME_TEX
+		ultimate_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ultimate_frame.stretch_mode = TextureRect.STRETCH_SCALE
+		ultimate_frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ultimate_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		transformation_slot.add_child(ultimate_frame)
+		ultimate_lock = TextureRect.new()
+		ultimate_lock.name = "Lock"
+		ultimate_lock.texture = ULT_LOCK_TEX
+		ultimate_lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ultimate_lock.stretch_mode = TextureRect.STRETCH_SCALE
+		ultimate_lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ultimate_lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ultimate_lock.visible = false
+		transformation_slot.add_child(ultimate_lock)
 
 
 func _refresh_ultimate() -> void:
 	var state := player.run.ultimate
-	ultimate_card.visible = state.is_unlocked and not player.is_menu_open()
+	var fan_mode := ultimate_frame != null
+	var locked := fan_mode and SHOW_LOCKED_ULTIMATE and not state.is_unlocked
+	ultimate_card.visible = (state.is_unlocked or locked) and not player.is_menu_open()
+	if fan_mode:
+		ultimate_frame.visible = ultimate_card.visible
+		ultimate_lock.visible = ultimate_card.visible and locked
 	if not ultimate_card.visible:
 		return
 	var missing := 1.0 - state.fraction()
 	ultimate_fill.position = Vector2.ZERO
-	ultimate_fill.size = Vector2(88, 132.0 * missing)
+	ultimate_fill.size = Vector2(88, 132.0 * (1.0 if locked else missing))
 	var ready := state.is_ready()
 	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 220.0)
 	ultimate_card.modulate = Color(1, 1, 1) if not ready else Color(1.0, 1.0 - 0.15 * pulse, 0.8 + 0.2 * pulse)
+	if fan_mode:  # locked / charging: a dim frame; ready: the full gold frame and a discreet glow
+		ultimate_frame.modulate = Color(0.5, 0.5, 0.55) if not ready else Color(1.0, 1.0, 0.85 + 0.15 * pulse)
 	ultimate_key.visible = ready
 
 
@@ -171,7 +221,7 @@ func _build_vignette() -> TextureRect:
 func _build_mana_block() -> Control:
 	var row := HBoxContainer.new()
 	row.name = "ManaRow"
-	row.position = MANA_POS
+	row.position = MANA_POS  # touch: top-left; desktop: re-centred under the fan by _layout()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 8)
 	mana_orbs = ManaOrbs.new()
@@ -204,16 +254,12 @@ func _build_badge() -> Control:
 
 
 func _build_hand() -> Control:
-	var row: Control = Control.new() if touch_layout else HBoxContainer.new()
+	# touch: absolute slots placed by apply_touch_layout; desktop: the fan (poses computed by HudGeometry)
+	var row: Control = Control.new() if touch_layout else HandFan.new()
 	row.name = "Slots"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not touch_layout:  # desktop: a centred row; touch: absolute slots placed by apply_touch_layout
-		(row as HBoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_theme_constant_override("separation", 14)
-		row.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-		row.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		row.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		row.offset_bottom = -HAND_BOTTOM
+	if not touch_layout:
+		fan = row as HandFan
 	for i in AbilityTuning.EQUIPPED_SLOTS:
 		var slot := Control.new()
 		slot.name = "Slot%d" % (i + 1)
@@ -221,10 +267,17 @@ func _build_hand() -> Control:
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var card := CardWidget.new()
 		card.name = "Card"
-		card.position = Vector2(0, SLOT_HEIGHT - 132.0)
-		card.set_key_text(str(i + 1))
+		if touch_layout:
+			card.position = Vector2(0, SLOT_HEIGHT - 132.0)
+			card.set_key_text(str(i + 1))
+		else:  # the fan: no key tag (it would sit on the ammunition row), single ammo row, 96x140 overlays
+			card.fan_overlay = true
+			card.show_charge_pips = false
 		slot.add_child(card)
-		row.add_child(slot)
+		if fan != null:
+			fan.add_slot(slot)
+		else:
+			row.add_child(slot)
 		_slots.append(slot)
 		cards.append(card)
 		_was_ready.append(true)
@@ -232,10 +285,54 @@ func _build_hand() -> Control:
 	return row
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if player == null or not visible:
 		return
+	_layout(delta)
 	_refresh()
+
+
+## The aim cursor (real mouse in play; the scripted one in a deterministic scenario). No cursor yet = off-screen.
+func _pointer_position() -> Vector2:
+	if player == null or player.card_aim == null or not player.card_aim.cursor_available():
+		return Vector2(-10000.0, -10000.0)
+	return player.card_aim.cursor_view_position()
+
+
+## Desktop: bottom-centre anchored placement of the mana row, the Ultimate and the full-rect parts, every frame it is
+## cheap and follows any viewport change. The mana row slides to its new centre (150-200 ms) when the capacity grows.
+func _layout(delta: float) -> void:
+	if touch_layout:
+		return
+	var root := get_node("Root") as Control
+	var view := root.size
+	if view.x <= 0.0:
+		return
+	if view != _view:
+		_view = view
+		fan.size = Vector2(view.x, HudGeometry.to_view(Vector2(0.0, 355.0), view).y)
+		var rect := HudGeometry.ultimate_rect(view)
+		var s := HudGeometry.scale_for(view)
+		transformation_slot.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		transformation_slot.position = rect.position
+		var card_view := HudGeometry.ULT_CARD * s
+		ultimate_card.scale = card_view / ultimate_card.size
+		ultimate_card.position = Vector2(2.0, 2.0) * s
+		ultimate_frame.position = Vector2.ZERO
+		ultimate_frame.size = rect.size
+		var lock_side := roundf(14.0 * s)
+		ultimate_lock.size = Vector2(lock_side, lock_side)
+		ultimate_lock.position = (rect.size - ultimate_lock.size) * 0.5
+	var mana_row := get_node_or_null("Root/ManaRow") as Control
+	if mana_row != null and mana_orbs.pool != null:
+		var width := mana_orbs.custom_minimum_size.x
+		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * 0.5
+		var target_x := view.x * 0.5 - width * 0.5
+		if _mana_x == INF or not UiTokens.motion_on():
+			_mana_x = target_x
+		else:
+			_mana_x = lerpf(_mana_x, target_x, 1.0 - exp(-delta / 0.06))
+		mana_row.position = Vector2(roundf(_mana_x), roundf(y))
 
 
 ## Pulls the state from the player (cheap: 3 cards). Public so a test can refresh without waiting a frame.
@@ -244,7 +341,11 @@ func _refresh() -> void:
 	var slots_row := get_node_or_null("Root/Slots") as Control
 	if slots_row == null:
 		slots_row = cards[0].get_parent().get_parent() as Control
-	slots_row.visible = not player.is_menu_open()  # the draw table shows the hand itself; no duplicate behind it
+	var menu_open := player.is_menu_open()
+	slots_row.visible = not menu_open  # the draw table shows the hand itself; no duplicate behind it
+	if base_center != null:
+		base_center.visible = not menu_open
+	var selected_slot := -1
 	var badge := get_node_or_null("Root/InventoryBadge") as Control
 	if badge != null:
 		badge.visible = not player.is_menu_open() and not touch_layout  # the menu has its own "Continuar (Tab)" button
@@ -280,19 +381,39 @@ func _refresh() -> void:
 		card.preparing = id == player.preparing or (touch_aim_slot == i)
 		card.set_charges(player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, id)), def.charges_per_activation)
 		card.set_state(left, fraction, missing, -1, selected)
+		if selected:
+			selected_slot = i
 		if selected != _was_selected[i]:
 			_was_selected[i] = selected
-			card.lift_to(-UiTokens.LIFT if selected else 0.0)
+			if fan == null:  # touch: the card lifts itself; the fan raises it through its pose
+				card.lift_to(-UiTokens.LIFT if selected else 0.0)
 		var is_ready := player.cooldowns.is_ready(id)
 		if is_ready and not _was_ready[i]:
 			card.pulse_ready()  # the ability is back
 		_was_ready[i] = is_ready
+	if fan != null:
+		fan.selected = selected_slot
+		_refresh_ammo(selected_slot)
 	if player.denied_serial != _seen_denials:
 		_seen_denials = player.denied_serial
 		mana_orbs.flash_denied()  # not enough mana: the units blink red ...
 		for i in cards.size():
 			if player.loadout.ability_at(i) == player.last_denied_id:
 				cards[i].deny()  # ... and the refused card shakes
+
+
+## The ONE ammunition row: the charges of the SELECTED card (never the hovered one). Hidden without a selection or when
+## the card has no per-activation charges.
+func _refresh_ammo(selected_slot: int) -> void:
+	var total := 0
+	var left := 0
+	if selected_slot >= 0 and not player.is_menu_open():
+		var def := cards[selected_slot].def
+		if def != null:
+			total = def.charges_per_activation
+			left = player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, def.id))
+	ammo.set_state(total, left)
+	ammo.visible = ammo.total > 1 and not player.is_menu_open()
 
 
 ## Probe for tests/scenarios: is the card in `slot` shown as unavailable (cooldown, no mana, exhausted or empty)?
@@ -317,7 +438,7 @@ func _on_health_changed(current: int) -> void:
 	var was := _last_health
 	_last_health = current
 	_set_critical(current > 0 and current <= CRITICAL_UNITS)
-	var bar: HealthBar = Hud.health_bar
+	var bar: LifeTriangles = Hud.health_bar
 	if bar == null or was < 0 or not UiTokens.motion_on():
 		return
 	if current < was:  # damage: a short shake and a white flash

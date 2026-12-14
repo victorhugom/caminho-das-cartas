@@ -1,6 +1,10 @@
 extends Control
 
-@onready var health_bar: HealthBar = $CanvasLayer/HealthBar
+## The player's life (fan HUD V01): groups of three orbs next to the portrait. The old top-left HealthBar of the scene
+## is replaced at run time (it was a duplicate of this); the public contract (`health`, one child per 3 HP) is kept.
+var health_bar: LifeTriangles
+## wings + terminals + portrait of the fan HUD (desktop only; the touch layout keeps its own arrangement)
+var base_wings: HudBase
 @onready var animation_player: AnimationPlayer = $CanvasLayer/AnimationPlayer
 @onready var commands: VBoxContainer = $CanvasLayer/Commands
 @onready var mobile_buttons: CanvasLayer = $MobileButtons
@@ -25,13 +29,38 @@ var keys_quantity:= 0
 const HINT_SECONDS := 60.0
 var hint_left := HINT_SECONDS
 var _desktop := true
+var _fan_layout := true
+var _laid_out_for := Vector2.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var key_box := $CanvasLayer/KeyBox as Control
-	key_box.offset_top += 36.0  # the mana units now sit under the hearts (AbilityHud)
-	key_box.offset_bottom += 36.0
-	if OS.get_name() in ["Android", "iOS"] or TouchControls.wanted():
+	var layer := $CanvasLayer as CanvasLayer
+	var old_bar := layer.get_node_or_null("HealthBar")
+	if old_bar != null:  # the duplicate top-left life of the old HUD
+		layer.remove_child(old_bar)
+		old_bar.free()
+	health_bar = LifeTriangles.new()
+	health_bar.name = "HealthBar"
+	layer.add_child(health_bar)
+	var touch := OS.get_name() in ["Android", "iOS"] or TouchControls.wanted()
+	if touch:
+		# the touch layout keeps the old stack: life, then the mana units (AbilityHud), then the key counter
+		key_box.offset_top += 36.0
+		key_box.offset_bottom += 36.0
+	else:
+		key_box.offset_top -= 48.0  # nothing above it any more: the life and mana moved to the bottom
+		key_box.offset_bottom -= 48.0
+		commands.offset_top -= 170.0  # the legend must not sit under the Ultimate (bottom-right)
+		commands.offset_bottom -= 170.0
+		base_wings = HudBase.new()
+		base_wings.name = "BaseWings"
+		base_wings.part = HudBase.Part.WINGS
+		layer.add_child(base_wings)
+		layer.move_child(base_wings, 0)  # behind everything, the life orbs sit on top of the wings
+	_fan_layout = not touch
+	_apply_layout()
+	if touch:
 		_desktop = false
 		commands.visible = false
 		mobile_buttons.visible = false  # replaced by the TouchControls of the AbilityHud (no separate shot button)
@@ -40,8 +69,23 @@ func _ready():
 		mobile_buttons.visible = false
 
 
+## Places the life (and, on desktop, the wings/portrait) for the current viewport: bottom-centre anchored.
+func _apply_layout() -> void:
+	var view := get_viewport().get_visible_rect().size
+	if view == _laid_out_for or view.x <= 0.0:
+		return
+	_laid_out_for = view
+	var s := HudGeometry.scale_for(view)
+	health_bar.set_ui_scale(s)
+	if _fan_layout:
+		health_bar.position = HudGeometry.to_view(HudGeometry.LIFE_FIRST, view)
+	else:
+		health_bar.position = Vector2(22.0 + 13.0 * s, 22.0 + 12.0 * s)  # top-left, where the hearts used to be
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	_apply_layout()
 	if _desktop:
 		hint_left = maxf(hint_left - delta, 0.0)
 		commands.visible = hint_left > 0.0 or Input.is_key_pressed(KEY_H)

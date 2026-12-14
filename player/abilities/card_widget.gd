@@ -15,11 +15,22 @@ extends Control
 ## `body` carries the visual offsets (lift, hover, shake), so a container can lay out the root at a fixed size.
 
 const SIZE := UiTokens.CARD
+const SELECT_OVERLAY := preload("res://assets/gui/hud_leque_v01/cartas/selecao_overlay_96x140.png")
+const HOVER_OVERLAY := preload("res://assets/gui/hud_leque_v01/cartas/hover_overlay_96x140.png")
 const HOVER_LIFT := 6.0
 
 var def: AbilityDef
 var selected := false
 var preparing := false  # gold brackets in the "danger" tone: the card is being prepared (aim mode)
+## fan HUD: the 96x140 selection / hover overlays replace the corner brackets, and the charge pips are left to the
+## single AmmoRow (one indicator, never one per card)
+var fan_overlay := false
+var show_charge_pips := true
+var hovered := false:
+	set(value):
+		if value != hovered:
+			hovered = value
+			_overlay.queue_redraw()
 var key_text := ""  # hand position tag above the card ("1".."3"); "" = none
 var cooldown_left := 0.0
 var cooldown_fraction := 0.0  # 0 = ready .. 1 = just used
@@ -350,7 +361,7 @@ class Overlay:
 	## brightness both change, so the state never depends on colour alone.
 	func _draw_charges() -> void:
 		var total := card.charges_total
-		if total <= 1 or total > 8:
+		if total <= 1 or total > 8 or not card.show_charge_pips:
 			return
 		var gap := 11.0
 		var x0 := 44.0 - gap * (total - 1) / 2.0
@@ -375,7 +386,11 @@ class Overlay:
 				draw_line(c + Vector2(-16 * sign_x, -16), c + Vector2(16 * sign_x, 16), UiTokens.OUTLINE, 9.0)
 			for sign_x: float in [-1.0, 1.0]:
 				draw_line(c + Vector2(-16 * sign_x, -16), c + Vector2(16 * sign_x, 16), UiTokens.PAPER, 5.0)
-		if card.selected or card.preparing:
+		if card.fan_overlay and card.hovered and not card.selected and not card.preparing:
+			draw_texture(HOVER_OVERLAY, Vector2(-4, -4))
+		if card.fan_overlay and card.selected and not card.preparing:
+			draw_texture(SELECT_OVERLAY, Vector2(-4, -4))
+		elif card.selected or card.preparing:
 			var color := UiTokens.DANGER.lightened(0.3) if card.preparing else UiTokens.GOLD
 			var arm := 12.0
 			for corner: Vector2 in [Vector2(-4, -4), Vector2(92, -4), Vector2(-4, 136), Vector2(92, 136)]:

@@ -1,0 +1,407 @@
+{
+  "name": "hud_leque_states",
+  "description": "HUD em leque V01 (desktop): 3 mana units + locked Ultimate, basic selected with ONE ammo row (5, one consumed), hover on card 3 without changing the selection, water selected (ammo hidden), capacity 4/6(partial)/10, Ultimate charging and ready, life 4/9 and 1/9. Mouse motion is scripted (polled hover; no click ever reaches the HUD).",
+  "seed": 6101,
+  "frames": 200,
+  "scene": "res://levels/_test/playgroundMapPres.tscn",
+  "window": [
+    1152,
+    648
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        3.0
+      ]
+    },
+    {
+      "op": "aim",
+      "frame": 2,
+      "angle_deg": 0
+    },
+    {
+      "op": "key",
+      "frame": 8,
+      "keycode": 49,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 9,
+      "keycode": 49,
+      "pressed": false
+    },
+    {
+      "op": "action",
+      "frame": 12,
+      "action": "ui_attack",
+      "pressed": true
+    },
+    {
+      "op": "action",
+      "frame": 13,
+      "action": "ui_attack",
+      "pressed": false
+    },
+    {
+      "op": "mouse_move",
+      "frame": 24,
+      "pos": "Vector2(652, 540)"
+    },
+    {
+      "op": "mouse_move",
+      "frame": 44,
+      "pos": "Vector2(100, 100)"
+    },
+    {
+      "op": "key",
+      "frame": 50,
+      "keycode": 51,
+      "pressed": true
+    },
+    {
+      "op": "key",
+      "frame": 51,
+      "keycode": 51,
+      "pressed": false
+    },
+    {
+      "op": "call",
+      "frame": 64,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 65,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        4.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 84,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        6.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 85,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        4.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 104,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
+      "args": [
+        10.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 105,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        7.0
+      ]
+    },
+    {
+      "op": "set",
+      "frame": 130,
+      "node": "Player",
+      "prop": "run:ultimate:is_unlocked",
+      "value": true
+    },
+    {
+      "op": "set",
+      "frame": 131,
+      "node": "Player",
+      "prop": "run:ultimate:kills",
+      "value": 6.0
+    },
+    {
+      "op": "set",
+      "frame": 150,
+      "node": "Player",
+      "prop": "run:ultimate:kills",
+      "value": 12.0
+    },
+    {
+      "op": "call",
+      "frame": 170,
+      "node": "Player",
+      "method": "debug_set_hp",
+      "args": [
+        4
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 184,
+      "node": "Player",
+      "method": "debug_set_hp",
+      "args": [
+        1
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 6,
+      "name": "start_3_mana_ultimate_locked"
+    },
+    {
+      "frame": 20,
+      "name": "basic_selected_ammo"
+    },
+    {
+      "frame": 40,
+      "name": "hover_card3_keeps_selection"
+    },
+    {
+      "frame": 60,
+      "name": "water_selected_no_ammo"
+    },
+    {
+      "frame": 80,
+      "name": "cap_4"
+    },
+    {
+      "frame": 100,
+      "name": "cap_6_partial"
+    },
+    {
+      "frame": 125,
+      "name": "cap_10"
+    },
+    {
+      "frame": 145,
+      "name": "ultimate_charging"
+    },
+    {
+      "frame": 165,
+      "name": "ultimate_ready"
+    },
+    {
+      "frame": 180,
+      "name": "life_4_of_9"
+    },
+    {
+      "frame": 192,
+      "name": "life_1_of_9"
+    }
+  ],
+  "probes": [
+    {
+      "name": "hover",
+      "node": "Player",
+      "prop": "ability_hud:fan:hover"
+    },
+    {
+      "name": "selected",
+      "node": "Player",
+      "prop": "ability_hud:fan:selected"
+    },
+    {
+      "name": "ammo_total",
+      "node": "Player",
+      "prop": "ability_hud:ammo:total"
+    },
+    {
+      "name": "ammo_left",
+      "node": "Player",
+      "prop": "ability_hud:ammo:left"
+    },
+    {
+      "name": "ammo_visible",
+      "node": "Player",
+      "prop": "ability_hud:ammo:visible"
+    },
+    {
+      "name": "orbs",
+      "node": "Player",
+      "prop": "ability_hud:mana_orbs:count"
+    },
+    {
+      "name": "ult_visible",
+      "node": "Player",
+      "prop": "ability_hud:ultimate_card:visible"
+    },
+    {
+      "name": "ult_lock",
+      "node": "Player",
+      "prop": "ability_hud:ultimate_lock:visible"
+    },
+    {
+      "name": "hp",
+      "node": "Player/Health",
+      "prop": "current_health"
+    },
+    {
+      "name": "shots",
+      "node": "Player",
+      "prop": "shots_fired"
+    },
+    {
+      "name": "lit",
+      "node": "/root/Hud/CanvasLayer/HealthBar",
+      "method": "lit_units"
+    }
+  ],
+  "expect": [
+    {
+      "name": "3 mana units at the start",
+      "probe": "orbs",
+      "eventually": "3",
+      "from": 3,
+      "to": 10
+    },
+    {
+      "name": "the Ultimate starts locked (padlock shown)",
+      "probe": "ult_lock",
+      "eventually": "true",
+      "from": 3,
+      "to": 10
+    },
+    {
+      "name": "basic selected: slot 0",
+      "probe": "selected",
+      "eventually": "0",
+      "from": 10,
+      "to": 22
+    },
+    {
+      "name": "one ammo row of 5 for the selected basic",
+      "probe": "ammo_total",
+      "eventually": "5",
+      "from": 14,
+      "to": 22
+    },
+    {
+      "name": "one charge consumed by the shot (4 left)",
+      "probe": "ammo_left",
+      "eventually": "4",
+      "from": 14,
+      "to": 22
+    },
+    {
+      "name": "hover on card 3 never changes the selection",
+      "probe": "selected",
+      "always": "0",
+      "from": 30,
+      "to": 42
+    },
+    {
+      "name": "hover reaches slot 2",
+      "probe": "hover",
+      "eventually": "2",
+      "from": 28,
+      "to": 42
+    },
+    {
+      "name": "the ammo row still shows the SELECTED card while another is hovered",
+      "probe": "ammo_total",
+      "always": "5",
+      "from": 30,
+      "to": 42
+    },
+    {
+      "name": "water selected: ammo row hidden",
+      "probe": "ammo_visible",
+      "eventually": "false",
+      "from": 56,
+      "to": 62
+    },
+    {
+      "name": "capacity 4",
+      "probe": "orbs",
+      "eventually": "4",
+      "from": 70,
+      "to": 82
+    },
+    {
+      "name": "capacity 6",
+      "probe": "orbs",
+      "eventually": "6",
+      "from": 90,
+      "to": 102
+    },
+    {
+      "name": "capacity 10",
+      "probe": "orbs",
+      "eventually": "10",
+      "from": 110,
+      "to": 127
+    },
+    {
+      "name": "unlocked: padlock gone",
+      "probe": "ult_lock",
+      "eventually": "false",
+      "from": 134,
+      "to": 146
+    },
+    {
+      "name": "9 HP -> 4 HP: groups [3,1,0]",
+      "probe": "lit",
+      "eventually": "Array[int]([3, 1, 0])",
+      "from": 175,
+      "to": 182
+    },
+    {
+      "name": "1 HP: groups [1,0,0]",
+      "probe": "lit",
+      "eventually": "Array[int]([1, 0, 0])",
+      "from": 188,
+      "to": 194
+    }
+  ]
+}
