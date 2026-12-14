@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://btinvdy2xvobl"
+
+[deps]
+
+files=["res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.event.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.flow.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.node.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.session.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.generation.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.original.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.runtime.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.reported.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.generation.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.artistic.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.binary.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.notes.translation"]
+
+source_file="res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.csv"
+dest_files=["res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.event.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.flow.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.node.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.session.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.generation.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.original.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.runtime.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.reported.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.generation.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.artistic.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.binary.translation", "res://docs/audio-polish-v03/OMDC_Audio_Polish_Manifesto_37.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

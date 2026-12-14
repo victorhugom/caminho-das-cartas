@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dftxxnoc7f1sw"
+
+[deps]
+
+files=["res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.event.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.flow.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.node.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.session.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.original.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.runtime.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.reported.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.artistic.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.binary.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.sha256.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.measured.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.codec.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.notes.translation"]
+
+source_file="res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.csv"
+dest_files=["res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.event.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.flow.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.node.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.session.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.original.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.runtime.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.reported.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.artistic.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.binary.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.sha256.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.measured.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.codec.translation", "res://docs/audio-polish-v03/evidence/manifesto_verificado_v03.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

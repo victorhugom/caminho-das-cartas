@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b62a103bcfm5c"
+
+[deps]
+
+files=["res://docs/demo-1.0/v22-integration/art-pendencias.item.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.id.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.situacao.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.medida.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.arquivo.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.fonte.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.prioridade.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.confirmado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.validacao.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.validacao.translation"]
+
+source_file="res://docs/demo-1.0/v22-integration/art-pendencias.csv"
+dest_files=["res://docs/demo-1.0/v22-integration/art-pendencias.item.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.id.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.situacao.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.medida.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.arquivo.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.fonte.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.prioridade.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.confirmado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.estado.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.validacao.translation", "res://docs/demo-1.0/v22-integration/art-pendencias.validacao.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

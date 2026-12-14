@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b3t1pd8ksobk3"
+
+[deps]
+
+files=["res://docs/stabilization-v04/orphan-classification.path.translation", "res://docs/stabilization-v04/orphan-classification.bytes.translation", "res://docs/stabilization-v04/orphan-classification.reason.translation"]
+
+source_file="res://docs/stabilization-v04/orphan-classification.csv"
+dest_files=["res://docs/stabilization-v04/orphan-classification.path.translation", "res://docs/stabilization-v04/orphan-classification.bytes.translation", "res://docs/stabilization-v04/orphan-classification.reason.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c4huayvvglsiw"
+
+[deps]
+
+files=["res://docs/audio-polish-v03/evidence/manifest_download_v03.filename.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.session.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.origin.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.bytes.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.sha256.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.codec.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.sample.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.channels.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.duration.translation"]
+
+source_file="res://docs/audio-polish-v03/evidence/manifest_download_v03.csv"
+dest_files=["res://docs/audio-polish-v03/evidence/manifest_download_v03.filename.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.session.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.generation.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.origin.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.bytes.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.sha256.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.codec.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.sample.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.channels.translation", "res://docs/audio-polish-v03/evidence/manifest_download_v03.duration.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
