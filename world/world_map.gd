@@ -74,7 +74,7 @@ const REGIONS := {
 	{
 		"scene": DIR + "region_s_santuario.tscn",
 		"title": "Santuario",
-		"profile": "04_travessia",
+		"profile": "01_ilha",  # ciano frio, sem corrupcao (Mapa Vazio V03: pausa visual do Santuario)
 		"encounter": "",
 		"kind": "optional"
 	},
