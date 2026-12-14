@@ -128,10 +128,10 @@ func problems() -> Array[String]:
 		if not CorruptionDecor.KINDS.has(kind):
 			out.append("tipo de prop desconhecido: %s" % kind)
 	for kind in rim_props:
-		if not CorruptionDecor.KINDS.has(kind):
+		if not CorruptionDecor.KINDS.has(kind) and not CorruptionDecor.RIM_KINDS.has(kind):
 			out.append("tipo de borda desconhecido: %s" % kind)
-		elif CorruptionDecor.KINDS[kind].has("dir") and not DirAccess.dir_exists_absolute(
-			(CorruptionDecor.KINDS[kind]["dir"] as String) % rim_style
+		elif CorruptionDecor.RIM_KINDS.has(kind) and not DirAccess.dir_exists_absolute(
+			(CorruptionDecor.RIM_KINDS[kind]["dir"] as String) % rim_style
 		):
 			out.append("rim_style sem props de dungeon: '%s'" % rim_style)
 	return out

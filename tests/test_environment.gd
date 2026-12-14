@@ -315,3 +315,64 @@ func test_every_decoration_kind_has_its_sprite_in_every_region() -> void:
 			for file: String in CorruptionDecor.KINDS[kind]["files"]:
 				var texture := load(CorruptionDecor.DIR % [region, file]) as Texture2D
 				assert_object(texture).override_failure_message("%s/%s" % [region, file]).is_not_null()
+
+
+# --- Acabamento das bordas das ilhas (Mapa Vazio V03) -----------------------------------------------------------------
+
+
+func _rim_sprites(decor: CorruptionDecor) -> Array[Sprite2D]:
+	var out: Array[Sprite2D] = []
+	for node: Node in decor._all():
+		if node is Sprite2D and bool(node.get_meta(&"decor_rim", false)):
+			out.append(node as Sprite2D)
+	return out
+
+
+func test_the_island_rim_is_visual_only_and_does_not_change_the_corruption_or_natural_counts() -> void:
+	var level := _make_level()
+	var with_rim := _decor_for(_profile("05_corrupcao"), level)
+	var without := _profile("05_corrupcao").duplicate() as EnvironmentProfile
+	without.rim_density = 0.0
+	var legacy := _decor_for(without, level)
+	assert_int(with_rim.rim_count).is_greater(0)
+	assert_int(legacy.rim_count).is_equal(0)  # rim_density 0 = comportamento legado
+	assert_int(with_rim.count).is_equal(legacy.count)  # a borda nao entra na conta da corrupcao/vegetacao
+	assert_int(with_rim.count_kind(false)).is_equal(legacy.count_kind(false))
+	assert_int(with_rim.count_kind(true)).is_equal(legacy.count_kind(true))
+
+
+func test_rim_ruins_stay_outside_the_floor_and_the_center_of_the_island_stays_clean() -> void:
+	var level := _make_level()
+	var ground := level.get_node("Ground") as TileMapLayer
+	var floor_cells := {}
+	for cell in ground.get_used_cells():
+		floor_cells[cell] = true
+	var decor := _decor_for(_profile("06_encontro"), level)
+	var sprites := _rim_sprites(decor)
+	assert_int(sprites.size()).is_equal(decor.rim_count)
+	var center := Vector2(24 * 32 / 2.0, 24 * 32 / 2.0)
+	for sprite in sprites:
+		assert_float(sprite.global_position.distance_to(center)).is_greater(330.0)  # so a faixa da borda
+		if CorruptionDecor.RIM_KINDS.has(sprite.get_meta(&"decor_kind")):
+			var cell := ground.local_to_map(ground.to_local(sprite.global_position))
+			assert_bool(floor_cells.has(cell)).override_failure_message("fragmento sobre o piso: %s" % cell).is_false()
+
+
+func test_rim_never_adds_collision_or_navigation() -> void:
+	var level := _make_level()
+	var decor := _decor_for(_profile("05_corrupcao"), level)
+	for sprite in _rim_sprites(decor):
+		assert_int(sprite.get_child_count()).is_equal(0)  # Sprite2D puro: sem corpo, area nem navegacao
+
+
+func test_every_shipped_profile_with_a_rim_is_valid_and_its_style_has_the_props() -> void:
+	for profile_name in ["01_ilha", "02_primeiro_contato", "03_descoberta", "04_travessia", "05_corrupcao",
+			"06_encontro", "s_santuario"]:
+		var profile := _profile(profile_name)
+		assert_array(profile.problems()).override_failure_message(profile_name).is_empty()
+		assert_float(profile.rim_density).is_greater(0.0)
+		for kind: StringName in profile.rim_props:
+			if CorruptionDecor.RIM_KINDS.has(kind):
+				for file: String in CorruptionDecor.RIM_KINDS[kind]["files"]:
+					var path := (CorruptionDecor.RIM_KINDS[kind]["dir"] as String) % profile.rim_style + file
+					assert_bool(ResourceLoader.exists(path)).override_failure_message(path).is_true()

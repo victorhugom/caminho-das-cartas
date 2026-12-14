@@ -29,8 +29,10 @@ const KINDS := {
 	&"plant": {"files": ["planta_original_4frames.png"], "flat": false, "frames": 4, "weight": 1.4, "natural": true},
 	&"tree": {"files": ["arvore_original.png"], "flat": false, "weight": 0.12, "natural": true},
 	&"arch": {"files": ["arco_raizes.png"], "flat": false, "weight": 0.1},
-	# Acabamento das bordas (Mapa Vazio V03): fragmentos de ruina com os props NATIVOS das dungeons (`rim_style` do perfil
-	# escolhe a pasta). "dir" + "outside": ficam FORA da borda da ilha (vazio), nunca no piso andavel.
+}
+## Acabamento das bordas (Mapa Vazio V03): fragmentos de ruina com os props NATIVOS das dungeons (`rim_style` do perfil
+## escolhe a pasta). Ficam FORA da borda da ilha (vazio), nunca no piso andavel. Tabela propria (nao sao corrupcao).
+const RIM_KINDS := {
 	&"rim_rubble": {"dir": RIM_DIR, "files": ["entulho.png"], "flat": false, "weight": 2.0, "outside": true},
 	&"rim_merlon": {"dir": RIM_DIR, "files": ["ameia.png"], "flat": false, "weight": 1.2, "outside": true},
 	&"rim_wall": {"dir": RIM_DIR, "files": ["ruina_parede.png"], "flat": false, "weight": 0.9, "outside": true},
@@ -43,6 +45,7 @@ const GROUND_LAYERS: Array[String] = ["BG", "Ground", "Grass", "Floor"]
 const BLOCK_LAYERS: Array[String] = ["Paths", "Constructions", "Props", "Statues", "TreesAndRocks", "Wall", "Furniture"]
 
 var count := 0
+var rim_count := 0  # so a borda; `count`/`count_kind` seguem medindo a corrupcao e a vegetacao natural
 var _flat: Node2D
 var _standing: Array[Node] = []
 var _level: Node2D
@@ -88,6 +91,10 @@ func _build_scatter(level: Node2D, profile: EnvironmentProfile) -> void:
 	count = made
 
 
+static func _info(kind: StringName) -> Dictionary:
+	return KINDS[kind] if KINDS.has(kind) else RIM_KINDS.get(kind, {})
+
+
 static func _is_natural(kind: StringName) -> bool:
 	return KINDS.has(kind) and KINDS[kind].get("natural", false)
 
@@ -102,7 +109,13 @@ func _scatter(
 
 ## Espalha ate `budget` decoracoes de `bag` sobre `cells` (espacamento irregular, deterministico).
 func _scatter_budget(
-	ground: TileMapLayer, cells: Array[Vector2i], bag: Array[StringName], budget: int, region: String, used: Variant
+	ground: TileMapLayer,
+	cells: Array[Vector2i],
+	bag: Array[StringName],
+	budget: int,
+	region: String,
+	used: Variant,
+	rim := false
 ) -> int:
 	if bag.is_empty() or budget <= 0:
 		return 0
@@ -114,7 +127,7 @@ func _scatter_budget(
 		var h := _hash(cell)
 		var kind: StringName = bag[h % bag.size()]
 		var taken: bool = used != null and (used as Dictionary).has(cell)
-		if not taken and _place(ground, cell, h, kind, region):
+		if not taken and _place(ground, cell, h, kind, region, rim):
 			made += 1
 			if used != null:
 				(used as Dictionary)[cell] = true
@@ -167,12 +180,13 @@ func _build_rim(level: Node2D, profile: EnvironmentProfile) -> void:
 	var outside_bag: Array[StringName] = []
 	var inside_bag: Array[StringName] = []
 	for kind in profile.rim_props:
-		if not KINDS.has(kind):
-			continue
-		(outside_bag if KINDS[kind].has("outside") else inside_bag).append(kind)
+		if RIM_KINDS.has(kind):
+			outside_bag.append(kind)
+		elif KINDS.has(kind):
+			inside_bag.append(kind)
 	var per_cell := profile.rim_density / 3.125  # 100 px de borda ~ 3,125 celulas de 32 px
 	var made := _scatter_budget(
-		ground, outer, _weighted_bag(outside_bag), mini(roundi(outer.size() * per_cell), MAX_RIM), "", null
+		ground, outer, _weighted_bag(outside_bag), mini(roundi(outer.size() * per_cell), MAX_RIM), "", null, true
 	)
 	made += _scatter_budget(
 		ground,
@@ -180,9 +194,10 @@ func _build_rim(level: Node2D, profile: EnvironmentProfile) -> void:
 		_weighted_bag(inside_bag),
 		mini(roundi(inner.size() * per_cell), MAX_RIM),
 		profile.corruption_region,
-		null
+		null,
+		true
 	)
-	count += made
+	rim_count = made
 
 
 func _near_bridge(cell: Vector2i, no_decor: Dictionary) -> bool:
@@ -206,6 +221,7 @@ func clear() -> void:
 			_flat.remove_child(child)
 			child.queue_free()
 	count = 0
+	rim_count = 0
 
 
 ## Quantas decoracoes ha a ate `radius` px de `center` (sonda de teste/playtest).
@@ -221,7 +237,7 @@ func count_within(center: Vector2, radius: float) -> int:
 func count_kind(natural: bool) -> int:
 	var total := 0
 	for sprite: Node in _all():
-		if _is_natural(sprite.get_meta(&"decor_kind", &"")) == natural:
+		if not sprite.get_meta(&"decor_rim", false) and _is_natural(sprite.get_meta(&"decor_kind", &"")) == natural:
 			total += 1
 	return total
 
@@ -247,8 +263,8 @@ func _hash(cell: Vector2i) -> int:
 func _weighted_bag(props: Array[StringName]) -> Array[StringName]:
 	var bag: Array[StringName] = []
 	for kind in props:
-		if KINDS.has(kind):
-			for _i in maxi(1, roundi(float(KINDS[kind]["weight"]) * 10.0)):
+		if KINDS.has(kind) or RIM_KINDS.has(kind):
+			for _i in maxi(1, roundi(float(_info(kind)["weight"]) * 10.0)):
 				bag.append(kind)
 	return bag
 
@@ -307,8 +323,8 @@ func _collect_anchors(node: Node2D, into: Array[Vector2]) -> void:
 		into.append(node.global_position)
 
 
-func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, region: String) -> bool:
-	var info: Dictionary = KINDS[kind]
+func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, region: String, rim := false) -> bool:
+	var info: Dictionary = _info(kind)
 	var files: Array = info["files"]
 	var path := DIR % [region, files[(h >> 4) % files.size()]]
 	if info.has("dir"):
@@ -318,7 +334,8 @@ func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, regi
 		return false
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
-	sprite.set_meta(&"decor_kind", kind)  # leitura por testes/sondas (natural x corrompido)
+	sprite.set_meta(&"decor_kind", kind)
+	sprite.set_meta(&"decor_rim", rim)  # leitura por testes/sondas (natural x corrompido)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var jitter := Vector2(float((h >> 10) % 25) - 12.0, float((h >> 16) % 25) - 12.0)
 	var pos := ground.to_global(ground.map_to_local(cell)) + jitter
