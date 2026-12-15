@@ -1,3 +1,4 @@
+@tool
 class_name RegionLayout
 extends RefCounted
 ## Planta autoral de uma regiao em texto (world/layouts/<id>.txt) -> celulas por marcador. NAO e geracao procedural:

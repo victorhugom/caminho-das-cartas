@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/region_art.gd" id="1_xfrhi"]
+[ext_resource type="Script" path="res://world/region_art_preview.gd" id="2_kuoqg"]
+[ext_resource type="TileSet" path="res://assets/mainTileAsset.tres" id="3_7xsr0"]
+
+[node name="RegionArt" type="Node2D" unique_id=886341912]
+y_sort_enabled = true
+script = ExtResource("1_xfrhi")
+
+[node name="Preview" type="Node2D" parent="." unique_id=1808076693]
+script = ExtResource("2_kuoqg")
+region_id = "04_travessia"
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=979405037]
+z_index = -1
+tile_set = ExtResource("3_7xsr0")
+
+[node name="Vegetation" type="Node2D" parent="." unique_id=1232716568]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="." unique_id=1192654474]
+y_sort_enabled = true
+
+[node name="Lighting" type="Node2D" parent="." unique_id=1477632772]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1427008462]
+
+[node name="Barriers" type="Node2D" parent="." unique_id=846459494]
+
+[node name="PointsOfInterest" type="Node2D" parent="." unique_id=602233000]

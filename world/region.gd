@@ -26,6 +26,7 @@ var world: WorldState
 var ground: TileMapLayer
 var walls: TileMapLayer
 var enemies_root: Node2D
+var art: RegionArt  # RC2: the hand-made art layer (null when the region has no art scene)
 var encounter: EncounterController
 var boss_encounter: BossEncounter  # Sprint 10: so a regiao com "boss" no WorldMap
 var bridges: Dictionary = {}  # id da ponte -> RegionBridge (Sprint 09E: substituem os portais entre regioes)
@@ -54,11 +55,14 @@ func _ready() -> void:
 	add_child(modulate_node)
 	_plan_bridges()
 	_build_terrain()
+	_attach_art()
 	enemies_root = Node2D.new()
 	enemies_root.name = "Enemies"
 	enemies_root.y_sort_enabled = true
 	add_child(enemies_root)
 	_collect_points()
+	if art != null:
+		spawn_positions.append_array(art.spawn_points())  # extra places authored in the editor
 	_build_bridges()
 	_place_player()
 	_build_entrances()
@@ -69,6 +73,10 @@ func _ready() -> void:
 	_build_boss()
 	_apply_locks()
 	super._ready()  # camera, cromatico e perfil ambiental (a cena esta no EnvironmentRegistry)
+	if art != null and art.replace_procedural_decor:
+		var controller := get_node_or_null("EnvironmentController") as EnvironmentController
+		if controller != null:
+			controller.decor_on = false  # the composition of this region is hand-made: no generated vegetation/ruins
 
 
 func _process(delta: float) -> void:
@@ -76,6 +84,22 @@ func _process(delta: float) -> void:
 		world.add_time(region_id, delta)
 		if bridges.has(BOSS_GATE_BRIDGE) and Engine.get_process_frames() % 20 == 0:
 			_apply_locks()  # the keys can change while the player is here (pickups): the gate follows them
+
+
+# ---------- camada artistica (RC2) ----------
+
+
+## The hand-made art scene of this region (levels/world/art/art_<id>.tscn), if any: added at the same origin, purely
+## additive (see RegionArt). Missing scene = the region is exactly as before.
+func _attach_art() -> void:
+	var path := RegionArt.scene_path(region_id)
+	if not ResourceLoader.exists(path):
+		return
+	art = (load(path) as PackedScene).instantiate() as RegionArt
+	if art == null:
+		return
+	art.name = "Art"
+	add_child(art)
 
 
 # ---------- terreno ----------

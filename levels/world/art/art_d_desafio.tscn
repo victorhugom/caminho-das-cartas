@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/region_art.gd" id="1_qacu8"]
+[ext_resource type="Script" path="res://world/region_art_preview.gd" id="2_ntago"]
+[ext_resource type="TileSet" path="res://assets/mainTileAsset.tres" id="3_6llds"]
+
+[node name="RegionArt" type="Node2D" unique_id=2040373197]
+y_sort_enabled = true
+script = ExtResource("1_qacu8")
+
+[node name="Preview" type="Node2D" parent="." unique_id=1802504642]
+script = ExtResource("2_ntago")
+region_id = "d_desafio"
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1272359194]
+z_index = -1
+tile_set = ExtResource("3_6llds")
+
+[node name="Vegetation" type="Node2D" parent="." unique_id=526839792]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="." unique_id=669572202]
+y_sort_enabled = true
+
+[node name="Lighting" type="Node2D" parent="." unique_id=1459777860]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=321247754]
+
+[node name="Barriers" type="Node2D" parent="." unique_id=817931899]
+
+[node name="PointsOfInterest" type="Node2D" parent="." unique_id=1585763329]

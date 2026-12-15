@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/region_art.gd" id="1_207ty"]
+[ext_resource type="Script" path="res://world/region_art_preview.gd" id="2_bx6fk"]
+[ext_resource type="TileSet" path="res://assets/mainTileAsset.tres" id="3_jlvmu"]
+
+[node name="RegionArt" type="Node2D" unique_id=250774007]
+y_sort_enabled = true
+script = ExtResource("1_207ty")
+
+[node name="Preview" type="Node2D" parent="." unique_id=812438521]
+script = ExtResource("2_bx6fk")
+region_id = "05_corrupcao"
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1172251208]
+z_index = -1
+tile_set = ExtResource("3_jlvmu")
+
+[node name="Vegetation" type="Node2D" parent="." unique_id=1259619190]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="." unique_id=757868766]
+y_sort_enabled = true
+
+[node name="Lighting" type="Node2D" parent="." unique_id=566342470]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=394071894]
+
+[node name="Barriers" type="Node2D" parent="." unique_id=1048998119]
+
+[node name="PointsOfInterest" type="Node2D" parent="." unique_id=975634923]
