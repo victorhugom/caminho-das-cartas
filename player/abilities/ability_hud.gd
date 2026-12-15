@@ -337,7 +337,7 @@ func _layout(delta: float) -> void:
 		mana_row.scale = Vector2.ONE * fit
 		width *= fit
 		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * fit * 0.5
-		var target_x := HudGeometry.to_view(Vector2(HudGeometry.MANA_RIGHT_X, 0.0), view).x - width  # grows leftwards
+		var target_x := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).x - width * 0.5  # grows both ways
 		if _mana_x == INF or not UiTokens.motion_on():
 			_mana_x = target_x
 		else:

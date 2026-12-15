@@ -17,23 +17,23 @@ func test_the_bar_is_centred_and_its_arch_crop_matches_the_bar() -> void:
 	assert_float(centre.position.y).is_equal(bar.position.y)  # the crop keeps the full height: same pixels as the base
 
 
-func test_the_mana_row_sits_inside_the_bar_and_ten_units_fit_left_of_the_arch() -> void:
+func test_the_mana_row_is_centred_in_the_bar_strip_and_ten_units_fit_between_the_gold_lines_and_the_hand_sides() -> void:
+	assert_float(HudGeometry.MANA_CENTER.x).is_equal(320.0)
 	assert_float(HudGeometry.MANA_CENTER.y).is_greater(HudGeometry.BAR_POS.y + 22.0)
 	assert_float(HudGeometry.MANA_CENTER.y).is_less(HudGeometry.BAR_POS.y + 34.0)
 	for view in VIEWS:
 		var s := HudGeometry.scale_for(view)
 		var fit := clampf(HudGeometry.BAR_INNER_H * s / float(UiTokens.ORB), 0.4, 1.0)
-		var width := 10.0 * float(UiTokens.ORB + UiTokens.ORB_GAP) * fit / s  # design units
-		assert_float(HudGeometry.MANA_RIGHT_X - width).is_greater_equal(HudGeometry.BAR_POS.x + 12.0)
-	assert_float(HudGeometry.MANA_RIGHT_X).is_less(HudGeometry.BASE_CENTER_POS.x + 8.0)
+		var width := (10.0 * float(UiTokens.ORB) + 9.0 * float(ManaOrbs.GAP)) * fit / s  # design units
+		assert_float(320.0 - width * 0.5).is_greater_equal(HudGeometry.BAR_POS.x + 12.0)
+		assert_float(320.0 + width * 0.5).is_less_equal(400.0)
 
 
-func test_the_ammunition_stays_inside_the_narrow_centre() -> void:
+func test_the_ammunition_sits_in_the_right_segment_of_the_bar() -> void:
 	for view in VIEWS:
 		var rect := HudGeometry.rect_to_view(Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE), view)
 		var ammo := HudGeometry.ammo_centers(5, view)
-		assert_float(ammo[0].x).is_greater(rect.position.x)
-		assert_float(ammo[ammo.size() - 1].x).is_less(rect.end.x)
+		assert_float(ammo[0].x).is_greater(rect.end.x)  # V02: right of the arch, in the right segment
 		assert_float(ammo[0].y).is_between(rect.position.y, rect.end.y)
 
 

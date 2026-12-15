@@ -14,6 +14,11 @@ const PORTRAIT_REGION := Rect2(22.0, 768.0 + 24.0, 20.0, 20.0)
 const BAR_REL := "hud/hud_bar_base.png"
 const CENTER_REL := "hud/hud_bar_front.png"
 const RING_REL := "hud/portrait_ring.png"
+const PLATE_TOP_REL := "hud/life_plate_top.png"
+const PLATE_BOTTOM_REL := "hud/life_plate_bottom.png"
+const CURL_REL := "ornaments/curl_right.png"
+const BODY := Color(0.137, 0.114, 0.204)  # the bar body colour of the kit (35, 29, 52)
+const CAP := 9.0  # width of the slanted end of the plates, in sprite pixels
 
 @export var part: Part = Part.WINGS
 ## life groups the frame must hold (set by the Hud when the maximum life changes)
@@ -67,13 +72,13 @@ func _draw() -> void:
 		return
 	if fill_center:
 		_draw_center()
-	var bar := HudGeometry.rect_to_view(Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE), size)
-	draw_texture_rect(UiOrnament.texture(BAR_REL), bar, false)
+	_draw_bar()
 	_draw_life_frame(s)
 	var ring_pos := HudGeometry.to_view_tl(
 		HudGeometry.PORTRAIT_CENTER - Vector2.ONE * HudGeometry.PORTRAIT_RING * 0.5, size
 	)
 	var ring := Rect2(ring_pos, Vector2.ONE * HudGeometry.PORTRAIT_RING * s)
+	draw_circle(ring.get_center(), ring.size.x * 0.5 - s, BODY)
 	draw_texture_rect(UiOrnament.texture(RING_REL), ring, false)
 	var face_side := roundf(HudGeometry.PORTRAIT_FACE * s)  # 20 px of sprite (hood + face) in the ring's opening
 	var face_centre := ring.get_center()
@@ -82,14 +87,62 @@ func _draw() -> void:
 	)
 
 
+## The compact bar: terminals and the arch untouched, the plain straight line shortened (see `HudGeometry.BAR_TRIM`).
+func _draw_bar() -> void:
+	var tex := UiOrnament.texture(BAR_REL)
+	var h := HudGeometry.BAR_SIZE.y
+	var cap := HudGeometry.BAR_CAP
+	var trim := HudGeometry.BAR_TRIM
+	var mid := 301.0  # first source column of the right half
+	var src_w := HudGeometry.BAR_SRC_W
+	var x := HudGeometry.BAR_POS.x
+	# [source x, source width] in drawing order, placed contiguously
+	var runs: Array[Vector2] = [
+		Vector2(0.0, cap),
+		Vector2(cap + trim, mid - cap - trim),
+		Vector2(mid, src_w - cap - trim - mid),
+		Vector2(src_w - cap, cap)
+	]
+	for run in runs:
+		var dest := HudGeometry.rect_to_view(Rect2(Vector2(x, HudGeometry.BAR_POS.y), Vector2(run.y, h)), size)
+		draw_texture_rect_region(tex, dest, Rect2(run.x, 0.0, run.y, h))
+		x += run.y
+
+
 func _draw_center() -> void:
 	var rect := HudGeometry.rect_to_view(Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE), size)
 	draw_texture_rect(UiOrnament.texture(CENTER_REL), rect, false)
 
 
-## The frame of the life: the kit's panel, at the HUD scale, around the portrait ring and the life groups.
-func _draw_life_frame(s: float) -> void:
-	var rect := HudGeometry.life_panel_rect(life_groups)
-	var tl := HudGeometry.to_view_tl(rect.position, size).round()
-	var br := HudGeometry.to_view_tl(rect.end, size).round()
-	UiOrnament.draw_panel(self, Rect2(tl, br - tl), UiOrnament.Frame.PLAIN, s)
+## The life piece: a body band that follows the life groups (kit top and bottom plates, their middle column stretched
+## horizontally only), the medallion on its left end and an ornamental curl closing the right end.
+func _draw_life_frame(_s: float) -> void:
+	var groups := life_groups
+	var band := HudGeometry.life_band_rect(groups)
+	var tl := HudGeometry.to_view_tl(band.position, size).round()
+	var br := HudGeometry.to_view_tl(band.end, size).round()
+	var k := HudGeometry.scale_for(size)
+	var top_tex := UiOrnament.texture(PLATE_TOP_REL)
+	var bottom_tex := UiOrnament.texture(PLATE_BOTTOM_REL)
+	var top_h := roundf(float(top_tex.get_height()) * k)
+	var bottom_h := roundf(float(bottom_tex.get_height()) * k)
+	# the plates' gold line is at row 3 (top) and the body edge at row 10 (bottom): align them to the band's edges
+	var top_y := tl.y - roundf(3.0 * k)
+	var bottom_y := br.y - roundf(10.0 * k)
+	draw_rect(Rect2(tl.x, top_y + roundf(8.0 * k), br.x - tl.x, bottom_y + roundf(5.0 * k) - top_y - roundf(8.0 * k)), BODY)
+	_hslice(top_tex, tl.x, br.x, top_y, top_h, k)
+	_hslice(bottom_tex, tl.x, br.x, bottom_y, bottom_h, k)
+	var curl := UiOrnament.texture(CURL_REL)
+	var curl_size := curl.get_size() * k
+	var mid_y := (tl.y + br.y) * 0.5
+	draw_texture_rect(curl, Rect2((Vector2(br.x - roundf(5.0 * k), mid_y - curl_size.y * 0.5)).round(), curl_size), false)
+
+
+## Draws `tex` between x0 and x1: its first/last CAP columns at their own scale, the single column between them
+## stretched (it is a flat line, so stretching it only lengthens it).
+func _hslice(tex: Texture2D, x0: float, x1: float, y: float, h: float, k: float) -> void:
+	var w := float(tex.get_width())
+	var cap_px := roundf(CAP * k)
+	draw_texture_rect_region(tex, Rect2(x0 - cap_px, y, cap_px, h), Rect2(0.0, 0.0, CAP, tex.get_height()))
+	draw_texture_rect_region(tex, Rect2(x0, y, x1 - x0, h), Rect2(CAP, 0.0, w - 2.0 * CAP, tex.get_height()))
+	draw_texture_rect_region(tex, Rect2(x1, y, cap_px, h), Rect2(w - CAP, 0.0, CAP, tex.get_height()))

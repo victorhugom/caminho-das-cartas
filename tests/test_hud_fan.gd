@@ -48,7 +48,7 @@ func test_life_rows_wrap_downwards_from_the_top_left_corner() -> void:
 	assert_float(HudGeometry.life_group_center(3).y).is_greater(first.y)
 
 
-func test_rc2_layout_portrait_life_top_left_mana_left_of_hand_ammo_in_the_old_mana_strip() -> void:
+func test_v02_layout_portrait_life_top_left_mana_centred_ammo_right_segment() -> void:
 	for view in [Vector2(1152.0, 648.0), Vector2(1920.0, 1080.0), Vector2(1280.0, 720.0), Vector2(800.0, 600.0)]:
 		var s := HudGeometry.scale_for(view)
 		var portrait := HudGeometry.to_view_tl(HudGeometry.PORTRAIT_CENTER, view)
@@ -57,15 +57,16 @@ func test_rc2_layout_portrait_life_top_left_mana_left_of_hand_ammo_in_the_old_ma
 		assert_float(portrait.y).is_less(view.y * 0.15)  # top-left corner
 		assert_float(life.x).is_greater(portrait.x)  # life beside the portrait, never over it
 		assert_float(life.y).is_equal_approx(portrait.y, 1.0)
-		# mana: its right edge is left of the leftmost card at rest, and the whole strip stays inside the view
-		var mana_right := HudGeometry.to_view(Vector2(HudGeometry.MANA_RIGHT_X, 0.0), view).x
-		var card_left: float = HudGeometry.rest_polygon(0, view)[3].x
-		assert_float(mana_right).is_less(card_left)
-		assert_float(mana_right - 10.0 * HudGeometry.MANA_STEP * s).is_greater(0.0)  # 10 units still fit
-		# ammunition sits where the mana used to be: bottom strip, centred, below the hand's top
-		var ammo := HudGeometry.ammo_centers(3, view)
-		assert_float(ammo[1].y).is_equal_approx(HudGeometry.to_view(HudGeometry.AMMO_CENTER, view).y, 0.01)
-		assert_float(ammo[1].y).is_greater(HudGeometry.hand_pose_view(1, HudGeometry.Pose.REST, view)["center"].y)
+		# V02 mana: centred under the three cards, ten units still inside the bar and clear of the Ultimate
+		var mana_centre := HudGeometry.to_view(HudGeometry.MANA_CENTER, view)
+		assert_float(mana_centre.x).is_equal_approx(view.x * 0.5, 0.5)
+		assert_float(mana_centre.y).is_greater(HudGeometry.hand_pose_view(1, HudGeometry.Pose.REST, view)["center"].y)
+		# V02 ammunition: the right segment of the bar, between the arch's foot and the Ultimate
+		var ammo := HudGeometry.ammo_centers(6, view)
+		var arch := HudGeometry.rect_to_view(Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE), view)
+		assert_float(ammo[0].x).is_greater(arch.end.x)
+		assert_float(ammo[5].x + HudGeometry.AMMO_DOT * s * 0.5).is_less(HudGeometry.ultimate_rect(view).position.x)
+		assert_float(ammo[2].y).is_equal_approx(mana_centre.y, 0.01)
 		# ultimate stays on the right
 		assert_float(HudGeometry.ultimate_rect(view).position.x).is_greater(view.x * 0.5)
 
@@ -88,8 +89,8 @@ func test_ammo_row_is_centred_and_shrinks_instead_of_dropping_dots() -> void:
 	for count in [2, 3, 6, 12, 30]:
 		var dots := HudGeometry.ammo_centers(count, VIEW)
 		assert_int(dots.size()).is_equal(count)
-		assert_float((dots[0].x + dots[-1].x) * 0.5).is_equal_approx(576.0, 0.01)
-		assert_float(dots[-1].x - dots[0].x).is_less_equal(360.0)  # never wider than the budget
+		assert_float((dots[0].x + dots[-1].x) * 0.5).is_equal_approx(HudGeometry.to_view(HudGeometry.AMMO_CENTER, VIEW).x, 0.01)  # V02: centred in the right segment
+		assert_float(dots[-1].x - dots[0].x).is_less_equal(HudGeometry.AMMO_MAX_WIDTH * HudGeometry.scale_for(VIEW))
 	var three := HudGeometry.ammo_centers(3, VIEW)
 	assert_float(three[1].x - three[0].x).is_equal_approx(21.6, 0.01)
 

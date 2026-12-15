@@ -13,9 +13,14 @@ const CENTER_X := 320.0
 ## The arch is 159 px wide (the old one was 176) and both images are cleaned of the five decorative rings, because the
 ## real ammunition is dynamic. The straight part carries two gold lines: between the upper one and the lower ornament
 ## line sits the mana.
-const BAR_SIZE := Vector2(601.0, 46.0)
-const BAR_POS := Vector2(19.5, 313.0)  # centred on the 640 design width; the bottom rim ends at y = 355
-const BASE_CENTER_POS := Vector2(233.5, 313.0)  # the crop x 214 .. 388 of the bar
+## V02: the bar is COMPACT: BAR_TRIM columns of the plain straight line are cut from each side (the line is uniform, so
+## nothing is stretched), which leaves 531 px between the two terminals instead of 601.
+const BAR_SRC_W := 601.0
+const BAR_TRIM := 35.0
+const BAR_CAP := 40.0  # source columns of each terminal that are never cut
+const BAR_SIZE := Vector2(BAR_SRC_W - 2.0 * BAR_TRIM, 46.0)
+const BAR_POS := Vector2(54.5, 313.0)  # centred on the 640 design width; the bottom rim ends at y = 355
+const BASE_CENTER_POS := Vector2(233.5, 313.0)  # the arch crop: source x 214 .. 388 of the bar
 const BASE_CENTER_SIZE := Vector2(175.0, 46.0)
 ## the clear space between the upper gold line and the lower ornament line of the straight bar (rows 23..33)
 const BAR_INNER_H := 12.0
@@ -35,14 +40,14 @@ const LIFE_UNIT := 14.0
 const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Vector2(6.0, 5.0)]
 
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
-## RC2: mana sits LEFT of the hand: the row's RIGHT edge is fixed and it grows to the left as units unlock
-const MANA_RIGHT_X := 234.0  # left of the arch's foot
+## V02: the mana is CENTRED under the three cards (the strip of the bar under the arch) and grows symmetrically
 ## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
 const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y)
 const KEYS_GAP := 8.0  # below the life frame (see `keys_pos`)
 const MANA_STEP := 15.0
-const AMMO_CENTER := Vector2(320.0, BAR_POS.y + 18.0)  # inside the arch, above the ornament line
-const AMMO_MAX_WIDTH := 110.0  # design units: the narrower centre
+## V02: the ammunition lives in the RIGHT segment of the bar, between the arch's foot and the Ultimate
+const AMMO_CENTER := Vector2(452.0, BAR_INNER_CENTER_Y)
+const AMMO_MAX_WIDTH := 72.0  # design units: the segment between the arch and the Ultimate
 const AMMO_STEP := 12.0
 const AMMO_DOT := 9.0
 
@@ -171,14 +176,30 @@ static func ultimate_rect(view: Vector2) -> Rect2:
 	return rect_to_view(Rect2(Vector2(ULT_CENTER_X - ULT_FRAME.x * 0.5, ULT_TOP), ULT_FRAME), view)
 
 
-## The life frame (portrait + life groups) in design units, top-left anchored, for `groups` triangle groups.
-static func life_panel_rect(groups: int) -> Rect2:
+## V02: the life frame is ONE organic piece, not a box: a medallion (the portrait ring, 48 px) and a narrow band that
+## follows the life groups (its height is the three-orb triangle plus a little), closed on the right by an ornamental
+## terminal. Rows of groups beyond the third make the band taller; more columns never exist (3 per row).
+const LIFE_BAND_TOP := 17.0  # band outer top, relative to the first group centre (negative = above)
+const LIFE_BAND_BOTTOM := 17.0
+const LIFE_BAND_END_PAD := 10.0  # from the last group's right edge to the band end
+const LIFE_TERMINAL_W := 29.0  # how far the terminal curl reaches beyond the band end
+
+
+## The band (design units, top-left anchored) for `groups` groups: from the medallion centre to the band end.
+static func life_band_rect(groups: int) -> Rect2:
 	var columns := mini(maxi(groups, 1), LIFE_PER_ROW)
 	var rows := ceili(float(maxi(groups, 1)) / float(LIFE_PER_ROW))
-	var right := LIFE_FIRST.x + float(columns - 1) * LIFE_STEP + 17.0 + 10.0
-	var ring_bottom := PORTRAIT_CENTER.y + PORTRAIT_RING * 0.5
-	var bottom := maxf(ring_bottom, LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + 17.0) + 8.0
-	return Rect2(4.0, 4.0, right - 4.0, bottom - 4.0)
+	var right := LIFE_FIRST.x + float(columns - 1) * LIFE_STEP + 17.0 + LIFE_BAND_END_PAD
+	var top := LIFE_FIRST.y - LIFE_BAND_TOP
+	var bottom := LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + LIFE_BAND_BOTTOM
+	return Rect2(PORTRAIT_CENTER.x, top, right - PORTRAIT_CENTER.x, bottom - top)
+
+
+## The whole life piece (medallion + band + terminal) in design units, top-left anchored.
+static func life_panel_rect(groups: int) -> Rect2:
+	var band := life_band_rect(groups)
+	var ring := Rect2(PORTRAIT_CENTER - Vector2.ONE * PORTRAIT_RING * 0.5, Vector2.ONE * PORTRAIT_RING)
+	return ring.merge(Rect2(band.position, band.size + Vector2(LIFE_TERMINAL_W, 0.0)))
 
 
 ## Where the key counter sits: under the life frame, whatever its size.
