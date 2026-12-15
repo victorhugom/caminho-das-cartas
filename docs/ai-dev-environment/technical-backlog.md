@@ -108,3 +108,5 @@ un_*.json` de 2026-12-06 12:22–12:25 (resíduos dos testes automáticos, antes
 * **Debito `player/player.gd` (Sprint 11):** o arquivo excede `max-file-lines` do lint (4 problemas, +1 com o componente de audio). Nao refatorado por escopo; extrair (tiro/cartas/transformacao) em sprint propria.
 * **Audio (Sprint 11):** tela de opcoes de volume (Musica/Efeitos) e M no `Level._input` ainda mutam o Master; escuta humana, licenca comercial e gravacao com audio pendentes (`docs/audio.md`).
 * **Retorno do Monstro não restaura `Globals.player` — CORRIGIDO na branch `fix/rc4-monster-return-restart`** (também vazava o nó do Monstro a cada retorno: agora `queue_free`). Regressão: `tests/test_monster_cycles.gd` (4 ciclos: `Globals.player`, alvo dos inimigos, vida no HUD, câmera, colisões, combate, controles).
+
+* **Limpeza de 2026-12-15:** branches antigas viraram tags `arquivo/*` (só `main` e `develop`); `_tools` foi enxugado (testbeds extras, `omdc-rc*-src`, `replay-clone` apagados; resto em `_tools\.old`); APKs de release em `O Mistério das Cartas\builds\android`. Docs antigos podem citar pastas que mudaram de lugar ou sumiram (ver `_tools\LEIA-ME.md`).
