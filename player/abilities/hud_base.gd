@@ -75,10 +75,10 @@ func _draw() -> void:
 	draw_texture_rect(
 		TERM_R, _rect(Vector2(HudGeometry.TERMINAL_RIGHT_X, HudGeometry.TERMINAL_Y), HudGeometry.TERMINAL_SIZE), false
 	)
-	var ring := _rect(
-		HudGeometry.PORTRAIT_CENTER - Vector2.ONE * HudGeometry.PORTRAIT_RING * 0.5,
-		Vector2.ONE * HudGeometry.PORTRAIT_RING
+	var ring_pos := HudGeometry.to_view_tl(
+		HudGeometry.PORTRAIT_CENTER - Vector2.ONE * HudGeometry.PORTRAIT_RING * 0.5, size
 	)
+	var ring := Rect2(ring_pos, Vector2.ONE * HudGeometry.PORTRAIT_RING * s)
 	draw_texture_rect(RING, ring, false)
 	var face_side := roundf(30.0 * s)  # 20 px of sprite (hood + face) in a 30 design px window
 	var face_centre := ring.get_center()

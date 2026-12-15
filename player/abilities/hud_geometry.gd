@@ -19,11 +19,12 @@ const TERMINAL_LEFT_X := 76.0
 const TERMINAL_RIGHT_X := 534.0
 const TERMINAL_Y := 335.0
 
-const PORTRAIT_CENTER := Vector2(103.0, 332.0)
+## RC2: portrait and life live in the TOP-LEFT corner (design units measured from the top-left of the viewport)
+const PORTRAIT_CENTER := Vector2(30.0, 30.0)
 const PORTRAIT_RING := 38.0
 
 ## life: first group centre, spacing between groups, rows of three, and the triangle (top, bottom-left, bottom-right)
-const LIFE_FIRST := Vector2(140.0, 333.0)
+const LIFE_FIRST := Vector2(70.0, 30.0)
 const LIFE_STEP := 30.0
 const LIFE_ROW_STEP := 27.0
 const LIFE_PER_ROW := 3
@@ -31,9 +32,12 @@ const LIFE_UNIT := 14.0
 const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Vector2(6.0, 5.0)]
 
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
-const MANA_CENTER := Vector2(320.0, 336.0)
+## RC2: mana sits LEFT of the hand: the row's RIGHT edge is fixed and it grows to the left as units unlock
+const MANA_RIGHT_X := 226.0
+const MANA_CENTER := Vector2(320.0, 336.0)  # y of the bottom strip (mana row and ammunition row)
+const KEYS_POS := Vector2(8.0, 62.0)
 const MANA_STEP := 15.0
-const AMMO_CENTER := Vector2(320.0, 247.0)
+const AMMO_CENTER := Vector2(320.0, 336.0)  # RC2: where the mana used to be
 const AMMO_STEP := 12.0
 const AMMO_DOT := 9.0
 
@@ -61,6 +65,11 @@ const ULT_CARD := Vector2(40.0, 60.0)
 ## Design units -> real viewport units (the largest uniform scale that keeps the whole composition).
 static func scale_for(view: Vector2) -> float:
 	return maxf(minf(view.x / DESIGN.x, view.y / DESIGN.y), 0.01)
+
+
+## Top-left anchored (portrait, life, keys): the corner follows the viewport corner.
+static func to_view_tl(design: Vector2, view: Vector2) -> Vector2:
+	return design * scale_for(view)
 
 
 static func to_view(design: Vector2, view: Vector2) -> Vector2:
@@ -93,9 +102,9 @@ static func life_lit_in_group(current: int, max_life: int, group: int) -> int:
 	return clampi(clampi(current, 0, maxi(max_life, 0)) - group * 3, 0, 3)
 
 
-## Design-space centre of group `group` (rows of three, new rows stack upwards, never towards the hand).
+## Design-space centre of group `group` (rows of three, new rows stack downwards from the top-left corner).
 static func life_group_center(group: int) -> Vector2:
-	return LIFE_FIRST + Vector2(float(group % LIFE_PER_ROW) * LIFE_STEP, -float(group / LIFE_PER_ROW) * LIFE_ROW_STEP)
+	return LIFE_FIRST + Vector2(float(group % LIFE_PER_ROW) * LIFE_STEP, float(group / LIFE_PER_ROW) * LIFE_ROW_STEP)
 
 
 ## Pose of a card of the hand in design units: {"center": Vector2 (card centre), "scale": float, "rot": radians}.

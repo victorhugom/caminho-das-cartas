@@ -41,11 +41,33 @@ func test_life_groups_are_triangles_of_three_with_an_incomplete_last_group() -> 
 	assert_int(HudGeometry.life_lit_in_group(99, 9, 2)).is_equal(3)  # nor above the maximum
 
 
-func test_life_rows_never_grow_towards_the_hand() -> void:
+func test_life_rows_wrap_downwards_from_the_top_left_corner() -> void:
 	var first := HudGeometry.life_group_center(0)
 	assert_vector(HudGeometry.life_group_center(2)).is_equal_approx(first + Vector2(60.0, 0.0), Vector2(0.01, 0.01))
-	assert_float(HudGeometry.life_group_center(3).x).is_equal_approx(first.x, 0.01)  # the 4th group wraps up, not right
-	assert_float(HudGeometry.life_group_center(3).y).is_less(first.y)
+	assert_float(HudGeometry.life_group_center(3).x).is_equal_approx(first.x, 0.01)  # the 4th group wraps down, not right
+	assert_float(HudGeometry.life_group_center(3).y).is_greater(first.y)
+
+
+func test_rc2_layout_portrait_life_top_left_mana_left_of_hand_ammo_in_the_old_mana_strip() -> void:
+	for view in [Vector2(1152.0, 648.0), Vector2(1920.0, 1080.0), Vector2(1280.0, 720.0), Vector2(800.0, 600.0)]:
+		var s := HudGeometry.scale_for(view)
+		var portrait := HudGeometry.to_view_tl(HudGeometry.PORTRAIT_CENTER, view)
+		var life := HudGeometry.to_view_tl(HudGeometry.life_group_center(0), view)
+		assert_float(portrait.x).is_less(view.x * 0.15)
+		assert_float(portrait.y).is_less(view.y * 0.15)  # top-left corner
+		assert_float(life.x).is_greater(portrait.x)  # life beside the portrait, never over it
+		assert_float(life.y).is_equal_approx(portrait.y, 1.0)
+		# mana: its right edge is left of the leftmost card at rest, and the whole strip stays inside the view
+		var mana_right := HudGeometry.to_view(Vector2(HudGeometry.MANA_RIGHT_X, 0.0), view).x
+		var card_left: float = HudGeometry.rest_polygon(0, view)[3].x
+		assert_float(mana_right).is_less(card_left)
+		assert_float(mana_right - 10.0 * HudGeometry.MANA_STEP * s).is_greater(0.0)  # 10 units still fit
+		# ammunition sits where the mana used to be: bottom strip, centred, below the hand's top
+		var ammo := HudGeometry.ammo_centers(3, view)
+		assert_float(ammo[1].y).is_equal_approx(HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y, 0.01)
+		assert_float(ammo[1].y).is_greater(HudGeometry.hand_pose_view(1, HudGeometry.Pose.REST, view)["center"].y)
+		# ultimate stays on the right
+		assert_float(HudGeometry.ultimate_rect(view).position.x).is_greater(view.x * 0.5)
 
 
 func test_hand_poses_raise_and_straighten() -> void:

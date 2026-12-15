@@ -327,7 +327,7 @@ func _layout(delta: float) -> void:
 	if mana_row != null and mana_orbs.pool != null:
 		var width := mana_orbs.custom_minimum_size.x
 		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * 0.5
-		var target_x := view.x * 0.5 - width * 0.5
+		var target_x := HudGeometry.to_view(Vector2(HudGeometry.MANA_RIGHT_X, 0.0), view).x - width  # grows leftwards
 		if _mana_x == INF or not UiTokens.motion_on():
 			_mana_x = target_x
 		else:
@@ -379,7 +379,9 @@ func _refresh() -> void:
 		)
 		var selected := id == player.selected_shot and def.kind != AbilityDef.Kind.UNLOCK
 		card.preparing = id == player.preparing or (touch_aim_slot == i)
-		card.set_charges(player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, id)), def.charges_per_activation)
+		card.set_charges(
+			player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, id)), def.charges_per_activation
+		)
 		card.set_state(left, fraction, missing, -1, selected)
 		if selected:
 			selected_slot = i

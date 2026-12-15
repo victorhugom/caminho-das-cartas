@@ -49,8 +49,6 @@ func _ready():
 		key_box.offset_top += 36.0
 		key_box.offset_bottom += 36.0
 	else:
-		key_box.offset_top -= 48.0  # nothing above it any more: the life and mana moved to the bottom
-		key_box.offset_bottom -= 48.0
 		commands.offset_top -= 170.0  # the legend must not sit under the Ultimate (bottom-right)
 		commands.offset_bottom -= 170.0
 		base_wings = HudBase.new()
@@ -78,7 +76,14 @@ func _apply_layout() -> void:
 	var s := HudGeometry.scale_for(view)
 	health_bar.set_ui_scale(s)
 	if _fan_layout:
-		health_bar.position = HudGeometry.to_view(HudGeometry.LIFE_FIRST, view)
+		health_bar.position = HudGeometry.to_view_tl(HudGeometry.LIFE_FIRST, view)
+		var key_box := $CanvasLayer/KeyBox as Control
+		var key_pos := HudGeometry.to_view_tl(HudGeometry.KEYS_POS, view)
+		var key_size := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
+		key_box.offset_left = key_pos.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets
+		key_box.offset_top = key_pos.y
+		key_box.offset_right = key_box.offset_left + key_size.x
+		key_box.offset_bottom = key_box.offset_top + key_size.y
 	else:
 		health_bar.position = Vector2(22.0 + 13.0 * s, 22.0 + 12.0 * s)  # top-left, where the hearts used to be
 
