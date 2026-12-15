@@ -14,3 +14,4 @@ variant_gain_db = PackedFloat32Array()
 cooldown = 0.2
 max_voices = 1
 priority = 8
+plays_when_paused = true

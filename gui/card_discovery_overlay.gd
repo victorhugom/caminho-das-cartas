@@ -222,7 +222,7 @@ func _play(card: StringName) -> void:
 	tween.tween_callback(
 		func() -> void:
 			_burst(stage, holder.position + card_size * 0.5, motion)
-			GlobalAudio.cue_if_defined(&"card.discover")  # the real file arrives later (audio/events/card.discover.tres)
+			GlobalAudio.cue(&"card.discover")  # plays_when_paused: the reveal runs inside a paused tree
 	)
 	if motion:
 		tween.tween_property(flash, "color:a", 0.55, 0.0)

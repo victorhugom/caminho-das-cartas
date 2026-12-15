@@ -136,6 +136,7 @@ func _on_pickup_reported(outcome: PickupResolver.Outcome, item: InventoryItem) -
 		in [PickupResolver.Outcome.GRANTED, PickupResolver.Outcome.RESERVED, PickupResolver.Outcome.UPGRADE_FOUND]
 	)
 	if is_card and found:
-		# a PRIMEIRA carta da run tem o seu proprio cue narrativo; as demais, o de aquisicao
-		if not GlobalAudio.cue_once("first_card", &"story.first_card"):
-			GlobalAudio.cue(&"card.acquire")
+		# RC2: o tick de aquisicao toca sempre (agora tambem com o jogo pausado); o brilho magico da descoberta inedita
+		# (primeira vez no perfil, inclusive a primeira carta) vem do CardDiscoveryOverlay (`card.discover`), sincronizado
+		# com o instante do flash. Antes a narrativa tocava no pickup e o reveal pausava a arvore: silencio.
+		GlobalAudio.cue(&"card.acquire")

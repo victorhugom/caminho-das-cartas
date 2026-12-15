@@ -48,7 +48,6 @@ func _fake(id: StringName) -> void:
 
 func test_an_undefined_event_is_silent_and_never_a_placeholder() -> void:
 	assert_bool(GlobalAudio.cue_if_defined(&"enemy.materialize")).is_false()
-	assert_bool(GlobalAudio.cue_if_defined(&"card.discover")).is_false()
 	assert_array(_heard).is_empty()
 
 

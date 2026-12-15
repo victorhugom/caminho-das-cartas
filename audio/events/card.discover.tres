@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEvent" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_event.gd" id="1_rcr7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/narrative/sfx_story_first_card_01.wav" id="2_eadmu"]
+
+[resource]
+script = ExtResource("1_rcr7a")
+id = &"card.discover"
+note = "Reveal de carta inedita: toca no instante do brilho (RC2). Toca com o jogo pausado."
+source = "SFX_052"
+variants = Array[AudioStream]([ExtResource("2_eadmu")])
+variant_gain_db = PackedFloat32Array()
+max_voices = 1
+priority = 9
+plays_when_paused = true

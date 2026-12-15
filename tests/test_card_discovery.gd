@@ -40,6 +40,20 @@ func test_a_card_never_collected_before_is_revealed_and_pauses_the_combat() -> v
 	assert_bool(_overlay.revealing).is_false()
 
 
+func test_the_first_discovery_plays_the_magic_cue_exactly_once_at_the_flash_even_while_paused() -> void:
+	var heard: Array[StringName] = []
+	var on_cue := func(id: StringName) -> void: heard.append(id)
+	GlobalAudio.cue_played.connect(on_cue)
+	assert_bool(GlobalAudio.get_event(&"card.discover").plays_when_paused).is_true()  # the reveal pauses the tree
+	CardReward.unlock(&"water", "spot_water")
+	assert_array(heard).is_empty()  # not at the pickup: only when the face is revealed
+	await await_signal_on(_overlay, "reveal_finished", [&"water"], 4000)
+	assert_int(heard.count(&"card.discover")).is_equal(1)
+	CardReward.unlock(&"water", "spot_water")  # a known card: toast only, no second flourish
+	assert_int(heard.count(&"card.discover")).is_equal(1)
+	GlobalAudio.cue_played.disconnect(on_cue)
+
+
 func test_the_reveal_swallows_taps_so_nothing_leaks_to_the_game() -> void:
 	CardReward.unlock(&"water", "spot_water")
 	var stage := _overlay.get_node("Root/Reveal") as Control
