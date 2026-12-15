@@ -18,6 +18,7 @@ func _init() -> void:
 	name = "RestartConfirm"
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP  # a modal: the menu under it is unreachable while it is open
+	z_index = 200  # above the raised cards of the table (z 60)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
 	dim.color = Color(0.0, 0.0, 0.04, 0.55)
@@ -27,11 +28,17 @@ func _init() -> void:
 	_panel = OrnatePanel.new()
 	_panel.name = "Panel"
 	_panel.size = PANEL
+	_panel.kind = UiOrnament.Frame.MODAL
 	add_child(_panel)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var rule := OrnateDivider.new()
+	rule.name = "TitleRule"
+	rule.position = Vector2((PANEL.x - rule.size.x) * 0.5, 46.0)
+	_panel.add_child(rule)
 	var title := UiTokens.label("REINICIAR A PARTIDA?", UiTokens.FONT_BODY, UiTokens.GOLD)
 	title.name = "Title"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position = Vector2(16.0, 18.0)
+	title.position = Vector2(16.0, 20.0)
 	title.size = Vector2(PANEL.x - 32.0, 24.0)
 	_panel.add_child(title)
 	var body := UiTokens.label(
@@ -42,8 +49,8 @@ func _init() -> void:
 	body.name = "Body"
 	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.position = Vector2(16.0, 52.0)
-	body.size = Vector2(PANEL.x - 32.0, 56.0)
+	body.position = Vector2(16.0, 62.0)
+	body.size = Vector2(PANEL.x - 32.0, 48.0)
 	_panel.add_child(body)
 	var height := 44.0 if TouchControls.wanted() else 32.0
 	_cancel = _make_button("Cancelar", Vector2(PANEL.x * 0.5 - 150.0, PANEL.y - height - 18.0), height)
