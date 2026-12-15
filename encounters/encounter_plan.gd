@@ -49,6 +49,21 @@ func _build_queue() -> Array[String]:
 	return out
 
 
+## RC2: coming back to a region left half-way. Enemies already killed (per id) are paid and gone: they leave the
+## budget, so leaving and returning never refills it and never duplicates a reward. The queue is rebuilt from the rest
+## (same seed: deterministic).
+func apply_progress(killed_by_id: Dictionary) -> void:
+	for key: Variant in killed_by_id:
+		var id := String(key)
+		var count := mini(int(killed_by_id[key]), int(remaining.get(id, 0)))
+		if count <= 0:
+			continue
+		remaining[id] = int(remaining[id]) - count
+		spawned += count
+		killed += count
+	_queue = _build_queue()
+
+
 func total() -> int:
 	return definition.total()
 

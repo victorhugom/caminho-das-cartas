@@ -72,7 +72,9 @@ func _build_glow(data: Dictionary) -> void:
 	glow.texture_scale = 2.6
 	glow.shadow_enabled = false
 	var base_y: float = data["base_y"]
-	glow.position = Vector2(door_rect.get_center().x - sprite.texture.get_width() / 2.0, door_rect.end.y - base_y - 10.0)
+	glow.position = Vector2(
+		door_rect.get_center().x - sprite.texture.get_width() / 2.0, door_rect.end.y - base_y - 10.0
+	)
 	add_child(glow)
 
 
@@ -85,6 +87,11 @@ func _build_door() -> void:
 	door.required_quantity = int(access.get("quantity", 1))
 	door.set_meta("world_entrance", name)  # a Door grava de onde saiu (WorldState.dungeon_return)
 	add_child(door)
+	if door.requires_key:  # RC2 playtest: a locked door must say what it wants (the player thought it was a bug)
+		var need := door.required_quantity
+		door.interactable.cannot_interact_message = (
+			"Trancada: precisa de %d chave%s de ouro" % [need, "s" if need > 1 else ""]
+		)
 	door.global_position = door_front() - Vector2(0, 12)
 
 

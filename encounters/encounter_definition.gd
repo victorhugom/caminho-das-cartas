@@ -24,6 +24,12 @@ enum Reward { NONE, CARD, MANA_ORB, HEAL, UPGRADE }
 ## id -> maximo vivo ao mesmo tempo (evita concentrar os Xamas e as variantes mais fortes)
 @export var max_alive_per_id: Dictionary = {}
 @export var activation: Activation = Activation.ENTER
+## RC2 (semi-open exploration): the region is POPULATED from the start and extra waves arrive over time (seeded, capped by
+## `max_alive` and by the finite budget); no trigger to cross, no exits locked by the fight. false = the old trigger-based
+## encounter (special encounters only).
+@export var ambient := true
+## ambient: share of the budget that is already standing in the region when the player arrives
+@export_range(0.1, 1.0) var initial_share := 0.5
 @export_range(0.0, 10.0) var activation_delay := 1.0
 ## tempo de aviso (circulo no chao) antes de o inimigo existir
 @export_range(0.2, 3.0) var telegraph_seconds := 0.9

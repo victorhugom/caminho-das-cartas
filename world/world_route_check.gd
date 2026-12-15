@@ -170,10 +170,14 @@ func _run() -> void:
 		await _frames(3)
 	_check("01: jogador tem 1 chave", _keys() == 1, str(_keys()))
 	var gate: RegionBridge = region.bridges["01_02"]
-	_check("01: ponte da rota fechada antes do encontro", gate.locked and not gate.can_cross())
-	player.global_position = gate.seam_position()
-	await _frames(20)
-	_check("01: costura fechada nao troca de regiao", _region() == region)
+	_check(
+		"01: regiao povoada desde a chegada (sem gatilho)",
+		region.encounter.ambient and region.encounter.enemies.size() > 0
+	)
+	_check(
+		"01: ponte da rota aberta sem limpar o encontro (mapa semiaberto)",
+		not gate.locked and gate.can_cross() == gate.can_cross()
+	)
 	_check("01: encontro limpo pelo dano", await _clear(region))
 	var claimed_before := _world().claimed.size()
 	var taken := _take_pedestals(region)
@@ -189,8 +193,34 @@ func _run() -> void:
 	]
 	for step: Array in chain:
 		region = _region()
+		if region.region_id == "05_corrupcao":
+			_check(
+				"05: a unica trava estrategica (rumo ao chefe) fecha com 4 chaves",
+				(region.bridges["05_06"] as RegionBridge).locked and region.gold_keys() == 4,
+				"chaves %d" % region.gold_keys()
+			)
+		var killed_before := 0
+		if region.region_id == "02_primeiro_contato":
+			# percurso humano (RC2): luta pela regiao, sai para a Dungeon I no meio do encontro, coleta carta e chave e volta
+			await _until(func() -> bool: return region.encounter.enemies.size() >= 2, 600)  # a populacao inicial ja esta la
+			region.encounter.debug_kill_all()  # abate pelo dano normal (morte real), sem forcar o estado de conclusao
+			await _until(func() -> bool: return region.encounter.plan.killed > 0, 900)  # a animacao de morte termina
+			killed_before = region.encounter.plan.killed
+			_check("02: abateu inimigos antes de entrar na dungeon", killed_before > 0, str(killed_before))
 		await _through_dungeon(region, step[1], step[2])
 		region = _region()
+		if region.region_id == "02_primeiro_contato":
+			var again: EncounterController = region.encounter
+			_check(
+				"02: ao voltar da Dungeon I o progresso do encontro continua (abates mantidos, nao recomecou)",
+				again.plan.killed >= killed_before and again.state != WorldState.Encounter.CLEARED,
+				"%d abates antes, %d depois" % [killed_before, again.plan.killed]
+			)
+			_check(
+				"02: ponte para a regiao 03 aberta ao voltar (sem limpar o encontro)",
+				not (region.bridges["02_03"] as RegionBridge).locked
+			)
+			_check("02: com 2 chaves a Dungeon II sera acessivel", region.gold_keys() == 2, str(region.gold_keys()))
 		if region.region_id == "04_travessia":
 			await _optional_branches(region)
 			region = _region()

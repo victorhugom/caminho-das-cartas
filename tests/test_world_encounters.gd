@@ -411,18 +411,17 @@ func _region(id: String) -> Region:
 	return region
 
 
-func test_region_01_builds_terrain_player_portal_and_locks_the_exit_until_cleared() -> void:
+func test_region_01_builds_terrain_player_and_starts_populated_with_the_exit_open() -> void:
 	var region := _region("01_despertar")
 	assert_int(region.ground.get_used_cells().size()).is_greater(100)
 	assert_object(region.player).is_not_null()
 	assert_bool(region.player.is_inside_tree()).is_true()
 	var exit_portal: RegionBridge = region.bridges["01_02"]
-	assert_bool(exit_portal.locked).is_true()  # a ponte so abre com o encontro limpo
+	assert_bool(exit_portal.locked).is_false()  # RC2: nothing to clear before moving on
+	assert_object(region.get_node_or_null("CombatTrigger")).is_null()  # no trigger to cross: the region is populated
+	assert_bool(region.encounter.ambient).is_true()
+	assert_int(region.encounter.state).is_equal(WorldState.Encounter.ACTIVE)
 	assert_bool(region.encounter.is_cleared()).is_false()
-	region.encounter.world.set_state(&"r01_despertar", WorldState.Encounter.CLEARED)
-	region.encounter.state = WorldState.Encounter.CLEARED
-	region._apply_locks()
-	assert_bool(exit_portal.locked).is_false()
 
 
 func test_a_cleared_region_reentered_has_no_trigger_and_no_enemies() -> void:
@@ -435,3 +434,69 @@ func test_a_cleared_region_reentered_has_no_trigger_and_no_enemies() -> void:
 	assert_int(region.enemies_root.get_child_count()).is_equal(0)
 	assert_bool((region.bridges["02_03"] as RegionBridge).locked).is_false()
 	assert_int(region.pedestals.size()).is_equal(1)  # a recompensa pendente continua la, uma so, sem duplicar
+
+
+# ---------- RC2: populacao inicial + ondas, retomada, determinismo ----------
+
+
+func _step_frames(region: Region, frames: int) -> void:
+	for i in frames:
+		await get_tree().physics_frame
+
+
+func test_an_ambient_region_has_its_standing_population_and_never_exceeds_cap_or_budget() -> void:
+	var region := _region("02_primeiro_contato")
+	await _step_frames(region, 10)
+	var def := region.encounter.definition
+	var standing := region.encounter.enemies.size()
+	assert_int(standing).is_greater(0)  # enemies are there from the start, no trigger crossed
+	assert_int(standing).is_less_equal(def.max_alive)
+	assert_int(region.encounter.plan.spawned + region.encounter.plan.pending).is_less_equal(def.total())
+	for i in 40:  # long play: waves arrive, the cap and the finite budget hold
+		Engine.time_scale = 1.0
+		await get_tree().create_timer(0.5).timeout
+		assert_int(region.encounter.enemies.size()).is_less_equal(def.max_alive)
+		assert_int(region.encounter.plan.spawned + region.encounter.plan.pending).is_less_equal(def.total())
+
+
+func test_nothing_is_born_on_top_of_the_player() -> void:
+	var region := _region("03_descoberta")
+	var distances: Array[float] = []
+	region.encounter.enemy_spawned.connect(
+		func(enemy: Node, _id: String) -> void:
+			distances.append((enemy as Node2D).global_position.distance_to(region.player.global_position))
+	)
+	for i in 60:
+		await get_tree().create_timer(0.25).timeout
+	assert_int(distances.size()).is_greater(1)  # the standing population and at least some waves
+	for d in distances:
+		assert_float(d).is_greater(EncounterController.PLAYER_CLEARANCE)  # measured at birth, not after they chase
+
+
+func test_leaving_half_way_keeps_the_kills_and_never_refills_the_budget() -> void:
+	Globals.start_new_run()
+	var world := Globals.current_run().world
+	var def := EncounterCatalog.get_def(&"r02_primeiro_contato")
+	var plan := EncounterPlan.new(def)
+	var before := plan.left_to_reserve()
+	plan.apply_progress({"melee_t1": 3})
+	assert_int(plan.killed).is_equal(3)
+	assert_int(plan.left_to_reserve()).is_equal(before - 3)
+	assert_int(int(plan.remaining["melee_t1"])).is_equal(int(def.budget["melee_t1"]) - 3)
+	assert_object(world).is_not_null()
+
+
+func test_the_same_seed_gives_the_same_queue_after_progress() -> void:
+	var def := EncounterCatalog.get_def(&"r03_descoberta")
+	var a := EncounterPlan.new(def)
+	var b := EncounterPlan.new(def)
+	a.apply_progress({"melee_t1": 1})
+	b.apply_progress({"melee_t1": 1})
+	var ids_a: Array[String] = []
+	var ids_b: Array[String] = []
+	for i in 4:
+		ids_a.append(a.peek_next())
+		ids_b.append(b.peek_next())
+		a.reserve()
+		b.reserve()
+	assert_array(ids_a).is_equal(ids_b)

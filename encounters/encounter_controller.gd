@@ -37,6 +37,11 @@ var _reservations: Array[Dictionary] = []  # {"id", "position", "left", "ring"}
 var _rng := RandomNumberGenerator.new()
 var _support_alone := 0.0
 var _activation_left := -1.0
+## RC2 ambient mode: standing population + seeded extra waves instead of a trigger
+var ambient := false
+var _ambient_wait := -1  # physics frames until the navigation map is ready and the initial population is placed
+var _next_wave_at := 0.0
+var _initial_left := 0
 
 
 ## Liga o encontro a cena. Devolve false (e nao faz nada) se a definicao nao existe ou e invalida.
@@ -53,9 +58,13 @@ func setup(def: EncounterDefinition, run_world: WorldState, points: Array[Vector
 	_rng.seed = def.seed_value
 	state = world.state_of(def.id)
 	if state == WorldState.Encounter.ACTIVE:
-		# saiu no meio (so por morte/debug): recomeca do zero, nunca duplica orcamento nem recompensa
+		# saiu no meio (morte, debug ou, desde a RC2, simplesmente foi explorar outro lugar): volta a READY; o que ja foi
+		# abatido continua abatido (orcamento restante), nunca duplica orcamento nem recompensa
 		state = WorldState.Encounter.READY
 		world.set_state(def.id, state)
+	var progress: Variant = world.entry(def.id).get("killed_by_id", {})
+	if progress is Dictionary and not (progress as Dictionary).is_empty() and state != WorldState.Encounter.CLEARED:
+		plan.apply_progress(progress)
 	return true
 
 
@@ -69,6 +78,58 @@ func activate() -> bool:
 		return false
 	_activation_left = definition.activation_delay
 	_set_state(WorldState.Encounter.ACTIVE)
+	return true
+
+
+## RC2: the region is populated from the start. Same finite budget, same rewards, but nothing to cross or clear to move
+## on: the standing share appears once the navigation is ready, the rest arrives in seeded waves.
+func start_ambient() -> bool:
+	if state != WorldState.Encounter.READY or plan == null:
+		return false
+	ambient = true
+	_activation_left = 0.0
+	_ambient_wait = 3
+	_set_state(WorldState.Encounter.ACTIVE)
+	return true
+
+
+func _ambient_tick() -> void:
+	if _ambient_wait > 0:
+		_ambient_wait -= 1
+		if _ambient_wait > 0:
+			return
+		var want := clampi(
+			ceili(definition.total() * definition.initial_share), definition.first_wave, definition.max_alive
+		)
+		_initial_left = mini(want, plan.left_to_reserve())
+	if _initial_left > 0:  # the standing population: retried every tick until placed (the navigation may still be syncing)
+		for i in mini(_initial_left, 2):
+			if _spawn_standing():
+				_initial_left -= 1
+		if _initial_left <= 0:
+			_next_wave_at = _clock + _wave_interval()
+		return
+	if _clock >= _next_wave_at and plan.has_room():
+		var size := mini(_rng.randi_range(1, 2), definition.max_alive - plan.alive - plan.pending)
+		for i in maxi(size, 1):
+			_reserve_one()
+		_next_wave_at = _clock + _wave_interval()
+
+
+func _wave_interval() -> float:
+	return definition.spawn_interval * _rng.randf_range(3.0, 6.0)
+
+
+## Standing population: no telegraph (they were always there), same safety rules as any spawn.
+func _spawn_standing() -> bool:
+	var enemy_id := plan.peek_next()
+	if enemy_id == "":
+		return false
+	var point := _pick_spawn_point()
+	if point == Vector2.INF:
+		return false
+	plan.reserve()
+	_materialize(enemy_id, point)
 	return true
 
 
@@ -87,6 +148,13 @@ func _physics_process(delta: float) -> void:
 	if state != WorldState.Encounter.ACTIVE or plan == null:
 		return
 	_clock += delta
+	if ambient:
+		_ambient_tick()
+		_watch_enemies(delta)
+		if _ambient_wait <= 0 and _initial_left <= 0 and plan.is_complete():
+			_finish()
+		_tick_reservations(delta)
+		return
 	if _activation_left > 0.0:
 		_activation_left -= delta
 		if _activation_left > 0.0:
@@ -158,7 +226,11 @@ func _on_enemy_leaving(enemy: Node, enemy_id: String) -> void:
 	plan.remove(enemy_id, died)
 	if died:
 		world.count_kill(enemy_id)
-		world.entry(definition.id)["killed"] = plan.killed
+		var entry := world.entry(definition.id)
+		entry["killed"] = plan.killed
+		var by_id: Dictionary = entry.get("killed_by_id", {})
+		by_id[enemy_id] = int(by_id.get(enemy_id, 0)) + 1
+		entry["killed_by_id"] = by_id
 		enemy_defeated.emit(enemy_id)
 
 
@@ -169,7 +241,7 @@ func _pick_spawn_point() -> Vector2:
 	var fallback_distance := -1.0
 	var from := player.global_position if is_instance_valid(player) else Vector2.INF
 	for point in spawn_points:
-		if not _is_clear(point) or _is_reserved(point):
+		if not _is_clear(point) or _is_reserved(point) or _near_enemy(point):
 			continue
 		var distance := point.distance_to(from) if from != Vector2.INF else 99999.0
 		if distance >= definition.min_spawn_distance:
@@ -181,6 +253,13 @@ func _pick_spawn_point() -> Vector2:
 		return valid[_rng.randi_range(0, valid.size() - 1)]
 	# todos perto do jogador: o mais distante serve se ainda nao esta em cima dele (nunca trava o encontro)
 	return fallback if fallback_distance >= PLAYER_CLEARANCE * 2.0 else Vector2.INF
+
+
+func _near_enemy(point: Vector2) -> bool:
+	for enemy in enemies:
+		if is_instance_valid(enemy) and (enemy as Node2D).global_position.distance_to(point) < 40.0:
+			return true
+	return false
 
 
 func _is_reserved(point: Vector2) -> bool:

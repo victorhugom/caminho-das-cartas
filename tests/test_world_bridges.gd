@@ -120,33 +120,37 @@ func test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_it
 	assert_bool(bridge.can_cross()).is_true()
 
 
-func test_the_main_bridge_is_gated_by_a_physical_wall_until_the_encounter_is_cleared() -> void:
+func test_route_bridges_are_open_from_the_start_and_fighting_never_closes_them() -> void:
+	# RC2 (semi-open world): no bridge waits for an encounter to be cleared, and a fight in progress closes nothing
 	var region := _region("01_despertar")
 	var bridge: RegionBridge = region.bridges["01_02"]
-	assert_bool(bridge.locked).is_true()
-	assert_bool(bridge.can_cross()).is_false()
-	assert_int(bridge.gate.collision_layer).is_equal(8)
-	assert_bool(bridge._gate_visual.visible).is_true()
-	region.encounter.world.set_state(&"r01_despertar", WorldState.Encounter.CLEARED)
-	region.encounter.state = WorldState.Encounter.CLEARED
-	region._apply_locks()
+	assert_bool(region.encounter.definition.ambient).is_true()
 	assert_bool(bridge.locked).is_false()
 	assert_bool(bridge._gate_visual.visible).is_false()
-
-
-func test_the_way_back_and_the_branches_only_close_during_combat() -> void:
-	var region := _region("04_travessia")
-	for bridge_id: String in ["03_04", "04_d", "04_s"]:
-		assert_bool((region.bridges[bridge_id] as RegionBridge).locked).is_false()  # READY: livres
-	assert_bool((region.bridges["04_05"] as RegionBridge).locked).is_true()  # a da rota so abre limpa
 	region.encounter.state = WorldState.Encounter.ACTIVE
 	region._apply_locks()
+	assert_bool(bridge.locked).is_false()
+	var way := _region("04_travessia")
 	for bridge_id: String in ["03_04", "04_d", "04_s", "04_05"]:
-		assert_bool((region.bridges[bridge_id] as RegionBridge).locked).is_true()  # nao se foge nem se pula em combate
-	region.encounter.state = WorldState.Encounter.CLEARED
+		assert_bool((way.bridges[bridge_id] as RegionBridge).locked).is_false()
+
+
+func test_the_way_to_the_boss_is_the_only_gate_and_opens_with_the_five_keys() -> void:
+	var region := _region("05_corrupcao")
+	var gate: RegionBridge = region.bridges["05_06"]
+	assert_int(region.gold_keys()).is_equal(0)
+	assert_bool(gate.locked).is_true()
+	assert_int(gate.gate.collision_layer).is_equal(8)
+	var inventory := region.player.get_node("Inventory") as Inventory
+	for i in Region.BOSS_GATE_KEYS:
+		var key := InventoryItem.new()
+		key.item_type = Enums.ITEM_TYPE.Key_Gold
+		key.display_name = "Chave"
+		key.item_id = "TEST_KEY_%d" % i
+		inventory.add_item(key)
 	region._apply_locks()
-	for bridge_id: String in ["03_04", "04_d", "04_s", "04_05"]:
-		assert_bool((region.bridges[bridge_id] as RegionBridge).locked).is_false()
+	assert_int(region.gold_keys()).is_equal(Region.BOSS_GATE_KEYS)
+	assert_bool(gate.locked).is_false()
 
 
 func test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it() -> void:

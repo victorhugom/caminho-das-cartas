@@ -74,6 +74,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if world != null and not get_tree().paused:
 		world.add_time(region_id, delta)
+		if bridges.has(BOSS_GATE_BRIDGE) and Engine.get_process_frames() % 20 == 0:
+			_apply_locks()  # the keys can change while the player is here (pickups): the gate follows them
 
 
 # ---------- terreno ----------
@@ -137,6 +139,27 @@ func _collect_points() -> void:
 	spawn_positions.clear()
 	for cell: Vector2i in layout.cells_of("s"):
 		spawn_positions.append(cell_to_world(cell))
+	# RC2: the populated region needs more places than the few `s` marks: every walkable plain cell that is not next to
+	# a marker of something that matters (arrival, bridge heads, entrances, pedestals, keys) is a candidate. The
+	# encounter still filters by wall, navigation and distance to the player, so this only widens the choice.
+	var start_cells: Array = layout.cells_of("J")
+	var reach: Dictionary = layout.reachable_from(start_cells[0]) if not start_cells.is_empty() else {}
+	var special: Array[Vector2i] = []
+	for cell: Vector2i in layout.floor_cells():
+		var ch := layout.char_at(cell)
+		if ch != "." and ch != "," and ch != "s":
+			special.append(cell)
+	for cell: Vector2i in reach:
+		var ch := layout.char_at(cell)
+		if (ch != "." and ch != ",") or (cell.x + cell.y) % 2 != 0:
+			continue
+		var near_special := false
+		for other in special:
+			if absi(other.x - cell.x) <= 1 and absi(other.y - cell.y) <= 1:
+				near_special = true
+				break
+		if not near_special:
+			spawn_positions.append(cell_to_world(cell))
 
 
 # ---------- jogador ----------
@@ -295,17 +318,34 @@ func _build_keys() -> void:
 
 ## Ponte da rota principal rumo a PROXIMA regiao so abre com o encontro limpo (portao fisico na cabeceira); as demais
 ## (volta, opcionais, secreta) so fecham enquanto ha combate. Nenhuma ponte pula um encontro obrigatorio.
+## RC2 (semi-open world): a bridge is closed only where it is a STRATEGIC gate. Fighting never locks anything for an
+## ambient encounter. The one strategic gate left is the way to the boss region: it opens with the keys of all four
+## dungeons (1 starting key + 1 per dungeon). Old, trigger-based encounters keep their original rule.
+const BOSS_GATE_BRIDGE := "05_06"
+const BOSS_GATE_KEYS := 5
+
+
 func _apply_locks() -> void:
 	var state := _state()
+	var legacy := encounter != null and not encounter.definition.ambient
 	for bridge_id: String in bridges:
 		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
 		var node: RegionBridge = bridges[bridge_id]
-		if bool(info["main"]) and info["a"] == region_id:
-			node.locked = encounter != null and state != WorldState.Encounter.CLEARED
-		else:
-			node.locked = (
-				state == WorldState.Encounter.ACTIVE and encounter != null and encounter.definition.locks_exits
-			)
+		if legacy:
+			if bool(info["main"]) and info["a"] == region_id:
+				node.locked = state != WorldState.Encounter.CLEARED
+			else:
+				node.locked = state == WorldState.Encounter.ACTIVE and encounter.definition.locks_exits
+		elif bridge_id == BOSS_GATE_BRIDGE and info["a"] == region_id:
+			node.locked = gold_keys() < BOSS_GATE_KEYS  # only from the side BEFORE the boss: the boss owns the other side
+
+
+func gold_keys() -> int:
+	var who := Globals.player as Node2D
+	if who == null or not is_instance_valid(who):
+		return 0
+	var inventory := who.get_node_or_null("Inventory") as Inventory
+	return inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size() if inventory != null else 0
 
 
 func _state() -> WorldState.Encounter:
@@ -372,9 +412,12 @@ func _build_encounter() -> void:
 	encounter.arena_rect = arena_rect
 	encounter.state_changed.connect(func(_s: int) -> void: _apply_locks())
 	encounter.cleared.connect(_on_cleared)
-	_build_trigger()
 	if encounter.is_cleared():
 		_spawn_reward_pedestal()  # voltou a regiao ja limpa: nada reaparece; a recompensa pendente continua la
+	elif def.ambient:
+		encounter.start_ambient()  # RC2: povoada desde a chegada, sem gatilho a atravessar
+	else:
+		_build_trigger()
 
 
 ## Sprint 11: a trilha e o ambiente do Vazio continuam entre regioes (play() e idempotente); cues
