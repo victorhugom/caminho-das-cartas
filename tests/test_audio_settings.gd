@@ -35,7 +35,7 @@ func after_test() -> void:
 
 
 func _panel() -> AudioSettingsPanel:
-	return _player.ritual.get_node("Root/AudioSettings") as AudioSettingsPanel
+	return _player.ritual.get_node("Root/PauseSettings/SettingsPanel").audio as AudioSettingsPanel
 
 
 func test_the_panel_has_the_four_controls_and_starts_hidden() -> void:
@@ -47,7 +47,7 @@ func test_the_panel_has_the_four_controls_and_starts_hidden() -> void:
 func test_the_audio_button_opens_the_panel_inside_the_open_inventory_and_closing_hides_it() -> void:
 	_player.ritual.open()
 	assert_bool(get_tree().paused).is_true()  # inventario = pausa real
-	(_player.ritual.get_node("Root/PauseOptions/Áudio") as Button).pressed.emit()
+	(_player.ritual.get_node("Root/PauseOptions/Configurações") as Button).pressed.emit()
 	assert_bool(_panel().visible).is_true()
 	for bus: StringName in _panel().sliders:
 		assert_float((_panel().sliders[bus] as HSlider).value).is_equal_approx(GlobalAudio.get_user_volume(bus), 0.001)

@@ -1,0 +1,168 @@
+{
+ "name": "ui_polish_touch_editor",
+ "description": "UI Polish V02 (touch, simulated): pause menu with Configura\u00e7\u00f5es (3 tabs), then the touch layout editor: select Esquiva, drag it onto the action button (overlap warning), then to a free spot, restore, cancel.",
+ "scene": "res://levels/world/region_01_despertar.tscn",
+ "seed": 9702,
+ "window": [
+  1600,
+  720
+ ],
+ "fps": 30,
+ "frames": 120,
+ "user_data": {
+  "max_health": 9
+ },
+ "touch": true,
+ "inputs": [
+  {
+   "op": "set",
+   "frame": 3,
+   "node": "/root/Globals",
+   "prop": "camera_zoom",
+   "value": "1.2"
+  },
+  {
+   "op": "set",
+   "frame": 6,
+   "node": "Player",
+   "prop": "global_position",
+   "value": "Vector2(512, 420)"
+  },
+  {
+   "op": "call",
+   "frame": 8,
+   "node": "Player",
+   "method": "debug_deck",
+   "args": [
+    [
+     "basic",
+     "fire",
+     "water"
+    ],
+    []
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 9,
+   "node": "Player",
+   "method": "debug_set_mana_capacity",
+   "args": [
+    6.0,
+    0.0
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 14,
+   "node": "Player/TarotRitual",
+   "method": "open"
+  },
+  {
+   "op": "call",
+   "frame": 24,
+   "node": "Player/TarotRitual",
+   "method": "_on_settings_pressed"
+  },
+  {
+   "op": "call",
+   "frame": 34,
+   "node": "Player/TarotRitual/Root/PauseSettings/SettingsPanel",
+   "method": "show_tab",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 44,
+   "node": "Player/TarotRitual/Root/PauseSettings/SettingsPanel",
+   "method": "show_tab",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 54,
+   "node": "Player/TarotRitual/Root/PauseSettings",
+   "method": "_open_editor"
+  },
+  {
+   "op": "call",
+   "frame": 60,
+   "node": "Player/TarotRitual/Root/PauseSettings/TouchLayoutEditor",
+   "method": "select",
+   "args": [
+    "dodge"
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 66,
+   "node": "Player/TarotRitual/Root/PauseSettings/TouchLayoutEditor",
+   "method": "move_selected_to_normalized",
+   "args": [
+    0.81,
+    0.75
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 76,
+   "node": "Player/TarotRitual/Root/PauseSettings/TouchLayoutEditor",
+   "method": "move_selected_to_normalized",
+   "args": [
+    0.7,
+    0.3
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 86,
+   "node": "Player/TarotRitual/Root/PauseSettings/TouchLayoutEditor",
+   "method": "restore_default"
+  },
+  {
+   "op": "call",
+   "frame": 96,
+   "node": "Player/TarotRitual/Root/PauseSettings/TouchLayoutEditor",
+   "method": "cancel"
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 30,
+   "name": "settings_audio"
+  },
+  {
+   "frame": 40,
+   "name": "settings_video"
+  },
+  {
+   "frame": 50,
+   "name": "settings_controls"
+  },
+  {
+   "frame": 63,
+   "name": "editor_selected"
+  },
+  {
+   "frame": 70,
+   "name": "editor_overlap_warning"
+  },
+  {
+   "frame": 80,
+   "name": "editor_moved"
+  },
+  {
+   "frame": 90,
+   "name": "editor_restored"
+  },
+  {
+   "frame": 110,
+   "name": "after_cancel"
+  }
+ ],
+ "probes": []
+}

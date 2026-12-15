@@ -107,7 +107,9 @@ func test_the_stick_zones_never_overlap_and_contain_their_own_home() -> void:
 func test_overlaps_are_reported_for_the_editor_warning_and_the_default_has_none() -> void:
 	assert_array(TouchLayout.overlaps(TouchLayout.compute(Vector2(1152, 648)))).is_empty()
 	var prefs := TouchLayoutPrefs.new()
-	prefs.positions["dodge"] = (TouchLayout.compute(Vector2(1152, 648))["action"] as Rect2).get_center() / Vector2(1152, 648)
+	prefs.positions["dodge"] = (
+		(TouchLayout.compute(Vector2(1152, 648))["action"] as Rect2).get_center() / Vector2(1152, 648)
+	)
 	var found := TouchLayout.overlaps(TouchLayout.compute(Vector2(1152, 648), Vector4.ZERO, prefs))
 	assert_bool(found.any(func(pair: Array) -> bool: return pair.has("dodge") and pair.has("action"))).is_true()
 	prefs.reset()

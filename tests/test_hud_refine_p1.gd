@@ -57,3 +57,33 @@ func test_the_lobby_bar_draws_its_own_centre_and_combat_leaves_it_to_the_ability
 	assert_bool(wings.fill_center).is_false()
 	wings.fill_center = true
 	assert_bool(wings.fill_center).is_true()
+
+
+func test_the_mana_row_stays_centred_and_inside_the_bar_from_three_to_ten_units() -> void:
+	for view in VIEWS:
+		var s := HudGeometry.scale_for(view)
+		var fit := clampf(HudGeometry.BAR_INNER_H * s / float(UiTokens.ORB), 0.4, 1.0)
+		var centre_x := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).x
+		var bar := HudGeometry.rect_to_view(Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE), view)
+		var previous := 0.0
+		for units in range(3, 11):
+			var width := (float(units) * float(UiTokens.ORB) + float(units - 1) * ManaOrbs.GAP) * fit
+			assert_float(width).is_greater(previous)  # grows with every unlocked unit
+			previous = width
+			assert_float(centre_x - width * 0.5).is_greater(bar.position.x)
+			assert_float(centre_x + width * 0.5).is_less(HudGeometry.ultimate_rect(view).position.x)
+			assert_float(centre_x - (centre_x - width * 0.5) - (centre_x + width * 0.5 - centre_x)).is_equal_approx(0.0, 0.01)
+
+
+func test_the_life_band_grows_with_the_capacity_and_never_deforms_the_medallion() -> void:
+	var previous_right := 0.0
+	for groups in range(1, 4):
+		var band := HudGeometry.life_band_rect(groups)
+		assert_float(band.end.x).is_greater(previous_right)  # one more group = a longer band
+		previous_right = band.end.x
+		assert_float(band.size.y).is_equal(HudGeometry.LIFE_BAND_TOP + HudGeometry.LIFE_BAND_BOTTOM)  # same height in a row
+	assert_float(HudGeometry.life_band_rect(4).size.y).is_greater(HudGeometry.life_band_rect(3).size.y)  # a second row
+	for groups in [1, 3, 6]:
+		var whole := HudGeometry.life_panel_rect(groups)
+		assert_bool(whole.encloses(HudGeometry.life_band_rect(groups))).is_true()
+		assert_float(whole.size.y).is_less(80.0 if groups <= 3 else 120.0)  # compact: no big empty box

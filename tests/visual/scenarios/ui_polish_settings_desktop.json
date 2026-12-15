@@ -1,0 +1,85 @@
+{
+ "name": "ui_polish_settings_desktop",
+ "description": "UI Polish V02 (desktop): pause menu, Configura\u00e7\u00f5es (\u00c1udio, V\u00eddeo, Controles), then closed.",
+ "scene": "res://levels/_test/playgroundMapPres.tscn",
+ "seed": 777,
+ "window": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "frames": 80,
+ "user_data": {
+  "max_health": 9
+ },
+ "inputs": [
+  {
+   "op": "call",
+   "frame": 3,
+   "node": "Player",
+   "method": "debug_reset_run",
+   "args": [
+    777
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 6,
+   "node": "Player/TarotRitual",
+   "method": "open"
+  },
+  {
+   "op": "call",
+   "frame": 20,
+   "node": "Player/TarotRitual",
+   "method": "_on_settings_pressed"
+  },
+  {
+   "op": "call",
+   "frame": 34,
+   "node": "Player/TarotRitual/Root/PauseSettings/SettingsPanel",
+   "method": "show_tab",
+   "args": [
+    1
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 46,
+   "node": "Player/TarotRitual/Root/PauseSettings/SettingsPanel",
+   "method": "show_tab",
+   "args": [
+    2
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 58,
+   "node": "Player/TarotRitual/Root/PauseSettings/SettingsPanel",
+   "method": "close"
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 16,
+   "name": "pause_menu"
+  },
+  {
+   "frame": 28,
+   "name": "settings_audio"
+  },
+  {
+   "frame": 40,
+   "name": "settings_video"
+  },
+  {
+   "frame": 52,
+   "name": "settings_controls"
+  },
+  {
+   "frame": 70,
+   "name": "back_to_pause"
+  }
+ ],
+ "probes": []
+}

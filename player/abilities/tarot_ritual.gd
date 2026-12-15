@@ -49,7 +49,7 @@ var _table_frame: OrnatePanel
 var _title_divider: OrnateDivider
 var _hand_frame: OrnatePanel
 var _options_frame: OrnatePanel
-var _audio_settings: AudioSettingsPanel
+var _settings: PauseSettings
 var _refuse_button: Button
 var _collect_button: Button
 var _deck: ReserveStack
@@ -150,8 +150,8 @@ func _ready() -> void:
 	_shuffle_button.cost = RunCardState.SHUFFLE_HP_COST
 	_shuffle_button.pressed.connect(_on_shuffle_pressed)
 	_root.add_child(_shuffle_button)
-	_audio_settings = AudioSettingsPanel.new()
-	_root.add_child(_audio_settings)
+	_settings = PauseSettings.new()
+	_settings.editor_visibility_changed.connect(func(open: bool) -> void: _root.visible = not open)
 	_close_button = _button("Continuar (Tab)" if not TouchControls.wanted() else "Continuar", close)
 	_close_button.add_theme_stylebox_override("normal", UiOrnament.button_style(UiOrnament.Btn.HOVER))  # the way out
 	_close_button.add_theme_color_override("font_color", UiTokens.GOLD)
@@ -165,6 +165,7 @@ func _ready() -> void:
 	_restart_confirm = RestartConfirm.new()  # above everything of the menu: while it is open nothing else answers
 	_restart_confirm.confirmed.connect(_on_restart_confirmed)
 	_root.add_child(_restart_confirm)
+	_root.add_child(_settings)  # above the table, below nothing of the menu but the restart question
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 0.1, 0.15, 0.0)
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -178,6 +179,11 @@ func _input(event: InputEvent) -> void:
 	if not is_open or not (event is InputEventKey or event is InputEventAction):
 		return
 	if not event.is_pressed() or (event is InputEventKey and event.echo):
+		return
+	if _settings.takes_input():  # the editor has its own Save / Cancel; Esc/Tab step out of the settings first
+		if event.is_action_pressed("ui_draw_cards") or event.is_action_pressed("ui_pause"):
+			_settings.back()
+			get_viewport().set_input_as_handled()
 		return
 	if _restart_confirm.visible:  # Esc/Tab answer the question ("no") before they close the menu
 		if event.is_action_pressed("ui_draw_cards") or event.is_action_pressed("ui_pause"):
@@ -200,8 +206,7 @@ func _build_pause_options() -> void:
 	_options_row.add_theme_constant_override("separation", 8)
 	_root.add_child(_options_row)
 	for entry: Array in [
-		["Tela cheia", _on_fullscreen_pressed],
-		["Áudio", _on_sound_pressed],
+		["Configurações", _on_settings_pressed],
 		["Reiniciar", _on_restart_pressed],
 		["Voltar ao Lobby", _on_lobby_pressed],
 	]:
@@ -215,13 +220,9 @@ func _build_pause_options() -> void:
 		_options_row.add_child(button)
 
 
-func _on_fullscreen_pressed() -> void:
-	var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
-
-
-func _on_sound_pressed() -> void:
-	_audio_settings.toggle()  # Sprint 12A: volumes (Geral/Musica/Efeitos/Ambiente) em vez do mute seco do Master
+func _on_settings_pressed() -> void:
+	_settings.player = player
+	_settings.open()
 	GlobalAudio.cue(&"ui.confirm")
 
 
@@ -291,7 +292,7 @@ func close() -> void:
 		player.pending_card = &""  # closing the replace menu refuses the card
 		player.finish_pending_pickup(false)  # a world pickup stays where it was (nothing is lost)
 	_options_at_close = _options_key()
-	_audio_settings.visible = false
+	_settings.close()
 	_restart_confirm.visible = false
 	GlobalAudio.cue(&"ui.inventory_close")
 	is_open = false
@@ -422,7 +423,6 @@ func _layout() -> void:
 	_options_row.position = Vector2(28, c.y * 2.0 - 26.0 - row_size.y)
 	_options_frame.position = _options_row.position - Vector2(12, 10)
 	_options_frame.size = row_size + Vector2(24, 20)
-	_audio_settings.position = Vector2(24, _options_frame.position.y - 8.0 - 168.0)
 	var first := hand_position(0)  # the frame under the combat hand, title included
 	_hand_frame.position = first - Vector2(18, 44)
 	_hand_frame.size = Vector2(ROW_WIDTH + 36.0, CARD_SIZE.y + 62.0)
@@ -912,7 +912,8 @@ func _show_replace() -> void:
 	_close_button.visible = false
 	_options_row.visible = false
 	_options_frame.visible = false
-	_audio_settings.visible = false
+	_settings.visible = false
+	_settings.close()
 	_refuse_button.visible = true
 	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())
 	_collect_button.visible = can_collect
