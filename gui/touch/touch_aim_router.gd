@@ -1,49 +1,55 @@
 class_name TouchAimRouter
 extends RefCounted
-## Android playtest V0.1, stage B: pure multitouch rules (no scene, no OS input) shared by every touch control.
+## Twin-stick multitouch rules (RC3): pure (no scene, no OS input), shared by every touch control.
 ##
 ## Each finger (touch index) is CAPTURED by the control it first pressed and keeps that control until it lifts or the
-## touch is cancelled, wherever it travels. Controls: the movement stick (MOVE) and one aim control per hand card
-## (CARD_0..CARD_2). A card control follows "press = prepare, drag = aim, release outside the neutral zone = fire,
-## release inside it = cancel". Nothing ever fires while a finger is merely held, and losing the touch / the focus /
-## opening a menu cancels every preparation without a shot. The router only DECIDES: it returns events that the
-## presentation and the Player (shared gameplay) consume, so combat logic is never duplicated for Android.
+## touch is cancelled, wherever it travels; a control holds at most one finger and a finger at most one control, so a
+## finger can never steal (or be stolen by) another control. Controls:
+##   MOVE    left stick, 360 degrees, floating origin
+##   AIM     right stick, 360 degrees; "active" while dragged beyond the dead zone (that is what fires the basic shot)
+##   CARD_n  a hand card: a TAP (release near where it went down) selects it. It never aims, moves or fires.
+## The router only DECIDES and emits; the presentation and the Player (shared gameplay) consume the events.
 
-signal prepared(control: int)
-signal aimed(control: int, direction: Vector2, strength: float)
-signal fired(control: int, direction: Vector2)
-signal cancelled(control: int)
 signal moved(vector: Vector2)
+## direction: unit vector of the last valid drag; strength: 0..1 of the radius; active: beyond the dead zone
+signal aimed(direction: Vector2, strength: float, active: bool)
+signal card_selected(slot: int)
 
-enum Pad { MOVE = -1, CARD_0 = 0, CARD_1 = 1, CARD_2 = 2 }
+enum Pad { MOVE = -1, AIM = -2, CARD_0 = 0, CARD_1 = 1, CARD_2 = 2 }
 
-## fraction of the control radius (0..1) inside which a release cancels instead of firing
-const NEUTRAL_ZONE := 0.25
 ## movement stick dead zone (fraction of the radius)
 const STICK_DEAD_ZONE := 0.12
+## aim stick dead zone: inside it nothing fires and the aim does not change
+const AIM_DEAD_ZONE := 0.22
+## a card tap may wander this far (viewport units) before it stops being a tap
+const TAP_SLOP := 28.0
 
-var neutral_zone := NEUTRAL_ZONE
-var dead_zone := STICK_DEAD_ZONE
+var move_dead_zone := STICK_DEAD_ZONE
+var aim_dead_zone := AIM_DEAD_ZONE
 var enabled := true
-## drag strength (0..1) the last finger had when it lifted (read right after `fired`)
-var last_release_strength := 0.0
 
-## touch index -> {"control", "origin", "radius", "dir", "strength"}
+## touch index -> {"control", "origin", "radius", "dir", "strength", "moved"}
 var _fingers := {}
-var _control_finger := {}  # control -> touch index (one finger per control)
+var _control_finger := {}  # control -> touch index
 
 
-## A finger went down on `control`, whose touch origin is `origin` and drag radius `radius` (px). Returns true when
-## the finger was captured (false: disabled, finger already used, or the control already has a finger).
+static func is_card(control: int) -> bool:
+	return control >= Pad.CARD_0
+
+
+## A finger went down on `control`, with touch origin `origin` and drag radius `radius`. Returns true when captured
+## (false: disabled, finger already captured, or the control already has a finger).
 func press(finger: int, control: int, origin: Vector2, radius: float) -> bool:
 	if not enabled or _fingers.has(finger) or _control_finger.has(control) or radius <= 0.0:
 		return false
-	_fingers[finger] = {"control": control, "origin": origin, "radius": radius, "dir": Vector2.ZERO, "strength": 0.0}
+	_fingers[finger] = {
+		"control": control, "origin": origin, "radius": radius, "dir": Vector2.ZERO, "strength": 0.0, "moved": false
+	}
 	_control_finger[control] = finger
 	if control == Pad.MOVE:
 		moved.emit(Vector2.ZERO)
-	else:
-		prepared.emit(control)
+	elif control == Pad.AIM:
+		aimed.emit(Vector2.ZERO, 0.0, false)
 	return true
 
 
@@ -57,54 +63,48 @@ func drag(finger: int, position: Vector2) -> void:
 	var control: int = f["control"]
 	if control == Pad.MOVE:
 		var vector := Vector2.ZERO
-		if strength > dead_zone:
+		if strength > move_dead_zone:
 			# rescale so the stick ramps from 0 right after the dead zone to 1 at the rim: no jump at the edge
-			vector = offset.normalized() * ((strength - dead_zone) / (1.0 - dead_zone))
+			vector = offset.normalized() * ((strength - move_dead_zone) / (1.0 - move_dead_zone))
 		f["dir"] = vector
 		f["strength"] = strength
 		moved.emit(vector)
-		return
-	if offset.length() > 0.001:
-		f["dir"] = offset.normalized()
-	f["strength"] = strength
-	aimed.emit(control, f["dir"], strength)
+	elif control == Pad.AIM:
+		var active := strength > aim_dead_zone
+		if active:
+			f["dir"] = offset.normalized()
+		f["strength"] = strength
+		aimed.emit(f["dir"], strength, active)
+	elif offset.length() > TAP_SLOP:
+		f["moved"] = true  # a card finger that travels is not a tap
 
 
-## The finger lifted. A card fires only when released outside the neutral zone with a real direction.
+## The finger lifted. A card is selected only by a tap (it stayed near its press point).
 func release(finger: int) -> void:
 	if not _fingers.has(finger):
 		return
 	var f: Dictionary = _fingers[finger]
 	var control: int = f["control"]
-	last_release_strength = float(f["strength"])
 	_forget(finger)
-	if control == Pad.MOVE:
-		moved.emit(Vector2.ZERO)
-	elif float(f["strength"]) > neutral_zone and (f["dir"] as Vector2) != Vector2.ZERO:
-		fired.emit(control, f["dir"])
-	else:
-		cancelled.emit(control)
+	_finish(control, not bool(f["moved"]))
 
 
-## The OS took the touch away (call, gesture, notification shade): same as lifting WITHOUT ever firing.
+## The OS took the touch away (call, gesture, notification shade): same as lifting WITHOUT any effect.
 func touch_cancelled(finger: int) -> void:
 	if not _fingers.has(finger):
 		return
 	var control: int = (_fingers[finger] as Dictionary)["control"]
 	_forget(finger)
-	if control == Pad.MOVE:
-		moved.emit(Vector2.ZERO)
-	else:
-		cancelled.emit(control)
+	_finish(control, false)
 
 
-## Focus lost, pause, menu opened, scene change: every finger is dropped, no shot leaves, the stick stops.
+## Focus lost, pause, menu opened, scene change: every finger is dropped, nothing is selected, the sticks stop.
 func cancel_all() -> void:
 	for finger: int in _fingers.keys():
 		touch_cancelled(finger)
 
 
-func is_preparing(control: int) -> bool:
+func is_held(control: int) -> bool:
 	return _control_finger.has(control)
 
 
@@ -127,12 +127,13 @@ func active_fingers() -> int:
 	return _fingers.size()
 
 
-## Whether a release of this card right now would fire (used by the presentation to colour the preview).
-func would_fire(control: int) -> bool:
-	if not _control_finger.has(control):
-		return false
-	var f: Dictionary = _fingers[_control_finger[control]]
-	return float(f["strength"]) > neutral_zone and (f["dir"] as Vector2) != Vector2.ZERO
+func _finish(control: int, as_tap: bool) -> void:
+	if control == Pad.MOVE:
+		moved.emit(Vector2.ZERO)
+	elif control == Pad.AIM:
+		aimed.emit(Vector2.ZERO, 0.0, false)
+	elif as_tap:
+		card_selected.emit(control)
 
 
 func _forget(finger: int) -> void:

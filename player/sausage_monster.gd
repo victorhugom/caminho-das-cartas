@@ -71,6 +71,11 @@ func _ready() -> void:
 	add_child(steps)
 	if duration > 0.0:
 		get_tree().create_timer(duration).timeout.connect(_on_duration_over)
+	if TouchControls.wanted():  # Android: the Maguinho's touch controls left the tree with him; this layer replaces them
+		var touch := MonsterTouchControls.new()
+		touch.name = "MonsterTouchControls"
+		touch.monster = self
+		add_child(touch)
 	
 func _on_duration_over() -> void:
 	if is_inside_tree() and not is_transforming:

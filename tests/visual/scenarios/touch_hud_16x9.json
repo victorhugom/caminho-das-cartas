@@ -7,7 +7,7 @@
     "max_health": 9
   },
   "name": "touch_hud_16x9",
-  "description": "ANDROID TOUCH HUD (SIMULATED touch events, OMDC_TOUCH=1): 16:9. Stick moves while card 1 is aimed; release fires once; card 2 (fire, ground point) is held aimed for the capture.",
+  "description": "ANDROID TOUCH HUD (SIMULATED touch events, OMDC_TOUCH=1): twin-stick (SIMULATED touch events, OMDC_TOUCH=1). A card is tapped (select only), the left stick walks right, the right stick aims down and holds the basic shot, a card is selected during both, the action button uses the selected ability, nothing fires from a card tap.",
   "window": [
     1152,
     648
@@ -29,95 +29,195 @@
     },
     {
       "op": "call",
-      "frame": 60,
-      "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_stick_touch",
+      "frame": 8,
+      "node": "Player",
+      "method": "debug_deck",
       "args": [
-        0,
-        0,
-        0
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        []
       ]
     },
     {
       "op": "call",
-      "frame": 64,
-      "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_stick_touch",
+      "frame": 9,
+      "node": "Player",
+      "method": "debug_set_mana_capacity",
       "args": [
-        90,
+        6.0,
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 10,
+      "node": "Player",
+      "method": "debug_set_mana",
+      "args": [
+        6.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        2,
         0,
-        1
+        7
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 62,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        2,
+        2,
+        7
       ]
     },
     {
       "op": "call",
       "frame": 70,
       "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_card_touch",
+      "method": "debug_move_touch",
       "args": [
         0,
         0,
         0,
-        0
+        8
       ]
     },
     {
       "op": "call",
       "frame": 74,
       "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_card_touch",
+      "method": "debug_move_touch",
       "args": [
+        90,
         0,
-        -70,
-        -30,
-        1
+        1,
+        8
       ]
     },
     {
       "op": "call",
-      "frame": 120,
+      "frame": 80,
       "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_card_touch",
+      "method": "debug_aim_touch",
       "args": [
         0,
-        -70,
-        -30,
-        2
+        0,
+        0,
+        9
       ]
     },
     {
       "op": "call",
-      "frame": 130,
+      "frame": 84,
       "node": "Player/AbilityHud/TouchControls",
-      "method": "debug_stick_touch",
+      "method": "debug_aim_touch",
       "args": [
         0,
-        0,
-        2
+        70,
+        1,
+        9
       ]
     },
     {
       "op": "call",
-      "frame": 140,
+      "frame": 100,
       "node": "Player/AbilityHud/TouchControls",
       "method": "debug_card_touch",
       "args": [
         1,
         0,
-        0,
-        0
+        6
       ]
     },
     {
       "op": "call",
-      "frame": 144,
+      "frame": 102,
       "node": "Player/AbilityHud/TouchControls",
       "method": "debug_card_touch",
       "args": [
         1,
-        50,
+        2,
+        6
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 106,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        2,
         0,
-        1
+        6
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 108,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_card_touch",
+      "args": [
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 112,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_button_touch",
+      "args": [
+        "action",
+        0,
+        10
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 116,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_button_touch",
+      "args": [
+        "action",
+        2,
+        10
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 150,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_aim_touch",
+      "args": [
+        0,
+        70,
+        2,
+        9
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 160,
+      "node": "Player/AbilityHud/TouchControls",
+      "method": "debug_move_touch",
+      "args": [
+        0,
+        0,
+        2,
+        8
       ]
     }
   ],
@@ -133,9 +233,14 @@
       "prop": "shots_fired"
     },
     {
-      "name": "charges",
+      "name": "abilities",
+      "node": "Player",
+      "prop": "abilities_cast"
+    },
+    {
+      "name": "selected",
       "node": "Player/AbilityHud",
-      "prop": "touch_aim_slot"
+      "prop": "touch_selected_slot"
     },
     {
       "name": "view",
@@ -149,12 +254,16 @@
       "name": "idle"
     },
     {
-      "frame": 90,
-      "name": "aim_and_move"
+      "frame": 65,
+      "name": "card_selected"
     },
     {
-      "frame": 150,
-      "name": "fire_aim_ground"
+      "frame": 92,
+      "name": "move_aim_fire"
+    },
+    {
+      "frame": 140,
+      "name": "action_used"
     },
     {
       "frame": 190,
@@ -163,16 +272,42 @@
   ],
   "expect": [
     {
-      "name": "the stick moves the character while a card is aimed",
-      "probe": "touch_move",
-      "eventually": "Vector2(1, 0)",
-      "from": 65,
-      "to": 125
+      "name": "tapping a card selects it and fires nothing",
+      "probe": "shots",
+      "always": "0",
+      "from": 55,
+      "to": 79
     },
     {
-      "name": "releasing the card shoots exactly once (hold never fires)",
-      "probe": "shots",
+      "name": "the water card is selected by the tap",
+      "probe": "selected",
+      "eventually": "2",
+      "from": 63,
+      "to": 99
+    },
+    {
+      "name": "the left stick walks while the right stick aims",
+      "probe": "touch_move",
+      "eventually": "Vector2(1, 0)",
+      "from": 75,
+      "to": 150
+    },
+    {
+      "name": "selecting a card during move and aim changes no movement",
+      "probe": "touch_move",
+      "always": "Vector2(1, 0)",
+      "from": 76,
+      "to": 150
+    },
+    {
+      "name": "the action button used one ability",
+      "probe": "abilities",
       "final": "1"
+    },
+    {
+      "name": "all fingers lifted: the stick is idle",
+      "probe": "touch_move",
+      "final": "Vector2(0, 0)"
     }
   ],
   "touch": true

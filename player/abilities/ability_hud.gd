@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Gameplay HUD "Altar de tarô" (Sprint 07), recomposed as the FAN HUD (V01, approved 2026-12-14): on desktop
 ## the hand of 3 CardWidgets rests as a fan behind a foreground base, the mana units sit centred under it, ONE
 ## ammunition row above it (bound to the selected card) and the Ultimate stands apart on the right; the life
-## (triangles + portrait) lives in the `Hud` autoload next to it. On touch the previous arrangement is kept (cards on the right thumb, mana top-left).
+## (triangles + portrait) lives in the `Hud` autoload next to it. On touch the SAME fan is used; the cards are selected by tapping them (twin-stick, RC3).
 ## The inventory badge stays top-right. Nothing else is permanent: no "cards x/12", no "shot: ..." line, no
 ## control legend (the HUD scene shows those for the first minute only, or while H is held).
 ##
@@ -45,9 +45,9 @@ const ULT_FRAME_TEX := preload("res://assets/gui/hud_leque_v01/ultimate/moldura_
 const ULT_LOCK_TEX := preload("res://assets/gui/hud_leque_v01/ultimate/bloqueada_14x14.png")
 var _view := Vector2.ZERO
 var _mana_x := INF
-## hand position a finger is aiming right now (touch); -1 = none. Shown as the "preparing" brackets.
-var touch_aim_slot := -1
-## Android: the hand is laid out by TouchLayout (absolute, bigger cards) and the touch controls exist
+## hand position the Android action button will use (the card the player tapped); -1 = none. Shown as the selected card.
+var touch_selected_slot := -1
+## Android: the SAME fan HUD as the desktop plus the twin-stick TouchControls (cards are selected by tapping them)
 var touch_layout := false
 var touch_controls: TouchControls
 var _slots: Array[Control] = []
@@ -73,13 +73,12 @@ func _ready() -> void:
 	root.add_child(_vignette)
 	root.add_child(_build_badge())
 	root.add_child(_build_hand())
-	if not touch_layout:
-		base_center = HudBase.new()
-		base_center.name = "BaseCenter"
-		base_center.part = HudBase.Part.CENTER
-		root.add_child(base_center)  # in front of the hand: it hides the lower part of the cards
-		fan.base = base_center
-		fan.pointer_source = _pointer_position
+	base_center = HudBase.new()
+	base_center.name = "BaseCenter"
+	base_center.part = HudBase.Part.CENTER
+	root.add_child(base_center)  # in front of the hand: it hides the lower part of the cards
+	fan.base = base_center
+	fan.pointer_source = _pointer_position
 	root.add_child(_build_mana_block())
 	ammo = AmmoRow.new()
 	ammo.name = "AmmoRow"
@@ -104,28 +103,45 @@ func _ready() -> void:
 		add_child(touch_controls)
 
 
-## Places the hand, the ultimate and the top corners from TouchLayout (touch devices only; the cards stay the same
-## CardWidgets, just bigger and anchored to the right thumb). `insets` keeps everything inside the safe area.
-func apply_touch_layout(layout: Dictionary, insets: Vector4) -> void:
+## Android: the hand, mana, ammunition and life keep the approved fan arrangement; only the safe-area inset moves the
+## top-left corner. The Ultimate frame is replaced by the round button of the TouchControls (it carries the charge).
+func apply_touch_layout(_layout: Dictionary, insets: Vector4) -> void:
 	if not touch_layout:
 		return
-	var row := get_node_or_null("Root/Slots") as Control
-	var rects: Array = layout["cards"]
-	for i in _slots.size():
-		var slot := _slots[i]
-		slot.scale = Vector2.ONE * TouchLayout.CARD_SCALE
-		slot.position = (rects[i] as Rect2).position - Vector2(0.0, (SLOT_HEIGHT - 132.0) * TouchLayout.CARD_SCALE)
-	if row != null:
-		row.position = Vector2.ZERO
-	var ult := layout["ultimate"] as Rect2
-	transformation_slot.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	transformation_slot.position = ult.position
-	var mana := get_node_or_null("Root/ManaRow") as Control
-	if mana != null:
-		mana.position = layout["mana_origin"]
+	transformation_slot.visible = false
 	var top := Hud.get_node_or_null("CanvasLayer") as CanvasLayer
 	if top != null:
 		top.offset = Vector2(insets.x, insets.y)
+
+
+## Hand position (0..2) of the card under `point` (viewport units), -1 = none. Used by the touch controls: the
+## VISIBLE part
+## of each resting card, with a small margin so a thumb does not have to be exact. The base in front never counts.
+func card_at(point: Vector2) -> int:
+	if fan == null or player == null or player.is_menu_open() or not visible:
+		return -1
+	var hit := fan.pick(point)
+	if hit >= 0:
+		return hit
+	if base_center != null and base_center.covers(point):
+		return -1
+	for i in range(fan.slots.size() - 1, -1, -1):
+		var poly := HudGeometry.rest_polygon(i, fan.size)
+		var rect := Rect2(poly[0], Vector2.ZERO)
+		for corner in poly:
+			rect = rect.expand(corner)
+		if rect.grow(14.0).has_point(point):
+			return i
+	return -1
+
+
+## A point on the visible part of the card of `slot` (tests / scenarios: where a finger would tap it).
+func card_point(slot: int) -> Vector2:
+	var poly := HudGeometry.rest_polygon(slot, fan.size)
+	var rect := Rect2(poly[0], Vector2.ZERO)
+	for corner in poly:
+		rect = rect.expand(corner)
+	return Vector2(rect.get_center().x, rect.position.y + 24.0)
 
 
 const ULTIMATE_ART := preload("res://assets/enemies/boss/carta_ultimate_composicao.png")
@@ -152,24 +168,24 @@ func _build_ultimate_card() -> void:
 	ultimate_key.position = Vector2(34, -18)
 	ultimate_card.add_child(ultimate_key)
 	transformation_slot.add_child(ultimate_card)
-	if not touch_layout:  # gold frame (independent of the hand's rarity) and the padlock of the locked state
-		ultimate_frame = TextureRect.new()
-		ultimate_frame.name = "Frame"
-		ultimate_frame.texture = ULT_FRAME_TEX
-		ultimate_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ultimate_frame.stretch_mode = TextureRect.STRETCH_SCALE
-		ultimate_frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ultimate_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		transformation_slot.add_child(ultimate_frame)
-		ultimate_lock = TextureRect.new()
-		ultimate_lock.name = "Lock"
-		ultimate_lock.texture = ULT_LOCK_TEX
-		ultimate_lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ultimate_lock.stretch_mode = TextureRect.STRETCH_SCALE
-		ultimate_lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ultimate_lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ultimate_lock.visible = false
-		transformation_slot.add_child(ultimate_lock)
+	# gold frame (independent of the hand's rarity) and the padlock of the locked state
+	ultimate_frame = TextureRect.new()
+	ultimate_frame.name = "Frame"
+	ultimate_frame.texture = ULT_FRAME_TEX
+	ultimate_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ultimate_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	ultimate_frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ultimate_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	transformation_slot.add_child(ultimate_frame)
+	ultimate_lock = TextureRect.new()
+	ultimate_lock.name = "Lock"
+	ultimate_lock.texture = ULT_LOCK_TEX
+	ultimate_lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ultimate_lock.stretch_mode = TextureRect.STRETCH_SCALE
+	ultimate_lock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ultimate_lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ultimate_lock.visible = false
+	transformation_slot.add_child(ultimate_lock)
 
 
 func _refresh_ultimate() -> void:
@@ -254,12 +270,11 @@ func _build_badge() -> Control:
 
 
 func _build_hand() -> Control:
-	# touch: absolute slots placed by apply_touch_layout; desktop: the fan (poses computed by HudGeometry)
-	var row: Control = Control.new() if touch_layout else HandFan.new()
+	# the fan (poses computed by HudGeometry), on desktop and on touch alike
+	var row: Control = HandFan.new()
 	row.name = "Slots"
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not touch_layout:
-		fan = row as HandFan
+	fan = row as HandFan
 	for i in AbilityTuning.EQUIPPED_SLOTS:
 		var slot := Control.new()
 		slot.name = "Slot%d" % (i + 1)
@@ -267,17 +282,10 @@ func _build_hand() -> Control:
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var card := CardWidget.new()
 		card.name = "Card"
-		if touch_layout:
-			card.position = Vector2(0, SLOT_HEIGHT - 132.0)
-			card.set_key_text(str(i + 1))
-		else:  # the fan: no key tag (it would sit on the ammunition row), single ammo row, 96x140 overlays
-			card.fan_overlay = true
-			card.show_charge_pips = false
+		card.fan_overlay = true  # the fan: no key tag (it would sit on the ammunition row), single ammo row
+		card.show_charge_pips = false
 		slot.add_child(card)
-		if fan != null:
-			fan.add_slot(slot)
-		else:
-			row.add_child(slot)
+		fan.add_slot(slot)
 		_slots.append(slot)
 		cards.append(card)
 		_was_ready.append(true)
@@ -294,16 +302,14 @@ func _process(delta: float) -> void:
 
 ## The aim cursor (real mouse in play; the scripted one in a deterministic scenario). No cursor yet = off-screen.
 func _pointer_position() -> Vector2:
-	if player == null or player.card_aim == null or not player.card_aim.cursor_available():
-		return Vector2(-10000.0, -10000.0)
+	if touch_layout or player == null or player.card_aim == null or not player.card_aim.cursor_available():
+		return Vector2(-10000.0, -10000.0)  # a finger is not a hovering cursor
 	return player.card_aim.cursor_view_position()
 
 
-## Desktop: bottom-centre anchored placement of the mana row, the Ultimate and the full-rect parts, every frame it is
+## Bottom-centre anchored placement of the mana row, the Ultimate and the full-rect parts, every frame it is
 ## cheap and follows any viewport change. The mana row slides to its new centre (150-200 ms) when the capacity grows.
 func _layout(delta: float) -> void:
-	if touch_layout:
-		return
 	var root := get_node("Root") as Control
 	var view := root.size
 	if view.x <= 0.0:
@@ -378,7 +384,9 @@ func _refresh() -> void:
 			else ceili(def.mana_cost - mana.current - 1e-4)
 		)
 		var selected := id == player.selected_shot and def.kind != AbilityDef.Kind.UNLOCK
-		card.preparing = id == player.preparing or (touch_aim_slot == i)
+		if touch_layout:  # twin-stick: the highlighted card is the one the player tapped (the action button's card)
+			selected = touch_selected_slot == i
+		card.preparing = id == player.preparing
 		card.set_charges(
 			player.run_cards.charges.of(CardCharges.unit_of(player.run_cards, id)), def.charges_per_activation
 		)
@@ -387,15 +395,12 @@ func _refresh() -> void:
 			selected_slot = i
 		if selected != _was_selected[i]:
 			_was_selected[i] = selected
-			if fan == null:  # touch: the card lifts itself; the fan raises it through its pose
-				card.lift_to(-UiTokens.LIFT if selected else 0.0)
 		var is_ready := player.cooldowns.is_ready(id)
 		if is_ready and not _was_ready[i]:
 			card.pulse_ready()  # the ability is back
 		_was_ready[i] = is_ready
-	if fan != null:
-		fan.selected = selected_slot
-		_refresh_ammo(selected_slot)
+	fan.selected = selected_slot
+	_refresh_ammo(selected_slot)
 	if player.denied_serial != _seen_denials:
 		_seen_denials = player.denied_serial
 		mana_orbs.flash_denied()  # not enough mana: the units blink red ...

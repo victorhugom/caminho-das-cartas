@@ -1,20 +1,27 @@
 class_name TouchLayout
 extends RefCounted
-## Android playtest V0.1, stage C: where every touch control sits, as a PURE function of the viewport size and the
+## Twin-stick touch layout (RC3): where every touch control sits, as a PURE function of the viewport size and the
 ## safe-area insets (notches, rounded corners, gesture bars). Units are viewport units (the game's 1152x648 canvas,
-## expanded on screens that are not 16:9). Nothing here touches a scene, so the layout is testable on every ratio.
+## expanded on screens that are not 16:9). Nothing here touches a scene, so it is testable on every ratio.
 ##
-## Thumb zones: the left thumb owns the movement stick (any free spot of the left half), the right thumb owns the
-## three hand cards, which are also the aim controls (press, drag, release). The inventory (a tarot-fan icon) and dodge
-## are small round buttons next to the cards; the ultimate card and the contextual "interact" button sit above them.
+## Thumb zones: the LEFT thumb owns the movement stick (floating: it appears where the finger lands inside
+## `move_zone`), the RIGHT thumb owns the aim stick (`aim_zone`) and the round buttons around it (action = the selected
+## card's ability, ultimate, dodge, interact). The hand itself is the approved fan HUD at the bottom centre: the
+## cards are
+## hit-tested by the HUD (HandFan.pick), not placed here; `hand_keepout` is only the centre strip the two zones leave
+## to it. The inventory button sits in the top-right corner. Portrait + life stay top-left (Hud), mana left of the
+## hand and the ammunition row under it (AbilityHud), exactly as on desktop.
 
-const CARD_SCALE := 1.25
-const CARD_SIZE := Vector2(88.0, 132.0) * CARD_SCALE
-const CARD_GAP := 12.0
 const MARGIN := 18.0
 const BUTTON_RADIUS := 30.0
-const STICK_RADIUS := 78.0
-const AIM_RADIUS := 84.0  # drag distance of a card that means "full strength"
+const ACTION_RADIUS := 38.0
+const ULTIMATE_RADIUS := 34.0
+const STICK_RADIUS := 78.0  # drag distance of the movement stick that means "full speed"
+const AIM_RADIUS := 78.0  # drag distance of the aim stick that means "full strength"
+## half-width of the centre strip kept free for the card fan (viewport units, 1152 wide reference)
+const HAND_HALF_WIDTH := 150.0
+## fraction of the safe height, from the top, where the two stick zones begin
+const ZONE_TOP := 0.30
 
 
 ## Safe-area insets (left, top, right, bottom) in viewport units. `safe` and `screen` are in physical pixels
@@ -31,34 +38,42 @@ static func insets(safe: Rect2i, screen: Vector2i, view: Vector2) -> Vector4:
 	return Vector4(left, top, right, bottom)
 
 
-## Every rectangle the touch HUD needs. Keys: area (safe rect), cards (3 Rect2), stick_zone, stick_home, inventory,
-## dodge, interact, ultimate (Rect2), mana_origin.
+## Every rectangle / point the touch controls need. Keys: area (safe rect), move_zone, aim_zone (Rect2), move_home,
+## aim_home (Vector2, where each stick rests when idle), action, ultimate, dodge, interact, inventory (Rect2),
+## hand_keepout (Rect2, the strip of the card fan).
 static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
 	var area := Rect2(inset.x, inset.y, view.x - inset.x - inset.z, view.y - inset.y - inset.w)
 	var bottom := area.end.y - MARGIN
-	var row_width := CARD_SIZE.x * 3.0 + CARD_GAP * 2.0
-	var row_left := area.end.x - MARGIN - row_width
-	var cards: Array[Rect2] = []
-	for i in 3:
-		cards.append(Rect2(row_left + (CARD_SIZE.x + CARD_GAP) * i, bottom - CARD_SIZE.y, CARD_SIZE.x, CARD_SIZE.y))
-	var d := BUTTON_RADIUS * 2.0
-	var out := {"area": area, "cards": cards}
-	out["inventory"] = Rect2(area.end.x - MARGIN - d, area.position.y + MARGIN, d, d)
-	out["dodge"] = Rect2(row_left - MARGIN - d, bottom - d, d, d)
-	out["ultimate"] = Rect2(area.end.x - MARGIN - 88.0, cards[0].position.y - 30.0 - 132.0, 88.0, 132.0)
-	out["interact"] = Rect2(row_left - MARGIN - d * 2.0 - 16.0, bottom - d * 1.6, d * 1.2, d * 1.2)
-	var zone_right := (out["interact"] as Rect2).position.x - 12.0
-	var zone_top := area.position.y + area.size.y * 0.32
-	out["stick_zone"] = Rect2(area.position.x, zone_top, zone_right - area.position.x, area.size.y * 0.68)
-	out["stick_home"] = Vector2(area.position.x + MARGIN + STICK_RADIUS + 24.0, bottom - STICK_RADIUS - 12.0)
-	out["mana_origin"] = area.position + Vector2(22.0, 72.0)
+	var out := {"area": area}
+	var centre_x := area.position.x + area.size.x * 0.5
+	var keep_half := minf(HAND_HALF_WIDTH, area.size.x * 0.17)
+	out["hand_keepout"] = Rect2(centre_x - keep_half, area.position.y, keep_half * 2.0, area.size.y)
+	var zone_top := area.position.y + area.size.y * ZONE_TOP
+	var zone_h := area.end.y - zone_top
+	out["move_zone"] = Rect2(area.position.x, zone_top, centre_x - keep_half - area.position.x, zone_h)
+	out["aim_zone"] = Rect2(centre_x + keep_half, zone_top, area.end.x - centre_x - keep_half, zone_h)
+	var rest_y := bottom - STICK_RADIUS - 56.0
+	out["move_home"] = Vector2(area.position.x + MARGIN + STICK_RADIUS + 24.0, rest_y)
+	var aim_home := Vector2(area.end.x - MARGIN - AIM_RADIUS - 24.0, rest_y)
+	out["aim_home"] = aim_home
+	# the buttons form an arc on the thumb side of the aim stick (never over it, never over the hand)
+	out["action"] = _circle(aim_home + Vector2(-AIM_RADIUS - 62.0, 26.0), ACTION_RADIUS)
+	out["ultimate"] = _circle(aim_home + Vector2(-34.0, -AIM_RADIUS - 62.0), ULTIMATE_RADIUS)
+	out["dodge"] = _circle(aim_home + Vector2(-AIM_RADIUS - 96.0, -64.0), BUTTON_RADIUS)
+	out["interact"] = _circle(aim_home + Vector2(-AIM_RADIUS - 160.0, 62.0), BUTTON_RADIUS)
+	out["inventory"] = Rect2(
+		area.end.x - MARGIN - BUTTON_RADIUS * 2.0, area.position.y + MARGIN, BUTTON_RADIUS * 2.0, BUTTON_RADIUS * 2.0
+	)
 	return out
+
+
+static func _circle(center: Vector2, radius: float) -> Rect2:
+	return Rect2(center - Vector2(radius, radius), Vector2(radius, radius) * 2.0)
 
 
 ## Controls that must never overlap each other (used by the layout test).
 static func solid_rects(layout: Dictionary) -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	out.append_array(layout["cards"])
-	for key in ["inventory", "dodge", "ultimate", "interact"]:
+	for key in ["inventory", "dodge", "ultimate", "interact", "action"]:
 		out.append(layout[key])
 	return out

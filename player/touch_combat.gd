@@ -1,35 +1,40 @@
 class_name TouchCombat
 extends RefCounted
-## Android playtest V0.1: the bridge between the touch router and the SHARED gameplay of the Player. It holds no combat
-## rules: it only selects, aims and asks the Player to use the card (try_fire / confirm_preparation / press_slot), so
-## cooldown, mana, charges, walls and effects behave exactly as with the mouse. Pure of OS input and of any scene
-## except the Player it drives, which makes it testable with a real Player and simulated gestures.
+## Twin-stick bridge (RC3) between the touch router and the SHARED gameplay of the Player. It holds no combat rules: it
+## only tells the Player where the player aims, whether the basic shot is being held, and which card the action button
+## uses, so cadence, mana, cooldown, charges, walls and effects behave exactly as with the mouse. Pure of OS input and
+## of
+## any scene except the Player it drives, so it is testable with a real Player and simulated gestures.
 ##
-## Per card kind (AbilityDef.Kind):
-##   SHOT     press selects the card, dragging aims the orbiting card, releasing fires ONCE (try_fire)
-##   TARGETED press opens the preparation, dragging places the target, releasing confirms it
-##   INSTANT  no direction: a tap (release inside the neutral zone) uses it; dragging out of the zone cancels
+## Independence of the three systems:
+##   movement   `set_move` -> Player.touch_move (the left stick)
+##   aim + fire `set_aim`  -> CardAim.aim_override (direction) and Player.touch_fire (basic shot while the stick is out)
+##   cards      `select`   -> only remembers which card the action button will use; never fires, moves or aims
+##   action     `use_action` -> the selected card's ability, along the current aim, once per press
+## Projectiles are born where the Player's orbiting card muzzle is (CardAim.solve_shot): the card widgets of the
+## interface are never a position or an aiming reference.
+
+## seconds the last aim direction is kept after the aim stick is released (the action button still points there)
+const AIM_LINGER := 1.5
 
 var player: Player
 var move_stick := Vector2.ZERO
-var _slot := -1  # card being prepared (-1 = none)
-var _aimed := false  # a direction was received since the press
+var selected_slot := -1  # hand position the action button uses (-1 = none)
+
+## last aim the player gave (kept for AIM_LINGER s after release); ZERO = none
+var aim_direction := Vector2.ZERO
+var aim_strength := 0.0
+var aim_active := false
+var _linger := 0.0
+var _action_slot := -1  # hold-type card (UNLOCK) currently held by the action button
 
 ## counters for tests / telemetry
-var fired := 0
-var cancelled := 0
+var actions_used := 0
+var selections := 0
 
 
 func _init(target: Player = null) -> void:
 	player = target
-
-
-func is_preparing() -> bool:
-	return _slot >= 0
-
-
-func prepared_slot() -> int:
-	return _slot
 
 
 ## Stick of the left hand.
@@ -39,97 +44,157 @@ func set_move(vector: Vector2) -> void:
 		player.touch_move = vector
 
 
-## A finger went down on the card of hand position `slot`. false = nothing prepared (empty slot, controls blocked).
-func begin(slot: int) -> bool:
-	if _slot >= 0:
-		cancel()
-	var def := _def(slot)
-	if def == null or player == null or not player.abilities_enabled() or player._controls_blocked():
+## Aim stick of the right hand. `active` = beyond the dead zone: the direction is applied and the basic shot is held.
+func set_aim(direction: Vector2, strength: float, active: bool) -> void:
+	if active and direction != Vector2.ZERO:
+		aim_strength = strength
+		aim_direction = direction.normalized()
+		_linger = AIM_LINGER
+	aim_active = active
+	_apply_aim()
+
+
+## Every physics frame: while the aim stick is out, the basic shot is held. It is the SAME `Player._cast` the held mouse
+## button runs (cadence, mana, charges, walls, sound, effects): this only asks for it, it never decides anything.
+func fire_tick() -> bool:
+	if player == null or not aim_active or not player.is_inside_tree():
 		return false
-	match def.kind:
-		AbilityDef.Kind.SHOT:
-			player.select_shot(def.id)
-		AbilityDef.Kind.TARGETED:
-			if not player.begin_preparation(def):
-				return false
-		AbilityDef.Kind.INSTANT:
-			pass
-		_:
-			return false  # one-time unlock cards keep their hold gesture, not handled here
-	_slot = slot
-	_aimed = false
+	player._aim_face_timer = player.aim_face_duration  # the body keeps facing the aim while it fires
+	return player._cast(fire_id(), true)
+
+
+## What the aim stick fires: the free basic card whenever it is in the hand, else the selected shot (never nothing).
+func fire_id() -> StringName:
+	if player.run_cards != null and player.run_cards.equipped_ids().has(AbilityTuning.BASIC):
+		return AbilityTuning.BASIC
+	return player.selected_shot
+
+
+## Ticks the linger: after AIM_LINGER s without the stick, the orbit goes back to following the movement / facing.
+func update(delta: float) -> void:
+	if aim_active or aim_direction == Vector2.ZERO:
+		return
+	_linger -= delta
+	if _linger <= 0.0:
+		aim_direction = Vector2.ZERO
+		aim_strength = 0.0
+		_apply_aim()
+
+
+## Taps on the card of hand position `slot`: it becomes the card of the action button. Nothing is used.
+func select(slot: int) -> bool:
+	if _def(slot) == null:
+		return false
+	selected_slot = slot
+	selections += 1
 	return true
 
 
-## The finger moved: `direction` is a unit vector, `strength` 0..1 of the drag radius.
-func aim(slot: int, direction: Vector2, strength: float) -> void:
-	if slot != _slot or player == null:
+## Keeps the selection pointing at something real: it follows the hand when a card leaves, and starts on the first
+## card that has an ability of its own (else on the basic card).
+func sync_selection() -> void:
+	if player == null:
 		return
-	var def := _def(slot)
-	if def == null or def.kind == AbilityDef.Kind.INSTANT:
+	if selected_slot >= 0 and _def(selected_slot) != null:
 		return
-	_aimed = true
-	player.card_aim.aim_override = direction
-	if _ground_point(def):
+	selected_slot = -1
+	for i in AbilityTuning.EQUIPPED_SLOTS:
+		var def := _def(i)
+		if def != null and def.id != AbilityTuning.BASIC:
+			selected_slot = i
+			return
+	for i in AbilityTuning.EQUIPPED_SLOTS:
+		if _def(i) != null:
+			selected_slot = i
+			return
+
+
+func selected_def() -> AbilityDef:
+	return _def(selected_slot)
+
+
+## The selected card has an ability the action button can use (the basic attack belongs to the aim stick).
+func action_available() -> bool:
+	var def := _def(selected_slot)
+	return def != null and def.id != AbilityTuning.BASIC
+
+
+## Action button pressed: the selected card's ability, once, along the current aim. Returns true when it happened.
+func use_action() -> bool:
+	if player == null or not action_available() or not player.abilities_enabled() or player._controls_blocked():
+		return false
+	var def := _def(selected_slot)
+	var ok := false
+	match def.kind:
+		AbilityDef.Kind.SHOT:
+			ok = _cast_shot(def)
+		AbilityDef.Kind.INSTANT:
+			ok = player.press_slot(selected_slot)
+		AbilityDef.Kind.TARGETED:
+			ok = _cast_targeted(def)
+		AbilityDef.Kind.UNLOCK:
+			ok = player.press_slot(selected_slot)  # one-time power: hold the button (see release_action)
+			_action_slot = selected_slot if ok else -1
+	actions_used += 1 if ok else 0
+	return ok
+
+
+## Action button lifted: a hold-type card (UNLOCK) is let go before its hold time = cancelled, as with the key.
+func release_action() -> void:
+	if _action_slot >= 0 and player != null:
+		player.upgrade_activator.release(_action_slot)
+	_action_slot = -1
+
+
+## Everything stops: no basic shot, no movement, no half-used ability; the aim is forgotten.
+func cancel() -> void:
+	release_action()
+	set_move(Vector2.ZERO)
+	aim_active = false
+	aim_direction = Vector2.ZERO
+	aim_strength = 0.0
+	_apply_aim()
+
+
+func _cast_shot(def: AbilityDef) -> bool:
+	var ground := def.get_module().ground_point()
+	if ground:
+		_open_ground_preview(def)
+	var ok := player._cast(def.id)
+	if ground:
+		player.card_aim.clear_preview()
+	return ok
+
+
+func _cast_targeted(def: AbilityDef) -> bool:
+	if not player.begin_preparation(def):
+		return false
+	_apply_aim()
+	var ok := player.confirm_preparation()
+	if not ok:
+		player.cancel_preparation()  # a refused target never leaves the card half open on a touch screen
+	return ok
+
+
+func _open_ground_preview(def: AbilityDef) -> void:
+	var aim := player.card_aim
+	aim.show_preview(def.target_range, def.area_radius, true, CardAim.PreviewStyle.METEOR, def.target_range_min)
+	_apply_aim()
+
+
+## Pushes the aim to the Player's CardAim (direction and, for ground-point cards, how far from the stick strength).
+func _apply_aim() -> void:
+	if player == null or player.card_aim == null:
+		return
+	var aim := player.card_aim
+	aim.aim_override = aim_direction
+	var def := _def(selected_slot)
+	if aim_direction != Vector2.ZERO and def != null and _ground_point(def):
 		var near := def.target_range_min
 		var far := def.target_range
-		player.card_aim.aim_distance_override = lerpf(near, far, clampf(strength, 0.0, 1.0))
-
-
-## The finger lifted outside the neutral zone: use the card once. Returns true when something really happened.
-func release_fire(slot: int, direction: Vector2, strength: float) -> bool:
-	if slot != _slot or player == null:
-		return false
-	aim(slot, direction, strength)
-	var def := _def(slot)
-	var ok := false
-	if def != null and not player._controls_blocked():
-		match def.kind:
-			AbilityDef.Kind.SHOT:
-				ok = player.try_fire()
-			AbilityDef.Kind.TARGETED:
-				ok = player.confirm_preparation()
-	if def != null and def.kind == AbilityDef.Kind.TARGETED and not ok:
-		player.cancel_preparation()  # a refused target never leaves the card half open on a touch screen
-	_finish()
-	fired += 1 if ok else 0
-	return ok
-
-
-## The finger lifted inside the neutral zone. SHOT / TARGETED: cancel (nothing spent). INSTANT: the tap uses it.
-func release_neutral(slot: int) -> bool:
-	if slot != _slot or player == null:
-		return false
-	var def := _def(slot)
-	var ok := false
-	if def != null and def.kind == AbilityDef.Kind.INSTANT and not player._controls_blocked():
-		ok = player.press_slot(slot)
-		fired += 1 if ok else 0
+		aim.aim_distance_override = lerpf(near, far, clampf(aim_strength, 0.0, 1.0))
 	else:
-		cancelled += 1
-		if def != null and def.kind == AbilityDef.Kind.TARGETED:
-			player.cancel_preparation()
-	_finish()
-	return ok
-
-
-## Cancels whatever is being prepared: nothing is spent, nothing leaves.
-func cancel() -> void:
-	if _slot < 0:
-		return
-	var def := _def(_slot)
-	if def != null and def.kind == AbilityDef.Kind.TARGETED and player != null:
-		player.cancel_preparation()
-	cancelled += 1
-	_finish()
-
-
-func _finish() -> void:
-	_slot = -1
-	_aimed = false
-	if player != null and player.card_aim != null:
-		player.card_aim.aim_override = Vector2.ZERO
-		player.card_aim.aim_distance_override = -1.0
+		aim.aim_distance_override = -1.0
 
 
 func _def(slot: int) -> AbilityDef:

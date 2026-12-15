@@ -34,7 +34,6 @@ var _laid_out_for := Vector2.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var key_box := $CanvasLayer/KeyBox as Control
 	var layer := $CanvasLayer as CanvasLayer
 	var old_bar := layer.get_node_or_null("HealthBar")
 	if old_bar != null:  # the duplicate top-left life of the old HUD
@@ -44,19 +43,15 @@ func _ready():
 	health_bar.name = "HealthBar"
 	layer.add_child(health_bar)
 	var touch := OS.get_name() in ["Android", "iOS"] or TouchControls.wanted()
-	if touch:
-		# the touch layout keeps the old stack: life, then the mana units (AbilityHud), then the key counter
-		key_box.offset_top += 36.0
-		key_box.offset_bottom += 36.0
-	else:
-		commands.offset_top -= 170.0  # the legend must not sit under the Ultimate (bottom-right)
-		commands.offset_bottom -= 170.0
-		base_wings = HudBase.new()
-		base_wings.name = "BaseWings"
-		base_wings.part = HudBase.Part.WINGS
-		layer.add_child(base_wings)
-		layer.move_child(base_wings, 0)  # behind everything, the life orbs sit on top of the wings
-	_fan_layout = not touch
+	# touch uses the SAME fan arrangement as the desktop (portrait + life top-left, wings, keys under the portrait)
+	commands.offset_top -= 170.0  # the legend must not sit under the Ultimate (bottom-right)
+	commands.offset_bottom -= 170.0
+	base_wings = HudBase.new()
+	base_wings.name = "BaseWings"
+	base_wings.part = HudBase.Part.WINGS
+	layer.add_child(base_wings)
+	layer.move_child(base_wings, 0)  # behind everything, the life orbs sit on top of the wings
+	_fan_layout = true
 	_apply_layout()
 	if touch:
 		_desktop = false
