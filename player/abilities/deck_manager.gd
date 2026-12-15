@@ -250,6 +250,8 @@ func _build_collection_ui() -> void:
 	back.name = "CollectionBack"
 	back.text = "Voltar ao baralho"
 	back.custom_minimum_size = Vector2(180, 32)
+	back.theme = UiTokens.theme()  # ornamental kit button (normal/hover/pressed/focus)
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	back.pressed.connect(close_collection)
 	_collection_panel.add_child(back)
 

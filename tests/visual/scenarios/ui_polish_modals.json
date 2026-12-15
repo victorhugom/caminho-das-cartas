@@ -1,0 +1,55 @@
+{
+ "name": "ui_polish_modals",
+ "description": "UI Polish V01: pause menu opened, then the restart confirmation modal (ornamental MODAL panel), then cancelled. Visual evidence only.",
+ "scene": "res://levels/_test/playgroundMapPres.tscn",
+ "seed": 777,
+ "window": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "frames": 70,
+ "user_data": {
+  "max_health": 9
+ },
+ "inputs": [
+  {
+   "op": "call",
+   "frame": 3,
+   "node": "Player",
+   "method": "debug_reset_run",
+   "args": [
+    777
+   ]
+  },
+  {
+   "op": "call",
+   "frame": 6,
+   "node": "Player/TarotRitual",
+   "method": "open"
+  },
+  {
+   "op": "call",
+   "frame": 30,
+   "node": "Player/TarotRitual",
+   "method": "_on_restart_pressed"
+  },
+  {
+   "op": "call",
+   "frame": 55,
+   "node": "Player/TarotRitual",
+   "method": "close"
+  }
+ ],
+ "snapshots": [
+  {
+   "frame": 25,
+   "name": "pause_open"
+  },
+  {
+   "frame": 45,
+   "name": "restart_modal"
+  }
+ ],
+ "probes": []
+}

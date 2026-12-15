@@ -82,7 +82,8 @@ func _toast(card: StringName) -> void:
 	var panel := PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	panel.add_theme_stylebox_override("panel", UiTokens.box(Color(UiTokens.INK, 0.86), UiTokens.LINE, 1, 2))
+	panel.add_theme_stylebox_override("panel", UiOrnament.panel_style(UiOrnament.Frame.PLAIN, 10.0))
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -191,9 +192,16 @@ func _play(card: StringName) -> void:
 		label.modulate.a = 0.0
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stage.add_child(label)
-	var below := holder.position.y + card_size.y
-	headline.position = Vector2(0, below + 10.0)
-	name_label.position = Vector2(0, below + 42.0)
+	# the texts sit on an ornamental plate ABOVE the card: below it they ran into the hand of the HUD
+	var plate := OrnatePanel.new()
+	plate.kind = UiOrnament.Frame.NEBULA
+	plate.size = Vector2(minf(440.0, view.x - 24.0), 92.0)
+	plate.position = Vector2((view.x - plate.size.x) * 0.5, maxf(holder.position.y - plate.size.y - 10.0, 8.0))
+	plate.modulate.a = 0.0
+	stage.add_child(plate)
+	stage.move_child(plate, headline.get_index())
+	headline.position = Vector2(0, plate.position.y + 12.0)
+	name_label.position = Vector2(0, plate.position.y + 44.0)
 	var tween := stage.create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	# 1) intro: dim + the back fades in
@@ -230,6 +238,7 @@ func _play(card: StringName) -> void:
 		tween.parallel().tween_property(holder, "scale", Vector2(1.08, 1.08), beats[3] * 0.4)
 		tween.tween_property(holder, "scale", Vector2.ONE, beats[3] * 0.6)
 	tween.parallel().tween_property(headline, "modulate:a", 1.0, beats[3])
+	tween.parallel().tween_property(plate, "modulate:a", 1.0, beats[3])
 	tween.parallel().tween_property(name_label, "modulate:a", 1.0, beats[3] + 0.05)
 	# 5) hold, 6) outro
 	tween.tween_interval(beats[4])

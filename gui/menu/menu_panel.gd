@@ -20,7 +20,8 @@ func _init(title := "") -> void:
 	title_text = title
 	name = "MenuPanel"
 	custom_minimum_size = Vector2(540, 0)
-	add_theme_stylebox_override("panel", MenuStyle.panel_box())
+	add_theme_stylebox_override("panel", UiOrnament.panel_style(UiOrnament.Frame.MODAL, 26.0))
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 14)
