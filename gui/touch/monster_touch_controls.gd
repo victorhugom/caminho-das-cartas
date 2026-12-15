@@ -42,7 +42,11 @@ func relayout() -> void:
 	var inset := Vector4.ZERO
 	if DisplayServer.get_name() != "headless":
 		inset = TouchLayout.insets(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), view)
-	layout = TouchLayout.compute(view, inset)
+	var prefs := TouchLayoutPrefs.current()
+	layout = TouchLayout.compute(view, inset, prefs)
+	router.move_dead_zone = prefs.move_dead_zone
+	router.aim_dead_zone = prefs.aim_dead_zone
+	_canvas.modulate.a = prefs.opacity
 	_canvas.queue_redraw()
 
 
@@ -93,10 +97,10 @@ func _press(finger: int, at: Vector2) -> bool:
 		return true
 	if (layout["move_zone"] as Rect2).has_point(at):
 		_origins["move"] = at
-		return router.press(finger, TouchAimRouter.Pad.MOVE, at, TouchLayout.STICK_RADIUS)
+		return router.press(finger, TouchAimRouter.Pad.MOVE, at, float(layout["move_radius"]))
 	if (layout["aim_zone"] as Rect2).has_point(at):
 		_origins["aim"] = at
-		return router.press(finger, TouchAimRouter.Pad.AIM, at, TouchLayout.AIM_RADIUS)
+		return router.press(finger, TouchAimRouter.Pad.AIM, at, float(layout["aim_radius"]))
 	return false
 
 
@@ -153,8 +157,8 @@ class _Canvas:
 	func _draw() -> void:
 		if controls == null or controls.layout.is_empty():
 			return
-		_stick("move", TouchAimRouter.Pad.MOVE, controls.layout["move_home"], TouchLayout.STICK_RADIUS)
-		_stick("aim", TouchAimRouter.Pad.AIM, controls.layout["aim_home"], TouchLayout.AIM_RADIUS)
+		_stick("move", TouchAimRouter.Pad.MOVE, controls.layout["move_home"], controls.layout["move_radius"])
+		_stick("aim", TouchAimRouter.Pad.AIM, controls.layout["aim_home"], controls.layout["aim_radius"])
 		var rect: Rect2 = controls.layout["ultimate"]
 		var c := rect.get_center()
 		var held := controls._special_finger >= 0

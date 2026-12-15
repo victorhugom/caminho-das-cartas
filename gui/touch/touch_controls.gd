@@ -18,6 +18,8 @@ var hud: AbilityHud
 var router := TouchAimRouter.new()
 var combat: TouchCombat
 var layout := {}
+## the player's own arrangement (position, size, opacity, dead zones); the factory layout when nothing was saved
+var prefs: TouchLayoutPrefs = TouchLayoutPrefs.current()
 
 var _canvas: Control
 var _indicator: TouchAimIndicator
@@ -80,10 +82,24 @@ func relayout() -> void:
 		safe = DisplayServer.get_display_safe_area()
 		screen = DisplayServer.screen_get_size()
 	_insets = TouchLayout.insets(safe, screen, view)
-	layout = TouchLayout.compute(view, _insets)
+	layout = TouchLayout.compute(view, _insets, prefs)
+	_apply_overlay_prefs()
 	if hud != null:
 		hud.apply_touch_layout(layout, _insets)
 	_canvas.queue_redraw()
+
+
+## Applies new preferences (the editor saved, or restored the default) and lays everything out again.
+func apply_prefs(new_prefs: TouchLayoutPrefs) -> void:
+	prefs = new_prefs
+	relayout()
+
+
+func _apply_overlay_prefs() -> void:
+	router.move_dead_zone = prefs.move_dead_zone
+	router.aim_dead_zone = prefs.aim_dead_zone
+	if _canvas != null:
+		_canvas.modulate.a = prefs.opacity
 
 
 func _notification(what: int) -> void:
@@ -177,10 +193,10 @@ func _press(finger: int, at: Vector2) -> bool:
 			return router.press(finger, slot, at, 1.0)
 	if (layout["move_zone"] as Rect2).has_point(at):
 		_stick_origin["move"] = at
-		return router.press(finger, TouchAimRouter.Pad.MOVE, at, TouchLayout.STICK_RADIUS)
+		return router.press(finger, TouchAimRouter.Pad.MOVE, at, float(layout["move_radius"]))
 	if (layout["aim_zone"] as Rect2).has_point(at):
 		_stick_origin["aim"] = at
-		return router.press(finger, TouchAimRouter.Pad.AIM, at, TouchLayout.AIM_RADIUS)
+		return router.press(finger, TouchAimRouter.Pad.AIM, at, float(layout["aim_radius"]))
 	return false
 
 
@@ -295,8 +311,8 @@ class _Canvas:
 	func _draw() -> void:
 		if controls == null or controls.layout.is_empty():
 			return
-		_draw_stick("move", TouchAimRouter.Pad.MOVE, controls.layout["move_home"], TouchLayout.STICK_RADIUS)
-		_draw_stick("aim", TouchAimRouter.Pad.AIM, controls.layout["aim_home"], TouchLayout.AIM_RADIUS)
+		_draw_stick("move", TouchAimRouter.Pad.MOVE, controls.layout["move_home"], controls.layout["move_radius"])
+		_draw_stick("aim", TouchAimRouter.Pad.AIM, controls.layout["aim_home"], controls.layout["aim_radius"])
 		for key: String in TouchControls.BUTTONS:
 			if controls.button_visible(key):
 				_draw_button(key)

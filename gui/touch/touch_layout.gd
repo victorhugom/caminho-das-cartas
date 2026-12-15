@@ -41,7 +41,7 @@ static func insets(safe: Rect2i, screen: Vector2i, view: Vector2) -> Vector4:
 ## Every rectangle / point the touch controls need. Keys: area (safe rect), move_zone, aim_zone (Rect2), move_home,
 ## aim_home (Vector2, where each stick rests when idle), action, ultimate, dodge, interact, inventory (Rect2),
 ## hand_keepout (Rect2, the strip of the card fan).
-static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
+static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO, prefs: TouchLayoutPrefs = null) -> Dictionary:
 	var area := Rect2(inset.x, inset.y, view.x - inset.x - inset.z, view.y - inset.y - inset.w)
 	var bottom := area.end.y - MARGIN
 	var out := {"area": area}
@@ -64,7 +64,88 @@ static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO) -> Dictionary:
 	out["inventory"] = Rect2(
 		area.end.x - MARGIN - BUTTON_RADIUS * 2.0, area.position.y + MARGIN, BUTTON_RADIUS * 2.0, BUTTON_RADIUS * 2.0
 	)
+	out["move_radius"] = STICK_RADIUS
+	out["aim_radius"] = AIM_RADIUS
+	if prefs != null and not prefs.is_default():
+		_apply_prefs(out, prefs)
 	return out
+
+
+## Personalised layout (V02): each id with a stored centre moves there (normalised to the safe area), each id with a
+## stored scale is resized around its centre, everything is clamped inside the safe area. Ids without preferences keep
+## the factory values untouched, so the approved default is exactly what `compute` returned without prefs.
+static func _apply_prefs(layout: Dictionary, prefs: TouchLayoutPrefs) -> void:
+	var area: Rect2 = layout["area"]
+	for id in TouchLayoutPrefs.IDS:
+		if not prefs.has_position(id) and not prefs.scales.has(id):
+			continue
+		var centre := center_of(layout, id)
+		var radius := radius_of(layout, id) * prefs.scale_of(id)
+		if prefs.has_position(id):
+			centre = area.position + (prefs.positions[id] as Vector2) * area.size
+		centre = clamp_centre(area, centre, radius)
+		_place(layout, id, centre, radius)
+	_assign_zones(layout)
+
+
+## Where a stick or button is, as its centre (sticks: the rest position).
+static func center_of(layout: Dictionary, id: String) -> Vector2:
+	if id == "move" or id == "aim":
+		return layout[id + "_home"]
+	return (layout[id] as Rect2).get_center()
+
+
+static func radius_of(layout: Dictionary, id: String) -> float:
+	if id == "move" or id == "aim":
+		return float(layout[id + "_radius"])
+	return (layout[id] as Rect2).size.x * 0.5
+
+
+## Keeps a circle of `radius` fully inside the safe `area`.
+static func clamp_centre(area: Rect2, centre: Vector2, radius: float) -> Vector2:
+	var low := area.position + Vector2(radius, radius)
+	var high := area.end - Vector2(radius, radius)
+	return Vector2(clampf(centre.x, low.x, maxf(low.x, high.x)), clampf(centre.y, low.y, maxf(low.y, high.y)))
+
+
+static func _place(layout: Dictionary, id: String, centre: Vector2, radius: float) -> void:
+	if id == "move" or id == "aim":
+		layout[id + "_home"] = centre
+		layout[id + "_radius"] = radius
+	else:
+		layout[id] = _circle(centre, radius)
+
+
+## Touch zones follow the sticks: each stick owns the side of the hand strip its home is on; two sticks on the same
+## side split that side between them (along the axis where they are further apart), so a finger is never ambiguous.
+static func _assign_zones(layout: Dictionary) -> void:
+	var area: Rect2 = layout["area"]
+	var keep: Rect2 = layout["hand_keepout"]
+	var left := Rect2(area.position, Vector2(keep.position.x - area.position.x, area.size.y))
+	var right := Rect2(keep.end.x, area.position.y, area.end.x - keep.end.x, area.size.y)
+	var zone_top := area.position.y + area.size.y * ZONE_TOP
+	left = left.intersection(Rect2(area.position.x, zone_top, left.size.x, area.end.y - zone_top))
+	right = right.intersection(Rect2(right.position.x, zone_top, right.size.x, area.end.y - zone_top))
+	var move_home: Vector2 = layout["move_home"]
+	var aim_home: Vector2 = layout["aim_home"]
+	var move_zone := left if move_home.x < keep.get_center().x else right
+	var aim_zone := left if aim_home.x < keep.get_center().x else right
+	if move_zone == aim_zone:
+		var horizontal := absf(move_home.x - aim_home.x) >= absf(move_home.y - aim_home.y)
+		var cut := (move_home + aim_home) * 0.5
+		var first_is_move := move_home.x < aim_home.x if horizontal else move_home.y < aim_home.y
+		var a := Rect2()
+		var b := Rect2()
+		if horizontal:
+			a = Rect2(move_zone.position, Vector2(cut.x - move_zone.position.x, move_zone.size.y))
+			b = Rect2(cut.x, move_zone.position.y, move_zone.end.x - cut.x, move_zone.size.y)
+		else:
+			a = Rect2(move_zone.position, Vector2(move_zone.size.x, cut.y - move_zone.position.y))
+			b = Rect2(move_zone.position.x, cut.y, move_zone.size.x, move_zone.end.y - cut.y)
+		move_zone = a if first_is_move else b
+		aim_zone = b if first_is_move else a
+	layout["move_zone"] = move_zone
+	layout["aim_zone"] = aim_zone
 
 
 static func _circle(center: Vector2, radius: float) -> Rect2:
@@ -77,3 +158,23 @@ static func solid_rects(layout: Dictionary) -> Array[Rect2]:
 	for key in ["inventory", "dodge", "ultimate", "interact", "action"]:
 		out.append(layout[key])
 	return out
+
+
+## Pairs of controls whose circles overlap (editor warning): the buttons, the two sticks (at rest) and the hand strip.
+## Returns an Array of [id_a, id_b] with id "hand" for the strip of the card fan.
+static func overlaps(layout: Dictionary) -> Array:
+	var found := []
+	var ids := TouchLayoutPrefs.IDS
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var d := center_of(layout, ids[i]).distance_to(center_of(layout, ids[j]))
+			if d < radius_of(layout, ids[i]) + radius_of(layout, ids[j]):
+				found.append([ids[i], ids[j]])
+		var keep: Rect2 = layout["hand_keepout"]
+		var area: Rect2 = layout["area"]
+		keep = Rect2(keep.position.x, area.end.y - area.size.y * 0.35, keep.size.x, area.size.y * 0.35)  # the fan is low
+		var c := center_of(layout, ids[i])
+		var r := radius_of(layout, ids[i])
+		if Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0).intersects(keep):
+			found.append([ids[i], "hand"])
+	return found
