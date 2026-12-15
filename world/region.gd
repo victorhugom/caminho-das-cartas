@@ -90,6 +90,7 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 func _build_terrain() -> void:
 	ground = _new_layer("Ground", -2)
 	walls = _new_layer("Walls", 0)
+	walls.y_sort_enabled = true  # RC2: like the dungeons' Wall layer, tiles sort by their feet so the player passes BEHIND them
 	var floor_tiles: Array[Vector2i] = []
 	var trail_tiles: Array[Vector2i] = []
 	var wall_tiles: Array[Vector2i] = []
