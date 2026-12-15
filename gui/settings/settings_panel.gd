@@ -23,6 +23,8 @@ var pages: Array[Control] = []
 var tab_buttons: Array[Button] = []
 var fullscreen_box: CheckButton
 var motion_box: CheckButton
+var quality_option: OptionButton
+var fps_box: CheckButton
 var resolution_option: OptionButton
 var customize_button: Button
 var current_tab := 0
@@ -105,6 +107,8 @@ func refresh() -> void:
 	fullscreen_box.set_pressed_no_signal(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 	motion_box.set_pressed_no_signal(MenuSettings.reduce_motion)
 	resolution_option.select(MenuSettings.resolution_index())
+	quality_option.select(int(PerfProfile.quality))
+	fps_box.set_pressed_no_signal(PerfProfile.show_fps)
 
 
 func _center() -> void:
@@ -182,6 +186,27 @@ func _build_video_page() -> void:
 	motion_box.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
 	motion_box.toggled.connect(func(on: bool) -> void: MenuSettings.set_reduce_motion(on))
 	page.add_child(motion_box)
+	var quality_row := HBoxContainer.new()
+	quality_row.add_theme_constant_override("separation", 12)
+	var quality_caption := UiTokens.label("Qualidade gráfica", UiTokens.FONT_BODY)
+	quality_caption.custom_minimum_size = Vector2(160, 0)
+	quality_row.add_child(quality_caption)
+	quality_option = OptionButton.new()
+	quality_option.name = "Quality"
+	quality_option.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
+	for quality_name in PerfProfile.NAMES:
+		quality_option.add_item(quality_name)
+	quality_option.item_selected.connect(
+		func(i: int) -> void: PerfProfile.set_quality(i as PerfProfile.Quality, get_tree())
+	)
+	quality_row.add_child(quality_option)
+	page.add_child(quality_row)
+	fps_box = CheckButton.new()
+	fps_box.name = "ShowFps"
+	fps_box.text = "Mostrar FPS"
+	fps_box.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
+	fps_box.toggled.connect(func(on: bool) -> void: PerfProfile.set_show_fps(on))
+	page.add_child(fps_box)
 
 
 func _build_controls_page() -> void:

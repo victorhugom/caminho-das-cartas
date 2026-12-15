@@ -34,6 +34,8 @@ var _laid_out_for := Vector2.ZERO
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	PerfProfile.install(get_tree())  # graphics profile (stretch mode / lights) as soon as the first scene exists
+	add_child(PerfOverlay.new())
 	var layer := $CanvasLayer as CanvasLayer
 	var old_bar := layer.get_node_or_null("HealthBar")
 	if old_bar != null:  # the duplicate top-left life of the old HUD
@@ -72,15 +74,24 @@ func _apply_layout() -> void:
 	health_bar.set_ui_scale(s)
 	if _fan_layout:
 		health_bar.position = HudGeometry.to_view_tl(HudGeometry.LIFE_FIRST, view)
-		var key_box := $CanvasLayer/KeyBox as Control
-		var key_pos := HudGeometry.to_view_tl(HudGeometry.keys_pos(_life_groups()), view)
-		var key_size := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
-		key_box.offset_left = key_pos.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets
-		key_box.offset_top = key_pos.y
-		key_box.offset_right = key_box.offset_left + key_size.x
-		key_box.offset_bottom = key_box.offset_top + key_size.y
+		_place_keys(view, s)
 	else:
 		health_bar.position = Vector2(22.0 + 13.0 * s, 22.0 + 12.0 * s)  # top-left, where the hearts used to be
+
+
+## The key counter sits in the left segment of the bar, inside its cradle, scaled to the clear strip.
+func _place_keys(view: Vector2, s: float) -> void:
+	var key_box := $CanvasLayer/KeyBox as Control
+	var native := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
+	var fit := clampf(HudGeometry.BAR_INNER_H * s / maxf(native.y, 1.0), 0.3, 1.0)
+	var centre := HudGeometry.to_view(HudGeometry.KEYS_CENTER, view)
+	key_box.pivot_offset = native * 0.5
+	key_box.scale = Vector2.ONE * fit
+	var top_left := (centre - native * 0.5).round()
+	key_box.offset_left = top_left.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets
+	key_box.offset_top = top_left.y
+	key_box.offset_right = key_box.offset_left + native.x
+	key_box.offset_bottom = key_box.offset_top + native.y
 
 
 func _life_groups() -> int:

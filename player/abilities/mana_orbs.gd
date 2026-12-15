@@ -15,6 +15,7 @@ const FRAMES := 11
 const FULL_FRAME := 10
 const MP_PER_ORB := 1.0
 const GAP := 4.0
+const SOCKET_PAD := 10.0  # native px of cradle on each side of the first / last unit
 const PULSE_SECONDS := 0.4
 const SPEND_SECONDS := 0.18
 const DENIED_SECONDS := 0.4
@@ -170,6 +171,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var side := float(UiTokens.ORB)
 	var atlas := UiTokens.texture(ATLAS)
+	if count > 0:  # V02-fb1: the units sit in a cradle of the bar that grows with them
+		var width := float(count) * side + float(count - 1) * GAP
+		UiOrnament.draw_socket(self, Rect2(-SOCKET_PAD, 0.0, width + 2.0 * SOCKET_PAD, side), 1.5)
 	for i in count:
 		var centre := Vector2(i * (side + GAP) + side / 2.0, side / 2.0)
 		var grow := _appear[i]

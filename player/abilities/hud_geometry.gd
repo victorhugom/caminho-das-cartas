@@ -43,7 +43,11 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 ## V02: the mana is CENTRED under the three cards (the strip of the bar under the arch) and grows symmetrically
 ## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
 const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y)
-const KEYS_GAP := 8.0  # below the life frame (see `keys_pos`)
+## V02-fb1: the key counter lives in the LEFT segment of the bar, in its own cradle
+const KEYS_CENTER := Vector2(164.0, BAR_INNER_CENTER_Y)
+const KEYS_SOCKET_W := 58.0
+## the ammunition cradle is part of the bar (always there; the dots only light it): the right segment
+const AMMO_SOCKET_W := AMMO_MAX_WIDTH + 18.0
 const MANA_STEP := 15.0
 ## V02: the ammunition lives in the RIGHT segment of the bar, between the arch's foot and the Ultimate
 const AMMO_CENTER := Vector2(452.0, BAR_INNER_CENTER_Y)
@@ -202,7 +206,6 @@ static func life_panel_rect(groups: int) -> Rect2:
 	return ring.merge(Rect2(band.position, band.size + Vector2(LIFE_TERMINAL_W, 0.0)))
 
 
-## Where the key counter sits: under the life frame, whatever its size.
-static func keys_pos(groups: int) -> Vector2:
-	var r := life_panel_rect(groups)
-	return Vector2(10.0, r.end.y + KEYS_GAP)
+## A cradle of the bar (design units, bottom-centre anchored) of `width` around `centre`: as tall as the clear strip.
+static func socket_rect(centre: Vector2, width: float, view: Vector2) -> Rect2:
+	return rect_to_view(Rect2(centre - Vector2(width * 0.5, BAR_INNER_H * 0.5), Vector2(width, BAR_INNER_H)), view)

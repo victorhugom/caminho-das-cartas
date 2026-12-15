@@ -163,27 +163,33 @@ func test_the_selected_card_is_highlighted() -> void:
 	assert_int(_hud.fan.selected).is_equal(2)
 
 
-func test_the_action_button_uses_the_selected_ability_during_the_aim() -> void:
+func test_the_aim_release_casts_the_card_selected_by_a_tap_even_with_a_second_finger_on_the_hand() -> void:
 	_touch(5, _card(2), true)
-	_touch(5, _card(2), false)
+	_touch(5, _card(2), false)  # water selected
 	_touch(2, _aim_start(), true)
 	_drag(2, _aim_start() + Vector2(-TouchLayout.AIM_RADIUS, 0))
 	_controls._physics_process(0.016)
 	assert_int(_player.shots_fired).is_equal(0)  # still only aiming
-	_touch(3, _center("action"), true)  # the action button, a different finger
+	_touch(5, _card(1), true)  # another finger taps fire in the middle of the aim: it only selects
+	_touch(5, _card(1), false)
+	_touch(5, _card(2), true)
+	_touch(5, _card(2), false)
+	assert_bool(_controls.router.is_held(TouchAimRouter.Pad.AIM)).is_true()  # the aim finger was never disturbed
+	_touch(2, _aim_start() + Vector2(-TouchLayout.AIM_RADIUS, 0), false)  # let go
+	_controls._physics_process(0.016)
 	assert_str(String(_player.last_ability)).is_equal("water")
 	assert_int(_player.shots_fired).is_equal(1)
 	assert_vector(_player.last_shot_direction).is_equal_approx(Vector2.LEFT, Vector2(0.02, 0.02))
-	_touch(3, _center("action"), false)
-	assert_bool(_controls.router.is_held(TouchAimRouter.Pad.AIM)).is_true()  # the aim finger was never disturbed
 
 
-func test_the_action_button_is_hidden_while_the_selected_card_is_the_basic_one() -> void:
-	_touch(5, _card(0), true)
-	_touch(5, _card(0), false)
-	assert_bool(_controls.button_visible("action")).is_false()
-	_touch(3, _center("action"), true)  # nothing there: the touch is not captured by a hidden button
-	assert_int(_player.shots_fired).is_equal(0)
+func test_there_is_no_separate_action_button_for_shot_cards() -> void:
+	for slot in 3:
+		_touch(5, _card(slot), true)
+		_touch(5, _card(slot), false)
+		assert_bool(_controls.button_visible("action")).is_false()
+		_touch(3, _center("action"), true)  # nothing there: the touch is not captured by a hidden button
+		assert_int(_player.shots_fired).is_equal(0)
+		_touch(3, _center("action"), false)
 
 
 func test_a_finger_belongs_to_one_control_only() -> void:

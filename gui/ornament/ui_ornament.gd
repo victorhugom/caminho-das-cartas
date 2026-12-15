@@ -119,3 +119,36 @@ static func apply_to_theme(theme: Theme) -> void:
 	theme.set_stylebox("focus", "Button", focus_style())
 	theme.set_stylebox("panel", "Panel", panel_style(Frame.PLAIN))
 	theme.set_stylebox("panel", "PanelContainer", panel_style(Frame.PLAIN))
+
+
+const SOCKET_FILL := Color(0.05, 0.035, 0.095, 0.97)
+const SOCKET_SHADE := Color(0.02, 0.012, 0.05, 0.9)
+const SOCKET_EDGE := Color(0.62, 0.47, 0.22, 0.95)
+
+
+## A recessed cradle carved into a bar (V02-fb1): a darker body with chamfered ends, a gold hairline all round and a
+## shadow line under the top edge, so what sits in it reads as part of the same object. `rect` in canvas units, `k` =
+## canvas units per art pixel (the chamfer and the lines are art pixels, never fractions of one).
+static func draw_socket(canvas: CanvasItem, rect: Rect2, k := 1.0) -> void:
+	var c := maxf(roundf(2.0 * k), 1.0)
+	var line := maxf(roundf(k), 1.0)
+	var x0 := rect.position.x
+	var y0 := rect.position.y
+	var x1 := rect.end.x
+	var y1 := rect.end.y
+	var outline := PackedVector2Array(
+		[
+			Vector2(x0 + c, y0),
+			Vector2(x1 - c, y0),
+			Vector2(x1, y0 + c),
+			Vector2(x1, y1 - c),
+			Vector2(x1 - c, y1),
+			Vector2(x0 + c, y1),
+			Vector2(x0, y1 - c),
+			Vector2(x0, y0 + c),
+			Vector2(x0 + c, y0)
+		]
+	)
+	canvas.draw_colored_polygon(outline.slice(0, 8), SOCKET_FILL)
+	canvas.draw_rect(Rect2(x0 + c, y0 + line, rect.size.x - 2.0 * c, line), SOCKET_SHADE)  # the lip's shadow
+	canvas.draw_polyline(outline, SOCKET_EDGE, line)

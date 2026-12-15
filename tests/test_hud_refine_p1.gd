@@ -17,7 +17,8 @@ func test_the_bar_is_centred_and_its_arch_crop_matches_the_bar() -> void:
 	assert_float(centre.position.y).is_equal(bar.position.y)  # the crop keeps the full height: same pixels as the base
 
 
-func test_the_mana_row_is_centred_in_the_bar_strip_and_ten_units_fit_between_the_gold_lines_and_the_hand_sides() -> void:
+func test_the_mana_row_is_centred_in_the_bar_strip_and_ten_units_fit_between_the_gold_lines_and_the_hand_sides(
+) -> void:
 	assert_float(HudGeometry.MANA_CENTER.x).is_equal(320.0)
 	assert_float(HudGeometry.MANA_CENTER.y).is_greater(HudGeometry.BAR_POS.y + 22.0)
 	assert_float(HudGeometry.MANA_CENTER.y).is_less(HudGeometry.BAR_POS.y + 34.0)
@@ -37,7 +38,7 @@ func test_the_ammunition_sits_in_the_right_segment_of_the_bar() -> void:
 		assert_float(ammo[0].y).is_between(rect.position.y, rect.end.y)
 
 
-func test_the_life_frame_holds_the_portrait_and_every_group_and_the_keys_sit_below_it() -> void:
+func test_the_life_frame_holds_the_portrait_and_every_group() -> void:
 	for groups in [1, 3, 4, 6]:
 		var frame := HudGeometry.life_panel_rect(groups)
 		var portrait := Rect2(
@@ -48,7 +49,6 @@ func test_the_life_frame_holds_the_portrait_and_every_group_and_the_keys_sit_bel
 		for g in groups:
 			var c := HudGeometry.life_group_center(g)
 			assert_bool(frame.encloses(Rect2(c - Vector2(17.0, 17.0), Vector2(34.0, 34.0)))).is_true()
-		assert_float(HudGeometry.keys_pos(groups).y).is_greater(frame.end.y)
 
 
 func test_the_lobby_bar_draws_its_own_centre_and_combat_leaves_it_to_the_ability_hud() -> void:
@@ -72,7 +72,9 @@ func test_the_mana_row_stays_centred_and_inside_the_bar_from_three_to_ten_units(
 			previous = width
 			assert_float(centre_x - width * 0.5).is_greater(bar.position.x)
 			assert_float(centre_x + width * 0.5).is_less(HudGeometry.ultimate_rect(view).position.x)
-			assert_float(centre_x - (centre_x - width * 0.5) - (centre_x + width * 0.5 - centre_x)).is_equal_approx(0.0, 0.01)
+			assert_float(centre_x - (centre_x - width * 0.5) - (centre_x + width * 0.5 - centre_x)).is_equal_approx(
+				0.0, 0.01
+			)
 
 
 func test_the_life_band_grows_with_the_capacity_and_never_deforms_the_medallion() -> void:
@@ -87,3 +89,22 @@ func test_the_life_band_grows_with_the_capacity_and_never_deforms_the_medallion(
 		var whole := HudGeometry.life_panel_rect(groups)
 		assert_bool(whole.encloses(HudGeometry.life_band_rect(groups))).is_true()
 		assert_float(whole.size.y).is_less(80.0 if groups <= 3 else 120.0)  # compact: no big empty box
+
+
+func test_the_key_mana_and_ammo_cradles_sit_in_their_own_segments_of_the_bar_without_touching() -> void:
+	var keys := Rect2(
+		HudGeometry.KEYS_CENTER - Vector2(HudGeometry.KEYS_SOCKET_W * 0.5, 6.0),
+		Vector2(HudGeometry.KEYS_SOCKET_W, 12.0)
+	)
+	var ammo := Rect2(
+		HudGeometry.AMMO_CENTER - Vector2(HudGeometry.AMMO_SOCKET_W * 0.5, 6.0),
+		Vector2(HudGeometry.AMMO_SOCKET_W, 12.0)
+	)
+	var arch := Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE)
+	var bar := Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE)
+	assert_bool(bar.encloses(keys)).is_true()
+	assert_bool(bar.encloses(ammo)).is_true()
+	assert_float(keys.end.x).is_less(arch.position.x + 8.0)  # left segment, left of the arch's foot
+	assert_float(ammo.position.x).is_greater(arch.end.x - 8.0)  # right segment, right of the arch's foot
+	assert_float(ammo.end.x).is_less(HudGeometry.ultimate_rect(Vector2(640, 360)).position.x)  # clear of the Ultimate
+	assert_bool(keys.intersects(ammo)).is_false()

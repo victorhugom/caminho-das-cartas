@@ -7,9 +7,10 @@ extends RefCounted
 ##
 ## Independence of the three systems:
 ##   movement   `set_move` -> Player.touch_move (the left stick)
-##   aim + fire `set_aim`  -> CardAim.aim_override while dragging; `fire_released` shoots ONCE when the stick is let go
-##   cards      `select`   -> only remembers which card the action button will use; never fires, moves or aims
-##   action     `use_action` -> the selected card's ability, along the current aim, once per press
+##   aim + fire `set_aim`  -> CardAim.aim_override while dragging; `fire_released` casts the SELECTED card ONCE when the
+##                            stick is let go (Básico, Água, Fogo... the same mechanism for every card, V02-fb1)
+##   cards      `select`   -> only chooses which card the stick will cast; never fires, moves or aims
+##   action     `use_action` -> only the hold-type powers (UNLOCK cards), the one thing a stick release cannot do
 ## Projectiles are born where the Player's orbiting card muzzle is (CardAim.solve_shot): the card widgets of the
 ## interface are never a position or an aiming reference.
 
@@ -68,16 +69,16 @@ func fire_released(direction: Vector2) -> void:
 	fire_tick(0.0)
 
 
-## Every physics frame: delivers the pending release shot through the SAME `Player._cast` the mouse button runs
-## (cadence, mana, charges, walls, sound, effects). This only asks for it; it never decides anything. A shot refused
-## by a point-blank wall is NOT retried (one fizzle, like a click).
+## Every physics frame: delivers the pending release through the SAME entry points the keyboard and the mouse use
+## (cadence, mana, cooldown, charges, walls, sound, effects). This only asks for it; it never decides anything. A cast
+## refused by a point-blank wall is NOT retried (one fizzle, like a click).
 func fire_tick(delta := 0.016) -> bool:
 	if _pending <= 0.0 or player == null or not player.is_inside_tree():
 		return false
 	_pending -= delta
 	var blocked_before := player.shots_blocked
 	player._aim_face_timer = player.aim_face_duration  # the body faces the aim while it fires
-	if player._cast(fire_id(), true):
+	if _cast_selected():
 		_pending = 0.0
 		return true
 	if player.shots_blocked != blocked_before or player._controls_blocked():
@@ -85,8 +86,29 @@ func fire_tick(delta := 0.016) -> bool:
 	return false
 
 
-## What the aim stick fires: the free basic card whenever it is in the hand, else the selected shot (never nothing).
+## V02-fb1: what the stick casts is the SELECTED card (the basic card when it is the selected one, or when nothing
+## with an ability of its own is selected). The hold-type powers (UNLOCK) cannot be released from a stick: they keep
+## the action button, so the stick falls back to the basic shot.
+func _cast_selected() -> bool:
+	var def := selected_def()
+	if def == null or def.kind == AbilityDef.Kind.UNLOCK:
+		return player._cast(fire_id(), true)
+	match def.kind:
+		AbilityDef.Kind.SHOT:
+			# a refusal is voiced once (the first try); the retries inside the buffer stay silent
+			return _cast_shot(def, def.id == AbilityTuning.BASIC or _pending < FIRE_BUFFER - 0.0001)
+		AbilityDef.Kind.INSTANT:
+			return player.press_slot(selected_slot)
+		AbilityDef.Kind.TARGETED:
+			return _cast_targeted(def)
+	return false
+
+
+## The card the stick casts now: the selected shot, else the free basic card (never nothing).
 func fire_id() -> StringName:
+	var def := selected_def()
+	if def != null and def.kind == AbilityDef.Kind.SHOT:
+		return def.id
 	if player.run_cards != null and player.run_cards.equipped_ids().has(AbilityTuning.BASIC):
 		return AbilityTuning.BASIC
 	return player.selected_shot
@@ -113,8 +135,8 @@ func select(slot: int) -> bool:
 	return true
 
 
-## Keeps the selection pointing at something real: it follows the hand when a card leaves, and starts on the first
-## card that has an ability of its own (else on the basic card).
+## Keeps the selection pointing at something real: it follows the hand when a card leaves, and starts on the basic card
+## when it is in the hand (the stick keeps casting what it always cast), else on the first card.
 func sync_selection() -> void:
 	if player == null:
 		return
@@ -123,7 +145,7 @@ func sync_selection() -> void:
 	selected_slot = -1
 	for i in AbilityTuning.EQUIPPED_SLOTS:
 		var def := _def(i)
-		if def != null and def.id != AbilityTuning.BASIC:
+		if def != null and def.id == AbilityTuning.BASIC:
 			selected_slot = i
 			return
 	for i in AbilityTuning.EQUIPPED_SLOTS:
@@ -136,10 +158,10 @@ func selected_def() -> AbilityDef:
 	return _def(selected_slot)
 
 
-## The selected card has an ability the action button can use (the basic attack belongs to the aim stick).
+## The action button exists only for the hold-type powers (UNLOCK): every other card is cast by the aim stick.
 func action_available() -> bool:
 	var def := _def(selected_slot)
-	return def != null and def.id != AbilityTuning.BASIC
+	return def != null and def.kind == AbilityDef.Kind.UNLOCK
 
 
 ## Action button pressed: the selected card's ability, once, along the current aim. Returns true when it happened.
@@ -180,11 +202,11 @@ func cancel() -> void:
 	_apply_aim()
 
 
-func _cast_shot(def: AbilityDef) -> bool:
+func _cast_shot(def: AbilityDef, held := false) -> bool:
 	var ground := def.get_module().ground_point()
 	if ground:
 		_open_ground_preview(def)
-	var ok := player._cast(def.id)
+	var ok := player._cast(def.id, held)
 	if ground:
 		player.card_aim.clear_preview()
 	return ok

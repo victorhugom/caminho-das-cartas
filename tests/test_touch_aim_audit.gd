@@ -40,21 +40,24 @@ func test_the_stick_gives_the_same_aim_whatever_card_is_selected() -> void:
 		_combat.set_aim(Vector2.UP, 0.8, true)
 		assert_vector(_player.card_aim.aim_override).is_equal_approx(Vector2.UP, Vector2(0.001, 0.001))
 		assert_vector(_combat.aim_direction).is_equal_approx(Vector2.UP, Vector2(0.001, 0.001))
-		assert_str(String(_combat.fire_id())).is_equal("basic")  # the release always fires the basic card
 		_combat.set_aim(Vector2.ZERO, 0.0, false)
 		_combat.cancel()
 
 
-func test_releasing_fires_the_basic_shot_with_any_card_selected_and_never_the_selected_card() -> void:
+func test_releasing_casts_exactly_the_selected_card_one_mechanism_for_all() -> void:
+	var expected := {0: "basic", 1: "fire", 2: "water"}
 	for slot in 3:
 		_player.fire_cooldown_timer = 0.0
-		var before := _player.shots_fired
+		_player.mana.current = 6.0
 		_combat.select(slot)
+		assert_str(String(_combat.selected_def().id)).is_equal(expected[slot])
+		var before := _player.mana.current
 		_combat.set_aim(Vector2.LEFT, 1.0, true)
 		_combat.fire_released(Vector2.LEFT)
-		assert_int(_player.shots_fired).is_equal(before + 1)
-		assert_int(_combat.actions_used).is_equal(0)  # the action button was never used
-		assert_str(String(_combat.fire_id())).is_equal("basic")
+		assert_int(_combat.actions_used).is_equal(0)  # the action button was never involved
+		if slot == 2:
+			assert_str(String(_player.last_ability)).is_equal("water")  # the selected card, not the basic shot
+			assert_float(_player.mana.current).is_less(before)
 		_combat.cancel()
 
 
@@ -67,7 +70,7 @@ func test_choosing_a_card_while_aiming_keeps_the_aim_and_the_release_still_fires
 	assert_vector(_combat.aim_direction).is_equal_approx(Vector2.RIGHT, Vector2(0.001, 0.001))
 	_combat.fire_released(Vector2.RIGHT)
 	assert_int(_player.shots_fired).is_equal(1)
-	assert_bool(_combat.fire_tick(0.016)).is_false()
+	assert_bool(_combat.fire_tick(0.016)).is_false()  # the last selected card (water) fired once, never a stream
 
 
 func test_a_ground_point_card_reads_the_stored_stick_strength_when_it_is_selected_after_aiming() -> void:

@@ -1,8 +1,9 @@
-## Twin-stick bridge (RC3) on a REAL Player: aim stick = held basic shot, tap = select, action = the card's ability.
+## Twin-stick bridge on a REAL Player: tap = select the card, release of the aim stick = cast the SELECTED card.
 ## Simulated input, not a physical device.
 extends GdUnitTestSuite
 
 const PLAYER_SCENE := "res://player/player.tscn"
+const FIRE_RETRY := 0.05
 
 var _holder: Node2D
 var _previous_scene: Node
@@ -129,50 +130,54 @@ func test_an_empty_slot_cannot_be_selected() -> void:
 	assert_bool(_combat.select(2)).is_false()
 
 
-func test_the_action_button_uses_the_selected_cards_ability_along_the_aim() -> void:
+func test_releasing_the_stick_casts_the_selected_card_along_the_aim() -> void:
 	_combat.select(2)  # water: a shot card with a cost
 	_combat.set_aim(Vector2.DOWN, 1.0, true)
-	_combat.set_aim(Vector2.ZERO, 0.0, false)  # released: the last aim is still kept for the button
-	assert_bool(_combat.use_action()).is_true()
+	assert_int(_player.shots_fired).is_equal(0)  # dragging casts nothing
+	_combat.fire_released(Vector2.DOWN)
 	assert_str(String(_player.last_ability)).is_equal("water")
 	assert_vector(_player.last_shot_direction).is_equal_approx(Vector2.DOWN, Vector2(0.02, 0.02))
 	assert_float(_player.mana.current).is_less(3.0)
 	assert_bool(_player.cooldowns.is_ready(&"water")).is_false()
-	assert_bool(_combat.use_action()).is_false()  # cooldown refuses it, nothing is spent twice
+	var mana_after := _player.mana.current
+	_combat.fire_released(Vector2.DOWN)  # the cooldown refuses it: nothing is spent twice
+	_combat.fire_tick(FIRE_RETRY)
+	assert_float(_player.mana.current).is_equal(mana_after)
 
 
-func test_the_action_button_while_the_aim_stick_is_dragged() -> void:
-	_combat.select(2)
-	_combat.set_aim(Vector2.RIGHT, 1.0, true)
-	assert_bool(_combat.use_action()).is_true()  # the action button while the stick is still dragged
-	_combat.fire_released(Vector2.RIGHT)
-	assert_int(_player.shots_fired).is_equal(2)  # one water + the basic shot of the release, both along the stick
-	assert_vector(_player.last_shot_direction).is_equal_approx(Vector2.RIGHT, Vector2(0.02, 0.02))
+func test_with_the_basic_card_selected_the_stick_casts_the_basic_shot() -> void:
+	_combat.select(0)
+	_combat.fire_released(Vector2.LEFT)
+	assert_str(String(_combat.fire_id())).is_equal("basic")
+	assert_int(_player.shots_fired).is_equal(1)
+	assert_float(_player.mana.current).is_equal(2.0)  # the basic card's own economy
 
 
-func test_without_mana_the_action_is_refused_and_nothing_is_spent() -> void:
+func test_without_mana_the_selected_card_is_refused_and_nothing_is_spent() -> void:
 	_player.mana.current = 0.0
 	_combat.select(2)
-	assert_bool(_combat.use_action()).is_false()
+	_combat.fire_released(Vector2.RIGHT)
+	_combat.fire_tick(TouchCombat.FIRE_BUFFER + 0.1)
 	assert_int(_player.shots_fired).is_equal(0)
 	assert_float(_player.mana.current).is_equal(0.0)
 
 
-func test_the_basic_card_has_no_action_it_belongs_to_the_aim_stick() -> void:
-	_combat.select(0)
-	assert_bool(_combat.action_available()).is_false()
-	assert_bool(_combat.use_action()).is_false()
+func test_shot_cards_have_no_action_button_it_is_only_for_hold_powers() -> void:
+	for slot in 3:
+		_combat.select(slot)
+		assert_bool(_combat.action_available()).is_false()
+		assert_bool(_combat.use_action()).is_false()
 	assert_int(_player.shots_fired).is_equal(0)
 
 
-func test_a_ground_point_card_is_cast_by_the_action_button_at_the_aimed_distance() -> void:
+func test_a_ground_point_card_is_cast_by_the_release_at_the_aimed_distance() -> void:
 	_player.debug_set_mana_capacity(10.0, 0.0)
 	_player.debug_set_mana(10.0)
 	_combat.select(1)  # fire: the meteor
 	_combat.set_aim(Vector2.RIGHT, 0.5, true)
-	_combat.set_aim(Vector2.ZERO, 0.0, false)
-	var ok := _combat.use_action()
-	assert_bool(ok or _player.meteors_refused > 0).is_true()  # either it fell, or the point was refused for free
+	assert_float(_player.card_aim.aim_distance_override).is_greater(0.0)  # the stick strength is the distance
+	_combat.fire_released(Vector2.RIGHT)
+	assert_bool(_player.meteors_refused > 0 or _player.cooldowns.is_ready(&"fire") == false).is_true()
 	assert_int(_player.mana_denied).is_equal(0)
 	assert_bool(_player.card_aim.preview_active).is_false()  # no preview left open
 

@@ -16,6 +16,7 @@ const BLOCKED_COLOR := Color(1.0, 0.25, 0.25, 0.9)
 const TARGET_COLOR := Color(1.0, 0.5, 0.12, 0.75)
 
 var combat: TouchCombat
+var _was_drawn := false
 
 
 func _ready() -> void:
@@ -24,7 +25,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	if combat != null and (combat.aim_active or _was_drawn):  # idle = no per-frame canvas redraw (mobile cost)
+		queue_redraw()
+	_was_drawn = combat != null and combat.aim_active
 
 
 func _draw() -> void:
