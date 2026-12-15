@@ -5,7 +5,7 @@ extends Button
 ##   disabled : same footprint, muted, a red X over the heart, the life left and "precisa de 2+"
 ## Costs are not decided here: the caller passes the cost (RunCardState.SHUFFLE_HP_COST) and the current life.
 
-const SIZE := Vector2(140, 96)
+const SIZE := Vector2(168, 96)
 const MARGIN := 4.0
 
 var cost := 1
