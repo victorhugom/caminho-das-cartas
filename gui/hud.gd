@@ -73,7 +73,7 @@ func _apply_layout() -> void:
 	if _fan_layout:
 		health_bar.position = HudGeometry.to_view_tl(HudGeometry.LIFE_FIRST, view)
 		var key_box := $CanvasLayer/KeyBox as Control
-		var key_pos := HudGeometry.to_view_tl(HudGeometry.KEYS_POS, view)
+		var key_pos := HudGeometry.to_view_tl(HudGeometry.keys_pos(_life_groups()), view)
 		var key_size := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
 		key_box.offset_left = key_pos.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets
 		key_box.offset_top = key_pos.y
@@ -83,11 +83,18 @@ func _apply_layout() -> void:
 		health_bar.position = Vector2(22.0 + 13.0 * s, 22.0 + 12.0 * s)  # top-left, where the hearts used to be
 
 
+func _life_groups() -> int:
+	return HudGeometry.life_groups(health_bar.max_health) if health_bar != null else 3
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	_apply_layout()
 	if base_wings != null and health_bar != null:
-		base_wings.life_groups = HudGeometry.life_groups(health_bar.max_health)  # the frame follows the maximum life
+		var groups := _life_groups()
+		if groups != base_wings.life_groups:  # the frame (and the key counter under it) follow the maximum life
+			base_wings.life_groups = groups
+			_laid_out_for = Vector2.ZERO
 		var combat_hud: AbilityHud = Globals.player.ability_hud if Globals.player is Player else null
 		base_wings.fill_center = combat_hud == null or not combat_hud.visible  # lobby: no hole in the bar
 	if _desktop:

@@ -333,7 +333,7 @@ func _layout(delta: float) -> void:
 	if mana_row != null and mana_orbs.pool != null:
 		var width := mana_orbs.custom_minimum_size.x
 		# RC3-P1: the orbs sit INSIDE the bar's wing strip; on small screens the row shrinks to stay inside it
-		var fit := clampf(HudGeometry.WING_H * HudGeometry.scale_for(view) * 0.96 / float(UiTokens.ORB), 0.5, 1.0)
+		var fit := clampf(HudGeometry.BAR_INNER_H * HudGeometry.scale_for(view) / float(UiTokens.ORB), 0.4, 1.0)
 		mana_row.scale = Vector2.ONE * fit
 		width *= fit
 		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * fit * 0.5

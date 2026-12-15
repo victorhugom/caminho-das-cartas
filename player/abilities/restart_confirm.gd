@@ -9,7 +9,7 @@ signal cancelled
 
 const PANEL := Vector2(500.0, 190.0)
 
-var _panel: PauseFrame
+var _panel: OrnatePanel
 var _confirm: Button
 var _cancel: Button
 
@@ -24,7 +24,7 @@ func _init() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
-	_panel = PauseFrame.new()
+	_panel = OrnatePanel.new()
 	_panel.name = "Panel"
 	_panel.size = PANEL
 	add_child(_panel)

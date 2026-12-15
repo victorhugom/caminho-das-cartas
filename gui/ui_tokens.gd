@@ -128,18 +128,12 @@ static func theme() -> Theme:
 	t.set_color("font_color", "Label", PAPER)
 	t.set_color("font_outline_color", "Label", OUTLINE)
 	t.set_constant("outline_size", "Label", 3)
-	t.set_stylebox("normal", "Button", box(INK_ALPHA, LINE))
-	t.set_stylebox("hover", "Button", box(INK, PAPER))
-	t.set_stylebox("pressed", "Button", box(Color(0.2, 0.17, 0.06), GOLD, 3))
-	t.set_stylebox("focus", "Button", box(Color(0, 0, 0, 0), GOLD, 2))
-	t.set_stylebox("disabled", "Button", box(Color(0.08, 0.075, 0.14, 0.6), Color(0.33, 0.31, 0.45)))
+	UiOrnament.apply_to_theme(t)  # RC5: Button states and Panel / PanelContainer come from the ornamental kit
 	t.set_color("font_color", "Button", PAPER)
 	t.set_color("font_hover_color", "Button", GOLD)
 	t.set_color("font_disabled_color", "Button", MUTED)
 	t.set_color("font_outline_color", "Button", OUTLINE)
 	t.set_constant("outline_size", "Button", 2)
-	t.set_stylebox("panel", "Panel", box(INK_ALPHA, LINE))
-	t.set_stylebox("panel", "PanelContainer", box(INK_ALPHA, LINE))
 	_theme = t
 	return t
 

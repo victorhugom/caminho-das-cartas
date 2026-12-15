@@ -45,8 +45,10 @@ var _shuffle_button: ShuffleButton
 var _close_button: Button
 var _options_row: HBoxContainer
 var _restart_confirm: RestartConfirm
-var _hand_frame: PauseFrame
-var _options_frame: PauseFrame
+var _table_frame: OrnatePanel
+var _title_divider: OrnateDivider
+var _hand_frame: OrnatePanel
+var _options_frame: OrnatePanel
 var _audio_settings: AudioSettingsPanel
 var _refuse_button: Button
 var _collect_button: Button
@@ -92,10 +94,18 @@ func _ready() -> void:
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_dim)
 	_root.theme = UiTokens.theme()
-	_hand_frame = PauseFrame.new()  # the table: the combat hand sits on a frame of the HUD's own identity
+	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # the kit is pixel art: no smoothing anywhere in the menu
+	_table_frame = OrnatePanel.new()  # the table: draw area (pile + revealed cards + hint) and the hand on kit frames
+	_table_frame.name = "TableFrame"
+	_table_frame.kind = UiOrnament.Frame.NEBULA
+	_root.add_child(_table_frame)
+	_title_divider = OrnateDivider.new()
+	_title_divider.name = "TitleDivider"
+	_root.add_child(_title_divider)
+	_hand_frame = OrnatePanel.new()
 	_hand_frame.name = "HandFrame"
 	_root.add_child(_hand_frame)
-	_options_frame = PauseFrame.new()
+	_options_frame = OrnatePanel.new()
 	_options_frame.name = "OptionsFrame"
 	_root.add_child(_options_frame)
 	_title = _label("", UiTokens.FONT_TITLE)
@@ -106,6 +116,8 @@ func _ready() -> void:
 	_message = _label("", UiTokens.FONT_BODY)
 	_message.name = "Message"
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_root.add_child(_message)
 	_deck = ReserveStack.new()
 	_deck.name = "Deck"
@@ -141,6 +153,8 @@ func _ready() -> void:
 	_audio_settings = AudioSettingsPanel.new()
 	_root.add_child(_audio_settings)
 	_close_button = _button("Continuar (Tab)" if not TouchControls.wanted() else "Continuar", close)
+	_close_button.add_theme_stylebox_override("normal", UiOrnament.button_style(UiOrnament.Btn.HOVER))  # the way out
+	_close_button.add_theme_color_override("font_color", UiTokens.GOLD)
 	_close_button.custom_minimum_size = Vector2(140, 44 if TouchControls.wanted() else 34)
 	_close_button.name = "CloseButton"
 	_build_pause_options()
@@ -380,10 +394,15 @@ func _layout() -> void:
 	if _root == null:
 		return
 	var c := _center()
-	_title.position = Vector2(c.x - 300, 28)
+	_title.position = Vector2(c.x - 300, 22)
 	_title.size = Vector2(600, 32)
-	_message.position = Vector2(c.x - 300, 104)
-	_message.size = Vector2(600, 24)
+	_title_divider.position = Vector2(c.x - _title_divider.size.x * 0.5, 58)
+	var row_top := option_position(0).y
+	_message.position = Vector2(c.x - 190, row_top + CARD_SIZE.y + 6.0)  # under the revealed cards, inside the table
+	_message.size = Vector2(380, 44)
+	var table_left := _pile_position().x - 28.0
+	_table_frame.position = Vector2(table_left, row_top - 36.0)
+	_table_frame.size = Vector2(c.x + ROW_WIDTH / 2.0 + 28.0 - table_left, c.y + 34.0 - (row_top - 36.0))
 	_deck.position = _pile_position()
 	_deck_count.position = _pile_position() + Vector2(-20, 168)
 	_deck_count.size = Vector2(ReserveStack.FACE.x + 56, 44)
@@ -407,8 +426,6 @@ func _layout() -> void:
 	var first := hand_position(0)  # the frame under the combat hand, title included
 	_hand_frame.position = first - Vector2(18, 44)
 	_hand_frame.size = Vector2(ROW_WIDTH + 36.0, CARD_SIZE.y + 62.0)
-	_hand_frame.px = maxf(roundf(c.y / 270.0), 1.0)
-	_options_frame.px = _hand_frame.px
 	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
 	_collect_button.position = Vector2(c.x - 165, c.y + 220)
 
@@ -471,6 +488,7 @@ func _draw_mode_ui() -> void:
 	_deck_count.visible = true
 	_hand_title.visible = true
 	_hand_frame.visible = true
+	_table_frame.visible = true
 	for f in _slot_frames:
 		f.visible = true
 	_shuffle_button.visible = true
@@ -885,6 +903,7 @@ func _show_replace() -> void:
 	_deck_count.visible = false
 	_hand_title.visible = false
 	_hand_frame.visible = false
+	_table_frame.visible = false
 	_compare.visible = false
 	_drop_note.text = ""
 	for f in _slot_frames:
@@ -974,26 +993,3 @@ const SOUND_EVENTS := {"shuffle": &"card.shuffle", "deal": &"ui.card_pick"}
 func _play(key: String) -> void:
 	if SOUND_EVENTS.has(key):
 		GlobalAudio.cue(SOUND_EVENTS[key])
-
-
-## A hand space on the table: a dark inset with a resting border; `hot` (a card is about to land here) = dashed gold.
-class DropFrame:
-	extends Control
-
-	var hot := false:
-		set(value):
-			if value != hot:
-				hot = value
-				queue_redraw()
-
-	func _draw() -> void:
-		var rect := Rect2(Vector2.ZERO, size)
-		draw_rect(rect, Color(UiTokens.INK, 0.55))
-		if not hot:
-			draw_rect(rect, UiTokens.LINE, false, 2.0)
-			return
-		var corners := [
-			rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)
-		]
-		for k in 4:
-			draw_dashed_line(corners[k], corners[(k + 1) % 4], UiTokens.GOLD, 3.0, 8.0)

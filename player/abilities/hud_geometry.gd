@@ -8,26 +8,26 @@ extends RefCounted
 const DESIGN := Vector2(640.0, 360.0)
 const CENTER_X := 320.0
 
-## foreground base (centre piece, in front of the hand) and the wings behind the life/portrait
-## RC3-P1: the centre piece is drawn NARROWER than its 176 px art: two flat-top columns beside the star ornament are cut
-## out (source x 70..82 and 97..109), so the arch and the ornament are untouched and the empty middle shrinks by 24.
-const BASE_CENTER_POS := Vector2(244.0, 315.0)
-const BASE_CENTER_SIZE := Vector2(152.0, 40.0)
-const BASE_CENTER_SLICES: Array[Rect2] = [Rect2(0, 0, 70, 40), Rect2(82, 0, 15, 40), Rect2(109, 0, 67, 40)]
-const WING_Y := 340.0
-const WING_H := 15.0
-const WING_TILE_W := 16.0
-const TERMINAL_SIZE := Vector2(30.0, 20.0)
-const TERMINAL_LEFT_X := 48.0  # the left wing is long enough for 10 mana units, the bar stays symmetrical
-const TERMINAL_RIGHT_X := 562.0
-const TERMINAL_Y := 335.0
+## RC5 (UI Polish): the bottom bar is ONE continuous piece of the ornamental kit (601x46, placed 1:1, never stretched),
+## drawn behind the cards; its arched CENTRE (a 175 px crop, in front of the hand) hides the lower part of the cards.
+## The arch is 159 px wide (the old one was 176) and both images are cleaned of the five decorative rings, because the
+## real ammunition is dynamic. The straight part carries two gold lines: between the upper one and the lower ornament
+## line sits the mana.
+const BAR_SIZE := Vector2(601.0, 46.0)
+const BAR_POS := Vector2(19.5, 313.0)  # centred on the 640 design width; the bottom rim ends at y = 355
+const BASE_CENTER_POS := Vector2(233.5, 313.0)  # the crop x 214 .. 388 of the bar
+const BASE_CENTER_SIZE := Vector2(175.0, 46.0)
+## the clear space between the upper gold line and the lower ornament line of the straight bar (rows 23..33)
+const BAR_INNER_H := 12.0
+const BAR_INNER_CENTER_Y := BAR_POS.y + 28.0
 
-## RC2: portrait and life live in the TOP-LEFT corner (design units measured from the top-left of the viewport)
-const PORTRAIT_CENTER := Vector2(30.0, 30.0)
-const PORTRAIT_RING := 38.0
+## RC5: portrait and life live in the TOP-LEFT corner (design units measured from the top-left of the viewport)
+const PORTRAIT_CENTER := Vector2(34.0, 34.0)
+const PORTRAIT_RING := 48.0  # the kit's ring (the Maguinho's face window inside it is 36)
+const PORTRAIT_FACE := 36.0
 
 ## life: first group centre, spacing between groups, rows of three, and the triangle (top, bottom-left, bottom-right)
-const LIFE_FIRST := Vector2(70.0, 30.0)
+const LIFE_FIRST := Vector2(90.0, 34.0)
 const LIFE_STEP := 30.0
 const LIFE_ROW_STEP := 27.0
 const LIFE_PER_ROW := 3
@@ -36,13 +36,13 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
 ## RC2: mana sits LEFT of the hand: the row's RIGHT edge is fixed and it grows to the left as units unlock
-const MANA_RIGHT_X := 238.0
-## RC3-P1: the mana sits INSIDE the bar: centred on the wing strip (WING_Y .. WING_Y + WING_H)
-const MANA_CENTER := Vector2(320.0, 347.5)
-const KEYS_POS := Vector2(8.0, 62.0)
+const MANA_RIGHT_X := 234.0  # left of the arch's foot
+## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
+const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y)
+const KEYS_GAP := 8.0  # below the life frame (see `keys_pos`)
 const MANA_STEP := 15.0
-const AMMO_CENTER := Vector2(320.0, 336.0)  # inside the arch of the centre piece, above its ornament line
-const AMMO_MAX_WIDTH := 120.0  # design units: the narrower centre
+const AMMO_CENTER := Vector2(320.0, BAR_POS.y + 18.0)  # inside the arch, above the ornament line
+const AMMO_MAX_WIDTH := 110.0  # design units: the narrower centre
 const AMMO_STEP := 12.0
 const AMMO_DOT := 9.0
 
@@ -171,31 +171,17 @@ static func ultimate_rect(view: Vector2) -> Rect2:
 	return rect_to_view(Rect2(Vector2(ULT_CENTER_X - ULT_FRAME.x * 0.5, ULT_TOP), ULT_FRAME), view)
 
 
-## Design-space x of the narrowed centre piece -> x in the 176 px art (-1 = outside). Used by the hit test of the base.
-static func center_source_x(local_x: float) -> float:
-	var at := 0.0
-	for slice in BASE_CENTER_SLICES:
-		if local_x < at + slice.size.x:
-			return slice.position.x + (local_x - at)
-		at += slice.size.x
-	return -1.0
-
-
-## The pieces of the centre art in view space: [{src: Rect2 (art pixels), dst: Rect2 (view)}], left to right.
-static func center_pieces(view: Vector2) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var at := 0.0
-	for slice in BASE_CENTER_SLICES:
-		var dst := rect_to_view(Rect2(BASE_CENTER_POS + Vector2(at, 0.0), slice.size), view)
-		out.append({"src": slice, "dst": dst})
-		at += slice.size.x
-	return out
-
-
 ## The life frame (portrait + life groups) in design units, top-left anchored, for `groups` triangle groups.
 static func life_panel_rect(groups: int) -> Rect2:
 	var columns := mini(maxi(groups, 1), LIFE_PER_ROW)
 	var rows := ceili(float(maxi(groups, 1)) / float(LIFE_PER_ROW))
-	var right := LIFE_FIRST.x + float(columns - 1) * LIFE_STEP + 17.0
-	var bottom := maxf(PORTRAIT_CENTER.y + PORTRAIT_RING * 0.5, LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + 17.0)
-	return Rect2(3.0, 3.0, right + 6.0 - 3.0, bottom + 6.0 - 3.0)
+	var right := LIFE_FIRST.x + float(columns - 1) * LIFE_STEP + 17.0 + 10.0
+	var ring_bottom := PORTRAIT_CENTER.y + PORTRAIT_RING * 0.5
+	var bottom := maxf(ring_bottom, LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + 17.0) + 8.0
+	return Rect2(4.0, 4.0, right - 4.0, bottom - 4.0)
+
+
+## Where the key counter sits: under the life frame, whatever its size.
+static func keys_pos(groups: int) -> Vector2:
+	var r := life_panel_rect(groups)
+	return Vector2(10.0, r.end.y + KEYS_GAP)

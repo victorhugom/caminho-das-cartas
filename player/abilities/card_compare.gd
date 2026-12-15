@@ -18,7 +18,7 @@ var _grid: GridContainer
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size = Vector2(COL_ICON + COL_LABEL + COL_VALUES + COL_DELTA + 24, 0)
+	custom_minimum_size = Vector2(COL_ICON + COL_LABEL + COL_VALUES + COL_DELTA + 36, 0)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", 8)
@@ -35,7 +35,8 @@ func _init() -> void:
 	body_label.custom_minimum_size.x = COL_ICON + COL_LABEL + COL_VALUES + COL_DELTA
 	column.add_child(body_label)
 	add_child(column)
-	add_theme_stylebox_override("panel", UiTokens.box(UiTokens.INK_ALPHA, UiTokens.LINE, 2, 0))
+	add_theme_stylebox_override("panel", UiOrnament.panel_style(UiOrnament.Frame.NEBULA, 16.0))
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	visible = false
 
 
