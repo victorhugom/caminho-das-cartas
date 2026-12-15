@@ -33,6 +33,8 @@ var swaps_done := 0
 var last_message := ""
 ## probe: true when the last opening showed the SAME options the menu was closed with (reopening never renews them)
 var reopened_same_options := false
+## how a scene is started (tests replace it: they must never really change the scene)
+var scene_changer: Callable = RestartConfirm.load_scene
 
 var _root: Control
 var _dim: ColorRect
@@ -42,6 +44,7 @@ var _message: Label
 var _shuffle_button: ShuffleButton
 var _close_button: Button
 var _options_row: HBoxContainer
+var _restart_confirm: RestartConfirm
 var _hand_frame: PauseFrame
 var _options_frame: PauseFrame
 var _audio_settings: AudioSettingsPanel
@@ -145,6 +148,9 @@ func _ready() -> void:
 	_refuse_button.name = "RefuseButton"
 	_collect_button = _button("Enviar à coleção", _on_collect_pressed)
 	_collect_button.name = "CollectButton"
+	_restart_confirm = RestartConfirm.new()  # above everything of the menu: while it is open nothing else answers
+	_restart_confirm.confirmed.connect(_on_restart_confirmed)
+	_root.add_child(_restart_confirm)
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 0.1, 0.15, 0.0)
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -158,6 +164,11 @@ func _input(event: InputEvent) -> void:
 	if not is_open or not (event is InputEventKey or event is InputEventAction):
 		return
 	if not event.is_pressed() or (event is InputEventKey and event.echo):
+		return
+	if _restart_confirm.visible:  # Esc/Tab answer the question ("no") before they close the menu
+		if event.is_action_pressed("ui_draw_cards") or event.is_action_pressed("ui_pause"):
+			_restart_confirm.dismiss()
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_draw_cards") or event.is_action_pressed("ui_pause"):
 		if mode == Mode.REPLACE and player.pending_card != &"":
@@ -177,6 +188,7 @@ func _build_pause_options() -> void:
 	for entry: Array in [
 		["Tela cheia", _on_fullscreen_pressed],
 		["Áudio", _on_sound_pressed],
+		["Reiniciar", _on_restart_pressed],
 		["Voltar ao Lobby", _on_lobby_pressed],
 	]:
 		var button := Button.new()
@@ -197,6 +209,17 @@ func _on_fullscreen_pressed() -> void:
 func _on_sound_pressed() -> void:
 	_audio_settings.toggle()  # Sprint 12A: volumes (Geral/Musica/Efeitos/Ambiente) em vez do mute seco do Master
 	GlobalAudio.cue(&"ui.confirm")
+
+
+func _on_restart_pressed() -> void:
+	GlobalAudio.cue(&"ui.confirm")
+	_restart_confirm.ask()
+
+
+## Confirmed: a NEW run (life, mana, cards, encounters from scratch) and the current scene starts over.
+func _on_restart_confirmed() -> void:
+	close()
+	RestartConfirm.restart(get_tree().current_scene, scene_changer)
 
 
 func _on_lobby_pressed() -> void:
@@ -255,6 +278,7 @@ func close() -> void:
 		player.finish_pending_pickup(false)  # a world pickup stays where it was (nothing is lost)
 	_options_at_close = _options_key()
 	_audio_settings.visible = false
+	_restart_confirm.visible = false
 	GlobalAudio.cue(&"ui.inventory_close")
 	is_open = false
 	busy = false

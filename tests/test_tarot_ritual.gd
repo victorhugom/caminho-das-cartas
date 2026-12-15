@@ -83,7 +83,7 @@ func test_the_pause_options_are_inside_the_menu_and_the_mana_has_no_number() -> 
 	_player.ritual.open()
 	var row := _player.ritual.get_node("Root/PauseOptions") as Control
 	assert_bool(row.visible).is_true()
-	assert_int(row.get_child_count()).is_equal(3)
+	assert_int(row.get_child_count()).is_equal(4)  # Tela cheia, Áudio, Reiniciar, Voltar ao Lobby
 	assert_bool("mana_label" in _player.ability_hud).is_false()
 	_player.ritual.close()
 

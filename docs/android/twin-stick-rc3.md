@@ -67,3 +67,9 @@ em `update_target()`, então depois do retorno passam a mirar um nó fora da ár
 * **Pausa (`TarotRitual`):** título "PAUSA · TIRAGEM DE TARÔ", mão de combate e opções sobre molduras `PauseFrame` (mesma moldura do HUD, `HudBase.draw_frame`), botões maiores no toque.
 * **HUD:** mana dentro da faixa da barra; centro 176→152 px (colunas planas cortadas, arco e ornamento intactos; munição limitada a 120 un.); vida com moldura da mesma paleta. Tudo desenhado em código, nenhum asset alterado.
 * Validação: 1063 casos gdUnit sem falhas (+ `test_ysort_audit`, 2 casos, com timeout maior), `check.ps1` OK, cenários `touch_hud_*` passam. Baselines visuais de `hud_pause`, `lobby_idle`, `ritual_draw_flow` etc. mudam de propósito e **aguardam aprovação humana**. Não testado em aparelho físico.
+
+## RC4-fix (branch `fix/rc4-monster-return-restart`, build RC4.1 — a RC4 não foi alterada)
+
+* **Retorno do Monstro:** `SausageMonster` agora faz `Globals.player = previous_char` ao devolver o Maguinho e libera a si mesmo (`queue_free`; antes vazava um nó por ciclo). Verificado em 4 ciclos seguidos: alvo dos inimigos, vida no HUD, câmera atual, camadas de colisão, combate e controles de toque (`tests/test_monster_cycles.gd`, `tests/test_monster_touch.gd`).
+* **Pausa:** botão **Reiniciar** com confirmação modal (`RestartConfirm`; Esc/Tab ou Cancelar = não; o foco inicia em Cancelar). Confirmar = partida nova (vida, mana, cartas e encontros do zero) e a cena atual recomeça pela tela de carregamento. "Voltar ao Lobby" continua igual. Testes: `tests/test_pause_restart.gd`.
+* HUD e controles mobile: sem alteração. Baselines visuais: não atualizadas.

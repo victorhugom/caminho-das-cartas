@@ -108,7 +108,7 @@ func test_the_maguinho_returns_with_working_controls_and_nothing_stuck() -> void
 	await await_idle_frame()
 	await await_idle_frame()
 	assert_bool(_player.is_inside_tree()).is_true()
-	# (Globals.player is NOT asserted: it is not restored on the way back, a pre-existing defect, see the backlog)
+	assert_object(Globals.player).is_same(_player)  # restored on the way back (see test_monster_cycles)
 	assert_float(Input.get_action_strength("ui_right")).is_equal(0.0)  # the monster's stick left nothing held
 	assert_vector(_player.touch_move).is_equal(Vector2.ZERO)
 	var controls := _player.ability_hud.touch_controls

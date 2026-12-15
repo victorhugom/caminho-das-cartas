@@ -173,9 +173,11 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		SausageMonster.attach_to_scene(get_tree().current_scene, previous_char)
 		previous_char.global_position = current_position
 		
+		Globals.player = previous_char  # the Maguinho is the player again (his _ready does not run twice)
 		get_tree().call_group("enemies", "update_target")
 		Hud.health_bar.health = previous_char.health
-		self.get_parent().remove_child(self)
+		get_parent().remove_child(self)
+		queue_free()  # the form is single-use: the next transformation instantiates a new one
 		
 	if anim_name.begins_with("block_"):
 		is_blocking = false
