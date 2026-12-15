@@ -73,7 +73,6 @@ func _draw() -> void:
 	if fill_center:
 		_draw_center()
 	_draw_bar()
-	_draw_sockets(s)
 	_draw_life_frame(s)
 	var ring_pos := HudGeometry.to_view_tl(
 		HudGeometry.PORTRAIT_CENTER - Vector2.ONE * HudGeometry.PORTRAIT_RING * 0.5, size
@@ -108,13 +107,6 @@ func _draw_bar() -> void:
 		var dest := HudGeometry.rect_to_view(Rect2(Vector2(x, HudGeometry.BAR_POS.y), Vector2(run.y, h)), size)
 		draw_texture_rect_region(tex, dest, Rect2(run.x, 0.0, run.y, h))
 		x += run.y
-
-
-## The cradles that belong to the bar itself: the key counter (left segment) and the ammunition (right segment). The
-## mana cradle is drawn by the mana row, because it grows with the unlocked units.
-func _draw_sockets(k: float) -> void:
-	UiOrnament.draw_socket(self, HudGeometry.socket_rect(HudGeometry.KEYS_CENTER, HudGeometry.KEYS_SOCKET_W, size), k)
-	UiOrnament.draw_socket(self, HudGeometry.socket_rect(HudGeometry.AMMO_CENTER, HudGeometry.AMMO_SOCKET_W, size), k)
 
 
 func _draw_center() -> void:

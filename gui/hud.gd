@@ -83,7 +83,7 @@ func _apply_layout() -> void:
 func _place_keys(view: Vector2, s: float) -> void:
 	var key_box := $CanvasLayer/KeyBox as Control
 	var native := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
-	var fit := clampf(HudGeometry.BAR_INNER_H * s / maxf(native.y, 1.0), 0.3, 1.0)
+	var fit := clampf(HudGeometry.KEYS_HEIGHT * s / maxf(native.y, 1.0), 0.3, 1.0)
 	var centre := HudGeometry.to_view(HudGeometry.KEYS_CENTER, view)
 	key_box.pivot_offset = native * 0.5
 	key_box.scale = Vector2.ONE * fit

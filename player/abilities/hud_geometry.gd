@@ -19,12 +19,12 @@ const BAR_SRC_W := 601.0
 const BAR_TRIM := 35.0
 const BAR_CAP := 40.0  # source columns of each terminal that are never cut
 const BAR_SIZE := Vector2(BAR_SRC_W - 2.0 * BAR_TRIM, 46.0)
-const BAR_POS := Vector2(54.5, 313.0)  # centred on the 640 design width; the bottom rim ends at y = 355
-const BASE_CENTER_POS := Vector2(233.5, 313.0)  # the arch crop: source x 214 .. 388 of the bar
+const BAR_POS := Vector2(54.5, 318.0)  # centred; art rows 0..42 are opaque: the rim sits on the edge
+const BASE_CENTER_POS := Vector2(233.5, 318.0)  # the arch crop: source x 214 .. 388 of the bar
 const BASE_CENTER_SIZE := Vector2(175.0, 46.0)
 ## the clear space between the upper gold line and the lower ornament line of the straight bar (rows 23..33)
 const BAR_INNER_H := 12.0
-const BAR_INNER_CENTER_Y := BAR_POS.y + 28.0
+const BAR_INNER_CENTER_Y := BAR_POS.y + 31.0  # art rows 25..36: the clear strip between the two gold lines
 
 ## RC5: portrait and life live in the TOP-LEFT corner (design units measured from the top-left of the viewport)
 const PORTRAIT_CENTER := Vector2(34.0, 34.0)
@@ -42,12 +42,10 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
 ## V02: the mana is CENTRED under the three cards (the strip of the bar under the arch) and grows symmetrically
 ## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
-const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y)
-## V02-fb1: the key counter lives in the LEFT segment of the bar, in its own cradle
+const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y - 1.0)  # one up: clear of the arch's foot diamonds
+## V02-fb1: the key counter lives in the LEFT segment of the bar (no box: printed straight on the bar)
 const KEYS_CENTER := Vector2(164.0, BAR_INNER_CENTER_Y)
-const KEYS_SOCKET_W := 58.0
-## the ammunition cradle is part of the bar (always there; the dots only light it): the right segment
-const AMMO_SOCKET_W := AMMO_MAX_WIDTH + 18.0
+const KEYS_HEIGHT := 20.0  # design units of the whole counter (icon + "x N"), padding included
 const MANA_STEP := 15.0
 ## V02: the ammunition lives in the RIGHT segment of the bar, between the arch's foot and the Ultimate
 const AMMO_CENTER := Vector2(452.0, BAR_INNER_CENTER_Y)
@@ -59,10 +57,10 @@ const AMMO_DOT := 9.0
 ## the tops are those of the 96x140 overlay canvas
 enum Pose { REST, HOVER, SELECTED }
 const HAND_X: Array[float] = [278.0, 320.0, 362.0]
-const REST_TOP: Array[float] = [281.0, 278.0, 281.0]
+const REST_TOP: Array[float] = [286.0, 283.0, 286.0]
 const REST_TILT_DEG: Array[float] = [-12.0, 0.0, 12.0]
-const HOVER_TOP := 262.0
-const SELECTED_TOP := 255.0
+const HOVER_TOP := 267.0
+const SELECTED_TOP := 260.0
 const REST_SCALE := 0.51
 const HOVER_SCALE := 0.552
 const SELECTED_SCALE := 0.583
@@ -71,7 +69,7 @@ const CARD_SIZE := Vector2(88.0, 132.0)
 
 ## the Ultimate, independent of the hand (never a fourth slot)
 const ULT_CENTER_X := 520.0
-const ULT_TOP := 288.0
+const ULT_TOP := 293.0
 const ULT_FRAME := Vector2(44.0, 64.0)
 const ULT_CARD := Vector2(40.0, 60.0)
 
@@ -205,7 +203,3 @@ static func life_panel_rect(groups: int) -> Rect2:
 	var ring := Rect2(PORTRAIT_CENTER - Vector2.ONE * PORTRAIT_RING * 0.5, Vector2.ONE * PORTRAIT_RING)
 	return ring.merge(Rect2(band.position, band.size + Vector2(LIFE_TERMINAL_W, 0.0)))
 
-
-## A cradle of the bar (design units, bottom-centre anchored) of `width` around `centre`: as tall as the clear strip.
-static func socket_rect(centre: Vector2, width: float, view: Vector2) -> Rect2:
-	return rect_to_view(Rect2(centre - Vector2(width * 0.5, BAR_INNER_H * 0.5), Vector2(width, BAR_INNER_H)), view)

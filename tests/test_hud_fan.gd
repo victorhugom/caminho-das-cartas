@@ -66,7 +66,7 @@ func test_v02_layout_portrait_life_top_left_mana_centred_ammo_right_segment() ->
 		var arch := HudGeometry.rect_to_view(Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE), view)
 		assert_float(ammo[0].x).is_greater(arch.end.x)
 		assert_float(ammo[5].x + HudGeometry.AMMO_DOT * s * 0.5).is_less(HudGeometry.ultimate_rect(view).position.x)
-		assert_float(ammo[2].y).is_equal_approx(mana_centre.y, 0.01)
+		assert_float(ammo[2].y).is_equal_approx(mana_centre.y + s, 0.01)  # the mana sits one design unit higher
 		# ultimate stays on the right
 		assert_float(HudGeometry.ultimate_rect(view).position.x).is_greater(view.x * 0.5)
 

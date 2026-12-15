@@ -10,9 +10,10 @@
 - Testes: `test_touch_combat`, `test_touch_controls`, `test_touch_aim_audit`; cenários `touch_hud_*` atualizados.
 
 ## HUD-01/02/03 (P1) — barra como um único objeto
-- Mana: berço (`UiOrnament.draw_socket`) desenhado atrás dos orbes, cresce com a capacidade.
-- Munição: berço fixo no segmento direito (sempre presente; os pontos acendem dentro dele).
-- Chaves: contador movido para o segmento esquerdo, em berço próprio, escalado à faixa útil.
+- **Revisão (RC8):** os berços/caixinhas foram removidos. Mana, munição e chaves são impressos direto na barra, todos
+  na mesma linha central da faixa útil (linhas 25..36 da arte). A barra desceu 5 unidades e agora encosta na borda
+  inferior da tela (sem vão), como uma barra de tarefas; leque de cartas e Ultimate acompanharam o deslocamento.
+- Chaves: contador movido para o segmento esquerdo da barra, maior (altura 20 un. de design).
 - Esquerda = chaves · centro = cartas + mana · direita = munição. Teste de geometria: `test_hud_refine_p1`.
 
 ## PERF-01 — Galaxy Tab S9 FE (análise sem aparelho)

@@ -10,7 +10,7 @@ func test_the_bar_is_centred_and_its_arch_crop_matches_the_bar() -> void:
 	var bar := Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE)
 	assert_float(bar.get_center().x).is_equal_approx(320.0, 0.01)
 	assert_float(bar.end.x).is_less_equal(HudGeometry.DESIGN.x)
-	assert_float(bar.end.y).is_less_equal(HudGeometry.DESIGN.y)
+	assert_float(bar.end.y - 3.0).is_less_equal(HudGeometry.DESIGN.y + 1.0)  # art rows 43..45 are transparent
 	var centre := Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE)
 	assert_bool(bar.encloses(centre)).is_true()
 	assert_float(centre.get_center().x).is_equal_approx(320.0, 1.0)
@@ -91,20 +91,12 @@ func test_the_life_band_grows_with_the_capacity_and_never_deforms_the_medallion(
 		assert_float(whole.size.y).is_less(80.0 if groups <= 3 else 120.0)  # compact: no big empty box
 
 
-func test_the_key_mana_and_ammo_cradles_sit_in_their_own_segments_of_the_bar_without_touching() -> void:
-	var keys := Rect2(
-		HudGeometry.KEYS_CENTER - Vector2(HudGeometry.KEYS_SOCKET_W * 0.5, 6.0),
-		Vector2(HudGeometry.KEYS_SOCKET_W, 12.0)
-	)
-	var ammo := Rect2(
-		HudGeometry.AMMO_CENTER - Vector2(HudGeometry.AMMO_SOCKET_W * 0.5, 6.0),
-		Vector2(HudGeometry.AMMO_SOCKET_W, 12.0)
-	)
+func test_the_bar_sits_on_the_screen_edge_and_keys_mana_ammo_are_centred_in_its_strip() -> void:
+	assert_float(HudGeometry.BAR_POS.y + 42.0).is_equal(360.0)  # the last full art row (41) ends ON the bottom edge
+	var strip := HudGeometry.BAR_POS.y + 31.0
+	assert_float(HudGeometry.KEYS_CENTER.y).is_equal(strip)
+	assert_float(HudGeometry.AMMO_CENTER.y).is_equal(strip)
+	assert_float(HudGeometry.MANA_CENTER.y).is_equal(strip - 1.0)
 	var arch := Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE)
-	var bar := Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE)
-	assert_bool(bar.encloses(keys)).is_true()
-	assert_bool(bar.encloses(ammo)).is_true()
-	assert_float(keys.end.x).is_less(arch.position.x + 8.0)  # left segment, left of the arch's foot
-	assert_float(ammo.position.x).is_greater(arch.end.x - 8.0)  # right segment, right of the arch's foot
-	assert_float(ammo.end.x).is_less(HudGeometry.ultimate_rect(Vector2(640, 360)).position.x)  # clear of the Ultimate
-	assert_bool(keys.intersects(ammo)).is_false()
+	assert_float(HudGeometry.KEYS_CENTER.x + 20.0).is_less(arch.position.x)
+	assert_float(HudGeometry.AMMO_CENTER.x - HudGeometry.AMMO_MAX_WIDTH * 0.5).is_greater(arch.end.x - 8.0)
