@@ -323,6 +323,26 @@ func _collect_anchors(node: Node2D, into: Array[Vector2]) -> void:
 		into.append(node.global_position)
 
 
+## RC2 objective placement rules for a standing prop at `pos` (global): a dungeon facade (with a small margin), the tiles
+## of the bridges, or a spot already taken by another standing prop (< 8 px) are never valid.
+func _standing_conflict(ground: TileMapLayer, pos: Vector2) -> bool:
+	for sprite in _standing:
+		if is_instance_valid(sprite) and sprite.global_position.distance_to(pos) < 8.0:
+			return true
+	for child in _level.get_children():
+		if child is DungeonEntrance and (child as DungeonEntrance).facade_rect().grow(4.0).has_point(pos):
+			return true
+		if (
+			(child is RegionPedestal or child is PickableGoldKey)
+			and (child as Node2D).global_position.distance_to(pos) < 24.0
+		):
+			return true  # never hides a pedestal or a key under a flower or a rock
+	if _level.has_meta(&"arrival_point") and (_level.get_meta(&"arrival_point") as Vector2).distance_to(pos) < 24.0:
+		return true
+	var no_decor: Dictionary = _level.get_meta("no_decor_cells", {})
+	return no_decor.has(ground.local_to_map(ground.to_local(pos)))
+
+
 func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, region: String, rim := false) -> bool:
 	var info: Dictionary = _info(kind)
 	var files: Array = info["files"]
@@ -342,6 +362,8 @@ func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, regi
 	if info.has("frames"):
 		sprite.hframes = info["frames"]
 		sprite.frame = (h >> 20) % int(info["frames"])
+	if not info["flat"] and _standing_conflict(ground, pos):
+		return false  # RC2: never on a dungeon facade, a bridge, or stacked on another standing prop
 	var size := texture.get_size()
 	if info.has("frames"):
 		size.x /= float(info["frames"])

@@ -206,6 +206,7 @@ func _place_player() -> void:
 		start = bridge.arrival_position()  # chega na MESMA ponte, logo antes da costura (continuidade visual)
 		bridge.disarm_for_arrival()
 	player.global_position = start
+	set_meta(&"arrival_point", start)  # the generated decor keeps clear of where the player appears (stable across rebuilds)
 
 
 # ---------- pontes ----------
