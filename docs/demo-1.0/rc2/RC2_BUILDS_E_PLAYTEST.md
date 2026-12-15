@@ -6,7 +6,6 @@
 - Piloto de rota em janela: NÃO reexecutado após o HUD (último: 75/80 só com as falhas pré-existentes documentadas).
 - **Desktop:** `D:\Dev\Gamedev\_tools\omdc-export\demo-1.0-rc2\` (`Jogar.bat`) — PCK de `git archive HEAD` limpo, SHA256 `6dd53755…0a18`.
 - **APK:** `D:\Dev\Gamedev\_tools\omdc-export\O-Misterio-das-Cartas-Demo1.0-RC2.apk`, SHA256 `b6ff585d…af74`. Exportado da árvore de trabalho (inclui o `lobby.tscn` modificado pelo editor, zoom 2.5 removido) — **não é de commit limpo**; testado só por export, NÃO EXECUTADO em aparelho.
-- O PCK desktop vem de HEAD: `lobby.tscn` com zoom padrão 2 (diferença conhecida entre desktop e APK até a decisão do Mateos).
 
 ## Checklist do 2º playtest (marcar à mão)
 1. Região 01→02: ao chegar já há inimigos; lutar/ignorar/fugir são opções; nada fecha.
@@ -20,3 +19,4 @@
 9. HUD: retrato+vida no topo esquerdo, mana à esquerda da mão crescendo com desbloqueios, munição embaixo da mão, ultimate à direita; transformação em Monstro; várias resoluções; toque no Android.
 10. Editor: abrir `levels/world/art/art_02_primeiro_contato.tscn`, ver a planta, colocar/mover/apagar um prop, salvar, rodar o jogo e ver no lugar.
 11. Ondas extras: ritmo, justiça (nada nasce em cima), sem softlock; desempenho.
+- Ajuste final: lobby preservado com camera_zoom 2.5 (o diff restante era só reserialização/regressão; cópia em backups/editor-reserialization-2026-12-14). Desktop e APK passam a sair do MESMO commit limpo (ver seção abaixo).
