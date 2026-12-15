@@ -9,14 +9,17 @@ const DESIGN := Vector2(640.0, 360.0)
 const CENTER_X := 320.0
 
 ## foreground base (centre piece, in front of the hand) and the wings behind the life/portrait
-const BASE_CENTER_POS := Vector2(232.0, 315.0)
-const BASE_CENTER_SIZE := Vector2(176.0, 40.0)
+## RC3-P1: the centre piece is drawn NARROWER than its 176 px art: two flat-top columns beside the star ornament are cut
+## out (source x 70..82 and 97..109), so the arch and the ornament are untouched and the empty middle shrinks by 24.
+const BASE_CENTER_POS := Vector2(244.0, 315.0)
+const BASE_CENTER_SIZE := Vector2(152.0, 40.0)
+const BASE_CENTER_SLICES: Array[Rect2] = [Rect2(0, 0, 70, 40), Rect2(82, 0, 15, 40), Rect2(109, 0, 67, 40)]
 const WING_Y := 340.0
 const WING_H := 15.0
 const WING_TILE_W := 16.0
 const TERMINAL_SIZE := Vector2(30.0, 20.0)
-const TERMINAL_LEFT_X := 76.0
-const TERMINAL_RIGHT_X := 534.0
+const TERMINAL_LEFT_X := 48.0  # the left wing is long enough for 10 mana units, the bar stays symmetrical
+const TERMINAL_RIGHT_X := 562.0
 const TERMINAL_Y := 335.0
 
 ## RC2: portrait and life live in the TOP-LEFT corner (design units measured from the top-left of the viewport)
@@ -33,11 +36,13 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
 ## RC2: mana sits LEFT of the hand: the row's RIGHT edge is fixed and it grows to the left as units unlock
-const MANA_RIGHT_X := 226.0
-const MANA_CENTER := Vector2(320.0, 336.0)  # y of the bottom strip (mana row and ammunition row)
+const MANA_RIGHT_X := 238.0
+## RC3-P1: the mana sits INSIDE the bar: centred on the wing strip (WING_Y .. WING_Y + WING_H)
+const MANA_CENTER := Vector2(320.0, 347.5)
 const KEYS_POS := Vector2(8.0, 62.0)
 const MANA_STEP := 15.0
-const AMMO_CENTER := Vector2(320.0, 336.0)  # RC2: where the mana used to be
+const AMMO_CENTER := Vector2(320.0, 336.0)  # inside the arch of the centre piece, above its ornament line
+const AMMO_MAX_WIDTH := 120.0  # design units: the narrower centre
 const AMMO_STEP := 12.0
 const AMMO_DOT := 9.0
 
@@ -147,9 +152,11 @@ static func pose_polygon(pose_view: Dictionary) -> PackedVector2Array:
 
 ## Ammunition dots: centres (viewport units) of `count` dots, one row above the hand. The step shrinks when the row
 ## would be wider than `max_width` (cards with many charges), never the dot count.
-static func ammo_centers(count: int, view: Vector2, max_width: float = 360.0) -> PackedVector2Array:
+static func ammo_centers(count: int, view: Vector2, max_width := -1.0) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var s := scale_for(view)
+	if max_width <= 0.0:
+		max_width = AMMO_MAX_WIDTH * s
 	var step := AMMO_STEP * s
 	if count > 1:
 		step = minf(step, (max_width - AMMO_DOT * s) / float(count - 1))
@@ -162,3 +169,33 @@ static func ammo_centers(count: int, view: Vector2, max_width: float = 360.0) ->
 ## The Ultimate frame (44x64 design) in viewport units.
 static func ultimate_rect(view: Vector2) -> Rect2:
 	return rect_to_view(Rect2(Vector2(ULT_CENTER_X - ULT_FRAME.x * 0.5, ULT_TOP), ULT_FRAME), view)
+
+
+## Design-space x of the narrowed centre piece -> x in the 176 px art (-1 = outside). Used by the hit test of the base.
+static func center_source_x(local_x: float) -> float:
+	var at := 0.0
+	for slice in BASE_CENTER_SLICES:
+		if local_x < at + slice.size.x:
+			return slice.position.x + (local_x - at)
+		at += slice.size.x
+	return -1.0
+
+
+## The pieces of the centre art in view space: [{src: Rect2 (art pixels), dst: Rect2 (view)}], left to right.
+static func center_pieces(view: Vector2) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var at := 0.0
+	for slice in BASE_CENTER_SLICES:
+		var dst := rect_to_view(Rect2(BASE_CENTER_POS + Vector2(at, 0.0), slice.size), view)
+		out.append({"src": slice, "dst": dst})
+		at += slice.size.x
+	return out
+
+
+## The life frame (portrait + life groups) in design units, top-left anchored, for `groups` triangle groups.
+static func life_panel_rect(groups: int) -> Rect2:
+	var columns := mini(maxi(groups, 1), LIFE_PER_ROW)
+	var rows := ceili(float(maxi(groups, 1)) / float(LIFE_PER_ROW))
+	var right := LIFE_FIRST.x + float(columns - 1) * LIFE_STEP + 17.0
+	var bottom := maxf(PORTRAIT_CENTER.y + PORTRAIT_RING * 0.5, LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + 17.0)
+	return Rect2(3.0, 3.0, right + 6.0 - 3.0, bottom + 6.0 - 3.0)

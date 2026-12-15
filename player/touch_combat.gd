@@ -1,14 +1,13 @@
 class_name TouchCombat
 extends RefCounted
 ## Twin-stick bridge (RC3) between the touch router and the SHARED gameplay of the Player. It holds no combat rules: it
-## only tells the Player where the player aims, whether the basic shot is being held, and which card the action button
-## uses, so cadence, mana, cooldown, charges, walls and effects behave exactly as with the mouse. Pure of OS input and
-## of
-## any scene except the Player it drives, so it is testable with a real Player and simulated gestures.
+## only tells the Player where the player aims, when the aim was released (the basic shot), and which card the
+## action button uses, so cadence, mana, cooldown, charges, walls and effects behave exactly as with the mouse.
+## Pure of OS input and of any scene except the Player it drives, so it is testable with a real Player and gestures.
 ##
 ## Independence of the three systems:
 ##   movement   `set_move` -> Player.touch_move (the left stick)
-##   aim + fire `set_aim`  -> CardAim.aim_override (direction) and Player.touch_fire (basic shot while the stick is out)
+##   aim + fire `set_aim`  -> CardAim.aim_override while dragging; `fire_released` shoots ONCE when the stick is let go
 ##   cards      `select`   -> only remembers which card the action button will use; never fires, moves or aims
 ##   action     `use_action` -> the selected card's ability, along the current aim, once per press
 ## Projectiles are born where the Player's orbiting card muzzle is (CardAim.solve_shot): the card widgets of the
@@ -16,6 +15,8 @@ extends RefCounted
 
 ## seconds the last aim direction is kept after the aim stick is released (the action button still points there)
 const AIM_LINGER := 1.5
+## how long a release waits for the basic cadence before it is dropped
+const FIRE_BUFFER := 0.3
 
 var player: Player
 var move_stick := Vector2.ZERO
@@ -26,6 +27,7 @@ var aim_direction := Vector2.ZERO
 var aim_strength := 0.0
 var aim_active := false
 var _linger := 0.0
+var _pending := 0.0  # seconds a released shot may still wait for the cadence
 var _action_slot := -1  # hold-type card (UNLOCK) currently held by the action button
 
 ## counters for tests / telemetry
@@ -44,7 +46,8 @@ func set_move(vector: Vector2) -> void:
 		player.touch_move = vector
 
 
-## Aim stick of the right hand. `active` = beyond the dead zone: the direction is applied and the basic shot is held.
+## Aim stick of the right hand. `active` = beyond the dead zone: the direction is applied and the aim line is shown.
+## Nothing fires here: the shot leaves when the stick is let go (`fire_released`).
 func set_aim(direction: Vector2, strength: float, active: bool) -> void:
 	if active and direction != Vector2.ZERO:
 		aim_strength = strength
@@ -54,13 +57,32 @@ func set_aim(direction: Vector2, strength: float, active: bool) -> void:
 	_apply_aim()
 
 
-## Every physics frame: while the aim stick is out, the basic shot is held. It is the SAME `Player._cast` the held mouse
-## button runs (cadence, mana, charges, walls, sound, effects): this only asks for it, it never decides anything.
-func fire_tick() -> bool:
-	if player == null or not aim_active or not player.is_inside_tree():
+## The aim stick was let go past its dead zone: ONE basic shot leaves along the final direction. If the basic cadence is
+## still cooling down the shot waits for it (at most FIRE_BUFFER s), so a release is never swallowed by the cooldown.
+func fire_released(direction: Vector2) -> void:
+	if direction != Vector2.ZERO:
+		aim_direction = direction.normalized()
+		_linger = AIM_LINGER
+		_apply_aim()
+	_pending = FIRE_BUFFER
+	fire_tick(0.0)
+
+
+## Every physics frame: delivers the pending release shot through the SAME `Player._cast` the mouse button runs
+## (cadence, mana, charges, walls, sound, effects). This only asks for it; it never decides anything. A shot refused
+## by a point-blank wall is NOT retried (one fizzle, like a click).
+func fire_tick(delta := 0.016) -> bool:
+	if _pending <= 0.0 or player == null or not player.is_inside_tree():
 		return false
-	player._aim_face_timer = player.aim_face_duration  # the body keeps facing the aim while it fires
-	return player._cast(fire_id(), true)
+	_pending -= delta
+	var blocked_before := player.shots_blocked
+	player._aim_face_timer = player.aim_face_duration  # the body faces the aim while it fires
+	if player._cast(fire_id(), true):
+		_pending = 0.0
+		return true
+	if player.shots_blocked != blocked_before or player._controls_blocked():
+		_pending = 0.0
+	return false
 
 
 ## What the aim stick fires: the free basic card whenever it is in the hand, else the selected shot (never nothing).
@@ -150,6 +172,7 @@ func release_action() -> void:
 func cancel() -> void:
 	release_action()
 	set_move(Vector2.ZERO)
+	_pending = 0.0
 	aim_active = false
 	aim_direction = Vector2.ZERO
 	aim_strength = 0.0

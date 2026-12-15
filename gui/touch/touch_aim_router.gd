@@ -6,7 +6,8 @@ extends RefCounted
 ## touch is cancelled, wherever it travels; a control holds at most one finger and a finger at most one control, so a
 ## finger can never steal (or be stolen by) another control. Controls:
 ##   MOVE    left stick, 360 degrees, floating origin
-##   AIM     right stick, 360 degrees; "active" while dragged beyond the dead zone (that is what fires the basic shot)
+##   AIM     right stick, 360 degrees; dragged beyond the dead zone it is "active" (the aim line shows); LETTING GO
+##           while active fires (`aim_released`); letting go inside the dead zone, or a cancelled touch, fires nothing
 ##   CARD_n  a hand card: a TAP (release near where it went down) selects it. It never aims, moves or fires.
 ## The router only DECIDES and emits; the presentation and the Player (shared gameplay) consume the events.
 
@@ -14,6 +15,8 @@ signal moved(vector: Vector2)
 ## direction: unit vector of the last valid drag; strength: 0..1 of the radius; active: beyond the dead zone
 signal aimed(direction: Vector2, strength: float, active: bool)
 signal card_selected(slot: int)
+## the aim stick was LET GO past its dead zone (a real release, never a cancel): direction + strength at that instant
+signal aim_released(direction: Vector2, strength: float)
 
 enum Pad { MOVE = -1, AIM = -2, CARD_0 = 0, CARD_1 = 1, CARD_2 = 2 }
 
@@ -87,6 +90,8 @@ func release(finger: int) -> void:
 	var control: int = f["control"]
 	_forget(finger)
 	_finish(control, not bool(f["moved"]))
+	if control == Pad.AIM and float(f["strength"]) > aim_dead_zone and (f["dir"] as Vector2) != Vector2.ZERO:
+		aim_released.emit(f["dir"], float(f["strength"]))
 
 
 ## The OS took the touch away (call, gesture, notification shade): same as lifting WITHOUT any effect.

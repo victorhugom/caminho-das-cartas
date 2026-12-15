@@ -1,14 +1,18 @@
 class_name TouchAimIndicator
 extends Node2D
-## Twin-stick aim feedback (RC3): drawn in the world, under the Player, only while the aim stick is held. It shows where
-## the action button's card (the selected one) would go, tinted by the card's element:
-##   projectile            dashed trajectory with an arrow head
-##   sequential (Earth)    the line of spikes, one tick per spike, over its real length
-##   ground point (Fire)   dashed line to the chosen point and a ring on it
-## With the basic card selected (no ability of its own) nothing is drawn: the orbiting card already shows the basic aim.
-## Everything starts at the orbit centre of the Player, never at a card of the interface.
+## Twin-stick aim feedback: drawn in the world, under the Player, ONLY while the aim stick is dragged past its
+## dead zone.
+## It shows exactly where the shot will go if the stick is let go now: a line from the muzzle (the orbiting card of the
+## Player, never a card of the interface) along the aim, ending where the first wall would stop it, with an arrow head.
+## Same solver as the real shot (`CardAim.solve_shot`), so what the line shows near a wall is what happens:
+##   normal     gold line, solid, arrow head
+##   pulled back  the muzzle was moved in front of the wall: the line starts there
+##   blocked    point-blank wall, nothing would leave: the line is red and short, with a cross
+## Inside the dead zone nothing is drawn: that is the "let go to cancel" zone.
 
-const DEFAULT_REACH := 240.0
+const REACH := 190.0
+const SOLID_COLOR := Color(1.0, 0.85, 0.35, 0.9)
+const BLOCKED_COLOR := Color(1.0, 0.25, 0.25, 0.9)
 
 var combat: TouchCombat
 
@@ -23,43 +27,24 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if combat == null or combat.player == null or not combat.aim_active or not combat.action_available():
-		return
-	var def := combat.selected_def()
-	if def == null or def.kind == AbilityDef.Kind.INSTANT or def.kind == AbilityDef.Kind.UNLOCK:
+	if combat == null or combat.player == null or not combat.aim_active or combat.aim_direction == Vector2.ZERO:
 		return
 	var aim := combat.player.card_aim
-	var color := CombatFx.element_color(def.element)
-	color.a = 0.8
-	var origin := aim.orbit_center() - global_position
-	var dir := aim.aim_direction
-	var module := def.get_module()
-	if module.ground_point() or def.kind == AbilityDef.Kind.TARGETED:
-		var far := def.target_range
-		var distance := lerpf(def.target_range_min, far, clampf(combat.aim_strength, 0.0, 1.0))
-		var target := origin + dir * maxf(distance, 8.0)
-		draw_dashed_line(origin, target, color, 1.5, 4.0)
-		draw_arc(
-			target, maxf(def.area_radius if module.ground_point() else def.target_radius, 6.0), 0.0, TAU, 24, color, 1.5
-		)
+	var dir := combat.aim_direction
+	var shot := aim.solve_shot(dir)
+	var origin := shot.origin - global_position
+	if not shot.ok:
+		var short := origin + dir * 14.0
+		draw_line(origin, short, BLOCKED_COLOR, 2.0)
+		var side := dir.orthogonal() * 5.0
+		draw_line(short - side, short + side, BLOCKED_COLOR, 2.0)
 		return
-	var end := origin + dir * reach_of(def)
-	if module.get("count") != null and module.get("spacing") != null:  # sequential: one tick per spike
-		var count := int(module.get("count"))
-		var spacing := float(module.get("spacing"))
-		for i in count:
-			var at := origin + dir * (spacing * (i + 1))
-			var side := dir.orthogonal() * 5.0
-			draw_line(at - side, at + side, color, 2.0)
-		end = origin + dir * (spacing * count)
-	draw_dashed_line(origin, end, color, 2.0, 5.0)
+	var end := origin + dir * REACH
+	var ray := PhysicsRayQueryParameters2D.create(shot.origin, shot.origin + dir * REACH, aim.obstacle_mask)
+	var hit := aim.get_world_2d().direct_space_state.intersect_ray(ray)
+	if not hit.is_empty():
+		end = (hit["position"] as Vector2) - global_position
+	draw_line(origin, end, SOLID_COLOR, 2.0)
 	var side := dir.orthogonal() * 6.0
-	draw_colored_polygon(PackedVector2Array([end + dir * 8.0, end + side, end - side]), color)
-
-
-## How far the indicator reaches for a card: its own aiming range when it has one, else a sensible default.
-static func reach_of(def: AbilityDef) -> float:
-	var module := def.get_module()
-	if module.get("count") != null and module.get("spacing") != null:
-		return float(module.get("spacing")) * float(module.get("count"))
-	return maxf(def.target_range, DEFAULT_REACH)
+	draw_colored_polygon(PackedVector2Array([end + dir * 8.0, end + side, end - side]), SOLID_COLOR)
+	draw_circle(origin, 2.5, SOLID_COLOR)

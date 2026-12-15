@@ -8,6 +8,7 @@ var router: TouchAimRouter
 var moves: Array[Vector2]
 var aims: Array  # [direction, strength, active]
 var selected: Array[int]
+var released: Array
 
 
 func before_test() -> void:
@@ -15,8 +16,10 @@ func before_test() -> void:
 	moves = []
 	aims = []
 	selected = []
+	released = []
 	router.moved.connect(func(v: Vector2) -> void: moves.append(v))
 	router.aimed.connect(func(d: Vector2, s: float, a: bool) -> void: aims.append([d, s, a]))
+	router.aim_released.connect(func(d: Vector2, st: float) -> void: released.append([d, st]))
 	router.card_selected.connect(func(slot: int) -> void: selected.append(slot))
 
 
@@ -102,3 +105,26 @@ func test_a_dragging_finger_keeps_its_control_far_outside_it() -> void:
 	router.drag(1, Vector2(100, 40))  # across the whole screen
 	assert_bool(router.is_held(AIM)).is_true()
 	assert_float(aims[-1][1]).is_equal(1.0)  # clamped
+
+
+func test_letting_go_past_the_dead_zone_reports_the_release_with_the_final_direction() -> void:
+	router.press(2, AIM, Vector2(500, 300), 80.0)
+	router.drag(2, Vector2(500, 300) + Vector2(70, 0))
+	router.drag(2, Vector2(500, 300) + Vector2(0, -70))  # the last direction is the one that counts
+	router.release(2)
+	assert_int(released.size()).is_equal(1)
+	assert_vector(released[0][0]).is_equal_approx(Vector2.UP, Vector2(0.01, 0.01))
+
+
+func test_letting_go_inside_the_dead_zone_or_cancelling_reports_no_release() -> void:
+	router.press(2, AIM, Vector2(500, 300), 80.0)
+	router.drag(2, Vector2(500, 300) + Vector2(70, 0))
+	router.drag(2, Vector2(500, 300) + Vector2(5, 0))  # back to the centre: cancel zone
+	router.release(2)
+	router.press(3, AIM, Vector2(500, 300), 80.0)
+	router.drag(3, Vector2(500, 300) + Vector2(70, 0))
+	router.touch_cancelled(3)
+	router.press(4, AIM, Vector2(500, 300), 80.0)
+	router.drag(4, Vector2(500, 300) + Vector2(70, 0))
+	router.cancel_all()
+	assert_array(released).is_empty()

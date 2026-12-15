@@ -59,3 +59,11 @@ Ao voltar do Monstro, `Globals.player` continua apontando para o Monstro: `Sausa
 recoloca o Maguinho na cena mas não restaura `Globals.player`, e o `_ready` do Player não roda de novo. Os inimigos copiam `Globals.player`
 em `update_target()`, então depois do retorno passam a mirar um nó fora da árvore. Existe no desktop também. Correção provável: uma linha
 (`Globals.player = previous_char`) antes do `call_group("enemies", "update_target")`. Aguarda decisão.
+
+## RC4 / P1 — ajustes finos (branch `feature/mobile-refine-p1`)
+
+* **Mira por soltura (só toque):** arrastar o stick direito só mostra a linha de mira (para na primeira parede; vermelha e curta se o tiro seria bloqueado à queima-roupa). **Soltar além da zona morta (0,22) dispara UM tiro básico** pelo mesmo `Player._cast` do mouse. Soltar dentro da zona morta, tocar de leve ou toque cancelado pelo sistema não dispara. Se a cadência do básico ainda está em recarga, o tiro espera até 0,3 s (`FIRE_BUFFER`). Parede colada: um único "fizzle", sem repetição. A carta selecionada continua independente da mira. Desktop inalterado.
+* **Lobby:** com o `AbilityHud` desligado, a barra desenha a própria peça central (`HudBase.fill_center`).
+* **Pausa (`TarotRitual`):** título "PAUSA · TIRAGEM DE TARÔ", mão de combate e opções sobre molduras `PauseFrame` (mesma moldura do HUD, `HudBase.draw_frame`), botões maiores no toque.
+* **HUD:** mana dentro da faixa da barra; centro 176→152 px (colunas planas cortadas, arco e ornamento intactos; munição limitada a 120 un.); vida com moldura da mesma paleta. Tudo desenhado em código, nenhum asset alterado.
+* Validação: 1063 casos gdUnit sem falhas (+ `test_ysort_audit`, 2 casos, com timeout maior), `check.ps1` OK, cenários `touch_hud_*` passam. Baselines visuais de `hud_pause`, `lobby_idle`, `ritual_draw_flow` etc. mudam de propósito e **aguardam aprovação humana**. Não testado em aparelho físico.

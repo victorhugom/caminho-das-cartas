@@ -332,7 +332,11 @@ func _layout(delta: float) -> void:
 	var mana_row := get_node_or_null("Root/ManaRow") as Control
 	if mana_row != null and mana_orbs.pool != null:
 		var width := mana_orbs.custom_minimum_size.x
-		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * 0.5
+		# RC3-P1: the orbs sit INSIDE the bar's wing strip; on small screens the row shrinks to stay inside it
+		var fit := clampf(HudGeometry.WING_H * HudGeometry.scale_for(view) * 0.96 / float(UiTokens.ORB), 0.5, 1.0)
+		mana_row.scale = Vector2.ONE * fit
+		width *= fit
+		var y := HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y - float(UiTokens.ORB) * fit * 0.5
 		var target_x := HudGeometry.to_view(Vector2(HudGeometry.MANA_RIGHT_X, 0.0), view).x - width  # grows leftwards
 		if _mana_x == INF or not UiTokens.motion_on():
 			_mana_x = target_x

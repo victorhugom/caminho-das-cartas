@@ -95,21 +95,27 @@ func test_moving_aiming_and_firing_at_the_same_time() -> void:
 	_drag(1, _move_start() + Vector2(TouchLayout.STICK_RADIUS, 0))
 	_touch(2, _aim_start(), true)
 	_drag(2, _aim_start() + Vector2(0, TouchLayout.AIM_RADIUS))
-	assert_vector(_player.touch_move).is_equal_approx(Vector2.RIGHT, Vector2(0.02, 0.02))
 	_controls._physics_process(0.016)
+	assert_int(_player.shots_fired).is_equal(0)  # dragging only aims
+	assert_bool(_controls.combat.aim_active).is_true()
+	assert_vector(_player.touch_move).is_equal_approx(Vector2.RIGHT, Vector2(0.02, 0.02))
+	_touch(2, _aim_start() + Vector2(0, TouchLayout.AIM_RADIUS), false)  # the right thumb lets go: the shot leaves
 	assert_int(_player.shots_fired).is_equal(1)
 	assert_vector(_player.last_shot_direction).is_equal_approx(Vector2.DOWN, Vector2(0.02, 0.02))
-	assert_vector(_player.touch_move).is_equal_approx(Vector2.RIGHT, Vector2(0.02, 0.02))  # still walking
-	_touch(2, _aim_start(), false)  # the right thumb lifts: no more fire, the left thumb is untouched
-	_player.fire_cooldown_timer = 0.0
-	_controls._physics_process(0.016)
-	assert_int(_player.shots_fired).is_equal(1)
-	assert_bool(_player.touch_move.length() > 0.9).is_true()
+	assert_bool(_player.touch_move.length() > 0.9).is_true()  # the left thumb is untouched and still walking
 
 
-func test_a_small_touch_of_the_aim_stick_does_not_fire() -> void:
+func test_letting_go_or_touching_inside_the_dead_zone_fires_nothing() -> void:
 	_touch(2, _aim_start(), true)
-	_drag(2, _aim_start() + Vector2(6, 0))
+	_drag(2, _aim_start() + Vector2(TouchLayout.AIM_RADIUS, 0))
+	assert_bool(_controls.combat.aim_active).is_true()
+	_drag(2, _aim_start() + Vector2(4, 0))  # the thumb comes back to the centre
+	assert_bool(_controls.combat.aim_active).is_false()
+	_touch(2, _aim_start(), false)
+	assert_int(_player.shots_fired).is_equal(0)
+	_touch(3, _aim_start(), true)  # a tiny touch (inside the dead zone) is no shot either
+	_drag(3, _aim_start() + Vector2(6, 0))
+	_touch(3, _aim_start(), false)
 	_controls._physics_process(0.016)
 	assert_int(_player.shots_fired).is_equal(0)
 
@@ -132,6 +138,8 @@ func test_selecting_a_card_while_moving_and_aiming_changes_nothing_else() -> voi
 	assert_vector(_player.touch_move).is_equal_approx(Vector2.RIGHT, Vector2(0.02, 0.02))
 	assert_bool(_controls.router.is_held(TouchAimRouter.Pad.MOVE)).is_true()
 	assert_bool(_controls.router.is_held(TouchAimRouter.Pad.AIM)).is_true()
+	_touch(2, _aim_start(), false)  # and the shot still leaves when the aim thumb lets go
+	assert_int(_player.shots_fired).is_equal(fired + 1)
 
 
 func test_tapping_a_card_alone_never_fires_moves_or_aims() -> void:
@@ -161,10 +169,10 @@ func test_the_action_button_uses_the_selected_ability_during_the_aim() -> void:
 	_touch(2, _aim_start(), true)
 	_drag(2, _aim_start() + Vector2(-TouchLayout.AIM_RADIUS, 0))
 	_controls._physics_process(0.016)
-	assert_int(_player.shots_fired).is_equal(1)  # the basic shot of the held stick
+	assert_int(_player.shots_fired).is_equal(0)  # still only aiming
 	_touch(3, _center("action"), true)  # the action button, a different finger
 	assert_str(String(_player.last_ability)).is_equal("water")
-	assert_int(_player.shots_fired).is_equal(2)
+	assert_int(_player.shots_fired).is_equal(1)
 	assert_vector(_player.last_shot_direction).is_equal_approx(Vector2.LEFT, Vector2(0.02, 0.02))
 	_touch(3, _center("action"), false)
 	assert_bool(_controls.router.is_held(TouchAimRouter.Pad.AIM)).is_true()  # the aim finger was never disturbed
@@ -203,8 +211,9 @@ func test_pause_or_focus_loss_drops_every_finger_without_a_shot() -> void:
 	_touch(1, _move_start(), true)
 	_drag(1, _move_start() + Vector2(TouchLayout.STICK_RADIUS, 0))
 	_touch(2, _aim_start(), true)
-	_controls.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
 	_drag(2, _aim_start() + Vector2(TouchLayout.AIM_RADIUS, 0))
+	_controls.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)  # the aim was armed: losing focus must not release it
+	_touch(2, _aim_start(), false)
 	_controls._physics_process(0.016)
 	assert_int(_player.shots_fired).is_equal(0)
 	assert_vector(_player.touch_move).is_equal(Vector2.ZERO)
@@ -216,6 +225,18 @@ func test_touches_are_ignored_while_the_game_is_paused() -> void:
 	_touch(2, _aim_start(), true)
 	assert_int(_controls.router.active_fingers()).is_equal(0)
 	assert_int(_player.shots_fired).is_equal(0)
+
+
+func test_a_cancelled_system_touch_on_the_armed_aim_never_fires() -> void:
+	_touch(2, _aim_start(), true)
+	_drag(2, _aim_start() + Vector2(TouchLayout.AIM_RADIUS, 0))
+	var c := InputEventScreenTouch.new()
+	c.index = 2
+	c.canceled = true
+	_controls._input(c)
+	_controls._physics_process(0.016)
+	assert_int(_player.shots_fired).is_equal(0)
+	assert_bool(_controls.combat.aim_active).is_false()
 
 
 func test_a_cancelled_system_touch_never_fires_or_leaves_the_stick_running() -> void:

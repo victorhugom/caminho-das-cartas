@@ -17,13 +17,12 @@ var inventory: Inventory:
 	set(value):
 		inventory = value
 		inventory.item_added.connect(_on_item_add_to_inventory)
-		
+
 		var keys = inventory.has_item(Enums.ITEM_TYPE.Key_Gold)
 		keys_quantity = keys.size()
 		key_count_label.text = str(keys_quantity)
-		
-		
-var keys_quantity:= 0
+
+var keys_quantity := 0
 
 ## Sprint 07: the control legend is shown for the first minute, then only while H is held (no permanent clutter).
 const HINT_SECONDS := 60.0
@@ -31,6 +30,7 @@ var hint_left := HINT_SECONDS
 var _desktop := true
 var _fan_layout := true
 var _laid_out_for := Vector2.ZERO
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -86,13 +86,18 @@ func _apply_layout() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	_apply_layout()
+	if base_wings != null and health_bar != null:
+		base_wings.life_groups = HudGeometry.life_groups(health_bar.max_health)  # the frame follows the maximum life
+		var combat_hud: AbilityHud = Globals.player.ability_hud if Globals.player is Player else null
+		base_wings.fill_center = combat_hud == null or not combat_hud.visible  # lobby: no hole in the bar
 	if _desktop:
 		hint_left = maxf(hint_left - delta, 0.0)
 		commands.visible = hint_left > 0.0 or Input.is_key_pressed(KEY_H)
 	# Rotation:
 	if virtual_joystick and virtual_joystick.is_pressed:
 		rotation = virtual_joystick.output.angle()
-	
+
+
 func _on_item_add_to_inventory(item: InventoryItem):
 	if item.item_type == Enums.ITEM_TYPE.Key_Gold:
 		keys_quantity += 1

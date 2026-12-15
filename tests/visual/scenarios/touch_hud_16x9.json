@@ -7,7 +7,7 @@
     "max_health": 9
   },
   "name": "touch_hud_16x9",
-  "description": "ANDROID TOUCH HUD (SIMULATED touch events, OMDC_TOUCH=1): twin-stick (SIMULATED touch events, OMDC_TOUCH=1). A card is tapped (select only), the left stick walks right, the right stick aims down and holds the basic shot, a card is selected during both, the action button uses the selected ability, nothing fires from a card tap.",
+  "description": "Android twin-stick (SIMULATED touch events, OMDC_TOUCH=1): a card is tapped (select only), the left stick walks right, the right stick is DRAGGED down (aim line, nothing fires), a card is selected during both, the action button uses the selected ability, and LETTING GO of the aim stick fires the basic shot.",
   "window": [
     1152,
     648
@@ -258,16 +258,16 @@
       "name": "card_selected"
     },
     {
-      "frame": 92,
-      "name": "move_aim_fire"
+      "frame": 100,
+      "name": "aim_line_dragging"
     },
     {
-      "frame": 140,
+      "frame": 125,
       "name": "action_used"
     },
     {
       "frame": 190,
-      "name": "after"
+      "name": "after_release"
     }
   ],
   "expect": [
@@ -286,6 +286,13 @@
       "to": 99
     },
     {
+      "name": "dragging the aim stick fires nothing",
+      "probe": "shots",
+      "always": "0",
+      "from": 86,
+      "to": 110
+    },
+    {
       "name": "the left stick walks while the right stick aims",
       "probe": "touch_move",
       "eventually": "Vector2(1, 0)",
@@ -298,6 +305,11 @@
       "always": "Vector2(1, 0)",
       "from": 76,
       "to": 150
+    },
+    {
+      "name": "action button (water) + the release shot = 2 shots",
+      "probe": "shots",
+      "final": "2"
     },
     {
       "name": "the action button used one ability",

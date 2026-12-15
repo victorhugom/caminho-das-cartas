@@ -42,6 +42,8 @@ var _message: Label
 var _shuffle_button: ShuffleButton
 var _close_button: Button
 var _options_row: HBoxContainer
+var _hand_frame: PauseFrame
+var _options_frame: PauseFrame
 var _audio_settings: AudioSettingsPanel
 var _refuse_button: Button
 var _collect_button: Button
@@ -87,6 +89,12 @@ func _ready() -> void:
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_dim)
 	_root.theme = UiTokens.theme()
+	_hand_frame = PauseFrame.new()  # the table: the combat hand sits on a frame of the HUD's own identity
+	_hand_frame.name = "HandFrame"
+	_root.add_child(_hand_frame)
+	_options_frame = PauseFrame.new()
+	_options_frame.name = "OptionsFrame"
+	_root.add_child(_options_frame)
 	_title = _label("", UiTokens.FONT_TITLE)
 	_title.add_theme_color_override("font_color", UiTokens.GOLD)
 	_title.name = "Title"
@@ -129,7 +137,8 @@ func _ready() -> void:
 	_root.add_child(_shuffle_button)
 	_audio_settings = AudioSettingsPanel.new()
 	_root.add_child(_audio_settings)
-	_close_button = _button("Continuar (Tab)", close)
+	_close_button = _button("Continuar (Tab)" if not TouchControls.wanted() else "Continuar", close)
+	_close_button.custom_minimum_size = Vector2(140, 44 if TouchControls.wanted() else 34)
 	_close_button.name = "CloseButton"
 	_build_pause_options()
 	_refuse_button = _button("Recusar carta", _on_refuse_pressed)
@@ -174,9 +183,8 @@ func _build_pause_options() -> void:
 		button.text = entry[0]
 		button.name = String(entry[0]).replace(" ", "")
 		button.flat = false
-		button.custom_minimum_size = Vector2(0, 24)
+		button.custom_minimum_size = Vector2(0, 40 if TouchControls.wanted() else 28)  # a thumb needs a real target
 		button.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
-		button.modulate = Color(1, 1, 1, 0.8)
 		button.pressed.connect(entry[1])
 		_options_row.add_child(button)
 
@@ -367,8 +375,16 @@ func _layout() -> void:
 	# the shuffle button belongs to the pile column: centred under the pile and its count
 	_shuffle_button.position = Vector2(_pile_position().x + (ReserveStack.FACE.x - ShuffleButton.SIZE.x) / 2.0, c.y + 34.0)
 	_close_button.position = Vector2(c.x * 2.0 - 48.0 - 140.0, 24)
-	_options_row.position = Vector2(24, c.y * 2.0 - 44.0)
-	_audio_settings.position = Vector2(24, c.y * 2.0 - 44.0 - 168.0)
+	var row_size := _options_row.get_combined_minimum_size()
+	_options_row.position = Vector2(28, c.y * 2.0 - 26.0 - row_size.y)
+	_options_frame.position = _options_row.position - Vector2(12, 10)
+	_options_frame.size = row_size + Vector2(24, 20)
+	_audio_settings.position = Vector2(24, _options_frame.position.y - 8.0 - 168.0)
+	var first := hand_position(0)  # the frame under the combat hand, title included
+	_hand_frame.position = first - Vector2(18, 44)
+	_hand_frame.size = Vector2(ROW_WIDTH + 36.0, CARD_SIZE.y + 62.0)
+	_hand_frame.px = maxf(roundf(c.y / 270.0), 1.0)
+	_options_frame.px = _hand_frame.px
 	_refuse_button.position = Vector2(c.x + (25.0 if _collect_button.visible else -70.0), c.y + 220)
 	_collect_button.position = Vector2(c.x - 165, c.y + 220)
 
@@ -430,14 +446,16 @@ func _draw_mode_ui() -> void:
 	_deck.visible = true
 	_deck_count.visible = true
 	_hand_title.visible = true
+	_hand_frame.visible = true
 	for f in _slot_frames:
 		f.visible = true
 	_shuffle_button.visible = true
 	_close_button.visible = true
 	_options_row.visible = true
+	_options_frame.visible = true
 	_refuse_button.visible = false
 	_collect_button.visible = false
-	_title.text = "TIRAGEM DE TARÔ"
+	_title.text = "PAUSA · TIRAGEM DE TARÔ"
 
 
 func _refresh_hand() -> void:
@@ -487,7 +505,7 @@ func _update_state_text() -> void:
 		if rc.option_ids().is_empty():
 			hint = "Sem cartas na reserva para tirar"
 		_message.text = hint + tail
-	_title.text = "TIRAGEM DE TARÔ" if mode == Mode.DRAW else "INVENTÁRIO CHEIO"
+	_title.text = "PAUSA · TIRAGEM DE TARÔ" if mode == Mode.DRAW else "INVENTÁRIO CHEIO"
 
 
 ## The pile and its exact count: the thickness follows the reserve (capped), the number below it is always exact.
@@ -842,6 +860,7 @@ func _show_replace() -> void:
 	_deck.visible = false
 	_deck_count.visible = false
 	_hand_title.visible = false
+	_hand_frame.visible = false
 	_compare.visible = false
 	_drop_note.text = ""
 	for f in _slot_frames:
@@ -849,6 +868,7 @@ func _show_replace() -> void:
 	_shuffle_button.visible = false
 	_close_button.visible = false
 	_options_row.visible = false
+	_options_frame.visible = false
 	_audio_settings.visible = false
 	_refuse_button.visible = true
 	var can_collect := PickupResolver.can_send_to_collection(player.pending_card, Globals.current_profile())

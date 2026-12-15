@@ -64,7 +64,7 @@ func test_rc2_layout_portrait_life_top_left_mana_left_of_hand_ammo_in_the_old_ma
 		assert_float(mana_right - 10.0 * HudGeometry.MANA_STEP * s).is_greater(0.0)  # 10 units still fit
 		# ammunition sits where the mana used to be: bottom strip, centred, below the hand's top
 		var ammo := HudGeometry.ammo_centers(3, view)
-		assert_float(ammo[1].y).is_equal_approx(HudGeometry.to_view(HudGeometry.MANA_CENTER, view).y, 0.01)
+		assert_float(ammo[1].y).is_equal_approx(HudGeometry.to_view(HudGeometry.AMMO_CENTER, view).y, 0.01)
 		assert_float(ammo[1].y).is_greater(HudGeometry.hand_pose_view(1, HudGeometry.Pose.REST, view)["center"].y)
 		# ultimate stays on the right
 		assert_float(HudGeometry.ultimate_rect(view).position.x).is_greater(view.x * 0.5)

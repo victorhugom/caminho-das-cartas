@@ -47,6 +47,7 @@ func _ready() -> void:
 	router.moved.connect(_on_moved)
 	router.aimed.connect(_on_aimed)
 	router.card_selected.connect(_on_card_selected)
+	router.aim_released.connect(_on_aim_released)
 	_canvas = _Canvas.new()
 	_canvas.name = "Canvas"
 	(_canvas as _Canvas).controls = self
@@ -118,9 +119,9 @@ func _process(delta: float) -> void:
 	_canvas.queue_redraw()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not blocked():
-		combat.fire_tick()
+		combat.fire_tick(delta)
 
 
 func _input(event: InputEvent) -> void:
@@ -276,6 +277,11 @@ func _on_aimed(direction: Vector2, strength: float, active: bool) -> void:
 	combat.set_aim(direction, strength, active)
 
 
+func _on_aim_released(direction: Vector2, _strength: float) -> void:
+	if not blocked():
+		combat.fire_released(direction)
+
+
 func _on_card_selected(slot: int) -> void:
 	combat.select(slot)
 
@@ -302,8 +308,10 @@ class _Canvas:
 		draw_circle(base, radius, Color(UiTokens.INK, alpha * 0.7))
 		draw_arc(base, radius, 0.0, TAU, 40, Color(UiTokens.LINE, alpha + 0.2), 2.0)
 		var knob: Vector2 = base + (controls._stick_vector[stick] as Vector2) * radius
-		var firing: bool = stick == "aim" and controls.combat.aim_active
-		var tint := UiTokens.DANGER if firing else UiTokens.GOLD
+		var armed: bool = stick == "aim" and controls.combat.aim_active  # letting go now would fire
+		if stick == "aim":  # the cancel zone: let go inside it and nothing leaves
+			draw_arc(base, radius * TouchAimRouter.AIM_DEAD_ZONE, 0.0, TAU, 24, Color(UiTokens.LINE, alpha + 0.1), 1.5)
+		var tint := UiTokens.DANGER if armed else UiTokens.GOLD
 		draw_circle(knob, 26.0, Color(tint, alpha + 0.2))
 		draw_arc(knob, 26.0, 0.0, TAU, 24, Color(UiTokens.OUTLINE, 0.8), 2.0)
 
