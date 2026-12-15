@@ -13,6 +13,7 @@ extends Node2D
 const REACH := 190.0
 const SOLID_COLOR := Color(1.0, 0.85, 0.35, 0.9)
 const BLOCKED_COLOR := Color(1.0, 0.25, 0.25, 0.9)
+const TARGET_COLOR := Color(1.0, 0.5, 0.12, 0.75)
 
 var combat: TouchCombat
 
@@ -48,3 +49,18 @@ func _draw() -> void:
 	var side := dir.orthogonal() * 6.0
 	draw_colored_polygon(PackedVector2Array([end + dir * 8.0, end + side, end - side]), SOLID_COLOR)
 	draw_circle(origin, 2.5, SOLID_COLOR)
+	_draw_target_marker()
+
+
+## V02: the line is ALWAYS the stick's language (direction of the basic shot). A selected card that lands on a ground
+## point (the meteor, targeted cards) adds ONE ring where its action button would hit: the same distance the stick
+## strength sets. Cards that just shoot add nothing, so the stick never changes meaning with the selection.
+func _draw_target_marker() -> void:
+	var def := combat.selected_def()
+	if def == null or def.kind == AbilityDef.Kind.INSTANT or not combat.ground_point(def):
+		return
+	var aim := combat.player.card_aim
+	var target := aim.target_point() - global_position
+	var radius := maxf(def.area_radius, 6.0)
+	draw_arc(target, radius, 0.0, TAU, 28, TARGET_COLOR, 2.0)
+	draw_circle(target, 2.0, TARGET_COLOR)

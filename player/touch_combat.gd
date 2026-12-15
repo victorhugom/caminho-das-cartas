@@ -109,6 +109,7 @@ func select(slot: int) -> bool:
 		return false
 	selected_slot = slot
 	selections += 1
+	_apply_aim()  # V02: the stored aim is re-read for the new card (a ground-point card keeps the stick strength)
 	return true
 
 
@@ -212,7 +213,7 @@ func _apply_aim() -> void:
 	var aim := player.card_aim
 	aim.aim_override = aim_direction
 	var def := _def(selected_slot)
-	if aim_direction != Vector2.ZERO and def != null and _ground_point(def):
+	if aim_direction != Vector2.ZERO and def != null and ground_point(def):
 		var near := def.target_range_min
 		var far := def.target_range
 		aim.aim_distance_override = lerpf(near, far, clampf(aim_strength, 0.0, 1.0))
@@ -227,5 +228,6 @@ func _def(slot: int) -> AbilityDef:
 	return AbilityTuning.get_def(id) if id != &"" else null
 
 
-func _ground_point(def: AbilityDef) -> bool:
+## The card lands on a ground point (meteor, targeted): the stick strength sets how far.
+func ground_point(def: AbilityDef) -> bool:
 	return def.kind == AbilityDef.Kind.TARGETED or def.get_module().ground_point()
