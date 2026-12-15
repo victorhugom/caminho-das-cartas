@@ -4,8 +4,7 @@
 - Branch `release/demo-1.0-rc2` (local, sem push). Commits: `5ccd6280` (spawn/semiaberto/P0), `a245ad65` (tiro/parede), teste de velocidades, `c6dde7ae` (Y-sort), `b45bcc67` (camada de arte), `0a471e86` (props), `0af10040` (HUD), `8d0d5b1e` (áudio), `d6cea601` (docs).
 - Validação: suíte completa 940 casos, 0 falhas (209 órfãos, pré-existente); `check_export -Boot` PASS (WORLD_SMOKE 9, REGION_SMOKE 9, sem arquivo de dev no pacote).
 - Piloto de rota em janela: NÃO reexecutado após o HUD (último: 75/80 só com as falhas pré-existentes documentadas).
-- **Desktop:** `D:\Dev\Gamedev\_tools\omdc-export\demo-1.0-rc2\` (`Jogar.bat`) — PCK de `git archive HEAD` limpo, SHA256 `6dd53755…0a18`.
-- **APK:** `D:\Dev\Gamedev\_tools\omdc-export\O-Misterio-das-Cartas-Demo1.0-RC2.apk`, SHA256 `b6ff585d…af74`. Exportado da árvore de trabalho (inclui o `lobby.tscn` modificado pelo editor, zoom 2.5 removido) — **não é de commit limpo**; testado só por export, NÃO EXECUTADO em aparelho.
+- **Builds (desktop PCK + APK):** ambas geradas de um `git archive` do MESMO commit limpo (o HEAD da branch no momento da exportação). Commit, SHA256 e caminhos: `D:\Dev\Gamedev\_tools\omdc-export\RC2_BUILD_RECORD.txt` (fora do repositório para não alterar o commit que descreve). APK = build de debug, NÃO EXECUTADO em aparelho.
 
 ## Checklist do 2º playtest (marcar à mão)
 1. Região 01→02: ao chegar já há inimigos; lutar/ignorar/fugir são opções; nada fecha.
