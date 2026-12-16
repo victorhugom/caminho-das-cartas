@@ -1,0 +1,1092 @@
+{
+ "01_despertar": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/portal/portal_mundos_inativo_96.png",
+    "foot": [
+     48,
+     92
+    ],
+    "pos": [
+     1050,
+     2234
+    ],
+    "name": "Disco"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/01/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     898,
+     2242
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca1"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/01/arvore_folhagem_nova.png",
+    "foot": [
+     63,
+     218
+    ],
+    "pos": [
+     1200,
+     2242
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa2"
+   },
+   {
+    "tex": "res://assets/world/regions/01/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1132,
+     2174
+    ],
+    "name": "Broto3"
+   },
+   {
+    "tex": "res://assets/world/regions/01/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     866,
+     2346
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/01/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     991,
+     2354
+    ],
+    "name": "Broto5"
+   },
+   {
+    "tex": "res://assets/world/regions/01/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1231,
+     2340
+    ],
+    "name": "Broto6"
+   }
+  ]
+ },
+ "02_primeiro_contato": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/corrupcao_v02/02/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     206,
+     1740
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca0"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/02/arvore_folhagem_nova.png",
+    "foot": [
+     63,
+     218
+    ],
+    "pos": [
+     596,
+     1740
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa1"
+   },
+   {
+    "tex": "res://assets/dungeons/castelinho/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     244,
+     1766
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro2",
+    "light": {
+     "color": "#7fe8ff",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/dungeons/castelinho/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     580,
+     1766
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro3",
+    "light": {
+     "color": "#7fe8ff",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/world/regions/02/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     188,
+     1872
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/02/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     622,
+     1872
+    ],
+    "name": "Broto5"
+   }
+  ]
+ },
+ "03_descoberta": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/corrupcao_v02/03/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     1498,
+     1704
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca0"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/03/arvore_folhagem_nova.png",
+    "foot": [
+     68,
+     218
+    ],
+    "pos": [
+     1844,
+     1704
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa1"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1770,
+     1586
+    ],
+    "name": "Broto2"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1466,
+     1862
+    ],
+    "name": "Broto3"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1610,
+     1896
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1879,
+     1867
+    ],
+    "name": "Broto5"
+   }
+  ]
+ },
+ "04_travessia": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/corrupcao_v02/04/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     854,
+     1152
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca0"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/04/arvore_folhagem_nova.png",
+    "foot": [
+     66,
+     218
+    ],
+    "pos": [
+     1243,
+     1152
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa1"
+   },
+   {
+    "tex": "res://assets/dungeons/alcapao/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     954,
+     1070
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro2",
+    "light": {
+     "color": "#ff8fb0",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/dungeons/alcapao/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     1140,
+     1070
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro3",
+    "light": {
+     "color": "#ff8fb0",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/dungeons/alcapao/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     880,
+     1200
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro4",
+    "light": {
+     "color": "#ff8fb0",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/dungeons/alcapao/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     1213,
+     1200
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro5",
+    "light": {
+     "color": "#ff8fb0",
+     "energy": 0.55,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     823,
+     1303
+    ],
+    "name": "Broto6"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1272,
+     1303
+    ],
+    "name": "Broto7"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     476,
+     51,
+     75,
+     47
+    ],
+    "foot": [
+     513,
+     89
+    ],
+    "pos": [
+     1236,
+     1290
+    ],
+    "block": [
+     48,
+     12
+    ],
+    "name": "Pedras8"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/04/flor_grande.png",
+    "foot": [
+     32,
+     93
+    ],
+    "pos": [
+     870,
+     1290
+    ],
+    "name": "Arbusto9"
+   }
+  ]
+ },
+ "05_corrupcao": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/corrupcao_v02/05/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     230,
+     558
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca0"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/05/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     644,
+     558
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca1"
+   },
+   {
+    "tex": "res://assets/dungeons/fortaleza/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     265,
+     614
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro2",
+    "light": {
+     "color": "#ffa060",
+     "energy": 0.6,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/dungeons/fortaleza/props/tocha.png",
+    "foot": [
+     16,
+     46
+    ],
+    "pos": [
+     600,
+     614
+    ],
+    "block": [
+     14,
+     8
+    ],
+    "name": "Braseiro3",
+    "light": {
+     "color": "#ffa060",
+     "energy": 0.6,
+     "scale": 1.1
+    }
+   },
+   {
+    "tex": "res://assets/world/regions/05/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     202,
+     734
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/05/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     366,
+     770
+    ],
+    "name": "Broto5"
+   },
+   {
+    "tex": "res://assets/world/regions/05/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     678,
+     746
+    ],
+    "name": "Broto6"
+   },
+   {
+    "tex": "res://assets/world/regions/05/vegetation.png",
+    "rect": [
+     476,
+     51,
+     75,
+     47
+    ],
+    "foot": [
+     513,
+     89
+    ],
+    "pos": [
+     642,
+     706
+    ],
+    "block": [
+     48,
+     12
+    ],
+    "name": "Pedras7"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/05/flor_grande.png",
+    "foot": [
+     32,
+     93
+    ],
+    "pos": [
+     250,
+     706
+    ],
+    "name": "Arbusto8"
+   }
+  ]
+ },
+ "06_encontro": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/world/portal/portal_mundos_inativo_96.png",
+    "foot": [
+     48,
+     92
+    ],
+    "pos": [
+     1410,
+     360
+    ],
+    "name": "Disco"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/06/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     1170,
+     350
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca1"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/06/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     1628,
+     350
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca2"
+   },
+   {
+    "tex": "res://assets/world/regions/06/vegetation.png",
+    "rect": [
+     476,
+     51,
+     75,
+     47
+    ],
+    "foot": [
+     513,
+     89
+    ],
+    "pos": [
+     1614,
+     530
+    ],
+    "block": [
+     48,
+     12
+    ],
+    "name": "Pedras3"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/06/flor_grande.png",
+    "foot": [
+     32,
+     93
+    ],
+    "pos": [
+     1190,
+     522
+    ],
+    "name": "Arbusto4"
+   },
+   {
+    "tex": "res://assets/world/regions/06/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1518,
+     246
+    ],
+    "name": "Broto5"
+   },
+   {
+    "tex": "res://assets/world/regions/06/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1134,
+     558
+    ],
+    "name": "Broto6"
+   },
+   {
+    "tex": "res://assets/world/regions/06/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1660,
+     564
+    ],
+    "name": "Broto7"
+   }
+  ]
+ },
+ "d_desafio": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/dungeons/castelinho/props/estatua.png",
+    "foot": [
+     29,
+     78
+    ],
+    "pos": [
+     370,
+     1248
+    ],
+    "block": [
+     30,
+     10
+    ],
+    "name": "Estatua"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/04/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     235,
+     1194
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca1"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/04/arvore_folhagem_nova.png",
+    "foot": [
+     66,
+     218
+    ],
+    "pos": [
+     502,
+     1194
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa2"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     438,
+     1116
+    ],
+    "name": "Broto3"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     218,
+     1302
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     322,
+     1310
+    ],
+    "name": "Broto5"
+   },
+   {
+    "tex": "res://assets/world/regions/04/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     516,
+     1302
+    ],
+    "name": "Broto6"
+   }
+  ]
+ },
+ "s_santuario": {
+  "procedural_decor": false,
+  "objects": [
+   {
+    "tex": "res://assets/dungeons/castelinho/props/circulo_ritual.png",
+    "foot": [
+     48,
+     58
+    ],
+    "pos": [
+     1762,
+     1106
+    ],
+    "name": "Circulo"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/03/arvore_original.png",
+    "foot": [
+     44,
+     216
+    ],
+    "pos": [
+     1634,
+     1074
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreSeca1"
+   },
+   {
+    "tex": "res://assets/world/corrupcao_v02/03/arvore_folhagem_nova.png",
+    "foot": [
+     68,
+     218
+    ],
+    "pos": [
+     1878,
+     1074
+    ],
+    "block": [
+     18,
+     10
+    ],
+    "name": "ArvoreCopa2"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1820,
+     1008
+    ],
+    "name": "Broto3"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1614,
+     1176
+    ],
+    "name": "Broto4"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     98,
+     167,
+     30,
+     62
+    ],
+    "foot": [
+     113,
+     221
+    ],
+    "pos": [
+     1710,
+     1200
+    ],
+    "name": "Broto5"
+   },
+   {
+    "tex": "res://assets/world/regions/03/vegetation.png",
+    "rect": [
+     64,
+     168,
+     31,
+     61
+    ],
+    "foot": [
+     79,
+     221
+    ],
+    "pos": [
+     1892,
+     1188
+    ],
+    "name": "Broto6"
+   }
+  ]
+ },
+ "x_segredo": {
+  "procedural_decor": false,
+  "objects": []
+ }
+}

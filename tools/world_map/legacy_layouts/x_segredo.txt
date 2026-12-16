@@ -1,0 +1,9 @@
+scale: 2
+bridge G d_x
+card C life
+---
+ ..
+....
+.C.G
+..J.
+ ..
