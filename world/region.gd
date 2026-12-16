@@ -27,6 +27,7 @@ var ground: TileMapLayer
 var walls: TileMapLayer
 var enemies_root: Node2D
 var art: RegionArt  # RC2: the hand-made art layer (null when the region has no art scene)
+var composition: RegionComposition  # montagem definitiva: objetos fixos por coordenada global (null = sem dado)
 var encounter: EncounterController
 var boss_encounter: BossEncounter  # Sprint 10: so a regiao com "boss" no WorldMap
 var bridges: Dictionary = {}  # id da ponte -> RegionBridge (Sprint 09E: substituem os portais entre regioes)
@@ -56,6 +57,7 @@ func _ready() -> void:
 	_plan_bridges()
 	_build_terrain()
 	_attach_art()
+	_attach_composition()
 	enemies_root = Node2D.new()
 	enemies_root.name = "Enemies"
 	enemies_root.y_sort_enabled = true
@@ -73,7 +75,7 @@ func _ready() -> void:
 	_build_boss()
 	_apply_locks()
 	super._ready()  # camera, cromatico e perfil ambiental (a cena esta no EnvironmentRegistry)
-	if art != null and art.replace_procedural_decor:
+	if composition != null or (art != null and art.replace_procedural_decor):
 		var controller := get_node_or_null("EnvironmentController") as EnvironmentController
 		if controller != null:
 			controller.decor_on = false  # the composition of this region is hand-made: no generated vegetation/ruins
@@ -100,6 +102,16 @@ func _attach_art() -> void:
 		return
 	art.name = "Art"
 	add_child(art)
+
+
+## Objetos fixos da montagem definitiva (world/layouts/world_art.json): so existe se a regiao tem dado.
+func _attach_composition() -> void:
+	var spec := RegionComposition.data_for(region_id)
+	if spec.get("objects", []).is_empty():
+		return
+	composition = RegionComposition.new()
+	composition.build(region_id, spec)
+	add_child(composition)
 
 
 # ---------- terreno ----------
@@ -133,7 +145,7 @@ func _build_terrain() -> void:
 		island = island.expand(tile).expand(tile + Vector2i.ONE)
 	var no_decor := {}
 	for plan: Dictionary in _bridge_plan.values():
-		var bridge_tiles := RegionBridge.floor_tiles(plan["dir"], plan["head"])
+		var bridge_tiles := RegionBridge.tiles_of_path(plan["path"])
 		floor_tiles.append_array(bridge_tiles)
 		for tile in bridge_tiles:  # a decoracao do ambiente nao pousa sobre a ponte nem na borda dela
 			for dx in range(-1, 2):
@@ -217,7 +229,25 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOW
 ## Onde cada ponte sai da ilha: a celula marcada no layout e o lado do Vazio (primeira direcao sem piso).
 func _plan_bridges() -> void:
 	_bridge_plan.clear()
+	for bridge_id: String in WorldMap.bridges_of(region_id):  # montagem definitiva: a ponte vem da geometria global
+		var geometry := WorldMap.bridge_geometry(bridge_id)
+		if geometry.is_empty():
+			continue
+		var axis: Array[Vector2i] = geometry["path"]
+		var seam := float(geometry["seam"])
+		if WorldMap.BRIDGES[bridge_id]["b"] == region_id:
+			axis = axis.duplicate()
+			axis.reverse()
+			seam = RegionBridge.arc_length(axis) - seam
+		_bridge_plan[bridge_id] = {
+			"dir": Vector2i(signi(axis[1].x - axis[0].x), signi(axis[1].y - axis[0].y)),
+			"head": axis[0],
+			"path": axis,
+			"seam": seam
+		}
 	for ch: String in layout.bridges:
+		if _bridge_plan.has(layout.bridges[ch]):
+			continue  # ja veio da geometria global
 		var cells: Array = layout.cells_of(ch)
 		if cells.is_empty():
 			continue
@@ -241,14 +271,19 @@ func _plan_bridges() -> void:
 			head.y = (cell.y + 1) * s
 		else:
 			head.y = cell.y * s - 1
-		_bridge_plan[layout.bridges[ch]] = {"dir": dir, "head": head}
+		_bridge_plan[layout.bridges[ch]] = {
+			"dir": dir,
+			"head": head,
+			"path": [head, head + dir * (RegionBridge.LENGTH_TILES - 1)] as Array[Vector2i],
+			"seam": float(RegionBridge.SEAM_TILES) + 0.5
+		}
 
 
 func _build_bridges() -> void:
 	for bridge_id: String in _bridge_plan:
 		var plan: Dictionary = _bridge_plan[bridge_id]
 		var node := RegionBridge.new()
-		node.setup(bridge_id, region_id, plan["dir"], plan["head"])
+		node.setup(bridge_id, region_id, plan["dir"], plan["head"], plan["path"], float(plan["seam"]))
 		add_child(node)
 		bridges[bridge_id] = node
 
@@ -261,6 +296,7 @@ func _build_entrances() -> void:
 			var node := DungeonEntrance.new()
 			node.setup(layout.entrances[ch])
 			node.dungeon_scene = str(layout.entrance_dungeons.get(ch, ""))
+			node.facade_hidden = layout.entrance_hidden.has(ch)
 			node.position = cell_to_world(cell)
 			add_child(node)
 			entrances.append(node)

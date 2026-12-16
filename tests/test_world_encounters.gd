@@ -249,9 +249,8 @@ func test_every_layout_is_valid_and_every_marker_is_reachable_on_foot() -> void:
 		var layout := RegionLayout.load_file("res://world/layouts/%s.txt" % id)
 		assert_object(layout).is_not_null()
 		assert_array(Array(layout.problems())).is_empty()
-		for ch: String in layout.bridges:
-			assert_bool(WorldMap.BRIDGES.has(layout.bridges[ch])).is_true()
-			assert_str(WorldMap.across(layout.bridges[ch], id)).is_not_empty()
+		for bridge_id: String in WorldMap.bridges_of(id):  # as pontes vem da geometria global (world_bridges.json)
+			assert_bool(WorldMap.bridge_geometry(bridge_id).is_empty()).is_false()
 
 
 func test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_spawn_in_the_safe_start() -> void:
@@ -270,14 +269,21 @@ func test_every_encounter_region_has_spawns_a_trigger_and_a_reward_spot_and_no_s
 			assert_float(Vector2(start).distance_to(Vector2(spawn))).is_greater(3.0)  # nunca nasce no inicio seguro
 
 
-func test_every_bridge_of_the_table_has_both_ends_in_the_layouts() -> void:
-	var ends := {}
-	for id: String in WorldMap.REGIONS:
-		var layout := RegionLayout.load_file("res://world/layouts/%s.txt" % id)
-		for ch: String in layout.bridges:
-			ends[layout.bridges[ch]] = int(ends.get(layout.bridges[ch], 0)) + 1
+func test_every_bridge_of_the_table_has_a_dock_of_island_floor_behind_each_end() -> void:
 	for bridge_id: String in WorldMap.BRIDGES:
-		assert_int(int(ends.get(bridge_id, 0))).is_equal(2)  # uma ponta em cada regiao, nem mais nem menos
+		var geometry := WorldMap.bridge_geometry(bridge_id)
+		var axis: Array[Vector2i] = geometry["path"]
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
+		for end in 2:
+			var region_id: String = info["a"] if end == 0 else info["b"]
+			var layout := RegionLayout.load_file("res://world/layouts/%s.txt" % region_id)
+			var head: Vector2i = axis[0] if end == 0 else axis[axis.size() - 1]
+			var toward: Vector2i = axis[1] if end == 0 else axis[axis.size() - 2]
+			var back := Vector2i(signi(head.x - toward.x), signi(head.y - toward.y))  # para dentro da ilha
+			var side := Vector2i(-back.y, back.x)
+			for across in range(-1, 2):
+				assert_str(layout.char_at(head + back + side * across)).is_not_equal(" ")  # chao da ilha atras da cabeceira
+		assert_float(float(geometry["seam"])).is_greater(0.0)
 
 
 # ---------- controlador (passos manuais de fisica: deterministico) ----------

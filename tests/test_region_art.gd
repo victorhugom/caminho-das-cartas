@@ -69,7 +69,8 @@ func test_the_region_attaches_its_art_scene_and_extra_spawn_points_are_used() ->
 
 func test_replace_procedural_decor_switches_the_generated_decor_off() -> void:
 	Globals.start_new_run()
-	var region := (load(WorldMap.REGIONS["01_despertar"]["scene"]) as PackedScene).instantiate() as Region
+	# 01 tem composicao fixa (montagem definitiva) e desliga o decor procedural; x_segredo nao tem objetos
+	var region := (load(WorldMap.REGIONS["x_segredo"]["scene"]) as PackedScene).instantiate() as Region
 	assert_bool(region.get_class() == "Node2D").is_true()
 	add_child(region)
 	await get_tree().process_frame

@@ -104,6 +104,28 @@ const BRIDGES := {
 }
 
 
+const GEOMETRY_PATH := "res://world/layouts/world_bridges.json"
+static var _geometry: Dictionary = {}
+static var _geometry_loaded := false
+
+
+## Geometria global das pontes (montagem definitiva): {path: Array[Vector2i] de tiles do eixo, a -> b; seam: tiles da
+## cabeceira de `a` ate a costura}. Vazio = ponte reta antiga. Dado versionado (tools/world_map/build_world.py).
+static func bridge_geometry(bridge_id: String) -> Dictionary:
+	if not _geometry_loaded:
+		_geometry_loaded = true
+		var text := FileAccess.get_file_as_string(GEOMETRY_PATH) if FileAccess.file_exists(GEOMETRY_PATH) else ""
+		var parsed: Variant = JSON.parse_string(text) if text != "" else {}
+		_geometry = parsed if parsed is Dictionary else {}
+	if not _geometry.has(bridge_id):
+		return {}
+	var raw: Dictionary = _geometry[bridge_id]
+	var axis: Array[Vector2i] = []
+	for point: Array in raw["path"]:
+		axis.append(Vector2i(int(point[0]), int(point[1])))
+	return {"path": axis, "seam": float(raw["seam"])}
+
+
 static func region(id: String) -> Dictionary:
 	return REGIONS.get(id, {})
 

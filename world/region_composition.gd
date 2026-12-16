@@ -1,0 +1,80 @@
+class_name RegionComposition
+extends Node2D
+## Montagem definitiva (REFERENCIA.png): os objetos FIXOS de cada ilha (arvores, braseiros, discos, estatua, plantas,
+## pedras), posicionados a mao por coordenada GLOBAL (px do jogo = px da referencia) e lidos de dado versionado
+## (world/layouts/world_art.json, gerado por tools/world_map/build_art.py). Nada e sorteado. Os sprites sao SEMPRE os
+## do projeto (nativos, filtro nearest, sem escala); o pe do sprite (`foot`, px da textura) fica na posicao do objeto,
+## entao a ordenacao por Y e a oclusao do jogador seguem o pe. Colisao so onde o dado declara `block`.
+## Quando a regiao tem composicao, a decoracao procedural e desligada (ela espalhava ruinas fora do piso).
+
+const DATA_PATH := "res://world/layouts/world_art.json"
+const WALL_LAYER := 8
+const GLOW := preload("res://assets/environment/atmosphere/luz_radial_128.png")
+
+static var _data: Dictionary = {}
+static var _loaded := false
+
+var region_id := ""
+var count := 0
+
+
+static func data_for(id: String) -> Dictionary:
+	if not _loaded:
+		_loaded = true
+		var text := FileAccess.get_file_as_string(DATA_PATH) if FileAccess.file_exists(DATA_PATH) else ""
+		var parsed: Variant = JSON.parse_string(text) if text != "" else {}
+		_data = parsed if parsed is Dictionary else {}
+	return _data.get(id, {})
+
+
+func build(id: String, spec: Dictionary) -> void:
+	region_id = id
+	name = "Composition"
+	y_sort_enabled = true
+	for entry: Dictionary in spec.get("objects", []):
+		_add_object(entry)
+
+
+func _add_object(entry: Dictionary) -> void:
+	var texture := load(str(entry["tex"])) as Texture2D
+	if texture == null:
+		push_error("Composition %s: textura ausente %s" % [region_id, entry["tex"]])
+		return
+	var root := Node2D.new()
+	root.name = str(entry.get("name", "Obj%d" % count))
+	root.position = Vector2(float(entry["pos"][0]), float(entry["pos"][1]))
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.centered = false
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var foot := Vector2(float(entry["foot"][0]), float(entry["foot"][1]))
+	if entry.has("rect"):
+		var r: Array = entry["rect"]
+		sprite.region_enabled = true
+		sprite.region_rect = Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
+		foot -= Vector2(float(r[0]), float(r[1]))
+	sprite.offset = -foot
+	sprite.flip_h = bool(entry.get("flip", false))
+	root.add_child(sprite)
+	if entry.has("block"):
+		var body := StaticBody2D.new()
+		body.collision_layer = WALL_LAYER
+		body.collision_mask = 0
+		var shape := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = Vector2(float(entry["block"][0]), float(entry["block"][1]))
+		shape.shape = box
+		shape.position = Vector2(0.0, -box.size.y * 0.5)
+		body.add_child(shape)
+		root.add_child(body)
+	if entry.has("light"):
+		var light := PointLight2D.new()
+		light.texture = GLOW
+		light.color = Color(str(entry["light"].get("color", "#9fd8ff")))
+		light.energy = float(entry["light"].get("energy", 0.5))
+		light.texture_scale = float(entry["light"].get("scale", 1.2))
+		light.shadow_enabled = false
+		light.position = Vector2(0.0, -foot.y * 0.5)
+		root.add_child(light)
+	add_child(root)
+	count += 1

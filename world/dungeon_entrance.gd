@@ -9,6 +9,9 @@ extends Node2D
 
 @export var identity := ""
 @export_file("*.tscn") var dungeon_scene := ""
+## Montagem definitiva: a referencia nao desenha fachada na D2. Sem sprite e sem colisao da base; porta, brilho,
+## condicao de entrada e retorno seguro continuam (o acesso segue descobrivel pelo brilho).
+@export var facade_hidden := false
 
 const DOOR_SCENE := preload("res://props/door.tscn")
 const RETURN_DROP := 44.0  # px ao sul da soleira: fora da base e dos degraus, em piso livre
@@ -49,7 +52,8 @@ func _ready() -> void:
 	body.collision_layer = 8  # camada 4 "wall" (project.godot): bloqueia jogador, inimigos e projeteis como as paredes
 	body.collision_mask = 0
 	add_child(body)
-	for poly: Array in data["collision"]:
+	sprite.visible = not facade_hidden
+	for poly: Array in [] if facade_hidden else data["collision"]:
 		var shape := CollisionPolygon2D.new()
 		var local := PackedVector2Array()
 		for point in poly:

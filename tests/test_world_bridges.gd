@@ -67,24 +67,26 @@ func test_without_the_main_bridges_the_last_region_is_unreachable() -> void:
 		assert_bool(seen.has("06_encontro")).is_false()  # nao existe volta que contorne uma ponte obrigatoria
 
 
-func test_the_two_ends_of_each_bridge_face_opposite_directions_and_share_the_seam_distance() -> void:
-	var dirs := {}
+func test_the_two_ends_of_each_bridge_draw_the_same_path_and_share_one_global_seam() -> void:
+	var seams := {}
 	for id: String in WorldMap.REGIONS:
 		var region := _region(id)
 		for bridge_id: String in region.bridges:
 			var bridge: RegionBridge = region.bridges[bridge_id]
-			if not dirs.has(bridge_id):
-				dirs[bridge_id] = []
-			dirs[bridge_id].append(bridge.direction)
-			# a costura fica a SEAM_TILES (+0,5) da cabeceira: igual nos dois lados
-			var from_head := bridge.axis_point(0.0).distance_to(bridge.seam_position())
-			assert_float(from_head).is_equal((RegionBridge.SEAM_TILES + 0.5) * RegionBridge.TILE)
+			if not seams.has(bridge_id):
+				seams[bridge_id] = []
+			seams[bridge_id].append(bridge.seam_position())
+			# a costura esta num trecho RETO: nenhuma esquina a menos de 2 tiles dela (troca de cena sem curva)
+			var straight := false
+			for t in [-2.0, 2.0]:
+				straight = straight or bridge.direction_at(bridge.seam_arc + t) != bridge.direction_at(bridge.seam_arc)
+			assert_bool(straight).is_false()
 		region.free()
 		_extra.clear()
 		Globals.player = null  # o Player morreu com a regiao
 	for bridge_id: String in WorldMap.BRIDGES:
-		assert_int(dirs[bridge_id].size()).is_equal(2)
-		assert_vector(Vector2(dirs[bridge_id][0])).is_equal(-Vector2(dirs[bridge_id][1]))  # reta: sem curva na costura
+		assert_int(seams[bridge_id].size()).is_equal(2)
+		assert_vector(seams[bridge_id][0]).is_equal_approx(seams[bridge_id][1], Vector2(0.01, 0.01))  # o MESMO ponto global
 
 
 func test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another_bridge() -> void:
@@ -97,7 +99,7 @@ func test_a_bridge_never_touches_the_island_floor_except_at_its_head_nor_another
 					taken[cell * region.layout.scale + Vector2i(dx, dy)] = "ilha"
 		for bridge_id: String in region.bridges:
 			var bridge: RegionBridge = region.bridges[bridge_id]
-			for tile in RegionBridge.floor_tiles(bridge.direction, bridge.head_tile):
+			for tile in RegionBridge.tiles_of_path(bridge.path):
 				assert_bool(taken.has(tile)).is_false()
 				taken[tile] = bridge_id
 			# a terceira fileira da cabecera tem chao de ilha atras dela (sem degrau solto no Vazio)
@@ -159,5 +161,8 @@ func test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it() -> 
 	for tiles in [1.0, 5.0, 9.0]:
 		var cell := region.ground.local_to_map(region.ground.to_local(bridge.axis_point(tiles)))
 		assert_bool(region.ground.get_cell_source_id(cell) != -1).is_true()
-	assert_bool(bridge.get_node("Span0") is Sprite2D).is_true()
-	assert_int(bridge.get_children().filter(func(n: Node) -> bool: return n is Sprite2D).size()).is_equal(5)
+	assert_bool(bridge.get_children().any(func(n: Node) -> bool: return n is Sprite2D)).is_true()
+	var rows := int(bridge.path_length()) + 1
+	assert_int(bridge.get_children().filter(func(n: Node) -> bool: return n is Sprite2D).size()).is_equal(
+		ceili(float(rows) / RegionBridge.MODULE_TILES)
+	)

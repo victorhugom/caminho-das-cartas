@@ -11,9 +11,14 @@ extends RefCounted
 ## `t` gatilho do combate, `R` recompensa do encontro, `B`/`U` marcadores do boss/purificacao;
 ## letras de ponte/carta/cura vem do cabecalho.
 
+## Montagem definitiva (REFERENCIA.png): `origin: <x> <y>` = celula GLOBAL da primeira coluna/linha do texto. As celulas
+## devolvidas por `cells_of`, `floor_cells`, `char_at` e `reachable_from` sao globais (origem do mundo = 0,0), entao
+## a cena
+## da regiao fica na mesma posicao que a ilha tem no mapa completo. Sem a diretiva (origem 0,0) nada muda.
 const FLOOR_CHARS := ".,#sJtRBUX"
 
 var scale := 2
+var origin := Vector2i.ZERO  # em celulas (ver acima)
 var width := 0
 var height := 0
 var rows: PackedStringArray = []
@@ -22,6 +27,7 @@ var bridges: Dictionary = {}  # char -> id da ponte (WorldMap.BRIDGES); a celula
 var cards: Dictionary = {}  # char -> card id
 var heals: Dictionary = {}  # char -> vida
 var entrances: Dictionary = {}  # char -> identidade de dungeon (DungeonIdentity)
+var entrance_hidden: Dictionary = {}  # char -> true: sem fachada nem colisao (D2 da referencia); o acesso fica
 var entrance_dungeons: Dictionary = {}  # char -> cena da dungeon que a entrada abre (Sprint 09E; opcional)
 var keys: Dictionary = {}  # char -> item_id da chave dourada colocada no mundo (Sprint 09E)
 
@@ -42,6 +48,10 @@ static func parse(text: String) -> RegionLayout:
 				in_rows = true
 			elif line.begins_with("scale:"):
 				layout.scale = maxi(int(line.substr(6).strip_edges()), 1)
+			elif line.begins_with("origin:"):
+				var xy := line.substr(7).strip_edges().split(" ", false)
+				if xy.size() >= 2:
+					layout.origin = Vector2i(int(xy[0]), int(xy[1]))
 			elif line.begins_with("bridge "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
@@ -56,6 +66,8 @@ static func parse(text: String) -> RegionLayout:
 					layout.entrances[parts[1]] = parts[2]
 				if parts.size() >= 4:
 					layout.entrance_dungeons[parts[1]] = "res://levels/dungeons/dungeon_%s.tscn" % parts[3]
+				if parts.size() >= 5 and parts[4] == "hidden":
+					layout.entrance_hidden[parts[1]] = true
 			elif line.begins_with("key "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
@@ -76,7 +88,7 @@ static func parse(text: String) -> RegionLayout:
 			if ch != " ":
 				if not layout.cells.has(ch):
 					layout.cells[ch] = []
-				(layout.cells[ch] as Array).append(Vector2i(x, y))
+				(layout.cells[ch] as Array).append(Vector2i(x, y) + layout.origin)
 	return layout
 
 
@@ -100,11 +112,12 @@ func floor_cells() -> Array[Vector2i]:
 	for y in height:
 		for x in rows[y].length():
 			if is_floor_char(rows[y][x]):
-				out.append(Vector2i(x, y))
+				out.append(Vector2i(x, y) + origin)
 	return out
 
 
-func char_at(cell: Vector2i) -> String:
+func char_at(global_cell: Vector2i) -> String:
+	var cell := global_cell - origin
 	if cell.y < 0 or cell.y >= height or cell.x < 0 or cell.x >= rows[cell.y].length():
 		return " "
 	return rows[cell.y][cell.x]

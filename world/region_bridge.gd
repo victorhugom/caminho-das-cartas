@@ -6,6 +6,12 @@ extends Node2D
 ## no meio do vao. Atravessar a costura troca para a regiao do outro lado, que poe o jogador na costura da MESMA ponte:
 ## as duas cenas desenham o mesmo trecho de ponte em volta do ponto, entao a travessia e continua (sem portal visivel).
 
+## Montagem definitiva (REFERENCIA.png): a ponte pode ser um CAMINHO de segmentos retos (em L). `path` = tiles centrais
+## (globais) da cabecalheira desta regiao ate a outra ponta; as duas regioes desenham a ponte INTEIRA nas mesmas
+## posicoes
+## globais, e a costura fica num trecho reto no mesmo ponto das duas cenas (`seam_arc` = tiles ate ela, a partir desta
+## cabeceira). Sem `path` a ponte e a reta antiga (LENGTH_TILES, costura a SEAM_TILES).
+
 signal crossed(bridge_id: String)
 
 const TILE := 32
@@ -21,8 +27,10 @@ const TEX_HORIZONTAL := preload("res://assets/world/bridges/ponte_horizontal.png
 
 var bridge_id := ""
 var from_region := ""
-var direction := Vector2i.RIGHT  # da ilha para fora
+var direction := Vector2i.RIGHT  # da ilha para fora (primeiro trecho)
 var head_tile := Vector2i.ZERO  # primeiro tile do chao da ponte (a partir da ilha), no eixo central
+var path: Array[Vector2i] = []  # vertices do eixo em tiles; [cabeceira, ..., outra ponta]
+var seam_arc := float(SEAM_TILES) + 0.5  # tiles de eixo ate a costura, a partir da cabeceira
 var locked := false:
 	set(value):
 		locked = value
@@ -35,22 +43,65 @@ var _gate_visual: Polygon2D
 var _grace := 0.0
 
 
-func setup(id: String, region_id: String, dir: Vector2i, head: Vector2i) -> void:
+func setup(
+	id: String, region_id: String, dir: Vector2i, head: Vector2i, axis_path: Array[Vector2i] = [], seam := -1.0
+) -> void:
 	bridge_id = id
 	from_region = region_id
 	direction = dir
 	head_tile = head
+	path = axis_path if not axis_path.is_empty() else [head, head + dir * (LENGTH_TILES - 1)]
+	seam_arc = seam if seam >= 0.0 else float(SEAM_TILES) + 0.5
 	name = "Bridge_%s" % id
+
+
+## Tiles de chao de um caminho (3 de largura em cada trecho reto; a esquina e um quadrado 3x3 compartilhado).
+static func tiles_of_path(axis_path: Array[Vector2i]) -> Array[Vector2i]:
+	var seen := {}
+	var out: Array[Vector2i] = []
+	for i in axis_path.size() - 1:
+		var a := axis_path[i]
+		var b := axis_path[i + 1]
+		var dir := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+		var side := Vector2i(-dir.y, dir.x)
+		var steps := maxi(absi(b.x - a.x), absi(b.y - a.y))
+		for along in steps + 1:
+			for across in range(-1, WIDTH_TILES - 1):
+				var tile := a + dir * along + side * across
+				if not seen.has(tile):
+					seen[tile] = true
+					out.append(tile)
+	return out
+
+
+## Comprimento do eixo em tiles (soma dos trechos).
+static func arc_length(axis_path: Array[Vector2i]) -> float:
+	var total := 0.0
+	for i in axis_path.size() - 1:
+		total += float(maxi(absi(axis_path[i + 1].x - axis_path[i].x), absi(axis_path[i + 1].y - axis_path[i].y)))
+	return total
+
+
+func path_length() -> float:
+	return arc_length(path)
+
+
+## Direcao do trecho que contem o ponto a `tiles` da cabeceira.
+func direction_at(tiles: float) -> Vector2i:
+	var left := tiles
+	for i in path.size() - 1:
+		var a := path[i]
+		var b := path[i + 1]
+		var length := float(maxi(absi(b.x - a.x), absi(b.y - a.y)))
+		if left <= length or i == path.size() - 2:
+			return Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+		left -= length
+	return direction
 
 
 ## Tiles de chao da ponte (3 de largura x LENGTH_TILES de comprimento), no sistema de tiles da regiao.
 static func floor_tiles(dir: Vector2i, head: Vector2i) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
-	var side := Vector2i(-dir.y, dir.x)  # perpendicular
-	for along in LENGTH_TILES:
-		for across in range(-1, WIDTH_TILES - 1):
-			out.append(head + dir * along + side * across)
-	return out
+	return tiles_of_path([head, head + dir * (LENGTH_TILES - 1)])
 
 
 func is_horizontal() -> bool:
@@ -59,17 +110,26 @@ func is_horizontal() -> bool:
 
 ## Centro de um ponto do eixo da ponte a `tiles` tiles da cabeceira, em px do mundo.
 func axis_point(tiles: float) -> Vector2:
-	return (Vector2(head_tile) + Vector2(direction) * tiles + Vector2(0.5, 0.5)) * TILE
+	var left := tiles
+	for i in path.size() - 1:
+		var a := path[i]
+		var b := path[i + 1]
+		var length := float(maxi(absi(b.x - a.x), absi(b.y - a.y)))
+		var dir := Vector2(signi(b.x - a.x), signi(b.y - a.y))
+		if left <= length or i == path.size() - 2:
+			return (Vector2(a) + dir * left + Vector2(0.5, 0.5)) * TILE
+		left -= length
+	return (Vector2(head_tile) + Vector2(0.5, 0.5)) * TILE
 
 
 func seam_position() -> Vector2:
-	return axis_point(SEAM_TILES + 0.5)
+	return axis_point(seam_arc)
 
 
 ## Onde o jogador aparece ao chegar: ARRIVAL_BACK tiles para o lado da ilha, fora do gatilho. Voltar pela mesma
 ## ponte e entrar de novo na costura (travessia nos dois sentidos, sem precisao de "sair do gatilho" antes).
 func arrival_position() -> Vector2:
-	return axis_point(SEAM_TILES + 0.5 - ARRIVAL_BACK)
+	return axis_point(seam_arc - ARRIVAL_BACK)
 
 
 func _ready() -> void:
@@ -100,27 +160,95 @@ func _build_glow() -> void:
 
 
 func _build_art() -> void:
-	var tex := TEX_HORIZONTAL if is_horizontal() else TEX_VERTICAL
+	for i in path.size() - 1:
+		var a := path[i]
+		var b := path[i + 1]
+		var dir := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+		var first := a if i == 0 else a + dir * 2  # depois do quadrado da esquina (a esquina ocupa a-1 .. a+1)
+		var last := b if i == path.size() - 2 else b - dir * 2
+		_add_leg_art(first, last, dir)
+	for i in range(1, path.size() - 1):
+		_add_corner_art(path[i])
+
+
+## Um trecho reto: modulos de 5 tiles a partir de `first`, o ultimo recortado (sem esticar pixel).
+func _add_leg_art(first: Vector2i, last: Vector2i, dir: Vector2i) -> void:
+	var span := last - first
+	if span.x * dir.x + span.y * dir.y < 0:
+		return  # trecho curto demais: a esquina cobre tudo
+	var rows := maxi(absi(span.x), absi(span.y)) + 1
+	var horizontal := dir.x != 0
+	var tex := TEX_HORIZONTAL if horizontal else TEX_VERTICAL
 	var module := tex.get_size()
-	var rect := floor_rect(direction, head_tile)
-	for i in LENGTH_TILES / MODULE_TILES:
+	var module_rows := MODULE_TILES
+	var k := 0
+	var done := 0
+	while done < rows:
+		var take := mini(module_rows, rows - done)
 		var sprite := Sprite2D.new()
-		sprite.name = "Span%d" % i
+		sprite.name = "Span%d_%d_%d" % [first.x, first.y, k]
 		sprite.texture = tex
 		sprite.centered = false
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var pos := rect.position
-		# o primeiro modulo parte da cabeceira (borda da ilha) e cresce para fora
-		if direction.x > 0:
-			pos.x += module.x * i
-		elif direction.x < 0:
-			pos.x = rect.end.x - module.x * (i + 1)
-		elif direction.y > 0:
-			pos.y += module.y * i
+		var length_px := take * TILE
+		if horizontal:
+			var band_top := float((first.y - 1) * TILE)
+			var start_x := float(first.x * TILE) if dir.x > 0 else float((first.x + 1) * TILE)
+			var x := start_x + float(done * TILE) * float(dir.x)
+			if dir.x < 0:
+				x -= length_px
+			var from_x := 0.0 if dir.x > 0 else module.x - length_px
+			sprite.region_enabled = true
+			sprite.region_rect = Rect2(from_x, 0.0, length_px, module.y)
+			sprite.position = Vector2(x, band_top)
 		else:
-			pos.y = rect.end.y - module.y * (i + 1)
-		sprite.position = pos
+			var band_left := float((first.x - 1) * TILE)
+			var start_y := float(first.y * TILE) if dir.y > 0 else float((first.y + 1) * TILE)
+			var y := start_y + float(done * TILE) * float(dir.y)
+			if dir.y < 0:
+				y -= length_px
+			var from_y := 0.0 if dir.y > 0 else module.y - length_px
+			sprite.region_enabled = true
+			sprite.region_rect = Rect2(0.0, from_y, module.x, length_px)
+			sprite.position = Vector2(band_left, y)
 		add_child(sprite)
+		done += take
+		k += 1
+
+
+## O quadrado 3x3 da esquina e so tabuas (sem postes atravessando a passagem).
+func _add_corner_art(corner: Vector2i) -> void:
+	var sprite := Sprite2D.new()
+	sprite.name = "Corner_%d_%d" % [corner.x, corner.y]
+	sprite.texture = _corner_texture()
+	sprite.centered = false
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.position = Vector2(corner - Vector2i.ONE) * TILE
+	add_child(sprite)
+
+
+static var _corner: Texture2D
+
+
+## 96x96 so de tabuas, feito das proprias tabuas da ponte vertical (as colunas dos postes sao trocadas pelas
+## colunas de tabua mais proximas). Nenhum pixel novo: so reuso do atlas aprovado.
+static func _corner_texture() -> Texture2D:
+	if _corner != null:
+		return _corner
+	var src := TEX_VERTICAL.get_image()
+	if src.is_compressed():
+		src.decompress()
+	var out := Image.create(96, 96, false, Image.FORMAT_RGBA8)
+	for y in 96:
+		for x in 96:
+			var sx := x
+			if x < 28:
+				sx = x + 28
+			elif x >= 68:
+				sx = x - 28
+			out.set_pixel(x, y, src.get_pixel(sx, y + 24))
+	_corner = ImageTexture.create_from_image(out)
+	return _corner
 
 
 ## Retangulo (px do mundo) do chao da ponte.
@@ -163,7 +291,8 @@ func _build_seam() -> void:
 	seam.collision_mask = 1
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(TILE, WIDTH_TILES * TILE) if is_horizontal() else Vector2(WIDTH_TILES * TILE, TILE)
+	var seam_dir := direction_at(seam_arc)
+	rect.size = Vector2(TILE, WIDTH_TILES * TILE) if seam_dir.x != 0 else Vector2(WIDTH_TILES * TILE, TILE)
 	shape.shape = rect
 	seam.add_child(shape)
 	seam.position = seam_position()
