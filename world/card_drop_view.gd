@@ -9,14 +9,22 @@ const FLOAT_PX := 2.5
 const FLOAT_SECONDS := 1.7
 const MOTES := 5  # deliberately few: cheap on phones
 
+## RC11: the mana-capacity card carries the mana symbol (the approved orb art) over the tarot back, so it reads as "a mana
+## card" before it is collected; it is the only drop that is not anonymous, because it is a capacity upgrade, not a card to play.
+const MANA_MARK: Texture2D = preload("res://assets/props/pickups_v03/mana_estatico.png")
+const MANA_MARK_SCALE := 0.3
+
 var sprite: Sprite2D
+var mana_mark: Sprite2D
+var with_mana_mark := false
 var motes: CPUParticles2D
 var _tween: Tween
 
 
 ## Adds the view to `parent` at `at` and returns it.
-static func attach(parent: Node, at := Vector2.ZERO) -> CardDropView:
+static func attach(parent: Node, at := Vector2.ZERO, mana_symbol := false) -> CardDropView:
 	var view := CardDropView.new()
+	view.with_mana_mark = mana_symbol
 	view.name = "CardDropView"
 	view.position = at
 	parent.add_child(view)
@@ -31,6 +39,14 @@ func _ready() -> void:
 	sprite.scale = Vector2(SCALE, SCALE)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(sprite)
+	if with_mana_mark:
+		mana_mark = Sprite2D.new()
+		mana_mark.name = "ManaMark"
+		mana_mark.texture = MANA_MARK
+		mana_mark.scale = Vector2(MANA_MARK_SCALE, MANA_MARK_SCALE)
+		mana_mark.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.add_child(mana_mark)  # follows the card's float
+		mana_mark.scale = Vector2.ONE * (MANA_MARK_SCALE / SCALE)
 	if not UiTokens.motion_on():
 		return
 	motes = CPUParticles2D.new()

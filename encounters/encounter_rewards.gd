@@ -38,6 +38,13 @@ static func _grant_upgrade(player: Node, upgrade: StringName, claim_key: String)
 	if profile.is_found(upgrade) or profile.is_consumed(upgrade) or profile.is_spot_claimed(claim_key):
 		var taken: float = player.mana.add(AbilityTuning.MANA_ORB_AMOUNT, &"orb")
 		return "Orbe de mana (+%d): %s ja obtida" % [int(roundf(taken)), name_text]
+	if UpgradeCatalog.applies_on_collect(upgrade):
+		# RC11: capacity upgrade: applied at once (no deck slot, no hold); the HUD gets the new unit through the pool signal
+		var run := Globals.current_run()
+		var done := UpgradeActivation.collect(upgrade, claim_key, run, profile, Globals.save_profile)
+		if done != UpgradeActivation.Result.DONE:
+			return "Nao foi possivel salvar o progresso"
+		return "Capacidade de mana +1"
 	CardReward.find_single_use(upgrade, claim_key)
 	if Globals.save_profile() != OK:
 		profile.found.erase(String(upgrade))

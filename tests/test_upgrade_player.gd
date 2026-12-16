@@ -116,10 +116,10 @@ func test_the_same_card_cannot_be_found_twice_in_any_spot() -> void:
 
 func test_a_found_card_not_used_yet_comes_back_in_the_next_run() -> void:
 	var player := _enter()
-	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.ARCANE, "UP_A"))
+	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V"))
 	Globals.start_new_run()  # died / left: a new journey starts
 	var next := _enter()
-	assert_bool(next.run_cards.owned.has(UpgradeCatalog.ARCANE)).is_true()
+	assert_bool(next.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 
 
 func test_with_a_full_deck_the_card_stays_in_the_world_and_nothing_is_recorded() -> void:
@@ -173,14 +173,14 @@ func test_releasing_before_half_a_second_cancels_and_uses_nothing() -> void:
 	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 
 
-func test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit() -> void:
+## RC11: the capacity card is applied the moment it is collected (no slot, no equipping, no hold)
+func test_arcane_expansion_grows_the_mana_bar_by_one_empty_unit_on_collection() -> void:
 	var player := _enter()
-	_find_and_equip(player, UpgradeCatalog.ARCANE, "UP_A")
 	player.mana.current = 2.0
-	await _hold(player, 1)
+	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.ARCANE, "UP_A"))
 	assert_float(player.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
-	# 2 + the natural regeneration of the ~0.67 s hold (0.5 unit/s); nothing is granted, never above the capacity
-	assert_float(player.mana.current).is_between(2.0, 2.6)
+	assert_float(player.mana.current).is_equal(2.0)  # the balance is kept: nothing is granted, the new unit starts empty
+	assert_bool(player.run_cards.owned.has(UpgradeCatalog.ARCANE)).is_false()  # never takes a hand/deck slot
 	player.ability_hud._refresh()
 	assert_int(player.ability_hud.mana_orbs.count).is_equal(4)
 

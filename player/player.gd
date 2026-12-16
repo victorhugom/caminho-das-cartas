@@ -922,6 +922,13 @@ func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 			if item.item_type == Enums.ITEM_TYPE.Key_Gold:
 				Globals.ensure_key_in_run(pickable.spot_id())  # profile has it: the run must too (never twice)
 			pickable.consume()
+		PickupResolver.Outcome.UPGRADE_FOUND when UpgradeCatalog.applies_on_collect(item.single_use_id):
+			# RC11: capacity upgrade collected = applied now (never held in the reserve, never needs a slot)
+			var done := UpgradeActivation.collect(item.single_use_id, pickable.spot_id(), run, profile, Globals.save_profile)
+			if done == UpgradeActivation.Result.DONE:
+				pickable.consume()
+			else:
+				pickable.keep_in_world("Não foi possível salvar o progresso")
 		PickupResolver.Outcome.UPGRADE_FOUND:
 			CardReward.find_single_use(item.single_use_id, pickable.spot_id())
 			if Globals.save_profile() == OK:

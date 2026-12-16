@@ -119,7 +119,7 @@ func _sync_marker() -> void:
 	_mana_sprite.visible = _is_mana_reward()
 	if _is_card_reward():
 		if drop_view == null:
-			drop_view = CardDropView.attach(self, MARKER_POSITION)
+			drop_view = CardDropView.attach(self, MARKER_POSITION, _is_mana_upgrade_reward())
 	elif drop_view != null:
 		# Remove ja da arvore para uma troca no mesmo quadro nao sobrepor dois marcadores.
 		remove_child(drop_view)
@@ -136,6 +136,17 @@ func _is_card_reward() -> bool:
 		var reward := encounter.definition.reward
 		return reward == EncounterDefinition.Reward.CARD or reward == EncounterDefinition.Reward.UPGRADE
 	return false
+
+
+## RC11: the reward is the mana-capacity upgrade (Expansao Arcana): its card shows the mana symbol.
+func _is_mana_upgrade_reward() -> bool:
+	return (
+		kind == Kind.REWARD
+		and encounter != null
+		and encounter.definition != null
+		and encounter.definition.reward == EncounterDefinition.Reward.UPGRADE
+		and UpgradeCatalog.applies_on_collect(StringName(encounter.definition.reward_value))
+	)
 
 
 func _is_heal_reward() -> bool:

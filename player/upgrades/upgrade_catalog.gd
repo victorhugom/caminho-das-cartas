@@ -63,6 +63,12 @@ const BONUS_CAP := {Stat.HEALTH: 12.0, Stat.MANA: 7.0, Stat.SPEED: 0.10}
 static var _defs := {}
 
 
+## RC11: capacity upgrades (mana) are applied the moment they are collected: no hand slot, no equipping, no hold. The
+## other upgrade cards stay power cards kept in the reserve until the player holds their key.
+static func applies_on_collect(id: StringName) -> bool:
+	return id == ARCANE
+
+
 static func ids() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for id: StringName in _ROWS:

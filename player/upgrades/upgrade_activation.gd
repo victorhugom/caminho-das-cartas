@@ -15,6 +15,25 @@ extends RefCounted
 enum Result { DONE, ALREADY_CONSUMED, NOT_FOUND, UNKNOWN, SAVE_FAILED }
 
 
+## RC11: finding AND using in one step, for the upgrades that apply on collection (the mana capacity). `find` records the
+## discovery (the first-discovery reveal still plays); a failed save leaves nothing found and nothing granted. Idempotent:
+## a card already found/consumed is not granted again (the spot is then the alternative orb, decided by the caller).
+static func collect(card: StringName, spot: String, run: RunState, profile: PlayerProfile, save: Callable) -> Result:
+	if not UpgradeCatalog.has(card):
+		return Result.UNKNOWN
+	if profile.is_consumed(card):
+		return Result.ALREADY_CONSUMED
+	var found_before := profile.found.duplicate()
+	var spots_before := profile.claimed_spots.duplicate()
+	if not profile.is_found(card):
+		CardReward.find_single_use(card, spot)
+	var result := activate(card, run, profile, save)
+	if result == Result.SAVE_FAILED:
+		profile.found = found_before
+		profile.claimed_spots = spots_before
+	return result
+
+
 ## `save` = Callable returning an Error (Globals.save_profile in the game, a fake in tests).
 static func activate(card: StringName, run: RunState, profile: PlayerProfile, save: Callable) -> Result:
 	if not UpgradeCatalog.has(card):
