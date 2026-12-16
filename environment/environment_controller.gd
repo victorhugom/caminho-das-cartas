@@ -25,6 +25,9 @@ const COMBAT_FOG_FACTOR := 0.5
 const COMBAT_RANGE := 260.0
 
 @export var transition_seconds := 2.0
+## O veu de nevoa foi calibrado para o ceu antigo (escuro): sobre o universo V04 ele cobriria a nebulosa. Nas regioes ele
+## recua para esta fracao da forca (so o veu; luz, particulas e decoracao nao mudam). 1.0 = como antes.
+@export_range(0.0, 1.0) var universe_fog_scale := 0.35
 
 ## chaves do playtest/depuracao (nao mudam regras): liga/desliga e escala de intensidade
 var fog_on := true
@@ -55,6 +58,8 @@ var _applied_corruption := -1.0
 var _ambient_original := Color.WHITE
 var _modulate: CanvasModulate
 var _decor_seed := 1
+## Regiao do Mundo do Vazio: o fundo e o universo V04 (instancia unica na raiz, VoidUniverse), nao este ceu por cena.
+var _universe_scene := false
 
 
 ## Liga a atmosfera na cena se ela estiver na tabela `EnvironmentRegistry`. Devolve null para qualquer outra cena.
@@ -77,7 +82,10 @@ func _ready() -> void:
 	_modulate = _level.get_node_or_null("CanvasModulate") as CanvasModulate
 	if _modulate != null:
 		_ambient_original = _modulate.color
+	_universe_scene = WorldMap.region_of_scene(_level.scene_file_path) != ""
 	_build_layers()
+	if _universe_scene:
+		VoidUniverse.ensure(get_tree())
 	_decor = CorruptionDecor.new()
 	_decor.name = "CorruptionDecor"
 	_level.add_child.call_deferred(_decor)
@@ -124,7 +132,9 @@ func _process(delta: float) -> void:
 		_rebuild_decor()
 
 
-func _build_layers() -> void:
+## Ceu antigo (por cena). So existe fora do mundo externo (lobby) ou no modo de depuracao "Ceu anterior": nunca por baixo do
+## universo novo.
+func _build_sky() -> void:
 	_sky_layer = CanvasLayer.new()
 	_sky_layer.name = "SkyLayer"
 	_sky_layer.layer = -20
@@ -136,6 +146,21 @@ func _build_layers() -> void:
 	_sky_mat.set_shader_parameter("star_tex", STARS)
 	sky_rect.material = _sky_mat
 	_sky_layer.add_child(sky_rect)
+
+
+## Ceu antigo so quando o universo nao o substitui. Liberado (nao apenas escondido) assim que sai de uso.
+func _sync_sky(wanted: bool) -> void:
+	if wanted and _sky_layer == null:
+		_build_sky()
+	elif not wanted and _sky_layer != null:
+		_sky_layer.queue_free()
+		_sky_layer = null
+		_sky_mat = null
+
+
+func _build_layers() -> void:
+	if not _universe_scene:
+		_build_sky()
 	_fog_layer = CanvasLayer.new()
 	_fog_layer.name = "FogLayer"
 	_fog_layer.layer = 0
@@ -213,15 +238,18 @@ func _update_relief(delta: float) -> void:
 func _apply_continuous() -> void:
 	var p := live
 	var outdoor := p.outdoor
-	_sky_layer.visible = outdoor
-	if outdoor:
+	if _universe_scene:
+		_sync_sky(outdoor and VoidUniverse.current_mode() == VoidUniverse.Mode.LEGACY)
+	if _sky_layer != null:
+		_sky_layer.visible = outdoor
+	if outdoor and _sky_layer != null:
 		_sky_mat.set_shader_parameter("space_color", p.sky_space)
 		_sky_mat.set_shader_parameter("nebula_color", p.sky_nebula)
 		_sky_mat.set_shader_parameter("nebula_high", p.sky_nebula_high)
 	var fog_visible := outdoor and p.fog_enabled and fog_on
 	_fog_rect.visible = fog_visible
 	if fog_visible:
-		_fog_mat.set_shader_parameter("strength", p.fog_strength * _fog_relief)
+		_fog_mat.set_shader_parameter("strength", p.fog_strength * _fog_relief * _fog_scale())
 		_fog_mat.set_shader_parameter("density", p.fog_density)
 		_fog_mat.set_shader_parameter("fog_dark", p.fog_dark)
 		_fog_mat.set_shader_parameter("fog_light", p.fog_light)
@@ -293,7 +321,14 @@ var decor_count: int:
 
 
 func fog_alpha_factor() -> float:
-	return live.fog_strength * _fog_relief if (live.outdoor and live.fog_enabled and fog_on) else 0.0
+	return live.fog_strength * _fog_relief * _fog_scale() if (live.outdoor and live.fog_enabled and fog_on) else 0.0
+
+
+## Fracao do veu em uso: `universe_fog_scale` sobre o universo V04; 1.0 no ceu antigo (lobby, modo "Ceu anterior").
+func _fog_scale() -> float:
+	if _universe_scene and VoidUniverse.current_mode() != VoidUniverse.Mode.LEGACY:
+		return universe_fog_scale
+	return 1.0
 
 
 ## Gravado no quadro (frame_pre_draw): a camera e o jogador deste quadro, sem defasagem.
@@ -303,7 +338,7 @@ func _push_uniforms() -> void:
 	var vp := get_viewport()
 	var inv := vp.get_canvas_transform().affine_inverse()
 	var size := vp.get_visible_rect().size
-	if _sky_layer.visible:
+	if _sky_layer != null and _sky_layer.visible:
 		_sky_mat.set_shader_parameter("rect_size", size)
 		_sky_mat.set_shader_parameter("camera_offset", inv.origin)
 	if _fog_rect.visible:
