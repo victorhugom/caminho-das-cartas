@@ -1,5 +1,7 @@
 class_name EnemyTriEye extends CharacterBody2D
 
+var unstick := EnemyUnstick.new()  # RC11: recuperacao de travamento (obstaculo que a malha nao conhece)
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var tracking_timer: Timer = $NavigationAgent2D/TrackingTimer
@@ -69,6 +71,8 @@ func _physics_process(_delta: float) -> void:
 	
 	var next_path_position = navigation_agent_2d.get_next_path_position()
 	velocity = global_position.direction_to(next_path_position) * speed * LEGACY_SPEED_FACTOR * buffs.speed_multiplier()
+	if global_position.distance_to(target.global_position) > 24:
+		velocity = unstick.step(self, _delta, velocity)  # RC11: so se a intencao de andar nao vira deslocamento
 	
 	var angle = atan2(velocity.y, velocity.x) # angle in [-PI, PI]
 	if abs(angle) < 0.25 * PI:

@@ -11,7 +11,10 @@ const TILE := 32
 const TILESET := preload("res://assets/mainTileAsset.tres")
 const PLAYER_SCENE := preload("res://player/player.tscn")
 const KEY_SCENE := preload("res://inventory/pickable_items/pickableGoldKey.tscn")
-const NAV_BODY_MARGIN := 10.0  # px que a malha recua da base da fachada (raio do corpo dos inimigos)
+const NAV_SNAP := 0.25  # px: vertices recortados que caem no mesmo ponto sao o mesmo vertice (arestas compartilhadas)
+const NAV_MIN_AREA := 1.5  # px2: lascas menores que isso nao sao caminhaveis
+const ENEMY_BODY_MASK := 6159  # collision_mask do corpo dos inimigos (enemies/*.tscn): o que um inimigo nao atravessa
+const NAV_BODY_MARGIN := 14.0  # px que a malha recua dos obstaculos: meia-largura do corpo do inimigo (9, capsula deitada) + 5 de folga (o agente corta cantos a ate 5 px)
 const GROUND_TERRAIN_SET := 0
 const GROUND_TERRAIN := 0  # redgrass (recolorido por regiao pelo EnvironmentController)
 const TRAIL_TERRAIN := 1  # dirt
@@ -321,35 +324,29 @@ func _build_entrances() -> void:
 ## tile, vertices compartilhados: a mesma granularidade da malha do TileMap, que os agentes ja percorrem bem) MENOS os
 ## tiles tocados pelas bases, crescidas pela margem do corpo. A IA nao muda; as demais regioes seguem com o TileMap.
 func _bake_navigation() -> void:
-	if entrances.is_empty():
+	var blocked := _nav_blockers()
+	if blocked.is_empty():
 		return
 	ground.navigation_enabled = false
-	var blocked: Array[PackedVector2Array] = []
-	for entrance in entrances:
-		for shape: Node in entrance.body.get_children():
-			var poly := shape as CollisionPolygon2D
-			if poly != null:
-				blocked.append_array(
-					Geometry2D.offset_polygon(entrance.body.global_transform * poly.polygon, NAV_BODY_MARGIN)
-				)
 	var polygon := NavigationPolygon.new()
 	var vertices := PackedVector2Array()
 	var rings: Array[PackedInt32Array] = []
 	var corner_index := {}
+	var index := _blocker_index(blocked)
 	for cell in ground.get_used_cells():
 		var origin := ground.map_to_local(cell) - Vector2.ONE * TILE / 2.0
 		var quad := PackedVector2Array(
 			[origin, origin + Vector2(TILE, 0), origin + Vector2(TILE, TILE), origin + Vector2(0, TILE)]
 		)
-		if _overlaps_any(quad, blocked):
-			continue
-		var ring := PackedInt32Array()
-		for corner in quad:
-			if not corner_index.has(corner):
-				corner_index[corner] = vertices.size()
-				vertices.append(corner)
-			ring.append(corner_index[corner])
-		rings.append(ring)
+		for piece: PackedVector2Array in _nav_pieces(quad, _blockers_near(index, cell, blocked)):
+			var ring := PackedInt32Array()
+			for corner in piece:
+				var key := Vector2(snappedf(corner.x, NAV_SNAP), snappedf(corner.y, NAV_SNAP))
+				if not corner_index.has(key):
+					corner_index[key] = vertices.size()
+					vertices.append(key)
+				ring.append(corner_index[key])
+			rings.append(ring)
 	polygon.vertices = vertices
 	for ring in rings:
 		polygon.add_polygon(ring)
@@ -359,11 +356,139 @@ func _bake_navigation() -> void:
 	add_child(nav_region)
 
 
-func _overlaps_any(quad: PackedVector2Array, blocked: Array[PackedVector2Array]) -> bool:
+## Indice espacial (celula de 32 px -> poligonos cujo retangulo envolvente a toca): cada tile so testa os vizinhos, nao todos.
+func _blocker_index(blocked: Array[PackedVector2Array]) -> Dictionary:
+	var index := {}
+	for k in blocked.size():
+		var low := Vector2(INF, INF)
+		var high := Vector2(-INF, -INF)
+		for point in blocked[k]:
+			low = low.min(point)
+			high = high.max(point)
+		for cx in range(floori(low.x / TILE), floori(high.x / TILE) + 1):
+			for cy in range(floori(low.y / TILE), floori(high.y / TILE) + 1):
+				var key := Vector2i(cx, cy)
+				if not index.has(key):
+					index[key] = []
+				index[key].append(k)
+	return index
+
+
+func _blockers_near(index: Dictionary, cell: Vector2i, blocked: Array[PackedVector2Array]) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	var ids: Array = index.get(cell, [])
+	for k: int in ids:
+		out.append(blocked[k])
+	return out
+
+
+## Partes CONVEXAS do tile (quadrado de 32 px) que sobram depois de descontar os poligonos bloqueados: o tile livre volta
+## inteiro (vertices compartilhados com os vizinhos, como antes); so a area realmente bloqueada sai, nao o tile todo
+## (RC11: tirar o tile inteiro fechava passagens estreitas ao lado de props junto da borda da ilha).
+func _nav_pieces(quad: PackedVector2Array, blocked: Array[PackedVector2Array]) -> Array[PackedVector2Array]:
+	var touching: Array[PackedVector2Array] = []
 	for poly in blocked:
 		if not Geometry2D.intersect_polygons(quad, poly).is_empty():
-			return true
-	return false
+			touching.append(poly)
+	if touching.is_empty():
+		return [quad]
+	var parts: Array[PackedVector2Array] = [quad]
+	for poly in touching:
+		var next: Array[PackedVector2Array] = []
+		for part in parts:
+			next.append_array(Geometry2D.clip_polygons(part, poly))
+		parts = next
+	var out: Array[PackedVector2Array] = []
+	var outer_cw := Geometry2D.is_polygon_clockwise(quad)
+	for part in parts:
+		if Geometry2D.is_polygon_clockwise(part) != outer_cw or part.size() < 3:
+			continue  # furo (o bloqueio cai dentro do tile): descartado, o tile perde so esse pedaco de qualquer forma
+		for convex in Geometry2D.decompose_polygon_in_convex(part):
+			if _polygon_area(convex) >= NAV_MIN_AREA:
+				out.append(convex)
+	return out
+
+
+static func _polygon_area(points: PackedVector2Array) -> float:
+	var sum := 0.0
+	for i in points.size():
+		sum += points[i].cross(points[(i + 1) % points.size()])
+	return absf(sum) * 0.5
+
+
+## Poligonos (globais, ja crescidos pela margem do corpo) que a malha NAO pode cobrir: bases das fachadas de dungeon e
+## TODO corpo estatico fixo da composicao/arte da regiao (arvores, braseiros, pedras, estatua, barreiras). RC11: a malha vinha
+## so do chao e ignorava esses corpos; o caminho pedido atravessava o prop, o inimigo encostava de frente e ficava preso
+## (medido: 30 de 44 casos presos antes da correcao, tools/diag/run_enemy_stuck.ps1). Colisao e visual nao mudam.
+func _nav_blockers() -> Array[PackedVector2Array]:
+	var blocked: Array[PackedVector2Array] = []
+	for entrance in entrances:
+		for shape: Node in entrance.body.get_children():
+			var poly := shape as CollisionPolygon2D
+			if poly != null:
+				blocked.append_array(
+					Geometry2D.offset_polygon(entrance.body.global_transform * poly.polygon, NAV_BODY_MARGIN)
+				)
+	for layer: TileMapLayer in [ground, walls]:
+		blocked.append_array(_tile_blockers(layer))
+	for root: Node in [composition, art]:
+		if root == null:
+			continue
+		for node: Node in root.find_children("*", "StaticBody2D", true, false):
+			var body := node as StaticBody2D
+			if body.collision_layer == 0:
+				continue
+			for child: Node in body.get_children():
+				var shape_node := child as CollisionShape2D
+				if shape_node == null or shape_node.disabled or shape_node.shape == null:
+					continue
+				var points := _shape_outline(shape_node.shape)
+				if points.is_empty():
+					continue
+				blocked.append_array(
+					Geometry2D.offset_polygon(shape_node.global_transform * points, NAV_BODY_MARGIN)
+				)
+	return blocked
+
+
+## Colisoes de TILE (rebordo da ilha, paredes): a malha cobria todo tile do chao, inclusive os que tem colisao fisica; o
+## inimigo recebia um caminho por cima de uma parede e ficava encostado nela (medido no diagnostico RC11).
+func _tile_blockers(layer: TileMapLayer) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	if layer == null or layer.tile_set == null or layer.tile_set.get_physics_layers_count() == 0:
+		return out
+	for cell in layer.get_used_cells():
+		var data := layer.get_cell_tile_data(cell)
+		if data == null:
+			continue
+		var center := layer.to_global(layer.map_to_local(cell))
+		for physics_layer in layer.tile_set.get_physics_layers_count():
+			if layer.tile_set.get_physics_layer_collision_layer(physics_layer) & ENEMY_BODY_MASK == 0:
+				continue  # camada de tile que o corpo do inimigo atravessa
+			for i in data.get_collision_polygons_count(physics_layer):
+				var points := data.get_collision_polygon_points(physics_layer, i)
+				if points.size() < 3:
+					continue
+				var shifted := PackedVector2Array()
+				for point in points:
+					shifted.append(center + point)
+				out.append_array(Geometry2D.offset_polygon(shifted, NAV_BODY_MARGIN))
+	return out
+
+
+## Contorno local (sentido horario) de um shape de colisao simples; vazio = formato nao suportado (ignorado).
+static func _shape_outline(shape: Shape2D) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	if shape is RectangleShape2D:
+		var h := (shape as RectangleShape2D).size * 0.5
+		out.append_array([Vector2(-h.x, -h.y), Vector2(h.x, -h.y), Vector2(h.x, h.y), Vector2(-h.x, h.y)])
+	elif shape is CircleShape2D:
+		var r := (shape as CircleShape2D).radius
+		for i in 12:
+			out.append(Vector2.from_angle(TAU * float(i) / 12.0) * r)
+	elif shape is ConvexPolygonShape2D:
+		out = (shape as ConvexPolygonShape2D).points
+	return out
 
 
 ## Entrada citada em `world.arrival` ("entrance:<no>"), ou null.

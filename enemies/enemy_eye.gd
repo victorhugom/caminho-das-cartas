@@ -22,6 +22,7 @@ const PROJECTILE_CONFIG = preload("res://player/projectile/enemyProjectile/enemy
 ## Minimum distance where the enemy starts to track the player (in pixels), ie: only tracks the player if they are less than 200px far
 @export var tracking_distance:= 250
 
+var unstick := EnemyUnstick.new()  # RC11: recuperacao de travamento (obstaculo que a malha nao conhece)
 var is_dying:= false
 var is_attacking:= false
 var _alerted := false  # Sprint 11: ja avisou que viu o jogador
@@ -119,7 +120,8 @@ func _physics_process(_delta: float) -> void:
 			animation_type = "walk_"
 		else: #walking
 			animation_type = "idle_"
-			
+		
+		velocity = unstick.step(self, _delta, velocity)  # RC11: so se a intencao de andar nao vira deslocamento
 		move_and_slide()
 		animation_player.play(animation_type +  direction)
 
