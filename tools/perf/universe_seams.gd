@@ -34,6 +34,10 @@ func _detach() -> void:
 func _run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	_detach()
+	if args.has("shots"):
+		await _shots(str(args["shots"]))
+		get_tree().quit()
+		return
 	for bridge_id: String in WorldMap.BRIDGES:
 		if args.has("only") and args["only"] != bridge_id:
 			continue
@@ -49,6 +53,85 @@ func _run() -> void:
 			bad += 1
 	print("UNIVERSE_SEAMS_DONE crossings=%d failed=%d" % [results.size(), bad])
 	get_tree().quit()
+
+
+func _save(dir: String, name: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [dir, name])
+
+
+func _zoom_all(value: float) -> void:
+	for cam in get_tree().root.find_children("*", "Camera2D", true, false):
+		(cam as Camera2D).zoom = Vector2(value, value)
+
+
+## Espera `frames` quadros mantendo a regiao calma (sem inimigos nem projeteis): so evita que o Maguinho morra durante a captura.
+func _wait_calm(frames: int) -> void:
+	for i in frames:
+		if i % 8 == 0:
+			for e in get_tree().get_nodes_in_group("enemies"):
+				(e as Node).queue_free()
+		await get_tree().process_frame
+
+
+func _bridge_of(region: Node, bridge_id: String) -> RegionBridge:
+	return (region.get("bridges") as Dictionary).get(bridge_id) as RegionBridge
+
+
+## Capturas de evidencia (RC10): travessia real de duas pontes, 3 perfis sobre a ponte e as 9 regioes afastadas.
+func _shots(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	VoidUniverse.set_mode(VoidUniverse.Mode.HIGH, get_tree(), false)
+	# 1) travessia real: Maguinho atravessando 01->02 e 04->s (cada quadro sem inimigos)
+	for pair in [["01_02", "01_despertar"], ["04_s", "04_travessia"]]:
+		var bridge_id: String = pair[0]
+		var from_region: String = pair[1]
+		await _load_region(from_region)
+		var region := get_tree().current_scene
+		var bridge := _bridge_of(region, bridge_id)
+		_calm(region, bridge)
+		var dir_v := (bridge.axis_point(bridge.seam_arc + 0.5) - bridge.axis_point(bridge.seam_arc - 0.5)).normalized()
+		(Globals.player as Node2D).global_position = bridge.axis_point(_start_arc(bridge) - 3.0)
+		await _wait_calm(30)
+		var target := WorldMap.across(bridge_id, from_region)
+		var walked := 0
+		var swapped_at := -1
+		while walked < MAX_WALK_FRAMES and (swapped_at < 0 or walked - swapped_at < 60):
+			await get_tree().process_frame
+			walked += 1
+			if walked % 8 == 0:
+				for e in get_tree().get_nodes_in_group("enemies"):
+					(e as Node).queue_free()
+			var current := Globals.player as Node2D
+			if is_instance_valid(current) and current.is_inside_tree():
+				current.global_position += dir_v * STEP_PX
+			if swapped_at < 0 and _region_of_current() == target:
+				swapped_at = walked
+			var rel := walked - swapped_at if swapped_at >= 0 else -999
+			if swapped_at < 0 and walked in [20, 60]:
+				await _save(dir, "travessia_%s_antes_%d" % [bridge_id, walked])
+			elif rel in [1, 2, 5, 30, 60]:
+				await _save(dir, "travessia_%s_depois_%d" % [bridge_id, rel])
+	# 2) os 3 perfis sobre a ponte 04->S (mais vazio no quadro), mesmo ponto
+	await _load_region("04_travessia")
+	var region_04 := get_tree().current_scene
+	var bridge_04 := _bridge_of(region_04, "04_s")
+	_calm(region_04, bridge_04)
+	(Globals.player as Node2D).global_position = bridge_04.axis_point(bridge_04.seam_arc - 3.0)
+	await _wait_calm(60)
+	for m in [0, 1, 2]:
+		VoidUniverse.set_mode(m, get_tree(), false)
+		await _wait_calm(30)
+		await _save(dir, "perfil_%d_%s" % [m, VoidUniverse.NAMES[m]])
+	VoidUniverse.set_mode(VoidUniverse.Mode.HIGH, get_tree(), false)
+	# 3) as 9 regioes, vista normal e afastada
+	for region_id: String in ["01_despertar", "02_primeiro_contato", "03_descoberta", "04_travessia", "05_corrupcao", "06_encontro", "d_desafio", "s_santuario", "x_segredo"]:
+		await _load_region(region_id)
+		await _wait_calm(60)
+		await _save(dir, "regiao_%s_normal" % region_id)
+		_zoom_all(0.6)
+		await _wait_calm(40)
+		await _save(dir, "regiao_%s_afastada" % region_id)
 
 
 func _universe() -> VoidUniverse:

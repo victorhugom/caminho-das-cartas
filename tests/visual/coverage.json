@@ -443,6 +443,42 @@
       ]
     },
     {
+      "glob": "environment/void_universe.gd",
+      "scenarios": [
+        "world_region_01_despertar",
+        "world_region_04_travessia",
+        "world_region_06_encontro",
+        "world_region_s_santuario",
+        "world_region_x_segredo",
+        "world_framing_fortaleza",
+        "lobby_idle"
+      ]
+    },
+    {
+      "glob": "environment/shaders/void_universe.gdshader",
+      "scenarios": [
+        "world_region_01_despertar",
+        "world_region_04_travessia",
+        "world_region_06_encontro",
+        "world_region_s_santuario",
+        "world_region_x_segredo",
+        "world_framing_fortaleza",
+        "lobby_idle"
+      ]
+    },
+    {
+      "glob": "assets/environment/void_sky/**",
+      "scenarios": [
+        "world_region_01_despertar",
+        "world_region_04_travessia",
+        "world_region_06_encontro",
+        "world_region_s_santuario",
+        "world_region_x_segredo",
+        "world_framing_fortaleza",
+        "lobby_idle"
+      ]
+    },
+    {
       "glob": "environment/profiles/01_ilha.tres",
       "scenarios": [
         "world_region_01_despertar"

@@ -3,7 +3,7 @@
 .EXAMPLE   .\tools\perf\run_universe_seams.ps1 -Label seams_v04      |  -Only 01_02
   Saida: <RUNS>\universe_perf\<label>.json (+ log). Janela real, testbed isolado, user:// isolado.
 #>
-param([string]$Label = "", [string]$Only = "", [int]$Fps = 60, [int]$Width = 1152, [int]$Height = 648, [switch]$NoSync, [switch]$Record, [switch]$Trace)
+param([string]$Label = "", [string]$Only = "", [int]$Fps = 60, [int]$Width = 1152, [int]$Height = 648, [switch]$NoSync, [switch]$Record, [switch]$Trace, [string]$Shots = "")
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\..\lib\config.ps1"
@@ -34,6 +34,7 @@ if ($Record) { $gargs += @("--write-movie", "`"$(Join-Path $outDir "$Label.avi")
 $gargs += @("res://tools/perf/universe_seams.tscn", "--", "out=`"$json`"", "fps=$Fps")
 if ($Only) { $gargs += "only=$Only" }
 if ($Trace) { $gargs += "trace=1" }
+if ($Shots) { $gargs += "shots=`"$Shots`"" }
 $p = Start-Process $godot -ArgumentList $gargs -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"
 if (-not $p.WaitForExit(900000)) { Stop-Process -Id $p.Id -Force; Write-Host "TIMEOUT"; exit 124 }
 Get-Content $log | Select-String "UNIVERSE_SEAM" | ForEach-Object { $_.Line }
