@@ -189,7 +189,7 @@ func test_death_after_a_pickup_keeps_the_card_and_the_next_run_brings_it_along()
 	assert_int(Globals.run.collected_spots.size()).is_equal(0)  # run state is gone, the collection is not
 
 
-func test_a_new_run_resets_the_run_but_not_the_collection() -> void:
+func test_a_new_run_resets_the_run_but_not_the_collection_nor_the_keys() -> void:
 	var player := _enter()
 	var key := (load(KEY_SCENE) as PackedScene).instantiate() as PickableItem
 	key.name = "Key"
@@ -200,7 +200,7 @@ func test_a_new_run_resets_the_run_but_not_the_collection() -> void:
 	Globals.end_run("death")
 	Globals.start_new_run()
 	var fresh := _enter()
-	assert_int(fresh.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(0)
+	assert_int(fresh.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(1)  # RC11: keys are permanent too
 	assert_bool(Globals.profile.has_card(&"earth")).is_true()
 
 
