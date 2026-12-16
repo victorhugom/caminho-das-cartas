@@ -8,7 +8,7 @@ extends Control
 signal closed
 signal customize_touch_requested
 
-const SIZE := Vector2(620.0, 380.0)
+const SIZE := Vector2(620.0, 424.0)
 const TABS: Array[String] = ["Áudio", "Vídeo", "Controles"]
 const KEYS: Array[String] = [
 	"WASD / setas: mover",
@@ -24,6 +24,7 @@ var tab_buttons: Array[Button] = []
 var fullscreen_box: CheckButton
 var motion_box: CheckButton
 var quality_option: OptionButton
+var universe_option: OptionButton
 var fps_box: CheckButton
 var resolution_option: OptionButton
 var customize_button: Button
@@ -108,6 +109,7 @@ func refresh() -> void:
 	motion_box.set_pressed_no_signal(MenuSettings.reduce_motion)
 	resolution_option.select(MenuSettings.resolution_index())
 	quality_option.select(int(PerfProfile.quality))
+	universe_option.select(VoidUniverse.current_mode())
 	fps_box.set_pressed_no_signal(PerfProfile.show_fps)
 
 
@@ -201,6 +203,19 @@ func _build_video_page() -> void:
 	)
 	quality_row.add_child(quality_option)
 	page.add_child(quality_row)
+	var universe_row := HBoxContainer.new()
+	universe_row.add_theme_constant_override("separation", 12)
+	var universe_caption := UiTokens.label("Universo", UiTokens.FONT_BODY)
+	universe_caption.custom_minimum_size = Vector2(160, 0)
+	universe_row.add_child(universe_caption)
+	universe_option = OptionButton.new()
+	universe_option.name = "Universe"
+	universe_option.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
+	for mode_index in VoidUniverse.NAMES.size() + (VoidUniverse.DEBUG_NAMES.size() if OS.is_debug_build() else 0):
+		universe_option.add_item(VoidUniverse.mode_name(mode_index), mode_index)
+	universe_option.item_selected.connect(func(i: int) -> void: VoidUniverse.set_mode(i, get_tree()))
+	universe_row.add_child(universe_option)
+	page.add_child(universe_row)
 	fps_box = CheckButton.new()
 	fps_box.name = "ShowFps"
 	fps_box.text = "Mostrar FPS"
