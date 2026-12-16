@@ -20,3 +20,12 @@ Os testes automatizados existentes (1007 casos, percursos com cápsula de ~18×6
 | 5 | Desempenho no Galaxy Tab S9 FE | nunca medido; RC9 é a linha de base para o RC10 | medir RC9 e RC10 no aparelho com o mesmo roteiro |
 
 Nenhum baseline visual foi alterado.
+
+## Achados do playtest do RC9 (2026-12-16)
+- **Novo jogo abre o Lobby antigo.** `MenuFlow.FIRST_SCENE = res://levels/lobby.tscn`; só a porta do Lobby leva à Região 01 nova
+  (`WorldMap.redirect`). O Lobby guarda a escolha das 3 cartas iniciais, a Lilia e o início/fim de cada run, então não é só um mapa velho.
+  **Decisão do Mateos:** manter o Lobby e trocar só a arte. **Pendente: pacote de arte do Lobby no estilo do novo mapa.** Nada foi feito
+  nesta frente e nenhuma arte foi inventada.
+- **Splash roxa antiga** era a imagem de boot (`boot_splash/image = assets/spalshScreen.png`). Trocada por `gui/menu/assets/splash_approved.png`
+  (arte azul aprovada do menu), `stretch_mode` 4 (Cover). Só configuração; nenhum arquivo de arte foi alterado. Pendente: conferir no Tab S9 FE
+  (corte lateral em 16:10 e se a boot splash do Android usa a nova imagem).
