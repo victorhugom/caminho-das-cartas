@@ -1,0 +1,463 @@
+{
+  "cell_size_px": 32,
+  "module_size_px": 96,
+  "atlas_size_px": [
+    480,
+    288
+  ],
+  "width_deck_px": 60,
+  "source": "vertical_original.png (previously approved crop of propsandbuildings.png)",
+  "directions": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "O": 8
+  },
+  "modules": [
+    {
+      "id": "reta_NS",
+      "atlas_px": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "S"
+      ],
+      "bridge_ports": [
+        "N",
+        "S"
+      ],
+      "landing": null,
+      "mask_bits": 5,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "reta_EO",
+      "atlas_px": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        3,
+        0,
+        3,
+        3
+      ],
+      "ports": [
+        "E",
+        "O"
+      ],
+      "bridge_ports": [
+        "E",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 10,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "curva_NE",
+      "atlas_px": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        6,
+        0,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "E"
+      ],
+      "bridge_ports": [
+        "N",
+        "E"
+      ],
+      "landing": null,
+      "mask_bits": 3,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "curva_NO",
+      "atlas_px": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        9,
+        0,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "O"
+      ],
+      "bridge_ports": [
+        "N",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 9,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "curva_SE",
+      "atlas_px": [
+        384,
+        0,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        12,
+        0,
+        3,
+        3
+      ],
+      "ports": [
+        "S",
+        "E"
+      ],
+      "bridge_ports": [
+        "S",
+        "E"
+      ],
+      "landing": null,
+      "mask_bits": 6,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "curva_SO",
+      "atlas_px": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "ports": [
+        "S",
+        "O"
+      ],
+      "bridge_ports": [
+        "S",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 12,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "T_NEO",
+      "atlas_px": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "E",
+        "O"
+      ],
+      "bridge_ports": [
+        "N",
+        "E",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 11,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "T_NES",
+      "atlas_px": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        6,
+        3,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "bridge_ports": [
+        "N",
+        "E",
+        "S"
+      ],
+      "landing": null,
+      "mask_bits": 7,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "T_NSO",
+      "atlas_px": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        9,
+        3,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "S",
+        "O"
+      ],
+      "bridge_ports": [
+        "N",
+        "S",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 13,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "T_ESO",
+      "atlas_px": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        12,
+        3,
+        3,
+        3
+      ],
+      "ports": [
+        "E",
+        "S",
+        "O"
+      ],
+      "bridge_ports": [
+        "E",
+        "S",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 14,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "cruz_NESO",
+      "atlas_px": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        0,
+        6,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "O"
+      ],
+      "bridge_ports": [
+        "N",
+        "E",
+        "S",
+        "O"
+      ],
+      "landing": null,
+      "mask_bits": 15,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "ancora_N",
+      "atlas_px": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        3,
+        6,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "S"
+      ],
+      "bridge_ports": [
+        "S"
+      ],
+      "landing": "N",
+      "mask_bits": 5,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "ancora_E",
+      "atlas_px": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        6,
+        6,
+        3,
+        3
+      ],
+      "ports": [
+        "E",
+        "O"
+      ],
+      "bridge_ports": [
+        "O"
+      ],
+      "landing": "E",
+      "mask_bits": 10,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "ancora_S",
+      "atlas_px": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        9,
+        6,
+        3,
+        3
+      ],
+      "ports": [
+        "N",
+        "S"
+      ],
+      "bridge_ports": [
+        "N"
+      ],
+      "landing": "S",
+      "mask_bits": 5,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "ancora_O",
+      "atlas_px": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "atlas_grid_32": [
+        12,
+        6,
+        3,
+        3
+      ],
+      "ports": [
+        "E",
+        "O"
+      ],
+      "bridge_ports": [
+        "E"
+      ],
+      "landing": "O",
+      "mask_bits": 10,
+      "local_origin_px": [
+        48,
+        48
+      ]
+    }
+  ],
+  "validated_matching_port_pairs": 324,
+  "godot_runtime_validated": false
+}

@@ -1,8 +1,9 @@
 class_name RegionBridge
 extends Node2D
-## Uma ponta de ponte fisica de madeira (Sprint 09E): substitui o portal entre regioes. O chao andavel (3 tiles)
-## e pintado pela Region na camada do terreno (colisao e navegacao vem dele); aqui ficam a arte (modulos de 5 tiles do
-## pacote aprovado), o PORTAO fisico da cabeceira (fecha enquanto o encontro nao permite passar) e a COSTURA: um gatilho
+## Uma ponta de ponte fisica de madeira (Sprint 09E): substitui o portal entre regioes. Pontes Suspensas V03: o tablado
+## fica SUSPENSO sobre o Vazio: a Region nao pinta terreno sob ele. Aqui ficam a arte (BridgeAtlas), as paredes laterais
+## (o jogador nao anda no Vazio ao lado das tabuas), o PORTAO fisico da cabeceira (fecha enquanto o encontro nao
+## permite passar) e a COSTURA: um gatilho
 ## no meio do vao. Atravessar a costura troca para a regiao do outro lado, que poe o jogador na costura da MESMA ponte:
 ## as duas cenas desenham o mesmo trecho de ponte em volta do ponto, entao a travessia e continua (sem portal visivel).
 
@@ -18,12 +19,10 @@ const TILE := 32
 const WIDTH_TILES := 3
 const LENGTH_TILES := 25  # chao + arte; a ponta fica alem do alcance da camera a partir da costura
 const SEAM_TILES := 10  # distancia da cabeceira (borda da ilha) ate a costura
-const MODULE_TILES := 5
+const WALL_THICKNESS := 24  # px de parede alem da borda do tablado
 const ARRIVAL_BACK := 2.0  # tiles em direcao a ilha, a partir da costura
 const GATE_COLOR := Color(0.62, 0.3, 0.95, 0.42)
 const GLOW_TEXTURE := preload("res://assets/environment/atmosphere/luz_radial_128.png")
-const TEX_VERTICAL := preload("res://assets/world/bridges/ponte_vertical.png")
-const TEX_HORIZONTAL := preload("res://assets/world/bridges/ponte_horizontal.png")
 
 var bridge_id := ""
 var from_region := ""
@@ -137,6 +136,7 @@ func _ready() -> void:
 	_build_glow()
 	y_sort_enabled = false
 	_build_art()
+	_build_walls()
 	_build_gate()
 	_build_seam()
 	_refresh()
@@ -159,107 +159,151 @@ func _build_glow() -> void:
 	add_child(glow)
 
 
+## Arte: pontes suspensas V03 (BridgeAtlas). Blocos de 3x3 tiles: ancoragem em cada ponta, curva em cada esquina e
+## retas no meio (a sobra de 1-2 tiles e recortada do mesmo modulo; as cordas nunca atravessam a passagem). Nada de
+## terreno
+## por baixo: o Vazio aparece entre as tabuas e ao redor (a Region nao pinta chao sob a ponte).
 func _build_art() -> void:
+	var steps_last := path.size() - 2
 	for i in path.size() - 1:
 		var a := path[i]
-		var b := path[i + 1]
-		var dir := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
-		var first := a if i == 0 else a + dir * 2  # depois do quadrado da esquina (a esquina ocupa a-1 .. a+1)
-		var last := b if i == path.size() - 2 else b - dir * 2
-		_add_leg_art(first, last, dir)
-	for i in range(1, path.size() - 1):
-		_add_corner_art(path[i])
+		var d := leg_dir(i)
+		var steps := leg_steps(i)
+		var start_idx := 3 if i == 0 else 2  # depois da ancoragem / do bloco da esquina (que cobre a-1 .. a+1)
+		var end_idx := steps - 3 if i == steps_last else steps - 2
+		if i == 0:
+			_add_block(BridgeAtlas.anchor_for(-d), a, d, 0)
+		if i == steps_last:
+			_add_block(BridgeAtlas.anchor_for(d), a, d, steps - 2)
+		var idx := start_idx
+		while idx + 2 <= end_idx:
+			_add_block(BridgeAtlas.straight_for(d), a, d, idx)
+			idx += 3
+		if idx <= end_idx:
+			_add_remainder(a, d, idx, end_idx - idx + 1)
+	for i in range(1, path.size() - 1):  # esquinas por ultimo: cobrem a sobra de uma ancoragem curta
+		_add_corner(path[i], leg_dir(i - 1), leg_dir(i))
 
 
-## Um trecho reto: modulos de 5 tiles a partir de `first`, o ultimo recortado (sem esticar pixel).
-func _add_leg_art(first: Vector2i, last: Vector2i, dir: Vector2i) -> void:
-	var span := last - first
-	if span.x * dir.x + span.y * dir.y < 0:
-		return  # trecho curto demais: a esquina cobre tudo
-	var rows := maxi(absi(span.x), absi(span.y)) + 1
-	var horizontal := dir.x != 0
-	var tex := TEX_HORIZONTAL if horizontal else TEX_VERTICAL
-	var module := tex.get_size()
-	var module_rows := MODULE_TILES
-	var k := 0
-	var done := 0
-	while done < rows:
-		var take := mini(module_rows, rows - done)
-		var sprite := Sprite2D.new()
-		sprite.name = "Span%d_%d_%d" % [first.x, first.y, k]
-		sprite.texture = tex
-		sprite.centered = false
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var length_px := take * TILE
-		if horizontal:
-			var band_top := float((first.y - 1) * TILE)
-			var start_x := float(first.x * TILE) if dir.x > 0 else float((first.x + 1) * TILE)
-			var x := start_x + float(done * TILE) * float(dir.x)
-			if dir.x < 0:
-				x -= length_px
-			var from_x := 0.0 if dir.x > 0 else module.x - length_px
-			sprite.region_enabled = true
-			sprite.region_rect = Rect2(from_x, 0.0, length_px, module.y)
-			sprite.position = Vector2(x, band_top)
+func leg_dir(i: int) -> Vector2i:
+	return Vector2i(signi(path[i + 1].x - path[i].x), signi(path[i + 1].y - path[i].y))
+
+
+func leg_steps(i: int) -> int:
+	return maxi(absi(path[i + 1].x - path[i].x), absi(path[i + 1].y - path[i].y))
+
+
+## Um modulo 3x3 cujos tiles ao longo do eixo sao a + d*idx .. a + d*(idx+2).
+func _add_block(module: StringName, a: Vector2i, d: Vector2i, idx: int) -> void:
+	var first := a + d * idx
+	var last := a + d * (idx + 2)
+	var min_tile := Vector2i(mini(first.x, last.x), mini(first.y, last.y))
+	min_tile -= Vector2i(1, 0) if d.y != 0 else Vector2i(0, 1)  # 3 de largura: um tile para cada lado do eixo
+	_add_sprite(module, Vector2(min_tile) * TILE, BridgeAtlas.rect_of(module))
+
+
+func _add_corner(vertex: Vector2i, din: Vector2i, dout: Vector2i) -> void:
+	var module := BridgeAtlas.curve_for(din, dout)
+	_add_sprite(module, Vector2(vertex - Vector2i.ONE) * TILE, BridgeAtlas.rect_of(module))
+
+
+## Sobra de 1 ou 2 tiles de reta: janelas do mesmo modulo (sem esticar pixel; evita cortar o poste central, que fica
+## no meio do modulo): 1 tile = [0,32); 2 tiles = [56,96) + [0,24).
+func _add_remainder(a: Vector2i, d: Vector2i, idx: int, count: int) -> void:
+	var first := a + d * idx
+	var last := a + d * (idx + count - 1)
+	var min_tile := Vector2i(mini(first.x, last.x), mini(first.y, last.y))
+	min_tile -= Vector2i(1, 0) if d.y != 0 else Vector2i(0, 1)
+	var module := BridgeAtlas.straight_for(d)
+	var base := BridgeAtlas.rect_of(module)
+	var windows: Array = [Vector2(0.0, 32.0)] if count == 1 else [Vector2(56.0, 40.0), Vector2(0.0, 24.0)]
+	var along := 0.0
+	for window: Vector2 in windows:
+		var rect := base
+		var offset := Vector2.ZERO
+		if d.x != 0:
+			rect = Rect2(base.position + Vector2(window.x, 0.0), Vector2(window.y, base.size.y))
+			offset.x = along
 		else:
-			var band_left := float((first.x - 1) * TILE)
-			var start_y := float(first.y * TILE) if dir.y > 0 else float((first.y + 1) * TILE)
-			var y := start_y + float(done * TILE) * float(dir.y)
-			if dir.y < 0:
-				y -= length_px
-			var from_y := 0.0 if dir.y > 0 else module.y - length_px
-			sprite.region_enabled = true
-			sprite.region_rect = Rect2(0.0, from_y, module.x, length_px)
-			sprite.position = Vector2(band_left, y)
-		add_child(sprite)
-		done += take
-		k += 1
+			rect = Rect2(base.position + Vector2(0.0, window.x), Vector2(base.size.x, window.y))
+			offset.y = along
+		_add_sprite(module, Vector2(min_tile) * TILE + offset, rect)
+		along += window.y
 
 
-## O quadrado 3x3 da esquina e so tabuas (sem postes atravessando a passagem).
-func _add_corner_art(corner: Vector2i) -> void:
+func _add_sprite(module: StringName, position_px: Vector2, region: Rect2) -> void:
 	var sprite := Sprite2D.new()
-	sprite.name = "Corner_%d_%d" % [corner.x, corner.y]
-	sprite.texture = _corner_texture()
+	sprite.name = "%s_%d_%d_%d" % [module, int(position_px.x), int(position_px.y), get_child_count()]
+	sprite.texture = BridgeAtlas.TEXTURE
+	sprite.region_enabled = true
+	sprite.region_rect = region
 	sprite.centered = false
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.position = Vector2(corner - Vector2i.ONE) * TILE
+	sprite.position = position_px
 	add_child(sprite)
 
 
-static var _corner: Texture2D
+## Retangulos (px do mundo) do tablado caminhavel: um por trecho reto, mais metade da esquina em cada vizinho.
+func deck_rects() -> Array[Rect2]:
+	var half := BridgeAtlas.DECK_HALF_WIDTH
+	var rects: Array[Rect2] = []
+	for i in path.size() - 1:
+		var d := Vector2(leg_dir(i))
+		var from := (Vector2(path[i]) + Vector2(0.5, 0.5)) * TILE - d * (TILE * 0.5 if i == 0 else half)
+		var to := (Vector2(path[i + 1]) + Vector2(0.5, 0.5)) * TILE + d * (TILE * 0.5 if i == path.size() - 2 else half)
+		var across := Vector2(absf(d.y), absf(d.x)) * half
+		var corner_a := Vector2(minf(from.x, to.x), minf(from.y, to.y)) - across
+		var corner_b := Vector2(maxf(from.x, to.x), maxf(from.y, to.y)) + across
+		rects.append(Rect2(corner_a, corner_b - corner_a))
+	return rects
 
 
-## 96x96 so de tabuas, feito das proprias tabuas da ponte vertical (as colunas dos postes sao trocadas pelas
-## colunas de tabua mais proximas). Nenhum pixel novo: so reuso do atlas aprovado.
-static func _corner_texture() -> Texture2D:
-	if _corner != null:
-		return _corner
-	var src := TEX_VERTICAL.get_image()
-	if src.is_compressed():
-		src.decompress()
-	var out := Image.create(96, 96, false, Image.FORMAT_RGBA8)
-	for y in 96:
-		for x in 96:
-			var sx := x
-			if x < 28:
-				sx = x + 28
-			elif x >= 68:
-				sx = x - 28
-			out.set_pixel(x, y, src.get_pixel(sx, y + 24))
-	_corner = ImageTexture.create_from_image(out)
-	return _corner
+## Paredes invisiveis ao longo do tablado (so a lateral: as pontas ficam abertas para a ilha). Camada "wall": bloqueiam
+## jogador, inimigos e projeteis como o resto do mundo; sem elas o jogador andaria sobre o Vazio ao lado das tabuas.
+func _build_walls() -> void:
+	var half := BridgeAtlas.DECK_HALF_WIDTH
+	var thick := float(WALL_THICKNESS)
+	var decks := deck_rects()
+	var body := StaticBody2D.new()
+	body.name = "SideWalls"
+	body.collision_layer = 8
+	body.collision_mask = 0
+	var last := path.size() - 2
+	for i in path.size() - 1:
+		var d := Vector2(leg_dir(i))
+		var n := Vector2(-d.y, d.x)
+		var pa := (Vector2(path[i]) + Vector2(0.5, 0.5)) * TILE
+		var pb := (Vector2(path[i + 1]) + Vector2(0.5, 0.5)) * TILE
+		var from := pa - d * (TILE * 0.5 if i == 0 else half + thick)
+		var to := pb + d * (TILE * 0.5 if i == last else half + thick)
+		for side in [-1.0, 1.0]:
+			var near: Vector2 = n * (half * side)
+			var far: Vector2 = n * ((half + thick) * side)
+			var polys: Array[PackedVector2Array] = [PackedVector2Array([from + near, to + near, to + far, from + far])]
+			for deck in decks:
+				var cut := PackedVector2Array(
+					[deck.position, Vector2(deck.end.x, deck.position.y), deck.end, Vector2(deck.position.x, deck.end.y)]
+				)
+				var rest: Array[PackedVector2Array] = []
+				for poly in polys:
+					rest.append_array(Geometry2D.clip_polygons(poly, cut))
+				polys = rest
+			for poly in polys:
+				if poly.size() < 3 or absf(_area(poly)) < 16.0:
+					continue
+				var shape := CollisionPolygon2D.new()
+				shape.polygon = poly
+				body.add_child(shape)
+	add_child(body)
 
 
-## Retangulo (px do mundo) do chao da ponte.
-static func floor_rect(dir: Vector2i, head: Vector2i) -> Rect2:
-	var rect := Rect2()
-	var first := true
-	for tile in floor_tiles(dir, head):
-		var box := Rect2(Vector2(tile) * TILE, Vector2(TILE, TILE))
-		rect = box if first else rect.merge(box)
-		first = false
-	return rect
+static func _area(poly: PackedVector2Array) -> float:
+	var total := 0.0
+	for i in poly.size():
+		var p := poly[i]
+		var q := poly[(i + 1) % poly.size()]
+		total += p.x * q.y - q.x * p.y
+	return total * 0.5
 
 
 func _build_gate() -> void:

@@ -48,9 +48,14 @@ func _capture(id: String, out: String, mode: String) -> void:
 	await get_tree().process_frame
 	# sem jogador, inimigos, HUD: so o cenario
 	var player := Globals.player as Node2D
+	var view := _arg("--view=")  # "x,y,zoom": close (1280x720) centrado em x,y; --player=1 poe o Maguinho no centro
 	if is_instance_valid(player):
-		player.visible = false
+		var show_player := _arg("--player=") == "1" and view != ""
+		player.visible = show_player
 		player.process_mode = Node.PROCESS_MODE_DISABLED
+		if show_player:
+			var parts := view.split(",")
+			player.global_position = Vector2(float(parts[0]), float(parts[1]))
 	var enemies := region.enemies_root
 	if enemies != null:
 		for child in enemies.get_children():
@@ -71,6 +76,11 @@ func _capture(id: String, out: String, mode: String) -> void:
 	var camera := Camera2D.new()
 	camera.position = rect.get_center()
 	camera.zoom = Vector2.ONE
+	if view != "":
+		var v := view.split(",")
+		camera.position = Vector2(float(v[0]), float(v[1]))
+		camera.zoom = Vector2.ONE * float(v[2])
+		viewport.size = Vector2i(1280, 720)
 	viewport.add_child(camera)
 	camera.make_current()
 	for i in FRAMES_TO_SETTLE:
@@ -81,6 +91,11 @@ func _capture(id: String, out: String, mode: String) -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 	var image := viewport.get_texture().get_image()
+	if view != "":
+		image.save_png("%s/close_%s.png" % [out, _arg("--tag=")])
+		viewport.queue_free()
+		Globals.player = null
+		return
 	image.save_png("%s/%s_%s.png" % [out, "atmos" if mode == "atmos" else "region", id])
 	var meta := FileAccess.open("%s/%s_%s.json" % [out, "atmos" if mode == "atmos" else "region", id], FileAccess.WRITE)
 	meta.store_string(

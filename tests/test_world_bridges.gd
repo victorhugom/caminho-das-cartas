@@ -155,14 +155,12 @@ func test_the_way_to_the_boss_is_the_only_gate_and_opens_with_the_five_keys() ->
 	assert_bool(gate.locked).is_false()
 
 
-func test_the_bridge_floor_is_walkable_ground_and_the_navigation_covers_it() -> void:
+func test_the_bridge_is_suspended_no_terrain_under_it_and_it_draws_atlas_modules() -> void:
 	var region := _region("02_primeiro_contato")
 	var bridge: RegionBridge = region.bridges["02_03"]
-	for tiles in [1.0, 5.0, 9.0]:
-		var cell := region.ground.local_to_map(region.ground.to_local(bridge.axis_point(tiles)))
-		assert_bool(region.ground.get_cell_source_id(cell) != -1).is_true()
-	assert_bool(bridge.get_children().any(func(n: Node) -> bool: return n is Sprite2D)).is_true()
-	var rows := int(bridge.path_length()) + 1
-	assert_int(bridge.get_children().filter(func(n: Node) -> bool: return n is Sprite2D).size()).is_equal(
-		ceili(float(rows) / RegionBridge.MODULE_TILES)
-	)
+	for tile in RegionBridge.tiles_of_path(bridge.path):
+		assert_int(region.ground.get_cell_source_id(tile)).is_equal(-1)  # o Vazio aparece sob o tablado
+	var sprites := bridge.get_children().filter(func(n: Node) -> bool: return n is Sprite2D)
+	assert_bool(sprites.is_empty()).is_false()
+	for sprite: Sprite2D in sprites:
+		assert_object(sprite.texture).is_same(BridgeAtlas.TEXTURE)

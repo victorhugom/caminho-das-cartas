@@ -144,17 +144,27 @@ func _build_terrain() -> void:
 	for tile in floor_tiles:
 		island = island.expand(tile).expand(tile + Vector2i.ONE)
 	var no_decor := {}
+	var stubs: Array[Vector2i] = []
 	for plan: Dictionary in _bridge_plan.values():
-		var bridge_tiles := RegionBridge.tiles_of_path(plan["path"])
-		floor_tiles.append_array(bridge_tiles)
+		var bridge_tiles := RegionBridge.tiles_of_path(plan["path"])  # NAO entram no terreno: a ponte e suspensa
+		var head: Vector2i = plan["path"][0]
+		var side := Vector2i(-plan["dir"].y, plan["dir"].x)
+		for across in range(-1, 2):  # fileira da cabeceira: so molda a borda da ilha (apagada logo depois)
+			stubs.append(head + side * across)
 		for tile in bridge_tiles:  # a decoracao do ambiente nao pousa sobre a ponte nem na borda dela
 			for dx in range(-1, 2):
 				for dy in range(-1, 2):
 					no_decor[tile + Vector2i(dx, dy)] = true
 	set_meta("no_decor_cells", no_decor)
-	var cache_key := TerrainCache.key_for(region_id, [floor_tiles, trail_tiles, wall_tiles])
+	var cache_key := TerrainCache.key_for(region_id, [floor_tiles, trail_tiles, wall_tiles, stubs])
 	if not TerrainCache.apply(cache_key, ground, walls):  # the solver is ~280 ms per region: later visits replay its result
-		ground.set_cells_terrain_connect(floor_tiles, GROUND_TERRAIN_SET, GROUND_TERRAIN, true)
+		# a ponte e suspensa: nenhum terreno sob ela. A fileira da cabecalheira entra no solver so para a borda da ilha
+		# ficar ABERTA para o tablado (sem friso/colisao de borda na entrada) e sai em seguida.
+		var shaped := floor_tiles.duplicate()
+		shaped.append_array(stubs)
+		ground.set_cells_terrain_connect(shaped, GROUND_TERRAIN_SET, GROUND_TERRAIN, true)
+		for tile in stubs:
+			ground.erase_cell(tile)
 		if not trail_tiles.is_empty():
 			ground.set_cells_terrain_connect(trail_tiles, GROUND_TERRAIN_SET, TRAIL_TERRAIN, true)
 		if not wall_tiles.is_empty():
