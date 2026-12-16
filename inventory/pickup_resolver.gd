@@ -40,7 +40,8 @@ static func classify(item: InventoryItem, spot: String, run: RunState, profile: 
 		return Outcome.CONFIG_ERROR
 	match item.item_type:
 		Enums.ITEM_TYPE.Key_Gold:
-			return Outcome.GRANTED
+			# RC11: a key already acquired (permanent in the profile) gives nothing again: it is only hidden
+			return Outcome.ALREADY_UNLOCKED if profile != null and profile.has_key(spot) else Outcome.GRANTED
 		Enums.ITEM_TYPE.Card:
 			if item.single_use_id != &"":
 				return _classify_upgrade(item, spot, run, profile)
@@ -123,6 +124,8 @@ static func message(outcome: Outcome, item: InventoryItem) -> String:
 		Outcome.GRANTED:
 			return "%s guardada" % shown
 		Outcome.ALREADY_UNLOCKED:
+			if item != null and item.item_type == Enums.ITEM_TYPE.Key_Gold:
+				return "%s já adquirida" % shown
 			return "%s já foi desbloqueada" % shown
 		Outcome.DECK_FULL:
 			return "Baralho cheio: escolha o que fazer com a carta"  # not collected yet: no name

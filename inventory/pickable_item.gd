@@ -20,6 +20,10 @@ func _ready() -> void:
 	if Globals.current_run().is_spot_collected(run_key()):
 		queue_free()
 		return
+	# RC11: a key already acquired (permanent in the profile) is not offered again in later runs
+	if inventory_item.item_type == Enums.ITEM_TYPE.Key_Gold and Globals.current_profile().has_key(spot_id()):
+		queue_free()
+		return
 	# an UPGRADE spot already claimed stays: it pays the alternative reward (mana orb, once per run)
 	if (
 		PickupResolver.is_one_time_spot(inventory_item)

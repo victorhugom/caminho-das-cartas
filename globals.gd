@@ -54,7 +54,33 @@ func start_new_run() -> void:
 	var build := starting_build()
 	run = RunState.new_run(build["hand"], build["reserve"])
 	run.init_stats(PlayerStats.derive(current_profile()))
+	restore_keys(run, current_profile())
 	RunTelemetry.begin(run, run_context() if RunTelemetry.enabled else {})
+
+
+## RC11: puts the keys the profile has acquired into the run's inventory (what the HUD counts and the doors check), once
+## each by id. Done BEFORE any door or HUD reads the run. Calling it again changes nothing.
+static func restore_keys(for_run: RunState, from_profile: PlayerProfile) -> void:
+	for id in from_profile.keys:
+		_add_key_once(for_run, id)
+
+
+## The run holds the key `id` exactly once (the profile is the source of truth; the run's inventory is derived).
+func ensure_key_in_run(id: String) -> void:
+	if id != "":
+		_add_key_once(current_run(), id)
+
+
+static func _add_key_once(for_run: RunState, id: String) -> void:
+	for item in for_run.items:
+		if item.item_type == Enums.ITEM_TYPE.Key_Gold and item.item_id == id:
+			return
+	var key := InventoryItem.new()
+	key.display_name = "Chave Dourada"
+	key.description = "Chave Dourada"
+	key.item_type = Enums.ITEM_TYPE.Key_Gold
+	key.item_id = id
+	for_run.items.append(key)
 
 
 ## The hand and the reserve a run starts with in the current start mode: the playtest deck, or the profile's

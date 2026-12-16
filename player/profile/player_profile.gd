@@ -29,6 +29,12 @@ var found: Array[String] = []
 var consumed: Array[String] = []
 ## world spots whose one-time reward was already claimed (spot id is NOT the card id)
 var claimed_spots: Array[String] = []
+## RC11: golden keys the player has ACQUIRED, by the stable id of the key's world spot (`item_id`: "maingoldkey1",
+## "DUENGON_01_GOLD_KEY"...). Permanent across runs: dying, a new run or restarting the app does not take a key away;
+## only a new campaign (a new profile) does. Using a key to satisfy a door requirement never removes it here. A key is
+## recorded once per id (duplicate callbacks, re-entering an area or a new run cannot duplicate it) and one key never
+## stands for another. The run's inventory (what the HUD counts) is rebuilt FROM this at the start of every run.
+var keys: Array[String] = []
 ## cards already seen (silhouettes in the future collection screen)
 var seen: Array[String] = []
 var stats := {"runs": 0, "victories": 0}
@@ -158,6 +164,20 @@ func is_consumed(card: StringName) -> bool:
 	return consumed.has(String(card))
 
 
+func has_key(id: String) -> bool:
+	return id != "" and keys.has(id)
+
+
+## Records the acquisition of a key. ALREADY = it was already acquired (nothing changes); INVALID = no id.
+func acquire_key(id: String) -> Result:
+	if id == "":
+		return Result.INVALID
+	if keys.has(id):
+		return Result.ALREADY
+	keys.append(id)
+	return Result.DONE
+
+
 func is_spot_claimed(spot: String) -> bool:
 	return spot != "" and claimed_spots.has(spot)
 
@@ -242,6 +262,7 @@ func to_dict() -> Dictionary:
 		"stats": stats.duplicate(),
 		"journey": {"deck": journey_deck.duplicate(), "hand": journey_hand.duplicate()},
 		"examined": examined.duplicate(),
+		"keys": keys.duplicate(),
 	}
 
 
@@ -303,6 +324,11 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 		# a profile saved before the marker existed: its cards are not "new"
 		for id in profile.collection_ids():
 			profile.examined.append(String(id))
+	# RC11: optional field. A profile saved before it existed simply has no keys (nothing is invented or lost); a malformed
+	# value is ignored without failing the whole profile.
+	var raw_keys: Variant = data.get("keys", [])
+	if raw_keys is Array:
+		profile.keys = _clean_ids(raw_keys, func(id: String) -> bool: return id != "", "key", profile.dropped)
 	profile.ensure_baseline()
 	return profile
 

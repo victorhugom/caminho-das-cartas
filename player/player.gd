@@ -888,6 +888,17 @@ func acquire_card(id: StringName) -> void:
 		ritual.open_replace()
 
 
+## RC11: a golden key just collected stays acquired in the permanent profile, saved right away (the safe store writes a
+## temp file, verifies it and keeps a backup). If the disk write fails the key still counts in this run and stays in the
+## in-memory profile, which the next successful save persists.
+func _record_permanent_key(spot: String) -> void:
+	var profile := Globals.current_profile()
+	if profile.acquire_key(spot) != PlayerProfile.Result.DONE:
+		return
+	if Globals.save_profile() != OK:
+		push_warning("Chave '%s' adquirida, mas o perfil não pôde ser gravado agora" % spot)
+
+
 ## M4.1: every pickup interaction ends in a named outcome (PickupResolver); nothing is lost silently and nothing
 ## is consumed unless it was granted. Returns the outcome.
 func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
@@ -901,12 +912,15 @@ func collect_pickup(pickable: PickableItem) -> PickupResolver.Outcome:
 			inventory.add_item(item)
 			if item.item_type == Enums.ITEM_TYPE.Key_Gold:
 				RunTelemetry.count(&"keys")
+				_record_permanent_key(pickable.spot_id())
 			pickable.consume()
 		PickupResolver.Outcome.RESERVED:
 			CardReward.find_single_use(PickupResolver.reserved_card(item), pickable.spot_id())
 			Globals.save_profile()
 			pickable.consume()
 		PickupResolver.Outcome.ALREADY_UNLOCKED:
+			if item.item_type == Enums.ITEM_TYPE.Key_Gold:
+				Globals.ensure_key_in_run(pickable.spot_id())  # profile has it: the run must too (never twice)
 			pickable.consume()
 		PickupResolver.Outcome.UPGRADE_FOUND:
 			CardReward.find_single_use(item.single_use_id, pickable.spot_id())

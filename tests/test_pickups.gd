@@ -82,7 +82,7 @@ func _fill_deck(player: Player) -> void:
 		player.run_cards.acquire(&"fire")
 
 
-func test_a_collected_key_and_card_stay_gone_while_the_run_lasts_and_return_with_a_new_run() -> void:
+func test_a_collected_card_returns_with_a_new_run_but_a_key_stays_acquired_for_good() -> void:
 	var player := _enter(DUNGEON_1)
 	var key := _pickup(KEY_SCENE, "Key", "K1")
 	var card := _pickup(CARD_SCENE, "Card", "C1", FIRE)
@@ -94,13 +94,15 @@ func test_a_collected_key_and_card_stay_gone_while_the_run_lasts_and_return_with
 	var key2 := _pickup(KEY_SCENE, "Key", "K1")
 	assert_bool(key2.is_queued_for_deletion()).is_true()
 	assert_int(again.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(1)
-	# dying and starting over: everything is back, no key
+	# dying and starting over: the run's collected spots are cleared (the card is back), but the KEY is permanent in the
+	# profile (RC11): it stays acquired, is not offered again and is still carried
 	Globals.end_run()
 	var fresh := _enter(DUNGEON_1)
 	var key3 := _pickup(KEY_SCENE, "Key", "K1")
-	assert_bool(key3.is_queued_for_deletion()).is_false()
-	assert_int(fresh.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(0)
+	assert_bool(key3.is_queued_for_deletion()).is_true()
+	assert_int(fresh.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(1)
 	assert_int(Globals.run.collected_spots.size()).is_equal(0)
+	assert_bool(_pickup(CARD_SCENE, "Card", "C1", FIRE).is_queued_for_deletion()).is_false()
 
 
 func test_duplicate_or_missing_ids_never_hide_another_pickup() -> void:
