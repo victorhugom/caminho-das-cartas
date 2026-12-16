@@ -43,8 +43,10 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 ## V02: the mana is CENTRED under the three cards (the strip of the bar under the arch) and grows symmetrically
 ## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
 const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y - 1.0)  # one up: clear of the arch's foot diamonds
-## V02-fb1: the key counter lives in the LEFT segment of the bar (no box: printed straight on the bar)
-const KEYS_CENTER := Vector2(164.0, BAR_INNER_CENTER_Y)
+## RC11: the key counter moved from the bottom bar to the TOP-LEFT, directly below the life piece (medallion + band),
+## left-aligned with the portrait. Top-left anchored like the life, so a phone's safe area moves both together.
+const KEYS_CENTER_X := 30.0
+const KEYS_GAP := 4.0  # design units between the bottom of the life piece and the counter
 const KEYS_HEIGHT := 20.0  # design units of the whole counter (icon + "x N"), padding included
 const MANA_STEP := 15.0
 ## V02: the ammunition lives in the RIGHT segment of the bar, between the arch's foot and the Ultimate
@@ -195,6 +197,11 @@ static func life_band_rect(groups: int) -> Rect2:
 	var top := LIFE_FIRST.y - LIFE_BAND_TOP
 	var bottom := LIFE_FIRST.y + float(rows - 1) * LIFE_ROW_STEP + LIFE_BAND_BOTTOM
 	return Rect2(PORTRAIT_CENTER.x, top, right - PORTRAIT_CENTER.x, bottom - top)
+
+
+## Centre of the key counter (design units, top-left anchored) for a life of `groups` groups: right under the life piece.
+static func keys_center(groups: int) -> Vector2:
+	return Vector2(KEYS_CENTER_X, life_panel_rect(groups).end.y + KEYS_GAP + KEYS_HEIGHT * 0.5)
 
 
 ## The whole life piece (medallion + band + terminal) in design units, top-left anchored.

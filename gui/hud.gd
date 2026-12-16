@@ -79,16 +79,16 @@ func _apply_layout() -> void:
 		health_bar.position = Vector2(22.0 + 13.0 * s, 22.0 + 12.0 * s)  # top-left, where the hearts used to be
 
 
-## The key counter sits in the left segment of the bar, inside its cradle, scaled to the clear strip.
+## RC11: the key counter sits at the top-left, directly below the life (it follows a second row of hearts).
 func _place_keys(view: Vector2, s: float) -> void:
 	var key_box := $CanvasLayer/KeyBox as Control
 	var native := Vector2(key_box.offset_right - key_box.offset_left, key_box.offset_bottom - key_box.offset_top)
 	var fit := clampf(HudGeometry.KEYS_HEIGHT * s / maxf(native.y, 1.0), 0.3, 1.0)
-	var centre := HudGeometry.to_view(HudGeometry.KEYS_CENTER, view)
+	var centre := HudGeometry.to_view_tl(HudGeometry.keys_center(_life_groups()), view)
 	key_box.pivot_offset = native * 0.5
 	key_box.scale = Vector2.ONE * fit
 	var top_left := (centre - native * 0.5).round()
-	key_box.offset_left = top_left.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets
+	key_box.offset_left = top_left.x - view.x * 0.5  # anchored at the horizontal centre: convert to its offsets (the scene's anchor)
 	key_box.offset_top = top_left.y
 	key_box.offset_right = key_box.offset_left + native.x
 	key_box.offset_bottom = key_box.offset_top + native.y

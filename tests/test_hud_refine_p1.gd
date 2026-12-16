@@ -91,12 +91,10 @@ func test_the_life_band_grows_with_the_capacity_and_never_deforms_the_medallion(
 		assert_float(whole.size.y).is_less(80.0 if groups <= 3 else 120.0)  # compact: no big empty box
 
 
-func test_the_bar_sits_on_the_screen_edge_and_keys_mana_ammo_are_centred_in_its_strip() -> void:
+func test_the_bar_sits_on_the_screen_edge_and_mana_ammo_are_centred_in_its_strip() -> void:
 	assert_float(HudGeometry.BAR_POS.y + 42.0).is_equal(360.0)  # the last full art row (41) ends ON the bottom edge
 	var strip := HudGeometry.BAR_POS.y + 31.0
-	assert_float(HudGeometry.KEYS_CENTER.y).is_equal(strip)
 	assert_float(HudGeometry.AMMO_CENTER.y).is_equal(strip)
 	assert_float(HudGeometry.MANA_CENTER.y).is_equal(strip - 1.0)
 	var arch := Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE)
-	assert_float(HudGeometry.KEYS_CENTER.x + 20.0).is_less(arch.position.x)
 	assert_float(HudGeometry.AMMO_CENTER.x - HudGeometry.AMMO_MAX_WIDTH * 0.5).is_greater(arch.end.x - 8.0)
