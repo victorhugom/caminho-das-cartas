@@ -66,8 +66,14 @@ func _measure(path: String) -> Array[String]:
 		var allowed := float(e.get("speed")) * factor * TOLERANCE
 		out.append(
 			(
-				"%s|%s|declared=%s|peak=%.1f|allowed=%.1f"
-				% [path.get_file(), e.name, str(e.get("speed")), peak[e], allowed]
+				"%s|%s|declared=%s|buff=%.2f|time_scale=%.2f|tps=%d|recoveries=%d|peak=%.1f|allowed=%.1f"
+				% [
+					path.get_file(), e.name, str(e.get("speed")),
+					(e.buffs.speed_multiplier() if "buffs" in e and e.buffs != null else 1.0),
+					Engine.time_scale, Engine.physics_ticks_per_second,
+					(e.unstick.recoveries if "unstick" in e else 0),
+					peak[e], allowed
+				]
 			)
 		)
 	return out

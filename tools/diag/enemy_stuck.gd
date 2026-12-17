@@ -48,7 +48,8 @@ func _run() -> void:
 			await get_tree().process_frame
 		for o: Dictionary in blocks:
 			for axis: String in axes:
-				for gap: float in GAPS:
+				for gap: float in (GAPS if not args.has("gaps") else Array(str(args["gaps"]).split(","))
+						.map(func(x: String) -> float: return float(x))):
 					await _case(region_id, o, axis, enemy_id, gap, blocks)
 	var f := FileAccess.open(str(args.get("out", "user://enemy_stuck.json")), FileAccess.WRITE)
 	f.store_string(JSON.stringify({"godot": Engine.get_version_info()["string"], "enemy": str(enemy_id), "cases": rows}, "  "))
@@ -155,6 +156,9 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 	var offset := Vector2(gap + half.x, 0.0) if axis == "h" else Vector2(0.0, gap + half.y)
 	var start := center - offset
 	var goal := center + offset
+	var lateral := float(args.get("lateral", "0"))  # shooter scenario: the player is NOT aligned with the enemy across the prop
+	if lateral != 0.0:
+		goal += (Vector2(0.0, 1.0) if axis == "h" else Vector2(1.0, 0.0)) * lateral
 	var row := {"region": region_id, "prop": str(o.get("name", "?")), "axis": axis, "gap": gap, "skipped": "", "reached": false,
 		"path_crosses_block": false, "spawn_overlap": "", "path_len": 0.0, "min_dist": -1.0, "stuck_windows": 0, "frames": 0, "final_dist": -1.0}
 	rows.append(row)
@@ -244,6 +248,10 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 			if not row.has("saw") and enemy.is_seeing_player():
 				row["saw"] = true
 				row["saw_at"] = f
+				var ray := enemy.get("player_trace_ray") as RayCast2D
+				var shp := enemy.get("player_trace_shape") as ShapeCast2D
+				var col: Object = ray.get_collider() if ray != null and ray.is_colliding() else (shp.get_collider(0) if shp != null and shp.is_colliding() else null)
+				row["saw_collider"] = (col as Node).name if col is Node else ""
 			if attacking and not was_attacking:
 				row["attacks"] = int(row.get("attacks", 0)) + 1
 			if attacking and enemy.global_position.distance_to(prev_pos) > 1.0:
@@ -251,6 +259,14 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 			if was_attacking and not attacking:
 				after_attack_pos = enemy.global_position
 				after_attack_f = f
+				if args.get("move_after", "0") == "1" and not row.has("moved_player"):
+					row["moved_player"] = f
+					row["pos_at_first_attack_end"] = [snappedf(enemy.global_position.x, 0.1), snappedf(enemy.global_position.y, 0.1)]
+					player.global_position = start + (start - goal) * 0.8  # fixture: the player walks away (behind the enemy)
+					row["travel_before_first_attack"] = snappedf(enemy.global_position.distance_to(start), 0.1)
+			if row.has("moved_player") and f == int(row["moved_player"]) + 180:  # 3 s after the player moved away
+				row["travel_after_player_moved"] = snappedf(enemy.global_position.distance_to(Vector2(row["pos_at_first_attack_end"][0], row["pos_at_first_attack_end"][1])), 0.1)
+				row["attacks_after_player_moved"] = int(row.get("attacks", 0))
 			if after_attack_f >= 0 and f - after_attack_f == 90:  # 1.5 s after an attack ended
 				if enemy.global_position.distance_to(after_attack_pos) >= 6.0 or attacking or enemy.is_seeing_player():
 					row["resumed"] = int(row.get("resumed", 0)) + 1
@@ -286,6 +302,10 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 		row["recoveries"] = z[3]
 	row["final_dist"] = snappedf(enemy.global_position.distance_to(player.global_position), 0.1) if is_instance_valid(enemy) else -1.0
 	row["path_len"] = snappedf(row["path_len"], 0.1)
+	if is_instance_valid(enemy) and "unstick" in enemy:
+		row["plans"] = enemy.unstick.plans
+		row["plan_failures"] = enemy.unstick.plan_failures
+		row["recoveries"] = enemy.unstick.recoveries
 	if is_instance_valid(enemy):
 		enemy.free()
 	for n in scene.get_children():

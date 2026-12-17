@@ -3,7 +3,7 @@
 .EXAMPLE   .\tools\diag\run_enemy_stuck.ps1 -Label before -Enemy melee_t1      |  -Regions "01_despertar,04_travessia"
   Saida: <RUNS>\enemy_stuck\<label>.json (+ log).
 #>
-param([string]$Label = "", [string]$Enemy = "melee_t1", [string]$Regions = "", [int]$Seconds = 6, [string]$Trace = "", [string]$Wall = "0", [string]$Unstick = "1", [string]$Classify = "0", [string]$OldRegionFrom = "", [switch]$NoSync, [int]$TimeoutSec = 900)
+param([string]$Label = "", [string]$Enemy = "melee_t1", [string]$Regions = "", [int]$Seconds = 6, [string]$Trace = "", [string]$Wall = "0", [string]$Unstick = "1", [string]$Classify = "0", [string]$OldRegionFrom = "", [string]$Lateral = "0", [string]$MoveAfter = "0", [string]$Gaps = "", [switch]$NoSync, [int]$TimeoutSec = 900)
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\..\lib\config.ps1"
@@ -30,7 +30,7 @@ if ($text -notmatch "use_custom_user_dir") {
 Start-Process $godot -ArgumentList @("--headless", "--path", "`"$testbed`"", "-s", "res://tools/diag/make_enemy_stuck_scene.gd") -Wait -NoNewWindow | Out-Null
 $json = Join-Path $outDir "$Label.json"; $log = Join-Path $outDir "$Label.log"
 $gargs = @("--headless", "--path", "`"$testbed`"", "--fixed-fps", "60", "--audio-driver", "Dummy", "res://tools/diag/enemy_stuck.tscn", "--", "out=`"$json`"", "enemy=$Enemy", "seconds=$Seconds")
-$gargs += "wall=$Wall"; $gargs += "unstick=$Unstick"; $gargs += "classify=$Classify"
+$gargs += "wall=$Wall"; $gargs += "unstick=$Unstick"; $gargs += "classify=$Classify"; $gargs += "lateral=$Lateral"; $gargs += "move_after=$MoveAfter"; if ($Gaps) { $gargs += "gaps=$Gaps" }
 if ($Trace) { $gargs += "trace=$Trace" }
 if ($Regions) { $gargs += "regions=$Regions" }
 $p = Start-Process $godot -ArgumentList $gargs -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"

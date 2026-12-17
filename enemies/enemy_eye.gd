@@ -121,7 +121,7 @@ func _physics_process(_delta: float) -> void:
 		else: #walking
 			animation_type = "idle_"
 		
-		velocity = unstick.step(self, _delta, velocity)  # RC11: so se a intencao de andar nao vira deslocamento
+		velocity = unstick.step(self, _delta, velocity, (target as Node2D).global_position)  # RC11: so se a intencao de andar nao vira deslocamento
 		move_and_slide()
 		animation_player.play(animation_type +  direction)
 
