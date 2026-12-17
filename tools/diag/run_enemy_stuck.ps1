@@ -3,7 +3,7 @@
 .EXAMPLE   .\tools\diag\run_enemy_stuck.ps1 -Label before -Enemy melee_t1      |  -Regions "01_despertar,04_travessia"
   Saida: <RUNS>\enemy_stuck\<label>.json (+ log).
 #>
-param([string]$Label = "", [string]$Enemy = "melee_t1", [string]$Regions = "", [int]$Seconds = 6, [string]$Trace = "", [string]$Wall = "0", [string]$Unstick = "1", [switch]$NoSync, [int]$TimeoutSec = 900)
+param([string]$Label = "", [string]$Enemy = "melee_t1", [string]$Regions = "", [int]$Seconds = 6, [string]$Trace = "", [string]$Wall = "0", [string]$Unstick = "1", [string]$Classify = "0", [string]$OldRegionFrom = "", [switch]$NoSync, [int]$TimeoutSec = 900)
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . "$PSScriptRoot\..\lib\config.ps1"
@@ -20,6 +20,7 @@ if (-not $NoSync) {
     $c = Invoke-GodotImport -Godot $godot -Project $testbed -StdoutLog "$outDir\import.out.log" -StderrLog "$outDir\import.err.log" -TimeoutSec 240
     if ($c -eq 124) { throw "import timeout" }
 }
+if ($OldRegionFrom) { cmd /c "git -C `"$project`" show ${OldRegionFrom}:world/region.gd > `"$(Join-Path $testbed "world\region.gd")`"" }  # diag: baked mesh of an older commit
 $pg = Join-Path $testbed "project.godot"; $text = Get-Content $pg -Raw
 if ($text -match "ScenarioDriver=") { $text = $text -replace "ScenarioDriver=`"[^`"]*`"\r?\n", ""; Set-Content $pg $text -Encoding utf8 -NoNewline }
 if ($text -notmatch "use_custom_user_dir") {
@@ -29,7 +30,7 @@ if ($text -notmatch "use_custom_user_dir") {
 Start-Process $godot -ArgumentList @("--headless", "--path", "`"$testbed`"", "-s", "res://tools/diag/make_enemy_stuck_scene.gd") -Wait -NoNewWindow | Out-Null
 $json = Join-Path $outDir "$Label.json"; $log = Join-Path $outDir "$Label.log"
 $gargs = @("--headless", "--path", "`"$testbed`"", "--fixed-fps", "60", "--audio-driver", "Dummy", "res://tools/diag/enemy_stuck.tscn", "--", "out=`"$json`"", "enemy=$Enemy", "seconds=$Seconds")
-$gargs += "wall=$Wall"; $gargs += "unstick=$Unstick"
+$gargs += "wall=$Wall"; $gargs += "unstick=$Unstick"; $gargs += "classify=$Classify"
 if ($Trace) { $gargs += "trace=$Trace" }
 if ($Regions) { $gargs += "regions=$Regions" }
 $p = Start-Process $godot -ArgumentList $gargs -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"

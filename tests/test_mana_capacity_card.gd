@@ -65,11 +65,11 @@ func _enter() -> Player:
 	return player
 
 
-func _card(spot: String) -> PickableCard:
+func _card(spot: String, id: StringName = UpgradeCatalog.ARCANE) -> PickableCard:
 	var pickable := (load(CARD_SCENE) as PackedScene).instantiate() as PickableCard
 	pickable.name = "Up_%s" % spot
 	pickable.item_id = spot
-	pickable.single_use_id = UpgradeCatalog.ARCANE
+	pickable.single_use_id = id
 	_holder.add_child(pickable)
 	return pickable
 
@@ -204,3 +204,39 @@ func test_integrated_flow_card_key_death_new_run_reopen() -> void:
 	var reopened := _enter()
 	assert_int(reopened.inventory.has_item(Enums.ITEM_TYPE.Key_Gold).size()).is_equal(1)
 	assert_float(reopened.mana.maximum).is_equal(4.0)
+
+
+## A distinct acquisition of the same kind is a legitimate later upgrade: 4 -> 5 (each id grants once).
+func test_a_second_distinct_capacity_card_gives_five_and_each_card_grants_only_once() -> void:
+	var player := _enter()
+	player.collect_pickup(_card("A"))
+	assert_float(player.mana.maximum).is_equal(4.0)
+	var second := _card("B", UpgradeCatalog.ARCANE_2)
+	assert_int(player.collect_pickup(second)).is_equal(PickupResolver.Outcome.UPGRADE_FOUND)
+	assert_float(player.mana.maximum).is_equal(5.0)
+	assert_int(_shown_orbs(player)).is_equal(5)
+	var repeated := _card("C", UpgradeCatalog.ARCANE_2)
+	assert_int(player.collect_pickup(repeated)).is_not_equal(PickupResolver.Outcome.UPGRADE_FOUND)
+	assert_float(player.mana.maximum).is_equal(5.0)
+	Globals.profile = ProfileStore.new(DIR + "/profile.json").load_profile()  # reopen the app
+	Globals.run = null
+	Globals.start_new_run()
+	assert_float(_enter().mana.maximum).is_equal(5.0)
+	assert_float(PlayerStats.derive(Globals.profile).max_mana).is_equal(5.0)
+
+
+## An RC11 save (capacity 4 = Expansao Arcana consumed, keys not recorded yet) keeps its progress on this version.
+func test_an_rc11_save_with_capacity_four_loads_with_four_and_keeps_everything_else() -> void:
+	var profile := PlayerProfile.create_new()
+	profile.unlock_card(&"fire", "SPOT_FIRE")
+	profile.consumed.append(String(UpgradeCatalog.ARCANE))  # exactly what an RC11 save holds
+	var saved := profile.to_dict()
+	assert_int(ProfileStore.new(DIR + "/profile.json").save(PlayerProfile.from_dict(saved))).is_equal(OK)
+	var loaded := ProfileStore.new(DIR + "/profile.json").load_profile()
+	assert_bool(loaded.is_consumed(UpgradeCatalog.ARCANE)).is_true()
+	assert_bool(loaded.has_card(&"fire")).is_true()
+	assert_float(PlayerStats.derive(loaded).max_mana).is_equal(4.0)
+	Globals.profile = loaded
+	Globals.run = null
+	Globals.start_new_run()
+	assert_float(_enter().mana.maximum).is_equal(4.0)  # not zeroed, not doubled

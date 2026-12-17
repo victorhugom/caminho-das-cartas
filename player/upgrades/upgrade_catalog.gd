@@ -13,6 +13,9 @@ enum Stat { HEALTH, MANA, SPEED }
 
 const VITALITY := &"upg_vitality_1"
 const ARCANE := &"upg_arcane_1"
+## RC11+: the second capacity card (4 -> 5). Not placed in the world yet: it exists so that a distinct acquisition of the
+## same kind is a legitimate later upgrade (each id is granted once; the ceiling of 10 is BONUS_CAP).
+const ARCANE_2 := &"upg_arcane_2"
 const AGILITY := &"upg_agility_1"
 
 ## id -> [name, stat, amount, effect line, rules text, art background, art icon, art is a placeholder]
@@ -42,6 +45,17 @@ const _ROWS := {
 		"neutral/neutralshooticon",
 		false,
 	],
+	ARCANE_2:
+	[
+		"Expansão Arcana II",
+		Stat.MANA,
+		1.0,
+		"+1 unidade de mana máxima",
+		"Carta de poder: segure a tecla 0,5 s. Uso único, permanente.",
+		"especial/specialcardbg",
+		"neutral/neutralshooticon",
+		false,
+	],
 	AGILITY:
 	[
 		"Agilidade",
@@ -55,7 +69,7 @@ const _ROWS := {
 	],
 }
 ## id -> face of the V03 pack (assets/cards/face_v03/art/<name>.png, 76x76 opaque; no rarity is decided here)
-const _FACE := {VITALITY: "vitalidade", ARCANE: "expansao_arcana", AGILITY: "agilidade"}
+const _FACE := {VITALITY: "vitalidade", ARCANE: "expansao_arcana", ARCANE_2: "expansao_arcana", AGILITY: "agilidade"}
 const FACE_DIR := "res://assets/cards/face_v03/art/"
 ## Highest total bonus per stat once the whole catalog exists: 4 hearts, 5 orbs, 2 speed levels.
 const BONUS_CAP := {Stat.HEALTH: 12.0, Stat.MANA: 7.0, Stat.SPEED: 0.10}
@@ -66,7 +80,7 @@ static var _defs := {}
 ## RC11: capacity upgrades (mana) are applied the moment they are collected: no hand slot, no equipping, no hold. The
 ## other upgrade cards stay power cards kept in the reserve until the player holds their key.
 static func applies_on_collect(id: StringName) -> bool:
-	return id == ARCANE
+	return id == ARCANE or id == ARCANE_2
 
 
 static func ids() -> Array[StringName]:

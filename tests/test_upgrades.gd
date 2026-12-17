@@ -13,8 +13,8 @@ func _profile_with(found_ids: Array) -> PlayerProfile:
 # ---- catalog -------------------------------------------------------------------------------------------------------
 
 
-func test_the_three_cards_have_stable_ids_and_are_registered_as_single_use() -> void:
-	assert_array(UpgradeCatalog.ids()).is_equal([&"upg_vitality_1", &"upg_arcane_1", &"upg_agility_1"])
+func test_the_cards_have_stable_ids_and_are_registered_as_single_use() -> void:
+	assert_array(UpgradeCatalog.ids()).is_equal([&"upg_vitality_1", &"upg_arcane_1", &"upg_arcane_2", &"upg_agility_1"])
 	for id in UpgradeCatalog.ids():
 		assert_bool(ProfileCatalog.is_single_use(String(id))).is_true()
 		var def := AbilityTuning.get_def(id)
@@ -56,7 +56,7 @@ func test_each_consumed_upgrade_adds_its_own_bonus_once() -> void:
 		profile.consume(id)
 	var stats := PlayerStats.derive(profile)
 	assert_int(stats.max_health).is_equal(PlayerBaseStats.max_health() + 3)
-	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 1.0)
+	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 2.0)  # RC11+: two capacity cards, +1 each
 	assert_float(stats.speed_multiplier).is_equal_approx(1.05, 0.0001)
 
 

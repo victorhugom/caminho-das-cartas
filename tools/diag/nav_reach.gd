@@ -28,6 +28,7 @@ func _next() -> void:
 		_cur.queue_free()
 		_cur = null
 	if _i >= SCENES.size():
+		_report_archetypes()
 		print("REACH_DONE islands=", _islands, " unreachable_points=", _bad_points)
 		get_tree().quit()
 		return
@@ -71,22 +72,67 @@ func _check(region: Region) -> void:
 		cells += 1
 		if not _reach(map, start, p):
 			islands += 1
-	var points: Array[Vector2] = []
+	var points: Array = []  # [label, position]
 	for id: String in region.bridges:
-		points.append((region.bridges[id] as Node2D).global_position)
+		var br := region.bridges[id] as RegionBridge
+		# the bridge NODE sits at (0,0) by construction (its geometry is in `path`, in world px): measuring the node was the
+		# RC11 first-pass artifact. The access point is the head of the deck, next to the island edge.
+		points.append(["bridge_node:%s" % id, br.global_position])
+		points.append(["bridge_head:%s" % id, br.axis_point(0.0)])
 	for ped in region.pedestals:
-		points.append(ped.global_position)
+		points.append(["pedestal", ped.global_position])
 	for ent in region.entrances:
-		points.append(ent.return_point() if ent.has_method("return_point") else ent.global_position)
+		points.append(["entrance", ent.return_point() if ent.has_method("return_point") else ent.global_position])
 	for sp in region.spawn_positions:
-		points.append(sp)
+		points.append(["spawn", sp])
 	var bad := 0
-	for pt in points:
+	var space := region.get_world_2d().direct_space_state
+	for entry in points:
+		var label: String = entry[0]
+		var pt: Vector2 = entry[1]
 		var on := NavigationServer2D.map_get_closest_point(map, pt)
+		var d := on.distance_to(pt)
+		var reach := _reach(map, start, on)
+		var wall := PhysicsPointQueryParameters2D.new()
+		wall.position = pt
+		wall.collision_mask = 28 | 4096  # the encounter controller's WALL_MASK
+		var in_wall := not space.intersect_point(wall, 1).is_empty()
+		# a real encounter spawn is accepted only if it is not in a wall and within 24 px of the mesh (_is_clear)
+		var accepted := (not in_wall) and d < 24.0
+		print("  POINT %s %s dist_mesh=%.1f reach=%s in_wall=%s spawn_accepted=%s" % [label, pt, d, reach, in_wall, accepted])
+		if label.begins_with("bridge_node"):
+			continue  # the node is not a place to stand: listed only to show the (0,0) artifact
 		# a gate/pedestal may stand on a prop base or the island edge: the nearest walkable spot must be close and reachable
-		if on.distance_to(pt) > 48.0 or not _reach(map, start, on):
+		if d > 48.0 or not reach:
 			bad += 1
-			print("  UNREACHABLE ", pt, " nearest=", on)
+			print("  UNREACHABLE ", label, " ", pt, " nearest=", on)
 	_islands += islands
 	_bad_points += bad
 	print(SCENES[_i], " walkable_cells=", cells, " unreachable_cells=", islands, " points=", points.size(), " bad_points=", bad, " build_ms=", snappedf(_build_ms, 0.1))
+
+
+## Physical body of every enemy archetype (the direct CollisionShape2D of the body, not hit/hurt boxes) against the 14 px
+## carve margin: the margin must cover the body half-extent at the feet, or the mesh lets a body clip a prop.
+func _report_archetypes() -> void:
+	for id in EnemyCatalog.ids():
+		var def := EnemyCatalog.get_def(id)
+		if def == null or def.scene_path == "":
+			continue
+		var inst := (load(def.scene_path) as PackedScene).instantiate() as CharacterBody2D
+		if inst == null:
+			continue
+		var line := "ARCH %s mask=%d" % [id, inst.collision_mask]
+		for c in inst.get_children():
+			if c is CollisionShape2D and c.shape != null:
+				var ext := Vector2.ZERO
+				if c.shape is CapsuleShape2D:
+					ext = Vector2(c.shape.radius, maxf(c.shape.height * 0.5, c.shape.radius))
+				elif c.shape is RectangleShape2D:
+					ext = c.shape.size * 0.5
+				elif c.shape is CircleShape2D:
+					ext = Vector2(c.shape.radius, c.shape.radius)
+				if absf(c.rotation) > 0.1:
+					ext = Vector2(ext.y, ext.x)  # rotated 90 degrees
+				line += " | %s %s ext=(%.1f,%.1f) pos=%s" % [c.name, c.shape.get_class(), ext.x, ext.y, c.position]
+		print(line)
+		inst.free()

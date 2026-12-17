@@ -49,7 +49,7 @@ func _run() -> void:
 		for o: Dictionary in blocks:
 			for axis: String in axes:
 				for gap: float in GAPS:
-					await _case(region_id, o, axis, enemy_id, gap)
+					await _case(region_id, o, axis, enemy_id, gap, blocks)
 	var f := FileAccess.open(str(args.get("out", "user://enemy_stuck.json")), FileAccess.WRITE)
 	f.store_string(JSON.stringify({"godot": Engine.get_version_info()["string"], "enemy": str(enemy_id), "cases": rows}, "  "))
 	f.close()
@@ -68,11 +68,85 @@ func _run() -> void:
 	get_tree().quit()
 
 
+## Why a point is NOT on the mesh (geometry only, independent of the mesh version): no ground, inside a prop body, inside a
+## prop's 14 px margin, on a tile/art collider, within the margin of a collider, or other (distance to the mesh).
+func _why(scene: Node, map: RID, p: Vector2, blocks: Array) -> String:
+	if _on_mesh(map, p):
+		return "na_malha"
+	var ground := scene.get("ground") as TileMapLayer
+	if ground != null and ground.get_cell_source_id(ground.local_to_map(ground.to_local(p))) == -1:
+		return "sem_chao"
+	for b: Dictionary in blocks:
+		var base := Vector2(float(b["pos"][0]), float(b["pos"][1]))
+		var half := Vector2(float(b["block"][0]), float(b["block"][1])) * 0.5
+		var rect := Rect2(base + Vector2(-half.x, -half.y * 2.0), half * 2.0)
+		if rect.has_point(p):
+			return "corpo_do_prop:%s" % b.get("name", "?")
+		if rect.grow(14.0).has_point(p):
+			return "margem_do_prop:%s" % b.get("name", "?")
+	var space := (scene as Node2D).get_world_2d().direct_space_state
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	q.collision_mask = 6159
+	if not space.intersect_point(q, 1).is_empty():
+		return "colisor_de_tile_ou_barreira"
+	var circle := CircleShape2D.new()
+	circle.radius = 14.0
+	var sq := PhysicsShapeQueryParameters2D.new()
+	sq.shape = circle
+	sq.transform = Transform2D(0.0, p)
+	sq.collision_mask = 6159
+	if not space.intersect_shape(sq, 1).is_empty():
+		return "margem_de_colisor"
+	return "outro(dist_malha=%.1f)" % NavigationServer2D.map_get_closest_point(map, p).distance_to(p)
+
+
+## Physical reachability with the REAL body shape (8 px grid, mask 6159 + the diag wall): is there ANY collision-free route
+## from start to within 40 px of the goal? Independent of the navigation mesh and of the AI. Returns {found, length}.
+func _physical_path(scene: Node, enemy: CharacterBody2D, player: Node2D, start: Vector2, goal: Vector2) -> Dictionary:
+	var space := (scene as Node2D).get_world_2d().direct_space_state
+	var body := enemy.get_node("HitBox") as CollisionShape2D
+	var sq := PhysicsShapeQueryParameters2D.new()
+	sq.shape = body.shape
+	sq.collision_mask = 6159
+	sq.exclude = [enemy.get_rid(), player.get_rid()]
+	var step := 8.0
+	var box := Rect2(start, Vector2.ZERO).expand(goal).grow(220.0)
+	var free := {}
+	var queue: Array[Vector2i] = [Vector2i(roundi((start.x - box.position.x) / step), roundi((start.y - box.position.y) / step))]
+	var seen := {queue[0]: 0}
+	var found := false
+	var length := 0.0
+	var head := 0
+	while head < queue.size():
+		var c := queue[head]
+		head += 1
+		var pos := box.position + Vector2(c) * step
+		if pos.distance_to(goal) <= 40.0:
+			found = true
+			length = float(seen[c]) * step
+			break
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+			var n := c + d
+			if seen.has(n):
+				continue
+			var np := box.position + Vector2(n) * step
+			if not box.has_point(np):
+				continue
+			if not free.has(n):
+				sq.transform = Transform2D(body.rotation, np + body.position)
+				free[n] = space.intersect_shape(sq, 1).is_empty()
+			if free[n]:
+				seen[n] = seen[c] + 1
+				queue.append(n)
+	return {"found": found, "length": length}
+
+
 func _on_mesh(map: RID, p: Vector2) -> bool:
 	return NavigationServer2D.map_get_closest_point(map, p).distance_to(p) < 2.0
 
 
-func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName, gap: float) -> void:
+func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName, gap: float, blocks_of_region: Array = []) -> void:
 	var scene := get_tree().current_scene
 	var player := Globals.player as Node2D
 	var base := Vector2(float(o["pos"][0]), float(o["pos"][1]))
@@ -87,6 +161,7 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 	var map := scene.get_viewport().world_2d.navigation_map
 	if not _on_mesh(map, start) or not _on_mesh(map, goal):
 		row["skipped"] = "fora da malha"
+		row["skip_detail"] = "inicio=%s goal=%s" % [_why(scene, map, start, blocks_of_region), _why(scene, map, goal, blocks_of_region)]
 		return
 	for e in get_tree().get_nodes_in_group("enemies"):
 		(e as Node).free()
@@ -120,6 +195,11 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 	if enemy.test_move(enemy.global_transform, Vector2.ZERO, hit):
 		var c := hit.get_collider() as Node
 		row["spawn_overlap"] = "%s/%s" % [c.get_parent().name if c != null and c.get_parent() != null else "?", c.name if c != null else "?"]
+	if args.get("classify", "0") == "1":
+		var phys := _physical_path(scene, enemy, player, start, goal)
+		row["phys_path"] = phys["found"]
+		row["phys_len"] = phys["length"]
+		row["samples"] = []
 	var path := NavigationServer2D.map_get_path(map, start, goal, true)
 	var rect := Rect2(base + Vector2(-half.x, -half.y * 2.0), half * 2.0)
 	for k in path.size() - 1:
@@ -149,12 +229,38 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 	var min_dist := 1e9
 	var win_start := enemy.global_position
 	var win_dist := start.distance_to(goal)
+	var was_attacking := false
+	var prev_pos := enemy.global_position
+	var after_attack_pos := Vector2.ZERO
+	var after_attack_f := -1
 	for f in frames:
 		await get_tree().physics_frame
 		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
 			break
 		row["frames"] = f + 1
 		var d := enemy.global_position.distance_to(player.global_position)
+		if enemy.has_method("is_seeing_player"):  # shooter (eye): success = firing position, not the player's body
+			var attacking: bool = enemy.get("is_attacking") == true
+			if not row.has("saw") and enemy.is_seeing_player():
+				row["saw"] = true
+				row["saw_at"] = f
+			if attacking and not was_attacking:
+				row["attacks"] = int(row.get("attacks", 0)) + 1
+			if attacking and enemy.global_position.distance_to(prev_pos) > 1.0:
+				row["moved_while_attacking"] = int(row.get("moved_while_attacking", 0)) + 1
+			if was_attacking and not attacking:
+				after_attack_pos = enemy.global_position
+				after_attack_f = f
+			if after_attack_f >= 0 and f - after_attack_f == 90:  # 1.5 s after an attack ended
+				if enemy.global_position.distance_to(after_attack_pos) >= 6.0 or attacking or enemy.is_seeing_player():
+					row["resumed"] = int(row.get("resumed", 0)) + 1
+				else:
+					row["not_resumed"] = int(row.get("not_resumed", 0)) + 1
+				after_attack_f = -1
+			was_attacking = attacking
+			prev_pos = enemy.global_position
+		if row.has("samples") and f % 30 == 0:
+			row["samples"].append([snappedf(enemy.global_position.x, 0.1), snappedf(enemy.global_position.y, 0.1), snappedf(d, 0.1), enemy.unstick.recoveries, enemy.get("is_attacking") == true])
 		min_dist = minf(min_dist, d)
 		if d <= 40.0:
 			row["reached"] = true
@@ -171,6 +277,13 @@ func _case(region_id: String, o: Dictionary, axis: String, enemy_id: StringName,
 				row["stuck_windows"] += 1
 			win_start = enemy.global_position
 	row["min_dist"] = snappedf(min_dist, 0.1)
+	if row.has("samples") and row["samples"].size() >= 5:
+		var smp: Array = row["samples"]
+		var a: Array = smp[smp.size() - 5]  # 2 s before the end
+		var z: Array = smp[smp.size() - 1]
+		row["disp_last_2s"] = snappedf(Vector2(a[0], a[1]).distance_to(Vector2(z[0], z[1])), 0.1)
+		row["dist_gain_last_2s"] = snappedf(float(a[2]) - float(z[2]), 0.1)
+		row["recoveries"] = z[3]
 	row["final_dist"] = snappedf(enemy.global_position.distance_to(player.global_position), 0.1) if is_instance_valid(enemy) else -1.0
 	row["path_len"] = snappedf(row["path_len"], 0.1)
 	if is_instance_valid(enemy):

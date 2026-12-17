@@ -173,7 +173,7 @@ func test_the_profile_is_saved_before_the_benefit_is_applied() -> void:
 
 
 func test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived_from_the_saved_profile() -> void:
-	_profile = _profile_with([UpgradeCatalog.VITALITY, UpgradeCatalog.ARCANE, UpgradeCatalog.AGILITY])
+	_profile = _profile_with(UpgradeCatalog.ids())
 	var run: RunState = _bound_run()["run"]
 	for id in UpgradeCatalog.ids():
 		assert_int(UpgradeActivation.activate(id, run, _profile, _save())).is_equal(UpgradeActivation.Result.DONE)
@@ -185,8 +185,8 @@ func test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived
 	next.bind_health(health, PlayerBaseStats.max_health())
 	assert_int(health.max_health).is_equal(12)
 	assert_int(health.current_health).is_equal(12)
-	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)
-	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 1.0)
+	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 2.0)  # RC11+: two capacity cards
+	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 2.0)
 	assert_float(next.speed_multiplier).is_equal_approx(1.05, 0.0001)
 	assert_bool(reloaded.is_found(UpgradeCatalog.VITALITY)).is_false()  # consumed once, for good
 

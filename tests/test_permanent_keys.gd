@@ -226,3 +226,35 @@ func test_restore_keys_is_idempotent() -> void:
 	Globals.restore_keys(Globals.current_run(), Globals.profile)
 	Globals.restore_keys(Globals.current_run(), Globals.profile)
 	assert_int(_keys_in_run()).is_equal(2)
+
+
+## The way to the boss (region 05 -> 06) needs the five keys. With permanent keys the gate must open from the PROFILE in a
+## new run (the player never re-collects them), and four keys must still not open it.
+func _region_05() -> Region:
+	if is_instance_valid(_holder):
+		_holder.free()
+	var root := Node2D.new()
+	root.add_child(Node2D.new())
+	_holder = root
+	get_tree().root.add_child(root)
+	get_tree().current_scene = root
+	Globals.player = null
+	var region := (load(WorldMap.REGIONS["05_corrupcao"]["scene"]) as PackedScene).instantiate() as Region
+	root.add_child(region)
+	return region
+
+
+func test_the_boss_gate_opens_from_the_permanent_keys_in_a_new_run_and_four_keys_do_not() -> void:
+	for i in Region.BOSS_GATE_KEYS - 1:
+		Globals.profile.acquire_key("TEST_KEY_%d" % i)
+	Globals.start_new_run()  # restores the four from the profile
+	var region := _region_05()
+	var gate: RegionBridge = region.bridges["05_06"]
+	assert_int(region.gold_keys()).is_equal(Region.BOSS_GATE_KEYS - 1)
+	assert_bool(gate.locked).is_true()
+	Globals.profile.acquire_key("TEST_KEY_%d" % (Region.BOSS_GATE_KEYS - 1))
+	Globals.end_run("death")
+	Globals.start_new_run()  # a new run after dying: all five come from the profile
+	var next := _region_05()
+	assert_int(next.gold_keys()).is_equal(Region.BOSS_GATE_KEYS)
+	assert_bool((next.bridges["05_06"] as RegionBridge).locked).is_false()
