@@ -110,3 +110,8 @@ un_*.json` de 2026-12-06 12:22–12:25 (resíduos dos testes automáticos, antes
 * **Retorno do Monstro não restaura `Globals.player` — CORRIGIDO na branch `fix/rc4-monster-return-restart`** (também vazava o nó do Monstro a cada retorno: agora `queue_free`). Regressão: `tests/test_monster_cycles.gd` (4 ciclos: `Globals.player`, alvo dos inimigos, vida no HUD, câmera, colisões, combate, controles).
 
 * **Limpeza de 2026-12-15:** branches antigas viraram tags `arquivo/*` (só `main` e `develop`); `_tools` foi enxugado (testbeds extras, `omdc-rc*-src`, `replay-clone` apagados; resto em `_tools\.old`); APKs de release em `O Mistério das Cartas\builds\android`. Docs antigos podem citar pastas que mudaram de lugar ou sumiram (ver `_tools\LEIA-ME.md`).
+
+## RC11.2 — achados fora do escopo
+- `EnemyEye.is_seeing_player()` trata como "visão" qualquer colisor (camadas 8|32) cujo nome não seja `Wall`: em regiões, um prop entre o eye e o jogador conta como "vê" e o eye ataca parado do lugar (medido em 35 casos, `docs/demo-1.0/playtest-fixes-rc11/navegacao-evidencia.md` §9). Não alterado (padrão do atirador); decidir se props devem bloquear a visão.
+- `test_dungeon_enemy_speeds`: 1 falha intermitente (TriEye dungeon_4, pico 153,1 ≈ 1,2 × 128) não explicada; o teste agora registra buff/escala/recuperações.
+- Cada `Region` instanciada em teste deixa órfãos de `AudioStreamPlayer2D` (pré-existente).

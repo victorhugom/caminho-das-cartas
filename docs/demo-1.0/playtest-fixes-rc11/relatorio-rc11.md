@@ -96,3 +96,14 @@ Handoff: `OMDC_Correcoes_Playtest_Android_IA_Chaves_Mana_V01_1.md` (16/12/2026).
 3. **Portão do chefe (05→06):** com as 5 chaves (1 inicial + 1 por dungeon) abrir o portão numa run nova, sem recolher de novo; com 4 não abre.
 4. **Mana:** perfil novo = 3 esferas; carta da região 01 = 4ª esfera (vazia), sem segurar tecla, sem ocupar a mão; morrer, nova run e reabrir o app mantêm 4. Conferir o drop com o símbolo de mana.
 5. **Desempenho:** combate numa região cheia e travessia de ponte; anotar travadas (medição de frame time em aparelho continua pendente).
+
+## 11. RC11.2 (16/12/2026): travamentos restantes, eye, spawns, falha intermitente
+Detalhes e números em `navegacao-evidencia.md` §8–12. Resumo:
+- `EnemyUnstick` agora planeja e segue uma **rota física local** (corpo/máscara reais, orçamento por quadro) ao travar; os 2 casos persistentes passaram a chegar em 4,0 s e 3,1 s; conjunto com parede 94/94; sem parede 94/94 com 0 rotas e 0 janelas "preso".
+- Eye com parede que bloqueia a visão: contorna, pára para mirar (0 movimento em ataque), retoma. Chefe/Xamã não usam o componente.
+- 3 spawns rejeitados: não reservam vaga; encontros r01/r04/r06_prova terminam com contabilidade fechada.
+- Falha de velocidade: inconclusiva (diagnóstico acrescentado). Órfãos: 224 (igual à RC11); o +3 anterior era do meu teste com 2 regiões.
+- Mana: 2ª carta (`upg_arcane_2`) só em catálogo/testes; sem ponto definido no planejamento.
+- Suíte: **1074 casos, 0 erros, 0 falhas, 224 órfãos, saída 101** (só órfãos). Cenários `enemy_melee_race`, `world_encounter_r01`, `world_encounter_r04_waves`, `boss_fight_region_06`, `world_region_05_corrupcao`: rodam sem erro de motor; `NO-BASELINE` pré-existente (nenhum baseline alterado).
+- **APK:** `O-Misterio-das-Cartas-Demo1.0-RC11.2-RotaLocal.apk`, 65.652.723 bytes, SHA-256 `9ECC969516EE68E98217A7A5C03BB203AE6D36935E60B2356CCFBC393464BB97`; `D:\Dev\Gamedev\_tools\omdc-export\` (cópia em `builds\android\`); mesmo pacote/versionCode/certificado; enviada ao Drive do usuário (pasta raiz das APKs, rclone) e conferida por download (tamanho e SHA-256 idênticos). Sem link público criado.
+- Pendente: playtest e frame time no Tab S9 FE; coordenada/conteúdo da 2ª carta de mana; decisão sobre props bloquearem a visão do eye (backlog).
