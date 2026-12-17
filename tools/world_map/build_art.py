@@ -83,10 +83,13 @@ def make(kind, key, x, y, idx):
         return {"tex": res + tex, "foot": [48, 58], "pos": pos, "name": "Circulo"}
     if kind == "sprout":
         tex = "assets/world/regions/%s/vegetation.png" % n
-        rect = [[64, 168, 31, 61], [98, 167, 30, 62], [166, 323, 21, 28], [102, 328, 22, 23]][idx % 2]
-        b, _ = bbox(tex, rect)
-        return {"tex": res + tex, "rect": rect, "foot": [rect[0] + (b[0] + b[2]) // 2, rect[1] + b[3] - 2], "pos": pos,
-                "name": "Broto%d" % idx}
+        # RC12: the plant is a 4-frame loop (frame centres below, same bottom row); every frame is cut with the same
+        # local foot, so the sprite keeps its pivot while PropAnimator cycles the rects (5 fps, like the lobby plants)
+        centers = [79, 113, 146, 176]
+        rects = [[cx - 15, 167, 31, 62] for cx in centers]
+        k = idx % 2
+        return {"tex": res + tex, "rect": rects[k], "foot": [centers[k], 221], "pos": pos,
+                "name": "Broto%d" % idx, "anim": {"rects": rects, "phase": k}}
     if kind == "rocks":
         tex = "assets/world/regions/%s/vegetation.png" % n
         rect = [476, 51, 75, 47]

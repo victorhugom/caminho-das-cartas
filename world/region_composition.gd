@@ -6,6 +6,9 @@ extends Node2D
 ## do projeto (nativos, filtro nearest, sem escala); o pe do sprite (`foot`, px da textura) fica na posicao do objeto,
 ## entao a ordenacao por Y e a oclusao do jogador seguem o pe. Colisao so onde o dado declara `block`.
 ## Quando a regiao tem composicao, a decoracao procedural e desligada (ela espalhava ruinas fora do piso).
+## RC12: os objetos com `anim` (plantas, 4 quadros) e com `light` (braseiros, luz tremulante) sao animados por UM
+## PropAnimator da regiao: o mesmo Sprite2D / a mesma luz / a mesma colisao de antes (nada e duplicado); so o recorte do
+## quadro (todos com o mesmo pe local) e a energia da luz mudam. Movimento reduzido = tudo parado no quadro inicial.
 
 const DATA_PATH := "res://world/layouts/world_art.json"
 const WALL_LAYER := 8
@@ -16,6 +19,7 @@ static var _loaded := false
 
 var region_id := ""
 var count := 0
+var animator: PropAnimator
 
 
 static func data_for(id: String) -> Dictionary:
@@ -31,6 +35,9 @@ func build(id: String, spec: Dictionary) -> void:
 	region_id = id
 	name = "Composition"
 	y_sort_enabled = true
+	animator = PropAnimator.new()
+	animator.name = "PropAnimator"
+	add_child(animator)
 	for entry: Dictionary in spec.get("objects", []):
 		_add_object(entry)
 
@@ -67,8 +74,9 @@ func _add_object(entry: Dictionary) -> void:
 		shape.position = Vector2(0.0, -box.size.y * 0.5)
 		body.add_child(shape)
 		root.add_child(body)
+	var light: PointLight2D
 	if entry.has("light"):
-		var light := PointLight2D.new()
+		light = PointLight2D.new()
 		light.texture = GLOW
 		light.color = Color(str(entry["light"].get("color", "#9fd8ff")))
 		light.energy = float(entry["light"].get("energy", 0.5))
@@ -76,5 +84,12 @@ func _add_object(entry: Dictionary) -> void:
 		light.shadow_enabled = false
 		light.position = Vector2(0.0, -foot.y * 0.5)
 		root.add_child(light)
+		animator.add_flicker(light, float(count) * 2.399)  # golden-angle spacing: no two flames in step
+	if entry.has("anim") and entry.has("rect"):
+		var frames: Array[Rect2] = []
+		for r: Array in entry["anim"]["rects"]:
+			frames.append(Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])))
+		var phase := float(entry["anim"].get("phase", 0)) + float(count) * 1.7  # not every plant in step
+		animator.add_region_frames(sprite, frames, phase)
 	add_child(root)
 	count += 1

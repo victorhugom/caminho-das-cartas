@@ -51,6 +51,7 @@ var _standing: Array[Node] = []
 var _level: Node2D
 var _seed := 1
 var _style := ""
+var _animator: PropAnimator  # RC12: moves the procedural plants (see _animate_plant)
 
 
 ## Desenha para `profile`. Chamar de novo reconstroi (troca de perfil).
@@ -216,6 +217,10 @@ func clear() -> void:
 			sprite.get_parent().remove_child(sprite)  # sai da arvore ja (nao vira "ancora" na reconstrucao)
 			sprite.queue_free()
 	_standing.clear()
+	if _animator != null:  # the plants are gone: a new build registers its own
+		remove_child(_animator)
+		_animator.queue_free()
+		_animator = null
 	if _flat != null:
 		for child in _flat.get_children():
 			_flat.remove_child(child)
@@ -267,6 +272,15 @@ func _weighted_bag(props: Array[StringName]) -> Array[StringName]:
 			for _i in maxi(1, roundi(float(_info(kind)["weight"]) * 10.0)):
 				bag.append(kind)
 	return bag
+
+
+## RC12: the procedural plants (4 hframes) also move, with the same approved timing and a different start per plant.
+func _animate_plant(sprite: Sprite2D, frame_count: int, phase: float) -> void:
+	if _animator == null:
+		_animator = PropAnimator.new()
+		_animator.name = "PropAnimator"
+		add_child(_animator)
+	_animator.add_hframes(sprite, frame_count, phase)
 
 
 func _ground_layer(level: Node) -> TileMapLayer:
@@ -378,4 +392,6 @@ func _place(ground: TileMapLayer, cell: Vector2i, h: int, kind: StringName, regi
 		_standing.append(sprite)
 	sprite.flip_h = (h >> 3) % 2 == 0
 	sprite.modulate = Color(1.0, 1.0, 1.0, 0.92)
+	if info.has("frames") and not info["flat"]:
+		_animate_plant(sprite, int(info["frames"]), float((h >> 20) % int(info["frames"])) + float(h % 7))
 	return true
