@@ -14,7 +14,22 @@ func _profile_with(found_ids: Array) -> PlayerProfile:
 
 
 func test_the_cards_have_stable_ids_and_are_registered_as_single_use() -> void:
-	assert_array(UpgradeCatalog.ids()).is_equal([&"upg_vitality_1", &"upg_arcane_1", &"upg_arcane_2", &"upg_agility_1"])
+	# RC12: one id per ACQUISITION of the demo: 6 life + 4 mana cards, plus the Agility experiment
+	assert_array(UpgradeCatalog.ids()).is_equal(
+		[
+			&"upg_vitality_1",
+			&"upg_vitality_2",
+			&"upg_vitality_3",
+			&"upg_vitality_4",
+			&"upg_vitality_5",
+			&"upg_vitality_6",
+			&"upg_arcane_1",
+			&"upg_arcane_2",
+			&"upg_arcane_3",
+			&"upg_arcane_4",
+			&"upg_agility_1",
+		]
+	)
 	for id in UpgradeCatalog.ids():
 		assert_bool(ProfileCatalog.is_single_use(String(id))).is_true()
 		var def := AbilityTuning.get_def(id)
@@ -55,8 +70,10 @@ func test_each_consumed_upgrade_adds_its_own_bonus_once() -> void:
 	for id in UpgradeCatalog.ids():
 		profile.consume(id)
 	var stats := PlayerStats.derive(profile)
-	assert_int(stats.max_health).is_equal(PlayerBaseStats.max_health() + 3)
-	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 2.0)  # RC11+: two capacity cards, +1 each
+	assert_int(stats.max_health).is_equal(PlayerBaseStats.max_health() + 6)  # RC12: six life cards, +1 sphere each
+	assert_int(stats.max_health).is_equal(12)
+	assert_float(stats.max_mana).is_equal(PlayerBaseStats.max_mana() + 4.0)  # RC12: four capacity cards, +1 each
+	assert_float(stats.max_mana).is_equal(7.0)
 	assert_float(stats.speed_multiplier).is_equal_approx(1.05, 0.0001)
 
 
@@ -81,7 +98,7 @@ func test_a_duplicated_or_unknown_id_in_the_file_is_not_counted_twice() -> void:
 	profile.consumed.append("upg_vitality_1")
 	profile.consumed.append("upg_vitality_1")
 	profile.consumed.append("not_a_card")
-	assert_int(PlayerStats.derive(profile).max_health).is_equal(PlayerBaseStats.max_health() + 3)
+	assert_int(PlayerStats.derive(profile).max_health).is_equal(PlayerBaseStats.max_health() + 1)
 
 
 # ---- the hold -------------------------------------------------------------------------------------------------------
@@ -148,14 +165,19 @@ func test_an_upgrade_pickup_is_found_once_and_never_again() -> void:
 	assert_int(PickupResolver.classify(item, "OTHER", run, profile)).is_equal(PickupResolver.Outcome.MANA_ORB)
 
 
-func test_an_upgrade_with_a_full_deck_stays_in_the_world() -> void:
+func test_a_power_upgrade_with_a_full_deck_stays_in_the_world_but_a_capacity_card_never_needs_room() -> void:
 	var run := RunState.new_run([&"basic", &"", &""], [])
 	while not run.cards.is_full():
 		run.cards.acquire(&"wind")
-	var item := _upgrade_item(UpgradeCatalog.ARCANE)
-	assert_int(PickupResolver.classify(item, "S2", run, PlayerProfile.create_new())).is_equal(
+	var agility := _upgrade_item(UpgradeCatalog.AGILITY)
+	assert_int(PickupResolver.classify(agility, "S2", run, PlayerProfile.create_new())).is_equal(
 		PickupResolver.Outcome.NO_ROOM
 	)
+	# RC12: mana and life cards are applied on collection (no slot), so a full deck cannot refuse them
+	for id in UpgradeCatalog.DEMO_MANA + UpgradeCatalog.DEMO_LIFE:
+		assert_int(PickupResolver.classify(_upgrade_item(id), "S2", run, PlayerProfile.create_new())).is_equal(
+			PickupResolver.Outcome.UPGRADE_FOUND
+		)
 
 
 func test_an_unknown_upgrade_id_is_a_configuration_error() -> void:

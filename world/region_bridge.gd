@@ -34,6 +34,10 @@ var locked := false:
 	set(value):
 		locked = value
 		_refresh()
+## RC12: why the gate is closed ("" = no hint): shown while the player stands in front of a closed gate
+var lock_hint := ""
+var _hint_area: Area2D
+var _hint_shown := false
 var arm_seam := true  # a chegada fica 2 tiles antes da costura: so a pausa curta (_grace) evita o disparo imediato
 var seam: Area2D
 var gate: StaticBody2D
@@ -326,6 +330,18 @@ func _build_gate() -> void:
 	)
 	_gate_visual.color = GATE_COLOR
 	gate.add_child(_gate_visual)
+	_hint_area = Area2D.new()
+	_hint_area.name = "LockHint"
+	_hint_area.collision_layer = 0
+	_hint_area.collision_mask = 1
+	var hint_shape := CollisionShape2D.new()
+	var hint_rect := RectangleShape2D.new()
+	hint_rect.size = rect.size + Vector2(TILE * 3.0, TILE * 3.0)
+	hint_shape.shape = hint_rect
+	_hint_area.add_child(hint_shape)
+	gate.add_child(_hint_area)
+	_hint_area.body_entered.connect(_on_hint_entered)
+	_hint_area.body_exited.connect(_on_hint_exited)
 
 
 func _build_seam() -> void:
@@ -350,6 +366,21 @@ func _refresh() -> void:
 		return
 	_gate_shape.set_deferred("disabled", not locked)
 	_gate_visual.visible = locked
+	if not locked and _hint_shown:
+		_hint_shown = false
+		InteractionCall.hide_interaction()
+
+
+func _on_hint_entered(body: Node2D) -> void:
+	if body == Globals.player and locked and lock_hint != "":
+		_hint_shown = true
+		InteractionCall.show_interaction(lock_hint)
+
+
+func _on_hint_exited(body: Node2D) -> void:
+	if body == Globals.player and _hint_shown:
+		_hint_shown = false
+		InteractionCall.hide_interaction()
 
 
 ## A chegada cai sobre a costura: ela fica desarmada ate o jogador sair.

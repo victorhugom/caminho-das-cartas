@@ -7,7 +7,8 @@ extends Node2D
 
 signal claimed(pedestal: RegionPedestal)
 
-enum Kind { CARD, HEAL, REWARD }
+## UPGRADE (RC12): a capacity card (mana / life) placed in the world from the start; `value` = the upgrade id.
+enum Kind { CARD, HEAL, REWARD, UPGRADE }
 
 const PEDESTAL_BASE: Texture2D = preload("res://assets/world/pedestais/pedestal_base_64.png")
 const HEAL_OVERLAY: Texture2D = preload("res://assets/world/pedestais/cura_esfera_overlay_64.png")
@@ -30,6 +31,12 @@ var encounter: EncounterController:
 		encounter = value
 		_sync_marker()
 var drop_view: CardDropView
+## RC12: a card that is already part of the region but whose access waits for the encounter (it is VISIBLE from the
+## start, never created when the encounter ends). Opens when the encounter is cleared.
+var sealed := false:
+	set(value_):
+		sealed = value_
+		_sync_seal()
 var interactable: Interactable
 var _age := 0.0
 var _taken := false
@@ -67,6 +74,7 @@ func _ready() -> void:
 	interactable.cannot_interact_message = "Ja recebido"
 	interactable.interact.connect(_on_interact)
 	add_child(interactable)
+	_sync_seal()
 	_sync_marker()
 	var light := PointLight2D.new()
 	light.texture = preload("res://assets/lights/lbluelight.png")
@@ -78,13 +86,50 @@ func _ready() -> void:
 func _already_taken() -> bool:
 	if world == null:
 		return false
-	return world.is_claimed(claim_key) or (group_key != "" and world.is_claimed(group_key))
+	return world.is_claimed(claim_key) or (group_key != "" and world.is_claimed(group_key)) or owns_reward()
+
+
+## RC12: the permanent profile already has what this spot gives (an unlocked card / an acquired upgrade). Region
+## builds ask this BEFORE creating the node, so an acquired card is never visible, not even for a frame.
+func owns_reward() -> bool:
+	return RegionPedestal.owns(kind, value, encounter.definition if encounter != null else null)
+
+
+static func owns(pedestal_kind: Kind, card_value: String, definition: EncounterDefinition = null) -> bool:
+	var profile := Globals.current_profile()
+	if profile == null:
+		return false
+	match pedestal_kind:
+		Kind.CARD:
+			return profile.has_card(StringName(card_value))
+		Kind.UPGRADE:
+			return profile.is_consumed(StringName(card_value)) or profile.is_found(StringName(card_value))
+		Kind.REWARD:
+			if definition == null:
+				return false
+			if definition.reward == EncounterDefinition.Reward.CARD:
+				return profile.has_card(StringName(definition.reward_value))
+			if definition.reward == EncounterDefinition.Reward.UPGRADE:
+				var upgrade := StringName(definition.reward_value)
+				return profile.is_consumed(upgrade) or profile.is_found(upgrade)
+	return false
 
 
 func _process(delta: float) -> void:
 	if UiTokens.motion_on():
 		_age += delta
 	queue_redraw()
+
+
+func _sync_seal() -> void:
+	if interactable == null:
+		return
+	interactable.disabled = sealed or _taken
+	interactable.cannot_interact_message = "Vença o desafio para alcançar a carta" if sealed else "Ja recebido"
+
+
+func unseal() -> void:
+	sealed = false
 
 
 ## A arte fica no mesmo apoio; somente o marcador muda quando a recompensa passa a ser conhecida.
@@ -130,7 +175,7 @@ func _sync_marker() -> void:
 
 ## CARD/UPGRADE usam o mesmo verso; o eventual orbe alternativo de uma melhoria so se resolve na coleta.
 func _is_card_reward() -> bool:
-	if kind == Kind.CARD:
+	if kind == Kind.CARD or kind == Kind.UPGRADE:
 		return true
 	if kind == Kind.REWARD and encounter != null and encounter.definition != null:
 		var reward := encounter.definition.reward
@@ -140,12 +185,15 @@ func _is_card_reward() -> bool:
 
 ## RC11: the reward is the mana-capacity upgrade (Expansao Arcana): its card shows the mana symbol.
 func _is_mana_upgrade_reward() -> bool:
+	if kind == Kind.UPGRADE:
+		return UpgradeCatalog.has(StringName(value)) and UpgradeCatalog.stat_of(StringName(value)) == UpgradeCatalog.Stat.MANA
 	return (
 		kind == Kind.REWARD
 		and encounter != null
 		and encounter.definition != null
 		and encounter.definition.reward == EncounterDefinition.Reward.UPGRADE
-		and UpgradeCatalog.applies_on_collect(StringName(encounter.definition.reward_value))
+		and UpgradeCatalog.has(StringName(encounter.definition.reward_value))
+		and UpgradeCatalog.stat_of(StringName(encounter.definition.reward_value)) == UpgradeCatalog.Stat.MANA
 	)
 
 
@@ -189,17 +237,22 @@ func _on_interact(body: Node2D) -> void:
 			text = EncounterRewards.grant(body, EncounterDefinition.Reward.CARD, value, claim_key, world)
 		Kind.HEAL:
 			text = EncounterRewards.grant(body, EncounterDefinition.Reward.HEAL, value, claim_key, world)
+		Kind.UPGRADE:
+			text = EncounterRewards.grant(body, EncounterDefinition.Reward.UPGRADE, value, claim_key, world)
 		Kind.REWARD:
 			if encounter != null:
 				text = encounter.claim_reward()
 	if text == "":
+		return
+	if text == EncounterRewards.SAVE_FAILED_TEXT:
+		_show(text)  # nothing was granted and nothing is consumed: the card stays and can be taken again
 		return
 	_taken = true
 	if group_key != "":
 		world.claim(group_key)
 	_show(text)
 	claimed.emit(self)
-	interactable.disabled = true
+	_sync_seal()
 	await get_tree().create_timer(1.6).timeout
 	if is_instance_valid(self):
 		queue_free()

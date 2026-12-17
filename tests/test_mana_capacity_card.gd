@@ -157,9 +157,14 @@ func test_a_failed_save_grants_nothing_and_keeps_the_card_in_the_world() -> void
 
 
 func test_the_region_01_reward_is_the_capacity_card_and_shows_it_as_a_mana_card() -> void:
+	# RC12: the card is part of the region from the start (layout `upgrade`), not the prize of the wave
 	var def := EncounterCatalog.get_def(&"r01_despertar")
-	assert_int(def.reward).is_equal(EncounterDefinition.Reward.UPGRADE)
-	assert_str(def.reward_value).is_equal(String(UpgradeCatalog.ARCANE))
+	assert_int(def.reward).is_equal(EncounterDefinition.Reward.NONE)
+	var layout := RegionLayout.load_file("res://world/layouts/01_despertar.txt")
+	var placed: Array = []
+	for ch: String in layout.upgrades:
+		placed.append(layout.upgrades[ch]["id"])
+	assert_array(placed).contains_exactly([String(UpgradeCatalog.ARCANE)])
 	var view := CardDropView.attach(self, Vector2.ZERO, true)
 	assert_object(view.get_node_or_null("Back/ManaMark")).is_not_null()
 	var plain := CardDropView.attach(self, Vector2.ZERO)

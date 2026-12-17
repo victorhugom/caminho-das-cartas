@@ -112,5 +112,6 @@ func test_each_encounter_still_spawns_from_valid_points_finishes_and_releases_wi
 		if c["region"] != "06_encontro":  # the exits of the route are not locked by a cleared encounter
 			for bridge_id: String in region.bridges:
 				var info: Dictionary = WorldMap.BRIDGES[bridge_id]
-				if info["a"] == c["region"] and bridge_id != Region.BOSS_GATE_BRIDGE:
+				var waits_for_card: bool = bool(info["main"]) and region._mandatory_pending()  # RC12: the route card
+				if info["a"] == c["region"] and bridge_id != Region.BOSS_GATE_BRIDGE and not waits_for_card:
 					assert_bool((region.bridges[bridge_id] as RegionBridge).locked).is_false()

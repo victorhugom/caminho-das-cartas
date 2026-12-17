@@ -80,8 +80,16 @@ func _reload() -> PlayerProfile:
 
 
 ## picks the card up and puts it in slot 2 (index 1), as the player would in the deck screen
+## RC12: capacity cards (life/mana) are applied on collection, so the hold-to-use flow is exercised with Agility, or with a
+## capacity card an OLDER save still holds as FOUND (recorded by the previous version, never used): that one is put in
+## the profile and the reserve directly, exactly as the old pickup left it.
 func _find_and_equip(player: Player, id: StringName, spot: String) -> void:
-	player.collect_pickup(_upgrade_pickup(id, spot))
+	if UpgradeCatalog.applies_on_collect(id):
+		Globals.profile.find_single_use(id, spot)
+		Globals.save_profile()
+		player.run_cards.acquire(id)
+	else:
+		player.collect_pickup(_upgrade_pickup(id, spot))
 	var unit := player.run_cards.owned.find(id)
 	assert_int(unit).is_greater_equal(0)
 	player.run_cards.equip(unit, 1)
@@ -98,28 +106,28 @@ func _hold(player: Player, slot: int, frames := HOLD_FRAMES) -> void:
 
 func test_finding_the_card_records_it_saves_it_and_it_is_in_the_deck_but_not_used() -> void:
 	var player := _enter()
-	var outcome := player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V"))
+	var outcome := player.collect_pickup(_upgrade_pickup(UpgradeCatalog.AGILITY, "UP_G"))
 	assert_int(outcome).is_equal(PickupResolver.Outcome.UPGRADE_FOUND)
-	assert_bool(Globals.profile.is_found(UpgradeCatalog.VITALITY)).is_true()
-	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
-	assert_bool(_reload().is_found(UpgradeCatalog.VITALITY)).is_true()  # on disk right away
-	assert_int(player.run.health_max).is_equal(9)  # finding is not using: nothing changed yet
+	assert_bool(Globals.profile.is_found(UpgradeCatalog.AGILITY)).is_true()
+	assert_bool(player.run_cards.owned.has(UpgradeCatalog.AGILITY)).is_true()
+	assert_bool(_reload().is_found(UpgradeCatalog.AGILITY)).is_true()  # on disk right away
+	assert_int(player.run.health_max).is_equal(6)  # finding is not using: nothing changed yet
 
 
 func test_the_same_card_cannot_be_found_twice_in_any_spot() -> void:
 	var player := _enter()
-	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V"))
-	var again := player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V2"))
+	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.AGILITY, "UP_G"))
+	var again := player.collect_pickup(_upgrade_pickup(UpgradeCatalog.AGILITY, "UP_G2"))
 	assert_int(again).is_equal(PickupResolver.Outcome.MANA_ORB_FULL)  # no second card: the spot is an orb (full mana)
-	assert_int(player.run_cards.owned.count(UpgradeCatalog.VITALITY)).is_equal(1)
+	assert_int(player.run_cards.owned.count(UpgradeCatalog.AGILITY)).is_equal(1)
 
 
 func test_a_found_card_not_used_yet_comes_back_in_the_next_run() -> void:
 	var player := _enter()
-	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.VITALITY, "UP_V"))
+	player.collect_pickup(_upgrade_pickup(UpgradeCatalog.AGILITY, "UP_G"))
 	Globals.start_new_run()  # died / left: a new journey starts
 	var next := _enter()
-	assert_bool(next.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
+	assert_bool(next.run_cards.owned.has(UpgradeCatalog.AGILITY)).is_true()
 
 
 func test_with_a_full_deck_the_card_stays_in_the_world_and_nothing_is_recorded() -> void:
@@ -146,12 +154,12 @@ func test_a_failed_pickup_save_leaves_the_card_in_the_world() -> void:
 func test_holding_the_key_applies_vitality_at_once_updates_the_hearts_and_consumes_the_card() -> void:
 	var player := _enter()
 	_find_and_equip(player, UpgradeCatalog.VITALITY, "UP_V")
-	player.health.current_health = 6
+	player.health.current_health = 4
 	await _hold(player, 1)
 	assert_int(player.upgrades_activated).is_equal(1)
-	assert_int(player.health.max_health).is_equal(12)
-	assert_int(player.health.current_health).is_equal(9)  # 6 + only the 3 new points
-	assert_int(Hud.health_bar.get_child_count()).is_equal(4)  # one more heart
+	assert_int(player.health.max_health).is_equal(7)
+	assert_int(player.health.current_health).is_equal(5)  # 4 + only the 1 new sphere
+	assert_int(Hud.health_bar.get_child_count()).is_equal(3)  # the 7th sphere opens a third (partial) triangle
 	assert_bool(Globals.profile.is_consumed(UpgradeCatalog.VITALITY)).is_true()
 	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_false()  # the slot and the space are free
 	assert_bool(_reload().is_consumed(UpgradeCatalog.VITALITY)).is_true()
@@ -168,7 +176,7 @@ func test_releasing_before_half_a_second_cancels_and_uses_nothing() -> void:
 	for i in HOLD_FRAMES:
 		await get_tree().physics_frame
 	assert_int(player.upgrades_activated).is_equal(0)
-	assert_int(player.health.max_health).is_equal(9)
+	assert_int(player.health.max_health).is_equal(6)
 	assert_bool(Globals.profile.is_found(UpgradeCatalog.VITALITY)).is_true()
 	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 
@@ -216,11 +224,11 @@ func test_a_failed_save_while_using_consumes_nothing_and_the_retry_works() -> vo
 	Globals.profile_store.fail_step = "replace"
 	await _hold(player, 1)
 	Globals.profile_store.fail_step = ""
-	assert_int(player.health.max_health).is_equal(9)
+	assert_int(player.health.max_health).is_equal(6)
 	assert_bool(Globals.profile.is_consumed(UpgradeCatalog.VITALITY)).is_false()
 	assert_bool(player.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 	await _hold(player, 1)
-	assert_int(player.health.max_health).is_equal(12)
+	assert_int(player.health.max_health).is_equal(7)
 
 
 # ---- keep ------------------------------------------------------------------------------------------------------------
@@ -233,12 +241,12 @@ func test_the_benefit_persists_after_death_victory_and_a_new_journey() -> void:
 	Globals.end_run("death")
 	Globals.start_new_run()
 	var next := _enter()
-	assert_int(next.health.max_health).is_equal(12)
-	assert_int(next.health.current_health).is_equal(12)
+	assert_int(next.health.max_health).is_equal(7)
+	assert_int(next.health.current_health).is_equal(7)
 	assert_bool(next.run_cards.owned.has(UpgradeCatalog.VITALITY)).is_false()  # consumed once, not given again
 	Globals.end_run("victory")
 	Globals.start_new_run()
-	assert_int(_enter().health.max_health).is_equal(12)  # after a victory too, and after a reload from disk
+	assert_int(_enter().health.max_health).is_equal(7)  # after a victory too, and after a reload from disk
 	Globals.profile = _reload()
 	Globals.start_new_run()
-	assert_int(_enter().health.max_health).is_equal(12)
+	assert_int(_enter().health.max_health).is_equal(7)

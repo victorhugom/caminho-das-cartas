@@ -254,6 +254,9 @@ func test_the_boss_gate_opens_from_the_permanent_keys_in_a_new_run_and_four_keys
 	Globals.end_run("death")
 	Globals.start_new_run()  # a new run after dying: all five come from the profile
 	assert_int(_keys_in_run()).is_equal(Region.BOSS_GATE_KEYS)
+	for id: StringName in UpgradeCatalog.DEMO_MANA:  # RC12: the obligatory mana cards of the route are in the profile too
+		Globals.profile.find_single_use(id, "test:%s" % id)
+		Globals.profile.consume(id)
 	var region := _region_05()  # ONE real region (each Region instance leaves 2 audio-player orphans in any suite)
 	assert_int(region.gold_keys()).is_equal(Region.BOSS_GATE_KEYS)
 	assert_bool((region.bridges["05_06"] as RegionBridge).locked).is_false()

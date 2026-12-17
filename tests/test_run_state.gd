@@ -50,7 +50,7 @@ func test_a_run_survives_the_transition_between_dungeons() -> void:
 	Globals.run.mana.set_capacity(10.0)
 	Globals.run.mana.current = 10.0
 	assert_bool(a.cast_slot(0)).is_true()  # fire: 4 mana, cooldown 0.90
-	a.health.decrease_health(3)
+	a.health.decrease_health(2)
 	a.ritual.open()  # free draw
 	var options := a.options_key
 	a.ritual.close()
@@ -60,8 +60,8 @@ func test_a_run_survives_the_transition_between_dungeons() -> void:
 	assert_int(Globals.run.id).is_equal(run_id)
 	assert_float(b.mana.current).is_equal(mana)
 	assert_float(b.cooldowns.remaining(&"fire")).is_equal(remaining)
-	assert_int(b.health.current_health).is_equal(6)
-	assert_int(b.health.max_health).is_equal(9)
+	assert_int(b.health.current_health).is_equal(4)  # RC12: 6 spheres - 2
+	assert_int(b.health.max_health).is_equal(6)
 	assert_str(b.options_key).is_equal(options)
 	assert_bool(b.run_cards.draw.free_used).is_true()
 	assert_array(b.loadout.slots).is_equal([&"fire", &"water", &"wind"])
@@ -79,7 +79,7 @@ func test_after_a_transition_the_free_draw_stays_used_and_options_do_not_renew()
 	assert_str(b.options_key).is_equal(options)
 	assert_int(b.draw_id_now).is_equal(draw_id)
 	assert_int(b.ritual.plays).is_equal(0)  # no ritual animation: nothing was drawn
-	assert_int(b.health.current_health).is_equal(9)  # and nothing was paid
+	assert_int(b.health.current_health).is_equal(6)  # and nothing was paid
 
 
 func test_the_lobby_starts_a_new_run_with_full_resources() -> void:
@@ -91,7 +91,7 @@ func test_the_lobby_starts_a_new_run_with_full_resources() -> void:
 	assert_int(Globals.run.id).is_not_equal(old_id)
 	assert_float(lobby.mana.current).is_equal(AbilityTuning.MAX_MANA)
 	assert_bool(lobby.cooldowns.is_ready(&"fire")).is_true()
-	assert_int(lobby.health.current_health).is_equal(9)
+	assert_int(lobby.health.current_health).is_equal(6)
 	assert_bool(Globals.run.build_confirmed).is_false()
 
 
@@ -106,7 +106,7 @@ func test_death_ends_the_run_and_the_next_dungeon_opens_a_fresh_one() -> void:
 	assert_int(Globals.run.id).is_not_equal(old.id)
 	assert_bool(Globals.run.is_active()).is_true()
 	assert_float(b.mana.current).is_equal(AbilityTuning.MAX_MANA)
-	assert_int(b.health.current_health).is_equal(9)
+	assert_int(b.health.current_health).is_equal(6)
 
 
 func test_restarting_through_the_lobby_after_death_resets_everything() -> void:
@@ -135,10 +135,10 @@ func test_ending_a_run_is_idempotent_and_current_run_replaces_it() -> void:
 func test_health_changes_are_remembered_by_the_run() -> void:
 	var a := _enter(DUNGEON_1)
 	a.health.decrease_health(2)
-	assert_int(Globals.run.health_current).is_equal(7)
+	assert_int(Globals.run.health_current).is_equal(4)
 	a.health.increase_health(1)
-	assert_int(Globals.run.health_current).is_equal(8)
-	assert_int(Globals.run.health_max).is_equal(9)
+	assert_int(Globals.run.health_current).is_equal(5)
+	assert_int(Globals.run.health_max).is_equal(6)
 
 
 func test_upgrades_are_kept_and_applied() -> void:
@@ -148,8 +148,8 @@ func test_upgrades_are_kept_and_applied() -> void:
 	var b := _enter(DUNGEON_2)
 	assert_int(Globals.run.upgrades["capacity"]).is_equal(3)
 	assert_int(b.run_cards.capacity).is_equal(15)
-	assert_int(b.health.max_health).is_equal(11)
-	assert_int(Globals.run.health_current).is_equal(11)
+	assert_int(b.health.max_health).is_equal(8)
+	assert_int(Globals.run.health_current).is_equal(8)
 
 
 func test_a_new_run_clears_upgrades_and_the_reserved_extensions() -> void:

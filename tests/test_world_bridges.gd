@@ -7,7 +7,12 @@ var _previous_scene: Node
 var _extra: Array[Node] = []
 
 
+var _saved_profile: PlayerProfile
+
+
 func before_test() -> void:
+	_saved_profile = Globals.profile
+	Globals.profile = PlayerProfile.create_new()  # RC12: the exits depend on the obligatory cards the profile holds
 	_previous_scene = get_tree().current_scene
 	_root = Node2D.new()
 	_root.add_child(Node2D.new())
@@ -24,6 +29,17 @@ func after_test() -> void:
 	get_tree().current_scene = _previous_scene
 	_root.free()
 	Globals.player = null
+	Globals.profile = _saved_profile
+
+
+## RC12: the profile of the player acquired the first `count` demo mana cards (the obligatory route cards of the regions)
+func _with_mana_cards(count: int) -> void:
+	var profile := PlayerProfile.create_new()
+	for i in count:
+		var id: StringName = UpgradeCatalog.DEMO_MANA[i]
+		profile.find_single_use(id, "test:%s" % id)
+		profile.consume(id)
+	Globals.profile = profile
 
 
 func _region(id: String, arrival := "") -> Region:
@@ -123,7 +139,9 @@ func test_arriving_by_a_bridge_puts_the_player_on_the_same_bridge_just_before_it
 
 
 func test_route_bridges_are_open_from_the_start_and_fighting_never_closes_them() -> void:
-	# RC2 (semi-open world): no bridge waits for an encounter to be cleared, and a fight in progress closes nothing
+	# RC2 (semi-open world): no bridge waits for an encounter to be cleared, and a fight in progress closes nothing.
+	# RC12: the only other rule is the obligatory capacity card of the region (tested below): a profile that has all four
+	_with_mana_cards(4)
 	var region := _region("01_despertar")
 	var bridge: RegionBridge = region.bridges["01_02"]
 	assert_bool(region.encounter.definition.ambient).is_true()
@@ -137,7 +155,31 @@ func test_route_bridges_are_open_from_the_start_and_fighting_never_closes_them()
 		assert_bool((way.bridges[bridge_id] as RegionBridge).locked).is_false()
 
 
+## RC12: the main exit of a region with an obligatory mana card stays closed until that card is acquired
+func test_the_main_exit_waits_for_the_obligatory_mana_card_of_the_region() -> void:
+	var expected := {
+		"01_despertar": ["01_02", 1],
+		"03_descoberta": ["03_04", 2],
+		"04_travessia": ["04_05", 3],
+		"05_corrupcao": ["05_06", 4],
+	}
+	for region_id: String in expected:
+		var bridge_id: String = expected[region_id][0]
+		var needed: int = expected[region_id][1]
+		_with_mana_cards(needed - 1)
+		var closed := _region(region_id)
+		assert_bool((closed.bridges[bridge_id] as RegionBridge).locked).is_true()
+		assert_str((closed.bridges[bridge_id] as RegionBridge).lock_hint).is_not_empty()
+		_with_mana_cards(needed)
+		var open := _region(region_id)
+		if bridge_id != Region.BOSS_GATE_BRIDGE:  # the boss gate also wants its keys
+			assert_bool((open.bridges[bridge_id] as RegionBridge).locked).is_false()
+		else:
+			assert_bool(open._mandatory_pending()).is_false()
+
+
 func test_the_way_to_the_boss_is_the_only_gate_and_opens_with_the_five_keys() -> void:
+	_with_mana_cards(4)
 	var region := _region("05_corrupcao")
 	var gate: RegionBridge = region.bridges["05_06"]
 	assert_int(region.gold_keys()).is_equal(0)

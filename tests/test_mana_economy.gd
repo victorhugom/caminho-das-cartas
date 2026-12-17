@@ -77,7 +77,7 @@ func test_a_profile_without_upgrades_starts_with_3_units_and_3_hearts() -> void:
 	assert_float(player.mana.maximum).is_equal(3.0)
 	assert_float(player.mana.current).is_equal(3.0)
 	assert_float(player.mana.hard_cap).is_equal(10.0)
-	assert_int(player.health.max_health).is_equal(9)
+	assert_int(player.health.max_health).is_equal(6)
 	assert_int(ManaOrbs.orb_count(player.mana.maximum)).is_equal(3)
 
 

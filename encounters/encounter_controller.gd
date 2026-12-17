@@ -336,7 +336,7 @@ func claim_reward() -> String:
 	var text := EncounterRewards.grant(
 		player, definition.reward, definition.reward_value, "encounter:%s" % definition.id, world
 	)
-	if text != "":
+	if text != "" and text != EncounterRewards.SAVE_FAILED_TEXT:
 		world.entry(definition.id)["reward_claimed"] = true
 		reward_text = text
 		reward_granted.emit(text)
@@ -352,6 +352,12 @@ func debug_kill_all() -> int:
 			health.apply_damage(float(health.current_health), null)
 			count += 1
 	return count
+
+
+## RC12: the reward exists and was not claimed yet, whether or not the encounter is already cleared (a card
+## placed from the start waits sealed for the clear).
+func reward_available_or_pending() -> bool:
+	return definition.reward != EncounterDefinition.Reward.NONE and not world.is_claimed("encounter:%s" % definition.id)
 
 
 func reward_available() -> bool:

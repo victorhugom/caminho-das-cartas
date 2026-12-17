@@ -8,6 +8,10 @@ extends RefCounted
 ## interrupting an animation can never duplicate or lose an achievement.
 
 const CURRENT_VERSION := 1
+## RC12: the balance rules the derived attributes follow. "m4.1" profiles (base 9 PV, Vitalidade +3) are recomputed
+## under "rc12" (base 6, +1 per life card, 6 life and 4 mana cards in the demo). Only the NUMBERS change: every record
+## of what the player acquired (collection, found, consumed, claimed_spots, keys) is kept untouched.
+const BALANCE_VERSION := "rc12"
 
 enum Result { DONE, ALREADY, INVALID, NOT_FOUND }
 
@@ -20,7 +24,9 @@ const HAND_SLOTS := 3
 var version := CURRENT_VERSION
 ## random id created once; only meant for the future ranking (M7)
 var profile_id := ""
-var balance_version := "m4.1"
+var balance_version := BALANCE_VERSION
+## the balance version the file was written with (!= balance_version when the file is older: a migration happened)
+var loaded_balance_version := BALANCE_VERSION
 ## card id -> copies unlocked (the permanent collection)
 var collection := {}
 ## single-use cards found and not yet consumed
@@ -287,7 +293,8 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 	var profile := PlayerProfile.new()
 	profile.version = int(data["profile_version"])
 	profile.profile_id = str(data.get("profile_id", ""))
-	profile.balance_version = str(data.get("balance_version", "m4.1"))
+	profile.loaded_balance_version = str(data.get("balance_version", "m4.1"))
+	profile.balance_version = BALANCE_VERSION  # re-stamped on the next save: attributes are derived, never stored
 	var raw_collection: Variant = data.get("collection", {})
 	if not raw_collection is Dictionary:
 		return null

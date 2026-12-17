@@ -5,6 +5,9 @@ extends RefCounted
 ## o texto e desenhado a partir da grade do Mapa Mestre V02 e este parser so o le (deterministico).
 ## Cabecalho (antes da linha `---`):  scale: 2 | bridge <char> <id da ponte> (Sprint 09E) | card <char> <card_id>
 ## | heal <char> <n>
+## | upgrade <char> <upgrade id> [mandatory] [sealed] (RC12: a capacity card placed in the world from the start;
+## `mandatory` = on the obligatory route: the main exit of the region stays closed until it is taken; `sealed` =
+## visible but only reachable once the region's encounter is cleared)
 ## | entrance <char> <identidade> [<n da dungeon>] (Sprint 09D: a celula marca o MEIO DA BASE da fachada; com <n> a
 ## entrada abre dungeon_<n>, Sprint 09E) | key <char> <item_id> (chave dourada unica do mundo)
 ## Legenda: espaco = Vazio, `.` piso, `,` trilha de terra, `#` obstaculo (ruina), `s` spawn, `J` inicio,
@@ -30,6 +33,7 @@ var entrances: Dictionary = {}  # char -> identidade de dungeon (DungeonIdentity
 var entrance_hidden: Dictionary = {}  # char -> true: sem fachada nem colisao (D2 da referencia); o acesso fica
 var entrance_dungeons: Dictionary = {}  # char -> cena da dungeon que a entrada abre (Sprint 09E; opcional)
 var keys: Dictionary = {}  # char -> item_id da chave dourada colocada no mundo (Sprint 09E)
+var upgrades: Dictionary = {}  # char -> {"id": id da melhoria, "mandatory": bool, "sealed": bool} (RC12)
 
 
 static func load_file(path: String) -> RegionLayout:
@@ -68,6 +72,12 @@ static func parse(text: String) -> RegionLayout:
 					layout.entrance_dungeons[parts[1]] = "res://levels/dungeons/dungeon_%s.tscn" % parts[3]
 				if parts.size() >= 5 and parts[4] == "hidden":
 					layout.entrance_hidden[parts[1]] = true
+			elif line.begins_with("upgrade "):
+				var parts := line.split(" ", false)
+				if parts.size() >= 3:
+					layout.upgrades[parts[1]] = {
+						"id": parts[2], "mandatory": parts.has("mandatory"), "sealed": parts.has("sealed")
+					}
 			elif line.begins_with("key "):
 				var parts := line.split(" ", false)
 				if parts.size() >= 3:
@@ -104,6 +114,7 @@ func is_floor_char(ch: String) -> bool:
 		or heals.has(ch)
 		or entrances.has(ch)
 		or keys.has(ch)
+		or upgrades.has(ch)
 	)
 
 

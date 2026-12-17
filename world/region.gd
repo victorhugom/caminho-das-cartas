@@ -36,6 +36,10 @@ var boss_encounter: BossEncounter  # Sprint 10: so a regiao com "boss" no WorldM
 var bridges: Dictionary = {}  # id da ponte -> RegionBridge (Sprint 09E: substituem os portais entre regioes)
 var _bridge_plan: Dictionary = {}  # id -> {dir: Vector2i, head: Vector2i}
 var pedestals: Array[RegionPedestal] = []
+## RC12: ids of the capacity cards of this region that sit on the obligatory route (layout `upgrade ... mandatory`): the
+## main exit stays closed until each is acquired, so no legitimate route skips a mana card.
+var mandatory_upgrades: Array[String] = []
+var _reward_pedestal: RegionPedestal  # RC12: the card/upgrade reward of the encounter, placed from the start (sealed)
 var entrances: Array[DungeonEntrance] = []
 var player: Node2D
 var spawn_positions: Array[Vector2] = []
@@ -87,8 +91,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if world != null and not get_tree().paused:
 		world.add_time(region_id, delta)
-		if bridges.has(BOSS_GATE_BRIDGE) and Engine.get_process_frames() % 20 == 0:
-			_apply_locks()  # the keys can change while the player is here (pickups): the gate follows them
+		if (bridges.has(BOSS_GATE_BRIDGE) or not mandatory_upgrades.is_empty()) and Engine.get_process_frames() % 20 == 0:
+			_apply_locks()  # the keys/cards can change while the player is here (pickups): the gates follow them
 
 
 # ---------- camada artistica (RC2) ----------
@@ -533,8 +537,29 @@ func _apply_locks() -> void:
 				node.locked = state != WorldState.Encounter.CLEARED
 			else:
 				node.locked = state == WorldState.Encounter.ACTIVE and encounter.definition.locks_exits
-		elif bridge_id == BOSS_GATE_BRIDGE and info["a"] == region_id:
-			node.locked = gold_keys() < BOSS_GATE_KEYS  # only from the side BEFORE the boss: the boss owns the other side
+		else:
+			# RC12: the obligatory capacity card of this region is on the route: the main exit opens once it is taken
+			var waits_for_card: bool = bool(info["main"]) and info["a"] == region_id and _mandatory_pending()
+			if bridge_id == BOSS_GATE_BRIDGE and info["a"] == region_id:
+				# only from the side BEFORE the boss: the boss owns the other side
+				node.locked = waits_for_card or gold_keys() < BOSS_GATE_KEYS
+				node.lock_hint = (
+					"Há uma carta nesta região que você precisa encontrar"
+					if waits_for_card
+					else "A porta do encontro final pede as 5 chaves"
+				)
+			elif waits_for_card:
+				node.locked = true
+				node.lock_hint = "Há uma carta nesta região que você precisa encontrar"
+			elif bool(info["main"]) and info["a"] == region_id:
+				node.locked = false
+
+
+func _mandatory_pending() -> bool:
+	for id in mandatory_upgrades:
+		if not RegionPedestal.owns(RegionPedestal.Kind.UPGRADE, id):
+			return true
+	return false
 
 
 func gold_keys() -> int:
@@ -561,6 +586,8 @@ func _build_pedestals() -> void:
 		if cells.is_empty():
 			continue
 		var card_id: String = layout.cards[ch]
+		if RegionPedestal.owns(RegionPedestal.Kind.CARD, card_id):
+			continue  # RC12: a card the profile already unlocked never comes back as a discovery (it stays in the collection)
 		var text := "Pegar carta"  # the identity is revealed on collection (the choice shows the back of each card)
 		_add_pedestal(RegionPedestal.Kind.CARD, card_id, "card:%s:%s" % [region_id, card_id], group, text, cells[0])
 	for ch: String in layout.heals:
@@ -568,13 +595,42 @@ func _build_pedestals() -> void:
 		if not cells.is_empty():
 			var key := "heal:%s" % region_id
 			_add_pedestal(RegionPedestal.Kind.HEAL, str(layout.heals[ch]), key, "", "Recuperar", cells[0])
+	for ch: String in layout.upgrades:
+		var cells: Array = layout.cells_of(ch)
+		if cells.is_empty():
+			continue
+		var spec: Dictionary = layout.upgrades[ch]
+		var upgrade_id: String = spec["id"]
+		if bool(spec["mandatory"]):
+			mandatory_upgrades.append(upgrade_id)
+		if RegionPedestal.owns(RegionPedestal.Kind.UPGRADE, upgrade_id):
+			continue  # acquired: not created at all (no frame of reappearance)
+		var upgrade := _add_pedestal(
+			RegionPedestal.Kind.UPGRADE, upgrade_id, upgrade_spot(region_id, upgrade_id), "", "Pegar carta", cells[0],
+			bool(spec["sealed"])
+		)
+		upgrade.name = "Upgrade_%s" % upgrade_id
+
+
+## Stable identity of the world spot of a capacity card (NOT derived from its position): moving the card keeps it.
+static func upgrade_spot(for_region: String, upgrade_id: String) -> String:
+	return "upgrade:%s:%s" % [for_region, upgrade_id]
 
 
 func _add_pedestal(
-	kind: RegionPedestal.Kind, value: String, key: String, group: String, text: String, cell: Vector2i
+	kind: RegionPedestal.Kind,
+	value: String,
+	key: String,
+	group: String,
+	text: String,
+	cell: Vector2i,
+	sealed := false,
+	for_encounter: EncounterController = null
 ) -> RegionPedestal:
 	var node := RegionPedestal.new()
 	node.setup(kind, value, key, group, text, world)
+	node.sealed = sealed
+	node.encounter = for_encounter
 	node.position = cell_to_world(cell)
 	add_child(node)
 	pedestals.append(node)
@@ -609,7 +665,9 @@ func _build_encounter() -> void:
 	encounter.arena_rect = arena_rect
 	encounter.state_changed.connect(func(_s: int) -> void: _apply_locks())
 	encounter.cleared.connect(_on_cleared)
-	if encounter.is_cleared():
+	if _reward_is_card():
+		_place_reward_card()  # RC12: card/upgrade reward = part of the region from the start (sealed until the clear)
+	elif encounter.is_cleared():
 		_spawn_reward_pedestal()  # voltou a regiao ja limpa: nada reaparece; a recompensa pendente continua la
 	elif def.ambient:
 		encounter.start_ambient()  # RC2: povoada desde a chegada, sem gatilho a atravessar
@@ -674,8 +732,30 @@ func _build_trigger() -> void:
 
 func _on_cleared() -> void:
 	_apply_locks()
-	_spawn_reward_pedestal()
+	if _reward_pedestal != null and is_instance_valid(_reward_pedestal):
+		_reward_pedestal.unseal()  # the fight only OPENS the access to the card that was already there
+	elif not _reward_is_card():
+		_spawn_reward_pedestal()
 	encounter_cleared.emit(region_id)
+
+
+## true when the encounter pays a CARD or an UPGRADE: those are placed in the world from the start (RC12), never created
+## when the wave ends. Resource rewards (mana orb, healing) keep appearing on the clear.
+func _reward_is_card() -> bool:
+	var reward := encounter.definition.reward
+	return reward == EncounterDefinition.Reward.CARD or reward == EncounterDefinition.Reward.UPGRADE
+
+
+func _place_reward_card() -> void:
+	var cells: Array = layout.cells_of("R")
+	if cells.is_empty() or not encounter.reward_available_or_pending():
+		return
+	if RegionPedestal.owns(RegionPedestal.Kind.REWARD, "", encounter.definition):
+		return  # already owned: no card is shown and the encounter closes normally (nothing waits for the reward)
+	_reward_pedestal = _add_pedestal(
+		RegionPedestal.Kind.REWARD, "", "encounter:%s" % encounter.definition.id, "", "Pegar carta", cells[0],
+		not encounter.is_cleared(), encounter
+	)
 
 
 func _spawn_reward_pedestal() -> void:

@@ -28,7 +28,7 @@ func _profile_with(found_ids: Array) -> PlayerProfile:
 	return profile
 
 
-func _bound_run(hp := 9) -> Dictionary:
+func _bound_run(hp := 6) -> Dictionary:
 	var run := RunState.new_run([&"basic", &"", &""], [])
 	run.init_stats(PlayerStats.base())
 	var health := auto_free(Health.new()) as Health
@@ -47,25 +47,25 @@ var _profile: PlayerProfile
 # ---- activation transaction -----------------------------------------------------------------------------------------
 
 
-func test_vitality_adds_3_max_hp_and_heals_only_those_3() -> void:
+func test_vitality_adds_1_sphere_and_heals_only_that_one() -> void:
 	_profile = _profile_with([UpgradeCatalog.VITALITY])
 	var parts := _bound_run(5)
 	var run: RunState = parts["run"]
 	run.cards.acquire(UpgradeCatalog.VITALITY)
 	var result := UpgradeActivation.activate(UpgradeCatalog.VITALITY, run, _profile, _save())
 	assert_int(result).is_equal(UpgradeActivation.Result.DONE)
-	assert_int(run.health_max).is_equal(12)
-	assert_int(run.health_current).is_equal(8)  # 5 + the 3 new points, not a full heal
-	assert_int((parts["health"] as Health).max_health).is_equal(12)
-	assert_int((parts["health"] as Health).current_health).is_equal(8)
+	assert_int(run.health_max).is_equal(7)
+	assert_int(run.health_current).is_equal(6)  # 5 + the 1 new sphere, not a full heal
+	assert_int((parts["health"] as Health).max_health).is_equal(7)
+	assert_int((parts["health"] as Health).current_health).is_equal(6)
 
 
 func test_vitality_at_full_health_ends_full_at_the_new_maximum_and_never_above() -> void:
 	_profile = _profile_with([UpgradeCatalog.VITALITY])
-	var parts := _bound_run(9)
+	var parts := _bound_run(6)
 	var run: RunState = parts["run"]
 	UpgradeActivation.activate(UpgradeCatalog.VITALITY, run, _profile, _save())
-	assert_int(run.health_current).is_equal(12)
+	assert_int(run.health_current).is_equal(7)
 	assert_int(run.health_current).is_less_equal(run.health_max)
 
 
@@ -85,7 +85,7 @@ func test_agility_changes_only_the_walk_multiplier() -> void:
 	var run: RunState = _bound_run()["run"]
 	UpgradeActivation.activate(UpgradeCatalog.AGILITY, run, _profile, _save())
 	assert_float(run.speed_multiplier).is_equal_approx(1.05, 0.0001)
-	assert_int(run.health_max).is_equal(9)
+	assert_int(run.health_max).is_equal(6)
 	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA)
 
 
@@ -122,7 +122,7 @@ func test_applying_the_same_derived_stats_twice_grants_nothing_the_second_time()
 	run.apply_profile_stats(PlayerStats.derive(PlayerProfile.from_dict(_profile.to_dict())))
 	assert_int(run.health_current).is_equal(hp)
 	assert_float(run.mana.current).is_equal(mp)
-	assert_int(run.health_max).is_equal(12)
+	assert_int(run.health_max).is_equal(7)
 
 
 func test_an_unknown_or_unfound_card_changes_nothing() -> void:
@@ -132,7 +132,7 @@ func test_an_unknown_or_unfound_card_changes_nothing() -> void:
 	assert_int(UpgradeActivation.activate(UpgradeCatalog.VITALITY, run, _profile, _save())).is_equal(
 		UpgradeActivation.Result.NOT_FOUND
 	)
-	assert_int(run.health_max).is_equal(9)
+	assert_int(run.health_max).is_equal(6)
 	assert_bool(_profile.consumed.is_empty()).is_true()
 
 
@@ -150,7 +150,7 @@ func test_a_failed_save_consumes_nothing_and_grants_nothing() -> void:
 		assert_int(result).is_equal(UpgradeActivation.Result.SAVE_FAILED)
 		assert_dict(_profile.to_dict()).is_equal(before)
 		assert_bool(_profile.is_found(UpgradeCatalog.VITALITY)).is_true()
-		assert_int(run.health_max).is_equal(9)
+		assert_int(run.health_max).is_equal(6)
 		assert_int(run.health_current).is_equal(5)
 		assert_bool(run.cards.owned.has(UpgradeCatalog.VITALITY)).is_true()
 	# and after the failure the very same card can still be used
@@ -167,9 +167,9 @@ func test_the_profile_is_saved_before_the_benefit_is_applied() -> void:
 		seen["consumed_at_save"] = _profile.is_consumed(UpgradeCatalog.VITALITY)  # but the profile already records it
 		return OK
 	UpgradeActivation.activate(UpgradeCatalog.VITALITY, run, _profile, probe)
-	assert_int(seen["max_at_save"]).is_equal(9)
+	assert_int(seen["max_at_save"]).is_equal(6)
 	assert_bool(seen["consumed_at_save"]).is_true()
-	assert_int(run.health_max).is_equal(12)
+	assert_int(run.health_max).is_equal(7)
 
 
 func test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived_from_the_saved_profile() -> void:
@@ -185,21 +185,21 @@ func test_the_benefit_survives_death_victory_and_a_restart_because_it_is_derived
 	next.bind_health(health, PlayerBaseStats.max_health())
 	assert_int(health.max_health).is_equal(12)
 	assert_int(health.current_health).is_equal(12)
-	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 2.0)  # RC11+: two capacity cards
-	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 2.0)
+	assert_float(next.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 4.0)  # RC12: four capacity cards (3 -> 7)
+	assert_float(next.mana.current).is_equal(AbilityTuning.MAX_MANA + 4.0)
 	assert_float(next.speed_multiplier).is_equal_approx(1.05, 0.0001)
 	assert_bool(reloaded.is_found(UpgradeCatalog.VITALITY)).is_false()  # consumed once, for good
 
 
 func test_the_attributes_survive_a_scene_change_without_accumulating() -> void:
 	_profile = _profile_with([UpgradeCatalog.VITALITY, UpgradeCatalog.ARCANE])
-	var run: RunState = _bound_run(9)["run"]
+	var run: RunState = _bound_run(6)["run"]
 	UpgradeActivation.activate(UpgradeCatalog.VITALITY, run, _profile, _save())
 	UpgradeActivation.activate(UpgradeCatalog.ARCANE, run, _profile, _save())
 	for scene in 5:  # five scene loads: a new Player binds the same run each time
 		var health := auto_free(Health.new()) as Health
 		run.bind_health(health, PlayerBaseStats.max_health())
-		assert_int(health.max_health).is_equal(12)
-		assert_int(health.current_health).is_equal(12)
-	assert_int(run.health_max).is_equal(12)
+		assert_int(health.max_health).is_equal(7)
+		assert_int(health.current_health).is_equal(7)
+	assert_int(run.health_max).is_equal(7)
 	assert_float(run.mana.maximum).is_equal(AbilityTuning.MAX_MANA + 1.0)

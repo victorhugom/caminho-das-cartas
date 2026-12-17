@@ -16,7 +16,12 @@ var _previous_scene: Node
 var _extra: Array[Node] = []
 
 
+var _saved_profile: PlayerProfile
+
+
 func before_test() -> void:
+	_saved_profile = Globals.profile
+	Globals.profile = PlayerProfile.create_new()  # RC12: the exits depend on the obligatory cards the profile holds
 	_previous_scene = get_tree().current_scene
 	_root = Node2D.new()
 	_root.add_child(Node2D.new())
@@ -33,6 +38,7 @@ func after_test() -> void:
 	get_tree().current_scene = _previous_scene
 	_root.free()
 	Globals.player = null
+	Globals.profile = _saved_profile
 
 
 func _def(budget: Dictionary, max_alive := 2, extra := {}) -> EncounterDefinition:
@@ -423,7 +429,9 @@ func test_region_01_builds_terrain_player_and_starts_populated_with_the_exit_ope
 	assert_object(region.player).is_not_null()
 	assert_bool(region.player.is_inside_tree()).is_true()
 	var exit_portal: RegionBridge = region.bridges["01_02"]
-	assert_bool(exit_portal.locked).is_false()  # RC2: nothing to clear before moving on
+	# RC2: nothing to CLEAR before moving on. RC12: the exit waits only for the obligatory mana card placed in the region
+	assert_bool(exit_portal.locked).is_true()
+	assert_bool(region._mandatory_pending()).is_true()
 	assert_object(region.get_node_or_null("CombatTrigger")).is_null()  # no trigger to cross: the region is populated
 	assert_bool(region.encounter.ambient).is_true()
 	assert_int(region.encounter.state).is_equal(WorldState.Encounter.ACTIVE)
@@ -439,7 +447,8 @@ func test_a_cleared_region_reentered_has_no_trigger_and_no_enemies() -> void:
 	assert_object(region.get_node_or_null("CombatTrigger")).is_null()
 	assert_int(region.enemies_root.get_child_count()).is_equal(0)
 	assert_bool((region.bridges["02_03"] as RegionBridge).locked).is_false()
-	assert_int(region.pedestals.size()).is_equal(1)  # a recompensa pendente continua la, uma so, sem duplicar
+	# a recompensa pendente continua la, uma so, sem duplicar; RC12: mais a carta de vida (V1) posta na regiao desde o inicio
+	assert_int(region.pedestals.size()).is_equal(2)
 
 
 # ---------- RC2: populacao inicial + ondas, retomada, determinismo ----------

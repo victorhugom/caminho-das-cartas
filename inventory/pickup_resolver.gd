@@ -55,6 +55,9 @@ static func _classify_upgrade(item: InventoryItem, spot: String, run: RunState, 
 		return Outcome.CONFIG_ERROR
 	if is_orb_spot(item, spot, profile):
 		return Outcome.MANA_ORB_FULL if run.mana.current >= run.mana.maximum - 1e-6 else Outcome.MANA_ORB
+	if UpgradeCatalog.applies_on_collect(card):
+		# RC12: applied on collection: it never needs a deck slot, so a full deck cannot refuse it
+		return Outcome.UPGRADE_FOUND
 	return Outcome.NO_ROOM if run.cards.is_full() else Outcome.UPGRADE_FOUND
 
 

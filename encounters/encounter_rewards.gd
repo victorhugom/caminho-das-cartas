@@ -5,6 +5,9 @@ extends RefCounted
 ## cura = Health.increase_health. Nenhuma regra de economia nova. A chave `claim_key` garante UMA entrega por run.
 
 const SUPPORT_IDS: Array[String] = ["xama_t1"]
+## RC12: the text of a reward that could NOT be saved. Nothing was granted and the run claim is released, so the
+## player can try again (the profile never says "acquired" for something that is not on disk).
+const SAVE_FAILED_TEXT := "Nao foi possivel salvar o progresso"
 
 
 ## Devolve o texto mostrado ao jogador ("" = nada entregue, p.ex. ja entregue antes).
@@ -13,7 +16,15 @@ static func grant(
 ) -> String:
 	if kind == EncounterDefinition.Reward.NONE or world == null or not world.claim(claim_key):
 		return ""
-	RunTelemetry.count(&"rewards")
+	var text := _deliver(player, kind, value, claim_key)
+	if text == SAVE_FAILED_TEXT:
+		world.claimed.erase(claim_key)  # recoverable: the same spot can be tried again
+	else:
+		RunTelemetry.count(&"rewards")
+	return text
+
+
+static func _deliver(player: Node, kind: EncounterDefinition.Reward, value: String, claim_key: String) -> String:
 	match kind:
 		EncounterDefinition.Reward.CARD:
 			return _grant_card(player, StringName(value), claim_key)
@@ -43,12 +54,12 @@ static func _grant_upgrade(player: Node, upgrade: StringName, claim_key: String)
 		var run := Globals.current_run()
 		var done := UpgradeActivation.collect(upgrade, claim_key, run, profile, Globals.save_profile)
 		if done != UpgradeActivation.Result.DONE:
-			return "Nao foi possivel salvar o progresso"
-		return "Capacidade de mana +1"
+			return SAVE_FAILED_TEXT
+		return UpgradeCatalog.gain_text(upgrade)
 	CardReward.find_single_use(upgrade, claim_key)
 	if Globals.save_profile() != OK:
 		profile.found.erase(String(upgrade))
-		return "Nao foi possivel salvar o progresso"
+		return SAVE_FAILED_TEXT
 	if player.run_cards != null:
 		player.run_cards.acquire(upgrade)
 	return "Melhoria: %s" % name_text
