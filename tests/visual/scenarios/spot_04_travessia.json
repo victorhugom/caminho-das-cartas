@@ -1,0 +1,45 @@
+{
+  "name": "spot_04_travessia",
+  "description": "RC12: spot(s) de carta de capacidade da regiao 04_travessia vistos no jogo (jogador ao lado do pedestal).",
+  "seed": 9711,
+  "frames": 58,
+  "scene": "res://levels/world/region_04_travessia.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.6"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(944, 1032)"
+    },
+    {
+      "op": "set",
+      "frame": 30,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(1200, 1480)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "spot_arcane_3"
+    },
+    {
+      "frame": 44,
+      "name": "spot_vitality_3"
+    }
+  ]
+}

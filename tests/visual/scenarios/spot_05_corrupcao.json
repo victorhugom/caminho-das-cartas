@@ -1,0 +1,34 @@
+{
+  "name": "spot_05_corrupcao",
+  "description": "RC12: spot(s) de carta de capacidade da regiao 05_corrupcao vistos no jogo (jogador ao lado do pedestal).",
+  "seed": 9711,
+  "frames": 34,
+  "scene": "res://levels/world/region_05_corrupcao.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.6"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(656, 488)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "spot_arcane_4"
+    }
+  ]
+}

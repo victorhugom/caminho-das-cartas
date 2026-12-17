@@ -1,0 +1,34 @@
+{
+  "name": "spot_02_primeiro_contato",
+  "description": "RC12: spot(s) de carta de capacidade da regiao 02_primeiro_contato vistos no jogo (jogador ao lado do pedestal).",
+  "seed": 9711,
+  "frames": 34,
+  "scene": "res://levels/world/region_02_primeiro_contato.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.6"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(400, 1608)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "spot_vitality_1"
+    }
+  ]
+}

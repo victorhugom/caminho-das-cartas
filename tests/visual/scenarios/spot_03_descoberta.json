@@ -1,0 +1,45 @@
+{
+  "name": "spot_03_descoberta",
+  "description": "RC12: spot(s) de carta de capacidade da regiao 03_descoberta vistos no jogo (jogador ao lado do pedestal).",
+  "seed": 9711,
+  "frames": 58,
+  "scene": "res://levels/world/region_03_descoberta.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "1.6"
+    },
+    {
+      "op": "set",
+      "frame": 6,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(1520, 1704)"
+    },
+    {
+      "op": "set",
+      "frame": 30,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(1744, 2088)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 20,
+      "name": "spot_arcane_2"
+    },
+    {
+      "frame": 44,
+      "name": "spot_vitality_2"
+    }
+  ]
+}
