@@ -108,3 +108,13 @@ Três identidades (Castelinho, Alçapão Abissal, Fortaleza Arruinada V02) para 
 
 ## Sprint 09E — pontes, entradas e interiores
 Regiões se ligam por **pontes físicas** (`WorldMap.BRIDGES`, diretiva de layout `bridge <char> <id>`; `RegionBridge`); portais só para dungeons (`entrance <char> <identidade> <n>` → `DungeonEntrance`, `DungeonIdentity.ACCESS`). Chave inicial: `key <char> <item>`. Ponte nova = 2 marcadores + 1 linha na tabela, sem código. Interiores: `DungeonDecor` (receitas por dungeon). Verificação ponta a ponta: `.\tools\playtest.ps1 -Fresh -World -Route`. Relatório: `docs/demo-1.0/v22-integration/sprint-09e-world-closure.md`.
+
+## Cartas de capacidade no cenário (RC12)
+
+Mana (`upg_arcane_*`) e vida (`upg_vitality_*`) são pedestais **fixos** declarados no cabeçalho do layout:
+`upgrade <char> <upgrade_id> [mandatory] [sealed]` (o `<char>` ocupa uma célula de piso no mapa ASCII).
+* `mandatory` (só mana): a ponte principal de saída da região fica trancada (com dica na tela) até a carta ser consumida.
+* `sealed`: o pedestal existe, mas só libera quando o encontro da região é vencido (região D).
+* Identidade persistente = `single_use_id` do catálogo (`consumed`) + spot `upgrade:<região>:<id>` (`claimed_spots`); nunca coordenadas.
+* Quem já possui a aquisição não vê o pedestal (decidido antes de criar o nó). Encontros cuja recompensa é carta pré-posicionam o pedestal selado (`R` no layout); um perfil que já tem a carta termina o encontro normalmente.
+Manifesto atual: `docs/demo-1.0/progression-rc12/relatorio-rc12.md`.

@@ -1,0 +1,11 @@
+﻿MANIFEST | upg_arcane_1 | upgrade:01_despertar:upg_arcane_1 | 01_despertar | stat=mana | cell=(912.0, 2160.0) | pos=(912.0, 2160.0) | mandatory=true | sealed=false | obrigatorio: a ponte principal de saida so abre depois de coletar
+MANIFEST | upg_vitality_1 | upgrade:02_primeiro_contato:upg_vitality_1 | 02_primeiro_contato | stat=vida | cell=(400.0, 1552.0) | pos=(400.0, 1552.0) | mandatory=false | sealed=false | livre
+MANIFEST | upg_arcane_2 | upgrade:03_descoberta:upg_arcane_2 | 03_descoberta | stat=mana | cell=(1520.0, 1648.0) | pos=(1520.0, 1648.0) | mandatory=true | sealed=false | obrigatorio: a ponte principal de saida so abre depois de coletar
+MANIFEST | upg_vitality_2 | upgrade:03_descoberta:upg_vitality_2 | 03_descoberta | stat=vida | cell=(1744.0, 2032.0) | pos=(1744.0, 2032.0) | mandatory=false | sealed=false | livre
+MANIFEST | upg_arcane_3 | upgrade:04_travessia:upg_arcane_3 | 04_travessia | stat=mana | cell=(944.0, 976.0) | pos=(944.0, 976.0) | mandatory=true | sealed=false | obrigatorio: a ponte principal de saida so abre depois de coletar
+MANIFEST | upg_vitality_3 | upgrade:04_travessia:upg_vitality_3 | 04_travessia | stat=vida | cell=(1200.0, 1424.0) | pos=(1200.0, 1424.0) | mandatory=false | sealed=false | livre
+MANIFEST | upg_arcane_4 | upgrade:05_corrupcao:upg_arcane_4 | 05_corrupcao | stat=mana | cell=(656.0, 432.0) | pos=(656.0, 432.0) | mandatory=true | sealed=false | obrigatorio: a ponte principal de saida so abre depois de coletar
+MANIFEST | upg_vitality_4 | upgrade:s_santuario:upg_vitality_4 | s_santuario | stat=vida | cell=(1776.0, 1296.0) | pos=(1776.0, 1296.0) | mandatory=false | sealed=false | livre
+MANIFEST | upg_vitality_5 | upgrade:d_desafio:upg_vitality_5 | d_desafio | stat=vida | cell=(304.0, 1072.0) | pos=(304.0, 1072.0) | mandatory=false | sealed=true | selado: vencer o encontro da regiao
+MANIFEST | upg_vitality_6 | upgrade:x_segredo:upg_vitality_6 | x_segredo | stat=vida | cell=(16.0, 880.0) | pos=(16.0, 880.0) | mandatory=false | sealed=false | livre
+MANIFEST_DONE

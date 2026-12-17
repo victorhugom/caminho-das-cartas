@@ -1,0 +1,46 @@
+{
+  "name": "props_animation_region_04",
+  "description": "RC12: props animados da regiao 04 (plantas de 4 quadros a 5 fps, luz dos braseiros) em 3 instantes (+6 quadros = 1 passo de quadro).",
+  "seed": 9721,
+  "frames": 64,
+  "scene": "res://levels/world/region_04_travessia.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 3,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": "2.0"
+    },
+    {
+      "op": "set",
+      "frame": 4,
+      "node": "Player",
+      "prop": "global_position",
+      "value": "Vector2(823, 1360)"
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "t0"
+    },
+    {
+      "frame": 36,
+      "name": "t1"
+    },
+    {
+      "frame": 42,
+      "name": "t2"
+    },
+    {
+      "frame": 48,
+      "name": "t3"
+    }
+  ]
+}
