@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 ## RC12: progression rebalanced (life 6 -> 12, mana 3 -> 7), one id per acquisition, cards placed in the world from
 ## the start, permanent discoveries, safe migration of older profiles. Logic suites use an isolated profile store; the
 ## region suites build the REAL regions with an isolated in-memory profile.
