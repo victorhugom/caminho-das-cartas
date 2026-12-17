@@ -29,5 +29,7 @@ aura_back = ExtResource("1_rslbx")
 aura_front = ExtResource("2_scd1e")
 aura_offset = Vector2(0, -16)
 light_color = Color(1, 0.6039216, 0.16470589, 1)
+light_energy_scale = 1.8
+light_size_scale = 1.6
 projectile_glow = Color(1, 0.6039216, 0.16470589, 1)
 note = "Provisorio. Um projetil teleguiado (curva limitada 90 graus/s, 3.5 s de vida), 0.4 s de carga com 1 pulso."

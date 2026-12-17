@@ -22,4 +22,6 @@ aura_back = ExtResource("1_j7844")
 aura_front = ExtResource("2_1pyi2")
 aura_offset = Vector2(0, -22)
 light_color = Color(1, 0.2901961, 0.10980392, 1)
+light_energy_scale = 2.4
+light_size_scale = 2.0
 note = "Provisorio. 140% da velocidade, 160% do dano (1.6 PV acumulados), vida 9."

@@ -1,0 +1,83 @@
+{
+  "name": "enemy_tiers_region_05",
+  "description": "RC12: Eye and TriEye tiers 1-3 side by side in the REAL region 05 with the real lighting and the player zoom (2.0): legibility of the tier difference.",
+  "seed": 9701,
+  "frames": 50,
+  "scene": "res://levels/world/region_05_corrupcao.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 2,
+      "node": "Encounter",
+      "prop": "process_mode",
+      "value": "4"
+    },
+    {
+      "op": "clear_enemies",
+      "frame": 3
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "eye_t1",
+      "pos": "Vector2(534, 714)",
+      "name": "E0",
+      "chase": 0
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "melee_t1",
+      "pos": "Vector2(534, 794)",
+      "name": "M0",
+      "chase": 0
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "eye_t2",
+      "pos": "Vector2(624, 714)",
+      "name": "E1",
+      "chase": 0
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "melee_t2",
+      "pos": "Vector2(624, 794)",
+      "name": "M1",
+      "chase": 0
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "eye_t3",
+      "pos": "Vector2(714, 714)",
+      "name": "E2",
+      "chase": 0
+    },
+    {
+      "op": "spawn_enemy",
+      "frame": 5,
+      "id": "melee_t3",
+      "pos": "Vector2(714, 794)",
+      "name": "M2",
+      "chase": 0
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 30,
+      "name": "tiers_idle"
+    },
+    {
+      "frame": 48,
+      "name": "tiers_idle_late"
+    }
+  ]
+}

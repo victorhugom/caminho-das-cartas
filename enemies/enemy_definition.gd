@@ -84,6 +84,10 @@ const FAMILIES: Array[StringName] = [&"eye", &"melee", &"xama"]
 @export var aura_offset := Vector2(0, -18)
 @export_range(0.25, 2.0) var aura_scale := 1.0
 @export var light_color := Color(0.999987, 0.335532, 0.269612)
+## RC12 (readability of the tiers): the enemy's own light grows with the tier so the stronger variants read at the player's
+## zoom under any region tint (the approved Medium aura is only a few sparks per frame). 1.0 = the scene's light (tier 1).
+@export_range(0.5, 4.0) var light_energy_scale := 1.0
+@export_range(0.5, 4.0) var light_size_scale := 1.0
 ## cor do clarao do projetil (so teleguiados)
 @export var projectile_glow := Color(0.868705, 0.310027, 0.660086)
 @export_multiline var note := ""
@@ -112,6 +116,8 @@ func apply(enemy: Node) -> void:
 	var light := enemy.get_node_or_null("PointLight2D") as PointLight2D
 	if light != null:
 		light.color = light_color
+		light.energy *= light_energy_scale  # enemy scripts cache the energy AFTER apply (their telegraph pulses return to it)
+		light.scale *= light_size_scale
 	var melee := enemy.get_node_or_null("MeleeCollisionBox") as MeleeCollisionBox
 	if melee != null and attack_behavior == Attack.MELEE:
 		melee.damage_amount = damage

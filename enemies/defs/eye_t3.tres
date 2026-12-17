@@ -31,5 +31,7 @@ aura_back = ExtResource("1_a6tkb")
 aura_front = ExtResource("2_icw47")
 aura_offset = Vector2(0, -16)
 light_color = Color(1, 0.2901961, 0.10980392, 1)
+light_energy_scale = 2.4
+light_size_scale = 2.0
 projectile_glow = Color(1, 0.2901961, 0.10980392, 1)
 note = "Provisorio. Rajada de 3 teleguiados em leque (44 graus, 0.22 s entre tiros), 0.7 s de carga com 2 pulsos."
