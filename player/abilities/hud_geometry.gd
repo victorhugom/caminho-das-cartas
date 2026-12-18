@@ -42,7 +42,10 @@ const LIFE_OFFSETS: Array[Vector2] = [Vector2(0.0, -6.0), Vector2(-6.0, 5.0), Ve
 ## mana row (only the UNLOCKED units exist) and the ammunition row above the hand
 ## V02: the mana is CENTRED under the three cards (the strip of the bar under the arch) and grows symmetrically
 ## RC5: the mana sits INSIDE the bar, between its upper gold line and the lower ornament line
-const MANA_CENTER := Vector2(320.0, BAR_INNER_CENTER_Y - 1.0)  # one up: clear of the arch's foot diamonds
+const MANA_CENTER := Vector2(164.0, BAR_INNER_CENTER_Y - 1.0)  # one up: clear of the arch's foot diamonds
+## Playtest RC12: the mana moved to the LEFT segment of the bar (cards in the middle, mana left, ammunition right: the
+## balance the director asked for). Its row never reaches the arch (x 240.5): wider rows shrink to this width.
+const MANA_MAX_WIDTH := 124.0
 ## RC11: the key counter moved from the bottom bar to the TOP-LEFT, directly below the life piece (medallion + band),
 ## left-aligned with the portrait. Top-left anchored like the life, so a phone's safe area moves both together.
 const KEYS_CENTER_X := 30.0

@@ -17,17 +17,19 @@ func test_the_bar_is_centred_and_its_arch_crop_matches_the_bar() -> void:
 	assert_float(centre.position.y).is_equal(bar.position.y)  # the crop keeps the full height: same pixels as the base
 
 
-func test_the_mana_row_is_centred_in_the_bar_strip_and_ten_units_fit_between_the_gold_lines_and_the_hand_sides(
+func test_the_mana_row_sits_in_the_left_segment_and_ten_units_fit_between_the_gold_lines_and_the_arch(
 ) -> void:
-	assert_float(HudGeometry.MANA_CENTER.x).is_equal(320.0)
+	assert_float(HudGeometry.MANA_CENTER.x).is_equal(164.0)  # playtest RC12: cards centre, mana left, ammunition right
 	assert_float(HudGeometry.MANA_CENTER.y).is_greater(HudGeometry.BAR_POS.y + 22.0)
 	assert_float(HudGeometry.MANA_CENTER.y).is_less(HudGeometry.BAR_POS.y + 34.0)
 	for view in VIEWS:
 		var s := HudGeometry.scale_for(view)
 		var fit := clampf(HudGeometry.BAR_INNER_H * s / float(UiTokens.ORB), 0.4, 1.0)
+		fit = minf(fit, HudGeometry.MANA_MAX_WIDTH * s / (10.0 * float(UiTokens.ORB) + 9.0 * float(ManaOrbs.GAP)))
 		var width := (10.0 * float(UiTokens.ORB) + 9.0 * float(ManaOrbs.GAP)) * fit / s  # design units
-		assert_float(320.0 - width * 0.5).is_greater_equal(HudGeometry.BAR_POS.x + 12.0)
-		assert_float(320.0 + width * 0.5).is_less_equal(400.0)
+		var cx := HudGeometry.MANA_CENTER.x
+		assert_float(cx - width * 0.5).is_greater_equal(HudGeometry.BAR_POS.x + 12.0)
+		assert_float(cx + width * 0.5).is_less_equal(HudGeometry.BASE_CENTER_POS.x)
 
 
 func test_the_ammunition_sits_in_the_right_segment_of_the_bar() -> void:
@@ -59,7 +61,7 @@ func test_the_lobby_bar_draws_its_own_centre_and_combat_leaves_it_to_the_ability
 	assert_bool(wings.fill_center).is_true()
 
 
-func test_the_mana_row_stays_centred_and_inside_the_bar_from_three_to_ten_units() -> void:
+func test_the_mana_row_stays_inside_the_left_segment_from_three_to_ten_units() -> void:
 	for view in VIEWS:
 		var s := HudGeometry.scale_for(view)
 		var fit := clampf(HudGeometry.BAR_INNER_H * s / float(UiTokens.ORB), 0.4, 1.0)
@@ -67,11 +69,13 @@ func test_the_mana_row_stays_centred_and_inside_the_bar_from_three_to_ten_units(
 		var bar := HudGeometry.rect_to_view(Rect2(HudGeometry.BAR_POS, HudGeometry.BAR_SIZE), view)
 		var previous := 0.0
 		for units in range(3, 11):
-			var width := (float(units) * float(UiTokens.ORB) + float(units - 1) * ManaOrbs.GAP) * fit
-			assert_float(width).is_greater(previous)  # grows with every unlocked unit
+			var raw := float(units) * float(UiTokens.ORB) + float(units - 1) * ManaOrbs.GAP
+			var width := raw * minf(fit, HudGeometry.MANA_MAX_WIDTH * s / raw)
+			assert_float(width).is_greater_equal(previous)  # grows with every unit until it reaches the width of the left segment
 			previous = width
 			assert_float(centre_x - width * 0.5).is_greater(bar.position.x)
-			assert_float(centre_x + width * 0.5).is_less(HudGeometry.ultimate_rect(view).position.x)
+			var arch := HudGeometry.rect_to_view(Rect2(HudGeometry.BASE_CENTER_POS, HudGeometry.BASE_CENTER_SIZE), view)
+			assert_float(centre_x + width * 0.5).is_less_equal(arch.position.x)  # never under the hand's arch
 			assert_float(centre_x - (centre_x - width * 0.5) - (centre_x + width * 0.5 - centre_x)).is_equal_approx(
 				0.0, 0.01
 			)

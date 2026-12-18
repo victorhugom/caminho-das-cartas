@@ -29,6 +29,10 @@ const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 var is_dying = false
 var is_dashing = false
 var is_being_hit = false
+## RC12 playtest: after a hit the player is untouchable for this long (the 0.4 s hit stun + a window to walk or dash away).
+## Without it a melee enemy (a 0.9 s swing that restarts at once) chained hit -> stun -> hit and the player never got a free frame.
+const HIT_GRACE := 0.9
+var hit_grace_left := 0.0
 ## true while the fire cooldown runs (name kept: scenarios and probes read it). It no longer blocks movement.
 var is_atatcking = false
 var is_transforming = false
@@ -311,7 +315,9 @@ func _physics_process(_delta: float) -> void:
 		follow_camera.zoom.x = Globals.camera_zoom
 		follow_camera.zoom.y = Globals.camera_zoom
 
+	hit_grace_left = maxf(hit_grace_left - _delta, 0.0)
 	hurt_box.can_be_hurt = can_take_damage()
+	_blink_while_protected()
 	
 	# the dash cooldown: the ONLY place it is decremented (always, also while hit)
 	if dash_cooldown_timer > 0:
@@ -864,6 +870,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func _on_hit():
 	if is_dying: return
 	is_being_hit = true
+	hit_grace_left = HIT_GRACE
 	animation_player_take_hit.play("hit_" + last_anim_direction)
 	
 func _on_health_empty():
@@ -877,7 +884,16 @@ func recover_life(value: int) -> void:
 	health.increase_health(value)
 
 func can_take_damage():
-	return is_dying == false && health.current_health > 0 && is_dashing == false
+	return is_dying == false && health.current_health > 0 && is_dashing == false && hit_grace_left <= 0.0
+
+
+## Readable feedback of the post-hit protection: the mage blinks until it ends (steady when motion is reduced).
+func _blink_while_protected() -> void:
+	var body := get_node_or_null("LittleMage") as CanvasItem
+	if body == null:
+		return
+	var blinking := hit_grace_left > 0.0 and not is_dying and UiTokens.motion_on()
+	body.modulate.a = (0.45 if int(hit_grace_left * 12.0) % 2 == 0 else 1.0) if blinking else 1.0
 	
 ## A card found while exploring (M3.3): to the reserve; with a full inventory the player must replace one or refuse.
 func acquire_card(id: StringName) -> void:

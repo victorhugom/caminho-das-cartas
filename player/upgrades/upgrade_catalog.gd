@@ -164,10 +164,10 @@ const _FACE := {
 	VITALITY_4: "vitalidade",
 	VITALITY_5: "vitalidade",
 	VITALITY_6: "vitalidade",
-	ARCANE: "expansao_arcana",
-	ARCANE_2: "expansao_arcana",
-	ARCANE_3: "expansao_arcana",
-	ARCANE_4: "expansao_arcana",
+	ARCANE: "mana",
+	ARCANE_2: "mana",
+	ARCANE_3: "mana",
+	ARCANE_4: "mana",
 	AGILITY: "agilidade",
 }
 const FACE_DIR := "res://assets/cards/face_v03/art/"

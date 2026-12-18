@@ -57,9 +57,9 @@ func test_v02_layout_portrait_life_top_left_mana_centred_ammo_right_segment() ->
 		assert_float(portrait.y).is_less(view.y * 0.15)  # top-left corner
 		assert_float(life.x).is_greater(portrait.x)  # life beside the portrait, never over it
 		assert_float(life.y).is_equal_approx(portrait.y, 1.0)
-		# V02 mana: centred under the three cards, ten units still inside the bar and clear of the Ultimate
+		# playtest RC12 mana: the LEFT segment of the bar (cards centre, mana left, ammunition right)
 		var mana_centre := HudGeometry.to_view(HudGeometry.MANA_CENTER, view)
-		assert_float(mana_centre.x).is_equal_approx(view.x * 0.5, 0.5)
+		assert_float(mana_centre.x).is_less(view.x * 0.5 - 40.0 * s)
 		assert_float(mana_centre.y).is_greater(HudGeometry.hand_pose_view(1, HudGeometry.Pose.REST, view)["center"].y)
 		# V02 ammunition: the right segment of the bar, between the arch's foot and the Ultimate
 		var ammo := HudGeometry.ammo_centers(6, view)

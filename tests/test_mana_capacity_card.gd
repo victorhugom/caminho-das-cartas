@@ -165,12 +165,14 @@ func test_the_region_01_reward_is_the_capacity_card_and_shows_it_as_a_mana_card(
 	for ch: String in layout.upgrades:
 		placed.append(layout.upgrades[ch]["id"])
 	assert_array(placed).contains_exactly([String(UpgradeCatalog.ARCANE)])
-	var view := CardDropView.attach(self, Vector2.ZERO, true)
-	assert_object(view.get_node_or_null("Back/ManaMark")).is_not_null()
-	var plain := CardDropView.attach(self, Vector2.ZERO)
-	assert_object(plain.get_node_or_null("Back/ManaMark")).is_null()
-	view.free()
-	plain.free()
+	# playtest RC12: a mana card in the world is anonymous like any other card (no orb over the back)
+	var pedestal := RegionPedestal.new()
+	pedestal.setup(RegionPedestal.Kind.UPGRADE, "upg_arcane_1", "upgrade:test:a", "", "Carta", Globals.current_run().world)
+	add_child(pedestal)
+	await get_tree().process_frame
+	assert_object(pedestal.drop_view).is_not_null()
+	assert_object(pedestal.drop_view.get_node_or_null("Back/ManaMark")).is_null()
+	pedestal.free()
 
 
 func test_the_encounter_reward_applies_the_capacity_and_says_so() -> void:

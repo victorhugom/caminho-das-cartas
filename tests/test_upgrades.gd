@@ -50,7 +50,7 @@ func test_every_upgrade_has_its_v03_face_and_none_is_marked_as_a_placeholder() -
 		assert_vector(face.get_size()).is_equal(Vector2(76, 76))
 		assert_str(AbilityTuning.get_def(id).description).not_contains("provisória")
 	assert_str(AbilityTuning.get_def(UpgradeCatalog.VITALITY).face_art.resource_path).contains("vitalidade")
-	assert_str(AbilityTuning.get_def(UpgradeCatalog.ARCANE).face_art.resource_path).contains("expansao_arcana")
+	assert_str(AbilityTuning.get_def(UpgradeCatalog.ARCANE).face_art.resource_path).contains("/mana.png")
 	assert_str(AbilityTuning.get_def(UpgradeCatalog.AGILITY).face_art.resource_path).contains("agilidade")
 	assert_str(AbilityTuning.get_def(UpgradeCatalog.VITALITY).card_icon.resource_path).contains("hpicon")
 

@@ -85,6 +85,8 @@ var _pivot: Node2D
 var _glyph: _CardGlyph
 ## what the orbiting card currently shows (card art, orbital key, rarity): a change plays the swap
 var _look: Array = []
+## the def whose art `_look` describes: lets _process repair a glyph that a killed swap tween left stale
+var _def: AbilityDef
 var _muzzle: Marker2D
 var _sparks_anchor: Node2D
 ## how far _update_depth has moved position.y away from where the node was put (and the y it left it at)
@@ -156,8 +158,21 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	_heal_stale_glyph()
 	_capture_shown()
 	_apply(_current_direction())
+
+
+## Playtest RC12: the orbit card must ALWAYS show the active card. The swap draws the new art from a tween callback; if that
+## tween never finishes (killed mid-swap, bound to a paused node) the art stayed on the previous card while `card_id`
+## already named the new one. With no swap running, a glyph that differs from the active card is redrawn at once.
+func _heal_stale_glyph() -> void:
+	if _glyph == null or _def == null or _glyph.shown == _def:
+		return
+	if _swap_tween != null and _swap_tween.is_valid():
+		return
+	_glyph.show_def(_def)
+	_glyph.scale = Vector2.ONE
 
 
 # ---- public API -------------------------------------------------------------------------------------------------
@@ -466,6 +481,8 @@ class _CardGlyph:
 	var layers: Array[Texture2D] = []
 	var aura: Texture2D
 	var aura_tint := Color.WHITE
+	## the def whose art is drawn now (CardAim compares it with the active card)
+	var shown: AbilityDef
 	var _clock := 0.0
 
 	func _init() -> void:
@@ -473,6 +490,7 @@ class _CardGlyph:
 
 	## Shows the orbital art of `def` (layers empty = the old glyph made of the original card art).
 	func show_def(def: AbilityDef) -> void:
+		shown = def
 		art = def.card_art
 		icon = def.card_icon
 		layers = OrbitalArt.layers(OrbitalArt.key_for(def), def.rarity)
@@ -519,6 +537,7 @@ func set_card(def: AbilityDef, animate := true) -> void:
 	var look := [def.card_art, OrbitalArt.key_for(def), def.rarity]
 	var changed := _look != look
 	_look = look
+	_def = def
 	card_id = def.id
 	element = def.element
 	if not changed:

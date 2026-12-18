@@ -164,7 +164,7 @@ func _sync_marker() -> void:
 	_mana_sprite.visible = _is_mana_reward()
 	if _is_card_reward():
 		if drop_view == null:
-			drop_view = CardDropView.attach(self, MARKER_POSITION, _is_mana_upgrade_reward())
+			drop_view = CardDropView.attach(self, MARKER_POSITION)  # playtest RC12: every drop is an anonymous card, mana cards too
 	elif drop_view != null:
 		# Remove ja da arvore para uma troca no mesmo quadro nao sobrepor dois marcadores.
 		remove_child(drop_view)
