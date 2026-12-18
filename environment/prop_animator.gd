@@ -35,6 +35,18 @@ func add_hframes(sprite: Sprite2D, frame_count: int, phase: float, fps := FPS) -
 	_show(_sprites[_sprites.size() - 1], int(floorf(phase)) % frame_count)
 
 
+## A sprite with ONE drawing: `frames` are the textures of PropFrames (cycle of 4, frame 0 = the original look).
+func add_textures(sprite: Sprite2D, frames: Array[Texture2D], phase: float, fps: float) -> void:
+	if frames.is_empty():
+		return
+	var entry := {
+		"node": sprite, "textures": frames, "phase": phase, "fps": fps, "index": -1, "active": true,
+		"rest_texture": sprite.texture, "rest_region": sprite.region_enabled, "rest_rect": sprite.region_rect
+	}
+	_sprites.append(entry)
+	_show(entry, int(floorf(phase)) % frames.size())
+
+
 func add_flicker(light: PointLight2D, phase: float) -> void:
 	_lights.append({"node": light, "base": light.energy, "phase": phase, "active": true})
 
@@ -60,7 +72,7 @@ func step() -> void:
 	for entry in _sprites:
 		if not entry["active"] or not is_instance_valid(entry["node"]):
 			continue
-		var count: int = (entry["rects"] as Array).size() if entry.has("rects") else int(entry["frames"])
+		var count := _count_of(entry)
 		# the epsilon keeps 0.2 s x 5 fps a whole frame despite float rounding
 		var position := _clock * float(entry["fps"]) + float(entry["phase"]) + 0.0001
 		var index := int(floorf(position)) % count
@@ -81,17 +93,35 @@ func advance(seconds: float) -> void:  # tests: moves the clock without waiting 
 func _show(entry: Dictionary, index: int) -> void:
 	entry["index"] = index
 	var node := entry["node"] as Sprite2D
-	if entry.has("rects"):
+	if entry.has("textures"):
+		# the frames are cut from the sprite's own region: the cropped texture replaces texture + region together
+		node.region_enabled = false
+		node.texture = (entry["textures"] as Array)[index]
+	elif entry.has("rects"):
 		node.region_rect = (entry["rects"] as Array)[index]
 	else:
 		node.frame = index
+
+
+func _count_of(entry: Dictionary) -> int:
+	if entry.has("textures"):
+		return (entry["textures"] as Array).size()
+	return (entry["rects"] as Array).size() if entry.has("rects") else int(entry["frames"])
 
 
 ## Reduced motion: every prop at rest on its own start frame and its base light.
 func _rest() -> void:
 	for entry in _sprites:
 		if is_instance_valid(entry["node"]):
-			var count: int = (entry["rects"] as Array).size() if entry.has("rects") else int(entry["frames"])
+			if entry.has("textures"):
+				# reduced motion: the untouched original sprite (texture and region as they were built)
+				var sprite := entry["node"] as Sprite2D
+				sprite.texture = entry["rest_texture"]
+				sprite.region_enabled = entry["rest_region"]
+				sprite.region_rect = entry["rest_rect"]
+				entry["index"] = -1
+				continue
+			var count := _count_of(entry)
 			var index := int(floorf(float(entry["phase"]))) % count
 			if index != int(entry["index"]):
 				_show(entry, index)

@@ -146,7 +146,16 @@ func test_the_composition_of_every_region_animates_its_plants_and_braziers_witho
 		var region := _region(id)
 		var composition := region.composition
 		assert_object(composition).is_not_null()
-		assert_int(composition.animator.animated_count()).is_equal(plants.size() + lights.size())
+		# plants with frames + braziers' light + (playtest RC12) every single-drawing prop that gets generated frames
+		var singles := objects.filter(
+			func(o: Dictionary) -> bool:
+				var file := str(o["tex"]).get_file()
+				return (
+					not o.has("anim")
+					and (o.has("light") or file in ["tocha.png", "flor_grande.png", "vegetation.png"] or file.begins_with("arvore_"))
+				)
+		)
+		assert_int(composition.animator.animated_count()).is_equal(plants.size() + lights.size() + singles.size())
 		animated_total += composition.animator.animated_count()
 		# nothing is duplicated: one root, one sprite per object; one light per brazier; one body per blocking object
 		assert_int(composition.count).is_equal(objects.size())
@@ -168,7 +177,10 @@ func test_the_composition_of_every_region_animates_its_plants_and_braziers_witho
 func test_the_plants_move_in_the_running_region_and_keep_their_pivot_position_and_order() -> void:
 	var region := _region("03_descoberta")
 	var composition := region.composition
-	var animated: Array[Dictionary] = composition.animator._sprites
+	var animated: Array[Dictionary] = []
+	for entry: Dictionary in composition.animator._sprites:
+		if entry.has("rects"):  # the plants cut from a sheet (the generated single-drawing frames have their own tests)
+			animated.append(entry)
 	assert_int(animated.size()).is_greater(3)
 	var starts := {}
 	var before: Array[Vector2] = []

@@ -91,5 +91,29 @@ func _add_object(entry: Dictionary) -> void:
 			frames.append(Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])))
 		var phase := float(entry["anim"].get("phase", 0)) + float(count) * 1.7  # not every plant in step
 		animator.add_region_frames(sprite, frames, phase)
+	elif not entry.has("anim"):
+		_animate_single_drawing(entry, sprite, texture)
 	add_child(root)
 	count += 1
+
+
+## Playtest RC12: props with ONE drawing move too, with frames made from their own pixels (PropFrames): the braziers'
+## flame, the flowers, the bushes and the tree crowns. Statues, portals and ritual circles stay still.
+func _animate_single_drawing(entry: Dictionary, sprite: Sprite2D, texture: Texture2D) -> void:
+	var file := str(entry["tex"]).get_file()
+	var kind := -1
+	var fps := 3.0
+	if entry.has("light") or file == "tocha.png":
+		kind = PropFrames.Kind.FLAME
+		fps = 8.0
+	elif file == "flor_grande.png" or file == "vegetation.png":
+		kind = PropFrames.Kind.PLANT
+	elif file.begins_with("arvore_"):
+		kind = PropFrames.Kind.CROWN
+		fps = 2.0
+	if kind < 0:
+		return
+	var rect := sprite.region_rect if sprite.region_enabled else Rect2()
+	var frames := PropFrames.build(texture, rect, kind)
+	var phase := float(count) * 1.3
+	animator.add_textures(sprite, frames, phase, fps)

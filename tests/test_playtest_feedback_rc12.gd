@@ -94,3 +94,41 @@ func test_the_mana_is_left_of_the_cards_and_the_ammunition_right_of_them() -> vo
 		var hand_right: float = HudGeometry.hand_pose_view(2, HudGeometry.Pose.REST, view)["center"].x
 		assert_float(mana).is_less(hand_left)
 		assert_float(ammo).is_greater(hand_right)
+
+
+func test_a_single_drawing_prop_gets_frames_that_keep_its_foot_and_size() -> void:
+	var tocha := load("res://assets/dungeons/fortaleza/props/tocha.png") as Texture2D
+	var frames := PropFrames.build(tocha, Rect2(), PropFrames.Kind.FLAME)
+	assert_int(frames.size()).is_equal(PropFrames.COUNT)
+	var original := tocha.get_image()
+	original.convert(Image.FORMAT_RGBA8)
+	var moved := 0
+	for k in range(1, frames.size()):
+		var image := frames[k].get_image()
+		assert_int(image.get_width()).is_equal(original.get_width())
+		assert_int(image.get_height()).is_equal(original.get_height())
+		# the lower half (bowl, stem, base) is pixel-identical: foot, collision and Y order cannot change
+		for y in range(original.get_height() * 3 / 4, original.get_height()):
+			for x in original.get_width():
+				assert_bool(image.get_pixel(x, y) == original.get_pixel(x, y)).is_true()
+		if image.get_data() != original.get_data():
+			moved += 1
+	assert_int(moved).is_equal(frames.size() - 1)  # every other frame really differs from the original drawing
+
+
+func test_the_animator_cycles_the_flame_frames_and_reduced_motion_restores_the_original() -> void:
+	var tocha := load("res://assets/dungeons/fortaleza/props/tocha.png") as Texture2D
+	var sprite := Sprite2D.new()
+	sprite.texture = tocha
+	var animator := PropAnimator.new()
+	add_child(animator)
+	add_child(sprite)
+	animator.add_textures(sprite, PropFrames.build(tocha, Rect2(), PropFrames.Kind.FLAME), 0.0, 8.0)
+	var seen := {}
+	for i in 8:
+		animator.advance(0.125)
+		animator.step()
+		seen[sprite.texture.get_rid()] = true
+	assert_int(seen.size()).is_greater(1)
+	animator.free()
+	sprite.free()
