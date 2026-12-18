@@ -502,3 +502,99 @@ func test_the_obligatory_mana_card_opens_the_way_when_it_is_taken() -> void:
 	region._apply_locks()
 	assert_bool(bridge.locked).is_false()
 	assert_float(Globals.current_run().mana.maximum).is_equal(4.0)
+
+
+# ---- closing round: bridges, failed writes and the migration seen from the persistent record -------------------------
+
+
+## The four obligatory mana cards (regions 01, 03, 04, 05): collect it for real, see the benefit and the save, die,
+## start another journey from the file, and find neither the card nor a closed bridge (the boss gate still wants its keys).
+func test_each_obligatory_mana_card_keeps_its_bridge_open_after_death_and_a_new_journey() -> void:
+	var route := [
+		["01_despertar", "01_02", 0],
+		["03_descoberta", "03_04", 1],
+		["04_travessia", "04_05", 2],
+		["05_corrupcao", "05_06", 3],
+	]
+	for entry: Array in route:
+		var region_id: String = entry[0]
+		var bridge_id: String = entry[1]
+		var held: int = entry[2]
+		var card: StringName = UpgradeCatalog.DEMO_MANA[held]
+		_profile = PlayerProfile.create_new(11)
+		Globals.profile = _profile
+		for i in held:
+			_profile.find_single_use(UpgradeCatalog.DEMO_MANA[i], "test:%d" % i)
+			_profile.consume(UpgradeCatalog.DEMO_MANA[i])
+		_store.save(_profile)
+		var first := _region(region_id)
+		var closed_bridge: RegionBridge = first.bridges[bridge_id]
+		assert_bool(closed_bridge.locked).override_failure_message("%s starts closed" % bridge_id).is_true()
+		var pedestal: RegionPedestal = _upgrade_nodes(first).filter(func(p: RegionPedestal) -> bool: return p.value == String(card))[0]
+		pedestal._on_interact(first.player)
+		first._apply_locks()
+		assert_float(Globals.current_run().mana.maximum).is_equal(4.0 + held)  # the benefit, once
+		assert_bool(first._mandatory_pending()).is_false()
+		var on_disk := ProfileStore.new(DIR + "/profile.json").load_profile()
+		assert_bool(on_disk.is_consumed(card)).is_true()  # the save
+		Globals.end_run("death")  # dying costs nothing that was acquired
+		_profile = on_disk  # a new journey starts from the file
+		Globals.profile = on_disk
+		var second := _region(region_id)  # a fresh run: the encounter is back to READY, the card is not
+		assert_int(_upgrade_nodes(second).filter(func(p: RegionPedestal) -> bool: return p.value == String(card)).size()).is_equal(0)
+		assert_bool(second._mandatory_pending()).is_false()
+		assert_float(Globals.current_run().mana.maximum).is_equal(4.0 + held)
+		var again: RegionBridge = second.bridges[bridge_id]
+		if bridge_id == Region.BOSS_GATE_BRIDGE:  # the independent requirement stays: the five keys
+			assert_bool(again.locked).is_true()
+			var inventory := second.player.get_node("Inventory") as Inventory
+			for k in Region.BOSS_GATE_KEYS:
+				var key := InventoryItem.new()
+				key.item_type = Enums.ITEM_TYPE.Key_Gold
+				key.display_name = "Chave"
+				key.item_id = "TEST_KEY_%d_%d" % [held, k]
+				inventory.add_item(key)
+			second._apply_locks()
+		assert_bool(again.locked).override_failure_message("%s opens for good" % bridge_id).is_false()
+
+
+## A failed write on the REAL pedestal: nothing is granted, the pedestal stays usable, the retry pays exactly once and
+## the file (closed and reopened) holds one acquisition, one capacity point and one claimed spot.
+func test_a_failed_write_on_the_pedestal_then_a_recovered_one_leaves_exactly_one_acquisition() -> void:
+	_store.save(PlayerProfile.create_new(11))
+	var region := _region("02_primeiro_contato")
+	var pedestal := _upgrade_nodes(region)[0]
+	var run := Globals.current_run()
+	var before := run.health_max
+	_store.fail_step = "replace"
+	pedestal._on_interact(region.player)
+	_store.fail_step = ""
+	assert_bool(_profile.is_consumed(UpgradeCatalog.VITALITY)).is_false()
+	assert_int(run.health_max).is_equal(before)
+	assert_bool(is_instance_valid(pedestal) and pedestal.is_inside_tree()).is_true()  # still there, still usable
+	pedestal._on_interact(region.player)  # recovered
+	pedestal._on_interact(region.player)  # and a repeat in the same frame
+	assert_int(run.health_max).is_equal(before + 1)
+	var reopened := ProfileStore.new(DIR + "/profile.json").load_profile()
+	assert_array(reopened.consumed).is_equal(["upg_vitality_1"])
+	assert_int(PlayerStats.derive(reopened).max_health).is_equal(7)
+	var spot := Region.upgrade_spot("02_primeiro_contato", "upg_vitality_1")
+	assert_int(reopened.claimed_spots.count(spot)).is_equal(1)
+
+
+## Loading the same older save again and again, saving in between, never applies the migration twice.
+func test_loading_the_same_older_save_again_does_not_migrate_it_a_second_time() -> void:
+	var first := PlayerProfile.from_dict(_old_save())
+	assert_int(PlayerStats.derive(first).max_health).is_equal(7)
+	_store.save(first)
+	var second := _store.load_profile()
+	_store.save(second)
+	var third := _store.load_profile()
+	for reloaded: PlayerProfile in [second, third]:
+		assert_array(reloaded.consumed).is_equal(first.consumed)
+		assert_array(reloaded.claimed_spots).is_equal(first.claimed_spots)
+		assert_array(reloaded.keys).is_equal(first.keys)
+		assert_int(PlayerStats.derive(reloaded).max_health).is_equal(7)
+		assert_float(PlayerStats.derive(reloaded).max_mana).is_equal(4.0)
+		assert_str(reloaded.balance_version).is_equal(PlayerProfile.BALANCE_VERSION)
+	assert_str(second.loaded_balance_version).is_equal(PlayerProfile.BALANCE_VERSION)
