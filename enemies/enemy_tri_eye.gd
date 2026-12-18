@@ -59,8 +59,14 @@ func can_update_char() -> bool:
 		
 	return true
 
+## RC12 playtest 2: after a swing the Porradeirinho recovers before it can swing again, so a player who slid out of the
+## first hit has time to dodge or walk away (the swing used to restart the instant the previous one ended).
+const ATTACK_RECOVERY := 0.7
+var _recover_left := 0.0
+
+
 func _physics_process(_delta: float) -> void:
-	
+	_recover_left = maxf(_recover_left - _delta, 0.0)
 	if target == null:
 		target = Globals.player
 	
@@ -81,7 +87,10 @@ func _physics_process(_delta: float) -> void:
 		direction = "left"
 	
 	if global_position.distance_to(target.global_position) <= 24:
-		attack() #run first attack as soon is close
+		if _recover_left > 0.0:
+			animation_player.play("idle_" + direction)  # recovering from the swing
+		else:
+			attack() #run first attack as soon is close
 	else:
 		#too far from player, keep walking
 		move_and_slide()  # ONE slide per physics frame (M4.1: it used to be called twice)
@@ -127,6 +136,8 @@ func _on_health_empty():
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "death":
 		queue_free()
+	elif anim_name.begins_with("attack"):
+		_recover_left = ATTACK_RECOVERY
 
 func attack() -> void:
 	
@@ -135,7 +146,10 @@ func attack() -> void:
 	
 	if global_position.distance_to(target.global_position) > 24:
 		return
-		
+
+	if _recover_left > 0.0:
+		return  # still recovering from the last swing
+
 	if animation_player.current_animation.begins_with("attack"):
 		return
 		

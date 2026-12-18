@@ -22,6 +22,16 @@ const AIM_RADIUS := 78.0  # drag distance of the aim stick that means "full stre
 const HAND_HALF_WIDTH := 150.0
 ## fraction of the safe height, from the top, where the two stick zones begin
 const ZONE_TOP := 0.30
+## Default centre of every control as a fraction of the safe area (x, y), measured on the director's tablet layout.
+const DEFAULT_AT := {
+	"move": Vector2(0.104, 0.789),
+	"aim": Vector2(0.869, 0.800),
+	"action": Vector2(0.8185, 0.948),
+	"ultimate": Vector2(0.9445, 0.675),
+	"dodge": Vector2(0.951, 0.928),
+	"interact": Vector2(0.971, 0.786),
+	"inventory": Vector2(0.9575, 0.068),
+}
 
 
 ## Safe-area insets (left, top, right, bottom) in viewport units. `safe` and `screen` are in physical pixels
@@ -43,7 +53,6 @@ static func insets(safe: Rect2i, screen: Vector2i, view: Vector2) -> Vector4:
 ## hand_keepout (Rect2, the strip of the card fan).
 static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO, prefs: TouchLayoutPrefs = null) -> Dictionary:
 	var area := Rect2(inset.x, inset.y, view.x - inset.x - inset.z, view.y - inset.y - inset.w)
-	var bottom := area.end.y - MARGIN
 	var out := {"area": area}
 	var centre_x := area.position.x + area.size.x * 0.5
 	var keep_half := minf(HAND_HALF_WIDTH, area.size.x * 0.17)
@@ -52,18 +61,21 @@ static func compute(view: Vector2, inset: Vector4 = Vector4.ZERO, prefs: TouchLa
 	var zone_h := area.end.y - zone_top
 	out["move_zone"] = Rect2(area.position.x, zone_top, centre_x - keep_half - area.position.x, zone_h)
 	out["aim_zone"] = Rect2(centre_x + keep_half, zone_top, area.end.x - centre_x - keep_half, zone_h)
-	var rest_y := bottom - STICK_RADIUS - 56.0
-	out["move_home"] = Vector2(area.position.x + MARGIN + STICK_RADIUS + 24.0, rest_y)
-	var aim_home := Vector2(area.end.x - MARGIN - AIM_RADIUS - 24.0, rest_y)
+	# Playtest RC12: the default is the arrangement the director set on the Galaxy Tab S9 FE (the layout editor's screen):
+	# each control sits at a FRACTION of the safe area, so it keeps the same relative place on every screen. Sizes are the
+	# factory ones. Everything stays editable (TouchLayoutPrefs) and "Restaurar padrão" returns here.
+	out["move_home"] = _at(area, DEFAULT_AT["move"], STICK_RADIUS)
+	var aim_home := _at(area, DEFAULT_AT["aim"], AIM_RADIUS)
 	out["aim_home"] = aim_home
-	# the buttons form an arc on the thumb side of the aim stick (never over it, never over the hand)
-	out["action"] = _circle(aim_home + Vector2(-AIM_RADIUS - 62.0, 26.0), ACTION_RADIUS)
-	out["ultimate"] = _circle(aim_home + Vector2(-34.0, -AIM_RADIUS - 62.0), ULTIMATE_RADIUS)
-	out["dodge"] = _circle(aim_home + Vector2(-AIM_RADIUS - 96.0, -64.0), BUTTON_RADIUS)
-	out["interact"] = _circle(aim_home + Vector2(-AIM_RADIUS - 160.0, 62.0), BUTTON_RADIUS)
-	out["inventory"] = Rect2(
-		area.end.x - MARGIN - BUTTON_RADIUS * 2.0, area.position.y + MARGIN, BUTTON_RADIUS * 2.0, BUTTON_RADIUS * 2.0
-	)
+	# on a screen whose ratio differs from the tablet's, a button may land on the aim stick: it slides out along the line
+	for key in ["action", "ultimate", "dodge", "interact"]:
+		var r := {"action": ACTION_RADIUS, "ultimate": ULTIMATE_RADIUS}.get(key, BUTTON_RADIUS) as float
+		var centre := _at(area, DEFAULT_AT[key], r)
+		var gap := centre.distance_to(aim_home)
+		if gap < AIM_RADIUS + r + 2.0:
+			centre = _ring_point(area, aim_home, AIM_RADIUS + r + 2.0, centre, r)
+		out[key] = _circle(centre, r)
+	out["inventory"] = _circle(_at(area, DEFAULT_AT["inventory"], BUTTON_RADIUS), BUTTON_RADIUS)
 	out["move_radius"] = STICK_RADIUS
 	out["aim_radius"] = AIM_RADIUS
 	if prefs != null and not prefs.is_default():
@@ -146,6 +158,28 @@ static func _assign_zones(layout: Dictionary) -> void:
 		aim_zone = b if first_is_move else a
 	layout["move_zone"] = move_zone
 	layout["aim_zone"] = aim_zone
+
+
+## The point of the circle (centre `around`, radius `ring`) that is nearest to `want` and lets a control of radius `r`
+## stay inside `area`.
+static func _ring_point(area: Rect2, around: Vector2, ring: float, want: Vector2, r: float) -> Vector2:
+	var best := clamp_centre(area, want, r)
+	var best_d := INF
+	var base := (want - around).angle()
+	for i in 72:
+		var angle := base + TAU * float(i) / 72.0
+		var p := around + Vector2.RIGHT.rotated(angle) * ring
+		if clamp_centre(area, p, r).distance_to(p) > 0.5:
+			continue  # would leave the safe area
+		var d := p.distance_to(want)
+		if d < best_d:
+			best_d = d
+			best = p
+	return clamp_centre(area, best, r)
+
+
+static func _at(area: Rect2, fraction: Vector2, radius: float) -> Vector2:
+	return clamp_centre(area, area.position + fraction * area.size, radius)
 
 
 static func _circle(center: Vector2, radius: float) -> Rect2:

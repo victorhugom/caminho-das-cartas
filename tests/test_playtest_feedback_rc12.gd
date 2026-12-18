@@ -132,3 +132,43 @@ func test_the_animator_cycles_the_flame_frames_and_reduced_motion_restores_the_o
 	assert_int(seen.size()).is_greater(1)
 	animator.free()
 	sprite.free()
+
+
+func test_a_hit_shoves_the_player_away_and_the_stun_is_short() -> void:
+	var player := _player()
+	var attacker := Node2D.new()
+	_holder.add_child(attacker)
+	attacker.global_position = player.global_position + Vector2(-20, 0)  # the enemy is on the left
+	player.hurt_box.can_be_hurt = true
+	player.hurt_box.take_hit(1.0, attacker)
+	assert_bool(player.is_being_hit).is_true()
+	assert_float(player.knock_velocity.x).is_greater(100.0)  # shoved to the right, away from the attacker
+	var start_x := player.global_position.x
+	for i in 6:
+		player._physics_process(0.05)
+	assert_bool(player.is_being_hit).is_false()  # the stun ended long before the 0.4 s hit animation
+	assert_float(player.global_position.x - start_x).is_greater(15.0)  # it slid out of the 24 px melee reach
+
+
+func test_the_dodge_cancels_the_hit_stun() -> void:
+	var player := _player()
+	player.hurt_box.can_be_hurt = true
+	player.hurt_box.take_hit(1.0, null)
+	assert_bool(player.is_being_hit).is_true()
+	player.dash_cooldown_timer = 0.0
+	player.dash()
+	assert_bool(player.is_being_hit).is_false()
+	assert_bool(player.is_dashing).is_true()
+
+
+func test_the_tablet_default_puts_each_touch_control_where_the_director_placed_it() -> void:
+	var view := Vector2(1152.0, 720.0)  # the tablet's 16:10
+	var layout := TouchLayout.compute(view)
+	var s := view.x / 2000.0  # his screenshot is 2000 px wide
+	assert_vector(layout["move_home"]).is_equal_approx(Vector2(208.0, 986.0) * s, Vector2(6.0, 6.0))
+	assert_vector(layout["aim_home"]).is_equal_approx(Vector2(1738.0, 1000.0) * s, Vector2(6.0, 6.0))
+	assert_vector((layout["inventory"] as Rect2).get_center()).is_equal_approx(Vector2(1915.0, 85.0) * s, Vector2(6.0, 6.0))
+	assert_vector((layout["ultimate"] as Rect2).get_center()).is_equal_approx(Vector2(1889.0, 844.0) * s, Vector2(6.0, 6.0))
+	assert_vector((layout["dodge"] as Rect2).get_center()).is_equal_approx(Vector2(1902.0, 1160.0) * s, Vector2(6.0, 6.0))
+	assert_vector((layout["interact"] as Rect2).get_center()).is_equal_approx(Vector2(1942.0, 982.0) * s, Vector2(6.0, 6.0))
+	assert_vector((layout["action"] as Rect2).get_center()).is_equal_approx(Vector2(1637.0, 1185.0) * s, Vector2(6.0, 6.0))

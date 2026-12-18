@@ -4,6 +4,8 @@ signal damaged
 
 @export var health: Health
 @export var can_be_hurt: bool = true
+## the node that dealt the last hit (the player shoves away from it)
+var last_source: Object
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _on_area_entered(area: Area2D) -> void:
 		var damage = melee.damage
 		
 		print_debug("HurtBox: Melee: Take Damage %s" %damage )
+		last_source = melee.owner if melee.owner != null else melee
 		health.decrease_health(damage)
 		_observe(float(damage), melee.owner if melee.owner != null else melee)
 		damaged.emit()
@@ -47,6 +50,7 @@ func take_projectile(projectile: Projectile) -> void:
 func take_hit(damage: float, source: Node) -> void:
 	if can_be_hurt == false:
 		return
+	last_source = source
 	health.apply_damage(damage, source)
 	_observe(damage, source)
 	damaged.emit()

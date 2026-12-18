@@ -33,6 +33,13 @@ var is_being_hit = false
 ## Without it a melee enemy (a 0.9 s swing that restarts at once) chained hit -> stun -> hit and the player never got a free frame.
 const HIT_GRACE := 0.9
 var hit_grace_left := 0.0
+## RC12 playtest 2: the hit no longer pins the player. The stun is short (the dash cancels it) and the hit shoves the player
+## away from the attacker: a slide that carries them out of the melee reach so they can walk or dash off.
+const HIT_STUN := 0.15
+const KNOCKBACK_SPEED := 340.0
+const KNOCKBACK_DECEL := 1300.0  # px/s^2: ~0.26 s, ~44 px of slide
+var hit_stun_left := 0.0
+var knock_velocity := Vector2.ZERO
 ## true while the fire cooldown runs (name kept: scenarios and probes read it). It no longer blocks movement.
 var is_atatcking = false
 var is_transforming = false
@@ -332,7 +339,17 @@ func _physics_process(_delta: float) -> void:
 	upgrade_activator.tick(_delta, _controls_blocked() or preparing != &"")
 	_update_firing(_delta)
 
-	if is_dying || is_being_hit: return
+	if is_dying: return
+	if is_being_hit:
+		hit_stun_left -= _delta
+		if hit_stun_left <= 0.0:
+			is_being_hit = false
+		else:
+			velocity = knock_velocity  # stunned: no input, but the shove still slides the player away
+			knock_velocity = knock_velocity.move_toward(Vector2.ZERO, KNOCKBACK_DECEL * _delta)
+			if is_transforming == false:
+				move_and_slide()
+			return
 
 	handle_movement_input()
 	update_animation()
@@ -345,6 +362,9 @@ func _physics_process(_delta: float) -> void:
 			speed = walk_speed
 			dash_cooldown_timer = dash_cooldown  # Começa o cooldown depois que o dash acabou
 	
+	if knock_velocity != Vector2.ZERO:
+		velocity += knock_velocity  # the shove adds to what the player is doing (it never fights the input)
+		knock_velocity = knock_velocity.move_toward(Vector2.ZERO, KNOCKBACK_DECEL * _delta)
 	if is_transforming == false:
 		move_and_slide()
 
@@ -854,6 +874,8 @@ func attack() -> void:
 func dash():
 	# Só executa o dash se o cooldown já passou
 	if dash_cooldown_timer <= 0:
+		is_being_hit = false  # the dodge cancels the hit stun: it is the way out of a melee exchange
+		hit_stun_left = 0.0
 		is_dashing = true
 		dash_timer = dash_duration
 		dash_cooldown_timer = dash_cooldown  # Reseta o cooldown após um dash
@@ -870,7 +892,12 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func _on_hit():
 	if is_dying: return
 	is_being_hit = true
+	hit_stun_left = HIT_STUN
 	hit_grace_left = HIT_GRACE
+	var source := hurt_box.last_source as Node2D
+	if is_instance_valid(source):
+		var away := (global_position - source.global_position)
+		knock_velocity = (away.normalized() if away.length() > 0.01 else Vector2.DOWN) * KNOCKBACK_SPEED
 	animation_player_take_hit.play("hit_" + last_anim_direction)
 	
 func _on_health_empty():
