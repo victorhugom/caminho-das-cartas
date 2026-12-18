@@ -46,16 +46,16 @@ Diagnóstico (`tools/diag/run_enemy_tier_audit.ps1`, `evidence/rc12_enemy_tier_a
 ## 7. Testes
 * Suíte gdUnit completa: **1109 casos, 0 erros, 0 falhas, 246 órfãos**, saída 101 (padrão só-órfãos; RC11.2: 1074/0/224 — 35 casos novos e +22 órfãos dos testes de mundo). Rodada com `-TimeoutSec 2400` (o padrão de 300 s estoura na suíte inteira; a primeira tentativa foi só timeout do script).
 * Testes novos/atualizados: `test_progression_rc12`, `test_prop_animation`, atualizações de contratos antigos (9 PV, +3, segurar-para-usar, saídas abertas).
-* Cenários visuais: os mapeados rodam sem erro de motor (aviso antigo de UID do Xamã). **A suíte visual inteira reprova (136/137) por não haver baseline aprovado**, e os poucos com baseline antigo mudam (HUD agora com 6 esferas; o lobby também, SSIM 0,65, por baselines defasados de RCs anteriores). **Nenhum baseline foi aprovado ou sobrescrito.**
-* `validate.ps1 -Mode Full` foi tentado e não é utilizável sobre árvore commitada (precisa de `-AllowedPaths`): NÃO EXECUTADO; `mutation`: NÃO EXECUTADO por desenho.
-* gdlint dos arquivos novos limpo; `check_export -Boot` **não executado** nesta rodada (o conteúdo do pacote foi conferido direto no APK: layouts/`world_art.json`/diretiva `upgrade` presentes; sem gdUnit/godot_mcp/tests).
+* Cenários visuais: os mapeados rodam sem erro de motor (aviso antigo de UID do Xamã). **CORREÇÃO (ver `fechamento-rc12.md` §4):** a suíte tem 138 cenários (não 137): 1 PASS, 22 com baseline e diferença, 23 só por expectativas, 92 sem baseline. A diferença de imagem do lobby vem do Godot 4.8 × baseline de 4.7.2, e o estado só difere em `player_hp` 9→6. **Nenhum baseline foi aprovado ou sobrescrito.**
+* **CORREÇÃO:** o `validate.ps1 -Mode Full` aceita `-BaseRef`; a justificativa anterior estava errada. O gate foi executado em `fechamento-rc12.md` §7. `mutation`: NÃO EXECUTADO por desenho.
+* gdlint dos arquivos novos limpo; `check_export -Boot` executado no fechamento (PCK desktop no PC, ver `fechamento-rc12.md` §8).
 
 ## 8. Desempenho
 Sem aparelho Android conectado (`adb devices` vazio): **nenhuma medição no Tab S9 FE; playtest físico e frame time PENDENTES.** Medido apenas por contagem: o `PropAnimator` anima só props próximos (<900 px) com varredura a cada 0,4 s.
 
 ## 9. APK
 `O-Misterio-das-Cartas-Demo1.0-RC12-Progressao.apk` — 65.665.180 bytes (62,6 MB) — SHA-256 `7009267c265020c0247e422e64eb1be9114a7790b1cc5ff3099a290d692ba0bc`.
-Em `D:\Dev\Gamedev\_tools\omdc-export\` e cópia em `D:\Dev\Gamedev\O Mistério das Cartas\builds\android\`. `com.omdc.misteriodascartas`, versionCode 2, versionName 0.4-playtest, certificado e6dced4e…4839 (igual RC10–RC11.2), `apksigner verify` OK (v2/v3) ⇒ instala por cima sem apagar o save. APKs anteriores preservadas. **Não enviada ao Drive** (aguarda sua confirmação).
+Em `D:\Dev\Gamedev\_tools\omdc-export\` e cópia em `D:\Dev\Gamedev\O Mistério das Cartas\builds\android\`. `com.omdc.misteriodascartas`, versionCode 2, versionName 0.4-playtest, certificado e6dced4e…4839 (igual RC10–RC11.2), `apksigner verify` OK (v2/v3) ⇒ instala por cima sem apagar o save. APKs anteriores preservadas. Enviada ao Drive privado no fechamento (ver `fechamento-rc12.md` §10).
 
 ## 10. Limites conhecidos
 * Carta de capacidade antiga já "encontrada, mas não usada" mantém o fluxo de segurar-para-usar.

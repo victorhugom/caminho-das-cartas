@@ -1,0 +1,108 @@
+﻿[gate] 86 file(s) changed since snapshot (2026-12-18T03:54:38.8864030-04:00)
+         CLAUDE.md
+         docs/demo-1.0/progression-rc12/evidence/contact_sheet.png
+         docs/demo-1.0/progression-rc12/evidence/props_animados_regiao04_tira.png
+         docs/demo-1.0/progression-rc12/evidence/rc12_enemy_tier_audit.txt
+         docs/demo-1.0/progression-rc12/evidence/rc12_manifest.txt
+         docs/demo-1.0/progression-rc12/evidence/spot_arcane_1.png
+         docs/demo-1.0/progression-rc12/evidence/spot_arcane_2.png
+         docs/demo-1.0/progression-rc12/evidence/spot_arcane_3.png
+         docs/demo-1.0/progression-rc12/evidence/spot_arcane_4.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_1.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_2.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_3.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_4.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_5.png
+         docs/demo-1.0/progression-rc12/evidence/spot_vitality_6.png
+         docs/demo-1.0/progression-rc12/evidence/tiers_region03_depois.png
+         docs/demo-1.0/progression-rc12/evidence/tiers_region05_antes.png
+         docs/demo-1.0/progression-rc12/evidence/tiers_region05_antes_depois_ampliado.png
+         docs/demo-1.0/progression-rc12/evidence/tiers_region05_depois.png
+         docs/demo-1.0/progression-rc12/evidence/tiers_region05_revisao.png
+         docs/demo-1.0/progression-rc12/mundo-continuo-avaliacao.md
+         docs/demo-1.0/progression-rc12/relatorio-rc12.md
+         docs/level-design.md
+         encounters/defs/r01_despertar.tres
+         encounters/encounter_controller.gd
+         encounters/encounter_rewards.gd
+         enemies/defs/eye_t2.tres
+         enemies/defs/eye_t3.tres
+         enemies/defs/melee_t2.tres
+         enemies/defs/melee_t3.tres
+         enemies/enemy_definition.gd
+         environment/corruption_decor.gd
+         environment/prop_animator.gd
+         inventory/pickup_resolver.gd
+         player/player_base_stats.gd
+         player/profile/player_profile.gd
+         player/profile/profile_catalog.gd
+         player/upgrades/upgrade_catalog.gd
+         tests/test_mana_capacity_card.gd
+         tests/test_mana_economy.gd
+         tests/test_permanent_keys.gd
+         tests/test_player_base_stats.gd
+         tests/test_progression_rc12.gd
+         tests/test_prop_animation.gd
+         tests/test_rejected_spawns.gd
+         tests/test_run_state.gd
+         tests/test_upgrade_activation.gd
+         tests/test_upgrade_player.gd
+         tests/test_upgrades.gd
+         tests/test_world_bridges.gd
+         tests/test_world_encounters.gd
+         tests/visual/scenarios/enemy_tiers_region_03.json
+         tests/visual/scenarios/enemy_tiers_region_05.json
+         tests/visual/scenarios/props_animation_region_04.json
+         tests/visual/scenarios/spot_01_despertar.json
+         tests/visual/scenarios/spot_02_primeiro_contato.json
+         tests/visual/scenarios/spot_03_descoberta.json
+         tests/visual/scenarios/spot_04_travessia.json
+         tests/visual/scenarios/spot_05_corrupcao.json
+         tests/visual/scenarios/spot_d_desafio.json
+         tests/visual/scenarios/spot_s_santuario.json
+         tests/visual/scenarios/spot_x_segredo.json
+         tools/diag/enemy_tier_audit.gd
+         tools/diag/make_enemy_tier_audit_scene.gd
+         tools/diag/make_orphan_probe_scene.gd
+         tools/diag/make_upgrade_manifest_scene.gd
+         tools/diag/orphan_probe.gd
+         tools/diag/run_enemy_tier_audit.ps1
+         tools/diag/run_orphan_probe.ps1
+         tools/diag/run_upgrade_manifest.ps1
+         tools/diag/upgrade_manifest.gd
+         tools/world_map/build_art.py
+         world/layouts/01_despertar.txt
+         world/layouts/02_primeiro_contato.txt
+         world/layouts/03_descoberta.txt
+         world/layouts/04_travessia.txt
+         world/layouts/05_corrupcao.txt
+         world/layouts/d_desafio.txt
+         world/layouts/s_santuario.txt
+         world/layouts/world_art.json
+         world/layouts/x_segredo.txt
+         world/region.gd
+         world/region_bridge.gd
+         world/region_composition.gd
+         world/region_layout.gd
+         world/region_pedestal.gd
+[G1 scope] PASS  all 86 changes are inside: CLAUDE.md, docs/**, encounters/**, enemies/**, environment/**, 
+inventory/**, player/**, tests/**, tools/**, world/**
+[G2 static] PASS  [check] OK
+[G3 tests] FAIL  exit=124 cases=0 :: Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 67 
+orphans | PASSED 3s 497ms
+[G3 infra] FAIL  node --test tools/visual/test_policy.mjs failed :: not ok 11 - every scenario is either baselined or 
+explicitly classified (nothing slips through) | # fail 1
+[G3 recolor] FAIL  recolor tests failed :: ---------------------------------------------------------------------- | 
+Ran 9 tests in 4.669s | System.Management.Automation.RemoteException | FAILED (failures=2)
+[G4 parse] FAIL  1 parse/compile error line(s), e.g. ERROR: ConfigFile parse error at user://test_touch_layout.cfg:0: 
+Unexpected EOF while parsing simple tag.
+[G5 behaviour] FAIL  gameplay script(s) with NO scenario coverage: environment/corruption_decor.gd, 
+environment/prop_animator.gd -> add a scenario + coverage rule
+[G6 visual] FAIL  graphics changed but G6 criteria are not met: 22 baseline comparison(s) failed; 1 of 23 approved 
+baselines passed (every baseline must be compared); 92 scenario(s) without baseline and without a documented 
+exception. If the change is intended: review the reports, then run_suite.ps1 -Approve
+[G7 export] PASS  pck: 33.9 MB, format v4, Godot 4.8.0, 8704 files ; PASS: no development-only file in the package
+[G8 limitations] PASS  a docs/** file is part of the change
+
+[gate] NOT DONE: 6 gate(s) failed (G3 tests, G3 infra, G3 recolor, G4 parse, G5 behaviour, G6 visual). Report: 
+D:\Dev\Gamedev\_tools\omdc-gate\last-gate.md

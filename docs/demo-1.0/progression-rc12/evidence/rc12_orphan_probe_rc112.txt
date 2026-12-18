@@ -1,0 +1,4 @@
+﻿ORPHANS_AFTER 01_despertar: count=1
+ORPHANS_AFTER 03_descoberta: count=3
+ORPHANS_AFTER 05_corrupcao: count=4
+ORPHAN_PROBE_DONE

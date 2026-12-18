@@ -1,0 +1,25 @@
+﻿pck: 33.9 MB, format v4, Godot 4.8.0, 8704 files
+ok    addons/gdUnit4/                          0
+ok    addons/godot_mcp/                        0
+ok    tests/                                   0
+ok    tools/                                   0
+ok    docs/                                    0
+ok    .claude/                                 0
+ok    _probe/                                  0
+ok    export_presets.cfg                       0
+ok    .env                                     0
+ok    CLAUDE.md                                0
+ok    .gdlintrc                                0
+ok    gdlintrc                                 0
+ok    auth_token                               0
+ok    local.config.ps1                         0
+ok    .env                                     0
+ok    .godot/ resource named /gdunit/i         0
+ok    .godot/ resource named /godot_mcp/i      0
+ok    .godot/ resource named /mcp_auth/i       0
+ok    .godot/ resource named /scenario_driver/i 0
+PASS: no development-only file in the package
+[check_export] packaged game boots without script/parse errors
+[check_export] packaged game loads the production cards through the catalog (CATALOG_SMOKE_OK 6)
+[check_export] packaged game builds every region plan (WORLD_SMOKE_OK 9)
+[check_export] packaged game ENTERS every region and builds it from its plan (REGION_SMOKE_OK 9)
