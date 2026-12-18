@@ -13,6 +13,9 @@ const RESOLUTIONS: Array[Vector2i] = [
 static var fullscreen := false
 static var resolution := Vector2i(1152, 648)  # padrao do jogo
 static var reduce_motion := false
+## true only when the PLAYER turned reduced motion on in the options (on mobile it is ON by default, which must not stop
+## the ambient world props: plants and flames; the lobby's props never stopped either)
+static var reduce_motion_explicit := false
 static var loaded := false
 ## So mexe no tamanho da janela depois que o jogador ESCOLHEU algo (arquivo com secao de video ou mudanca nas Opcoes):
 ## sem isso o jogo respeita a janela com que foi aberto (maximizada, --resolution, ferramentas de teste).
@@ -28,6 +31,7 @@ static func load_and_apply(path := PATH) -> void:
 	resolution = _clean_resolution(raw)
 	var motion_default := default_reduce_motion()
 	reduce_motion = bool(cfg.get_value("access", "reduce_motion", motion_default)) if ok else motion_default
+	reduce_motion_explicit = ok and bool(cfg.get_value("access", "reduce_motion_explicit", false))
 	window_managed = ok and cfg.has_section_key("video", "resolution")
 	loaded = true
 	apply()
@@ -39,6 +43,7 @@ static func save(path := PATH) -> Error:
 		cfg.set_value("video", "fullscreen", fullscreen)
 		cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("access", "reduce_motion", reduce_motion)
+	cfg.set_value("access", "reduce_motion_explicit", reduce_motion_explicit)
 	return cfg.save(path)
 
 
@@ -50,6 +55,19 @@ static func is_mobile() -> bool:
 ## Reduced graphics is the initial setting on mobile (a saved player choice wins); desktop keeps full effects.
 static func default_reduce_motion() -> bool:
 	return is_mobile()
+
+
+## Ambient world motion (plants, flames): runs unless the player chose reduced motion or the environment forces it.
+static func ambient_motion_on() -> bool:
+	if OS.get_environment("OMDC_REDUCE_MOTION") == "1":
+		return false
+	return ambient_motion_allowed(UiTokens.reduce_motion, reduce_motion_explicit, is_mobile())
+
+
+## The rule alone (testable): reduced motion stops the ambient props only when the player asked for it, or on desktop,
+## where it is never a default.
+static func ambient_motion_allowed(reduced: bool, explicit: bool, mobile: bool) -> bool:
+	return not (reduced and (explicit or not mobile))
 
 
 static func apply() -> void:
@@ -93,6 +111,7 @@ static func set_resolution(value: Vector2i) -> void:
 
 static func set_reduce_motion(on: bool) -> void:
 	reduce_motion = on
+	reduce_motion_explicit = on  # a choice made in the options (turning it off clears it)
 	apply()
 	save()
 

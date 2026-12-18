@@ -7,7 +7,7 @@ extends Node
 ## - Only the visual layer moves: the sprite keeps its foot/pivot (every frame is cut with the same local foot), the
 ##   position, the Y order and the collision of its owner.
 ## - Pause: this node is pausable, so the inventory/pause screens stop it with the rest of the world.
-## - Reduced motion (UiTokens.motion_on): nothing runs; each prop stays on its start frame at its base light energy.
+## - Reduced motion (MenuSettings.ambient_motion_on: a choice of the player, NOT the mobile default): nothing runs; each prop stays on its start frame at its base light energy.
 ## - Cost: props farther than ACTIVE_RADIUS from the player are skipped (re-evaluated a few times per second); a frame
 ##   is only written when it changes.
 
@@ -56,7 +56,7 @@ func animated_count() -> int:
 
 
 func _process(delta: float) -> void:
-	if not UiTokens.motion_on():
+	if not MenuSettings.ambient_motion_on():
 		_rest()
 		return
 	_clock += delta

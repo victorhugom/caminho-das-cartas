@@ -172,3 +172,12 @@ func test_the_tablet_default_puts_each_touch_control_where_the_director_placed_i
 	assert_vector((layout["dodge"] as Rect2).get_center()).is_equal_approx(Vector2(1902.0, 1160.0) * s, Vector2(6.0, 6.0))
 	assert_vector((layout["interact"] as Rect2).get_center()).is_equal_approx(Vector2(1942.0, 982.0) * s, Vector2(6.0, 6.0))
 	assert_vector((layout["action"] as Rect2).get_center()).is_equal_approx(Vector2(1637.0, 1185.0) * s, Vector2(6.0, 6.0))
+
+
+func test_the_mobile_default_of_reduced_motion_does_not_stop_the_ambient_props_but_a_choice_does() -> void:
+	# Android: reduced motion is ON by default (not a choice): plants and flames must still move
+	assert_bool(MenuSettings.ambient_motion_allowed(true, false, true)).is_true()
+	# the player turned it on in the options (mobile or not): everything stops
+	assert_bool(MenuSettings.ambient_motion_allowed(true, true, true)).is_false()
+	assert_bool(MenuSettings.ambient_motion_allowed(true, false, false)).is_false()  # desktop: never a default
+	assert_bool(MenuSettings.ambient_motion_allowed(false, false, true)).is_true()
