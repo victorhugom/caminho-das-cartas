@@ -68,6 +68,11 @@ var _collection_count: Label
 var _collection_hint: Label
 var _tooltip_label: Label
 var _slot_panels: Array[Panel] = []
+var _slot_frames: Array[DropFrame] = []
+var _table_frame: OrnatePanel
+var _hand_frame: OrnatePanel
+var _title_divider: OrnateDivider
+var _hand_title: Label
 var _widgets: Dictionary = {}  # unit -> Control
 var _tweens: Dictionary = {}  # unit -> Tween
 var _press_unit := -1
@@ -88,13 +93,34 @@ func _ready() -> void:
 	_root.gui_input.connect(_on_root_input)
 	add_child(_root)
 	var dim := ColorRect.new()
-	dim.color = Color(0.0, 0.0, 0.06, 0.82)
+	dim.color = Color(0.0, 0.0, 0.06, 0.62)  # playtest RC12: the same veil as the tarot draw screen (the world shows through)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(dim)
-	_title = _label("Seu baralho", 18)
+	_root.theme = UiTokens.theme()
+	_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# the same ornate frames as the tarot draw: the table (cards available) and the hand (equipped)
+	_table_frame = OrnatePanel.new()
+	_table_frame.name = "TableFrame"
+	_table_frame.kind = UiOrnament.Frame.NEBULA
+	_table_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_table_frame)
+	_hand_frame = OrnatePanel.new()
+	_hand_frame.name = "HandFrame"
+	_hand_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_hand_frame)
+	_title_divider = OrnateDivider.new()
+	_title_divider.name = "TitleDivider"
+	_title_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_title_divider)
+	_title = _label("PREPARAR A JORNADA", UiTokens.FONT_TITLE)
+	_title.add_theme_color_override("font_color", UiTokens.GOLD)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_root.add_child(_title)
+	_hand_title = _label("MÃO DE COMBATE", UiTokens.FONT_BODY)
+	_hand_title.add_theme_color_override("font_color", UiTokens.GOLD)
+	_hand_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_root.add_child(_hand_title)
 	capacity_label = _label("", 14)
 	capacity_label.name = "Capacity"
 	_root.add_child(capacity_label)
@@ -106,7 +132,14 @@ func _ready() -> void:
 		panel.name = "Slot%d" % slot
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.size = CardView.SIZE + Vector2(10, 10)
+		panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())  # the kit's DropFrame below draws the space
 		_root.add_child(panel)
+		var frame := DropFrame.new()
+		frame.name = "Frame"
+		frame.size = panel.size
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(frame)
+		_slot_frames.append(frame)
 		var number := _label(str(slot + 1), 16)
 		number.position = Vector2(4, panel.size.y + 2.0)
 		number.size = Vector2(panel.size.x - 8.0, 20)
@@ -117,6 +150,8 @@ func _ready() -> void:
 	_confirm.name = "Confirm"
 	_confirm.text = "Começar a jornada"
 	_confirm.custom_minimum_size = Vector2(180, 32)
+	_confirm.add_theme_stylebox_override("normal", UiOrnament.button_style(UiOrnament.Btn.HOVER))  # the way forward
+	_confirm.add_theme_color_override("font_color", UiTokens.GOLD)
 	_confirm.pressed.connect(_on_confirm_pressed)
 	_root.add_child(_confirm)
 	_build_collection_ui()
@@ -723,19 +758,26 @@ func _on_resized() -> void:
 
 func _layout_static() -> void:
 	var size := get_viewport().get_visible_rect().size
-	_title.position = Vector2(size.x / 2.0 - 200.0, 14.0)
-	_title.size = Vector2(400, 26)
+	_title.position = Vector2(size.x / 2.0 - 300.0, 8.0)
+	_title.size = Vector2(600, 30)
+	_title_divider.position = Vector2(size.x / 2.0 - _title_divider.size.x * 0.5, 42.0)
 	capacity_label.position = Vector2(size.x - 190.0, 18.0)
 	capacity_label.size = Vector2(170, 22)
 	capacity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_reserve_hint.position = Vector2(size.x / 2.0 - 150.0, 44.0)
+	_reserve_hint.position = Vector2(size.x / 2.0 - 150.0, 52.0)
 	_reserve_hint.size = Vector2(300, 18)
 	var slots_y := size.y - CardView.SIZE.y - 96.0
+	_table_frame.position = Vector2(24.0, 70.0)
+	_table_frame.size = Vector2(size.x - 48.0, maxf(slots_y - 70.0 - 36.0, 120.0))
 	var total := _slot_panels.size() * _slot_panels[0].size.x + (_slot_panels.size() - 1) * SLOT_GAP
 	for slot in _slot_panels.size():
 		_slot_panels[slot].position = Vector2(
 			size.x / 2.0 - total / 2.0 + slot * (_slot_panels[0].size.x + SLOT_GAP), slots_y
 		)
+	_hand_frame.position = Vector2(size.x / 2.0 - total / 2.0 - 22.0, slots_y - 34.0)
+	_hand_frame.size = Vector2(total + 44.0, _slot_panels[0].size.y + 78.0)
+	_hand_title.position = Vector2(size.x / 2.0 - 150.0, slots_y - 28.0)
+	_hand_title.size = Vector2(300, 20)
 	_confirm.position = Vector2(size.x / 2.0 - 90.0, size.y - 46.0)
 	collection_button.position = Vector2(20.0, 14.0)
 	collection_label.position = Vector2(20.0, 46.0)
@@ -851,26 +893,16 @@ func _refresh() -> void:
 			else "Nenhuma carta disponível: ganhe cartas explorando"
 		)
 	)
-	for slot in _slot_panels.size():
-		_slot_panels[slot].add_theme_stylebox_override(
-			"panel", CardView.box(Color(0.03, 0.03, 0.1, 0.55), Color(0.45, 0.38, 0.85, 0.7), 2)
-		)
+	for frame in _slot_frames:
+		frame.hot = false
 	for unit: int in _widgets:
 		CardView.set_glow(_widgets[unit], unit == selected_unit)
 		(_widgets[unit] as Control).scale = Vector2.ONE
 
 
 func _highlight_slots(hot: int) -> void:
-	for slot in _slot_panels.size():
-		var on := slot == hot
-		_slot_panels[slot].add_theme_stylebox_override(
-			"panel",
-			CardView.box(
-				Color(0.2, 0.17, 0.05, 0.6) if on else Color(0.03, 0.03, 0.1, 0.55),
-				GOLD if on else Color(0.45, 0.38, 0.85, 0.7),
-				3 if on else 2
-			)
-		)
+	for slot in _slot_frames.size():
+		_slot_frames[slot].hot = slot == hot
 
 
 ## Fit feedback: the slot flashes gold and the card pops (the overshoot of the settle tween does the rest).

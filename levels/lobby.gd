@@ -16,4 +16,4 @@ func _on_cehck_deck_area_body_entered(_body: Node2D) -> void:
 ## Lilia calls the player who has not prepared this journey's deck yet (the legacy condition was "no deck cards";
 ## the legacy deck is gone, M4.4: the same intent, asked of the deck preparation the door also requires).
 func _update_lilia_call() -> void:
-	conversation_trigger.can_play = player.needs_build_selection()
+	conversation_trigger.can_play = false  # playtest RC12: Lilia no longer interrupts at the portal (the door opens the card screen)
