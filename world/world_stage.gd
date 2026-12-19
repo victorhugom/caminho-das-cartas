@@ -51,6 +51,13 @@ func _ready() -> void:
 		_rects[id] = region.island_rect()
 		_profiles[id] = EnvironmentRegistry.load_profile(str(WorldMap.region(id).get("profile", "")))
 	_build_bridge_navigation()
+	var world_rect := Rect2()
+	for rect: Rect2 in _rects.values():
+		world_rect = rect if world_rect.size == Vector2.ZERO else world_rect.merge(rect)
+	for id in islands:  # enemies may cross the bridges: only leaving the whole world sends them back (D1)
+		var enc := (regions[id] as Region).encounter
+		if enc != null:
+			enc.arena_rect = world_rect
 	var home := _home()
 	regions[home].place_player_embedded()
 	super._ready()  # camera zoom (no VoidChromatic/EnvironmentController: this scene is not in their tables)
@@ -102,7 +109,7 @@ func _switch_to(id: String) -> void:
 	region.enter()
 	var alive := IslandActivator.active_set(id, _neighbours)
 	for other: String in regions:
-		(regions[other] as Region).set_active(alive.has(other))
+		(regions[other] as Region).set_active(alive.has(other), other == id)
 	if probe != null:
 		probe.mark("island:%s" % id)
 	island_changed.emit(id)

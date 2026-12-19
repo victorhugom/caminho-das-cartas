@@ -298,3 +298,31 @@ func test_handing_the_player_to_the_next_island_is_marked_so_input_is_not_droppe
 	assert_str(stage.current).is_equal("02_primeiro_contato")
 	assert_array(seen).is_equal([true])  # it did leave the tree for the hand-over, and the flag was up
 	assert_bool(Player.reparenting).is_false()  # and it is down again afterwards (a real exit is never mistaken for one)
+
+
+## Playtest RC13.1: the neighbour's population must not exist (or run) before the player arrives there, and it starts with
+## only the first wave, never the whole standing share at once.
+func test_a_neighbour_island_does_not_populate_until_the_player_arrives() -> void:
+	var stage := _stage()
+	var one := stage.regions["01_despertar"] as Region
+	var two := stage.regions["02_primeiro_contato"] as Region
+	assert_int(two.encounter.process_mode).is_equal(Node.PROCESS_MODE_DISABLED)
+	assert_int(two.encounter.state).is_equal(WorldState.Encounter.READY)
+	assert_bool(two.active).is_true()  # alive (so the crossing has no hitch) but it creates nobody
+	stage.player.global_position = two.island_rect().get_center()
+	stage._process(0.016)
+	assert_str(stage.current).is_equal("02_primeiro_contato")
+	assert_int(two.encounter.process_mode).is_equal(Node.PROCESS_MODE_INHERIT)
+	assert_int(two.encounter.state).is_equal(WorldState.Encounter.ACTIVE)
+	assert_int(one.encounter.process_mode).is_equal(Node.PROCESS_MODE_DISABLED)  # island 01 stops spawning once left
+	assert_int(two.encounter.standing_cap).is_equal(two.encounter.definition.first_wave)
+
+
+## Enemies that follow the player over a bridge are on no island's arena: they must NOT be sent back to a spawn point.
+func test_an_enemy_on_the_bridge_is_not_teleported_home() -> void:
+	var stage := _stage()
+	var one := stage.regions["01_despertar"] as Region
+	var two := stage.regions["02_primeiro_contato"] as Region
+	var bridge_point := (one.island_rect().get_center() + two.island_rect().get_center()) * 0.5  # in the gap between them
+	assert_bool(one.encounter.arena_rect.has_point(bridge_point)).is_true()
+	assert_bool(one.island_rect().has_point(bridge_point)).is_false()  # the island alone would have sent it back

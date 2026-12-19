@@ -42,6 +42,8 @@ var ambient := false
 var _ambient_wait := -1  # physics frames until the navigation map is ready and the initial population is placed
 var _next_wave_at := 0.0
 var _initial_left := 0
+## > 0: the standing population never exceeds this many (open world: the rest arrives in waves)
+var standing_cap := 0
 
 
 ## Liga o encontro a cena. Devolve false (e nao faz nada) se a definicao nao existe ou e invalida.
@@ -101,6 +103,8 @@ func _ambient_tick() -> void:
 		var want := clampi(
 			ceili(definition.total() * definition.initial_share), definition.first_wave, definition.max_alive
 		)
+		if standing_cap > 0:
+			want = mini(want, standing_cap)
 		_initial_left = mini(want, plan.left_to_reserve())
 	if _initial_left > 0:  # the standing population: retried every tick until placed (the navigation may still be syncing)
 		for i in mini(_initial_left, 2):

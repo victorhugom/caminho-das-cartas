@@ -51,6 +51,7 @@ var arena_rect := Rect2()
 ## together with `player`) means the stage owns what is global to the world: the player, the camera/ambient (Level._ready) and the
 ## CanvasModulate; the region then only builds its own island and does not announce itself until `enter()`.
 var embedded := false
+var _ambient_pending := false  # embedded: the standing population waits for the player to arrive
 var active := true  # set_active(): an inactive island is drawn but frozen (no AI, no encounter, no prop animation)
 var _built := false
 
@@ -175,12 +176,20 @@ func _retint_embedded_layers() -> void:
 
 ## Freezes/unfreezes the island's life (a far island stays drawn but costs nothing): enemies, encounter, boss and the prop
 ## animators. Terrain, art and the state in RunState.world are untouched, so nothing is lost by switching.
-func set_active(on: bool) -> void:
+##
+## `owner` (open world): only the island the player stands on runs its encounter (standing population and waves). A neighbour
+## stays alive so what it already spawned keeps chasing across the bridge, but it creates nobody new until the player arrives.
+func set_active(on: bool, owner := on) -> void:
 	active = on
 	var mode := Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
-	for node: Node in [enemies_root, encounter, boss_encounter]:
+	for node: Node in [enemies_root, boss_encounter]:
 		if node != null and is_instance_valid(node):
 			node.process_mode = mode
+	if encounter != null and is_instance_valid(encounter):
+		encounter.process_mode = Node.PROCESS_MODE_INHERIT if (on and owner) else Node.PROCESS_MODE_DISABLED
+		if on and owner and _ambient_pending:
+			_ambient_pending = false
+			encounter.start_ambient()  # the player just arrived: the island populates now, not when it was built
 	if composition != null and composition.animator != null:
 		composition.animator.process_mode = mode
 
@@ -768,7 +777,11 @@ func _build_encounter() -> void:
 	elif encounter.is_cleared():
 		_spawn_reward_pedestal()  # voltou a regiao ja limpa: nada reaparece; a recompensa pendente continua la
 	elif def.ambient:
-		encounter.start_ambient()  # RC2: povoada desde a chegada, sem gatilho a atravessar
+		if embedded:
+			_ambient_pending = true  # open world: starts when the stage hands the island to the player (set_active)
+			encounter.standing_cap = def.first_wave  # the rest comes in waves, never all at once
+		else:
+			encounter.start_ambient()  # RC2: povoada desde a chegada, sem gatilho a atravessar
 	else:
 		_build_trigger()
 
