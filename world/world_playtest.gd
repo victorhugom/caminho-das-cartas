@@ -69,7 +69,7 @@ func _world() -> WorldState:
 
 
 func _region() -> Region:
-	return get_tree().current_scene as Region
+	return WorldStage.region_in(get_tree().current_scene)
 
 
 func _process(_delta: float) -> void:
@@ -174,8 +174,9 @@ func jump_to(region_id: String) -> bool:
 		return false
 	var world := _world()
 	world.debug_jumps += 1
-	world.arrival = ""
-	Globals.next_scence_path = info["scene"]
+	world.arrival = WorldStage.JUMP_ARRIVAL if WorldMap.open_world_enabled() else ""
+	world.current_region = region_id
+	Globals.next_scence_path = WorldMap.scene_for_region(region_id)
 	var tree := Engine.get_main_loop() as SceneTree  # o no pode estar fora da arvore (piloto nascido no Lobby)
 	Globals.previous_scence_path = tree.current_scene.scene_file_path
 	if player.get_parent() != null:

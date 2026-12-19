@@ -36,7 +36,8 @@ func _is_return_target() -> bool:
 	var previous := Globals.previous_scence_path
 	if target_scene_path == previous:
 		return true
-	return target_scene_path == WorldMap.LOBBY_DOOR_TARGET and WorldMap.region_of_scene(previous) != ""
+	var from_world := WorldMap.region_of_scene(previous) != "" or previous == WorldMap.OPEN_WORLD_SCENE
+	return target_scene_path == WorldMap.LOBBY_DOOR_TARGET and from_world
 
 
 func _on_interactable_interact(_body:Node2D) -> void:
@@ -58,7 +59,7 @@ func _leave_scene() -> void:
 	elif DungeonIdentity.has_scene(get_tree().current_scene.scene_file_path) and not world.dungeon_return.is_empty():
 		var back: Dictionary = world.dungeon_return
 		world.arrival = "entrance:%s" % back["entrance"]
-		Globals.next_scence_path = WorldMap.region(str(back["region"]))["scene"]
+		Globals.next_scence_path = WorldMap.scene_for_region(str(back["region"]))
 		world.dungeon_return = {}
 	Globals.previous_scence_path = get_tree().current_scene.scene_file_path
 	

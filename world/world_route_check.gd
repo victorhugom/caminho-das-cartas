@@ -51,7 +51,7 @@ func _frames(count: int) -> void:
 
 
 func _region() -> Region:
-	return _tree.current_scene as Region
+	return WorldStage.region_in(_tree.current_scene)  # the region scene (old route) or the island the player is on (open world)
 
 
 ## espera a regiao `id` estar pronta com o jogador na arvore
@@ -109,10 +109,23 @@ func _take_pedestals(region: Region) -> int:
 ## Atravessa a ponte pelo caminho normal: o jogador aparece na costura e o gatilho do jogo faz a troca.
 func _cross(region: Region, bridge_id: String, to_region: String) -> bool:
 	var bridge: RegionBridge = region.bridges[bridge_id]
+	if _tree.current_scene is WorldStage:
+		return await _walk_across(bridge_id, to_region)
 	await _frames(45)  # a pausa de chegada da ponte (0,5 s) acaba antes de o jogador poder voltar
 	player.global_position = bridge.axis_point(2.0)  # sai da costura (se estava nela) antes de entrar de novo
 	await _frames(6)
 	player.global_position = bridge.seam_position()
+	return await _wait_region(to_region)
+
+
+## Open world: no seam to trigger; the player walks onto the bridge and on to the other island's mouth, and the stage hands the
+## island over. Same end state as the scene change (the destination island is the current one).
+func _walk_across(bridge_id: String, to_region: String) -> bool:
+	var stage := _tree.current_scene as WorldStage
+	var far: RegionBridge = (stage.regions[to_region] as Region).bridges[bridge_id]
+	for tiles: float in [far.seam_arc, far.seam_arc * 0.5, 0.0]:  # from the middle of the bridge towards the destination island
+		player.global_position = far.axis_point(tiles)
+		await _frames(3)
 	return await _wait_region(to_region)
 
 

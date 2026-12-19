@@ -16,6 +16,8 @@ static var reduce_motion := false
 ## true only when the PLAYER turned reduced motion on in the options (on mobile it is ON by default, which must not stop
 ## the ambient world props: plants and flames; the lobby's props never stopped either)
 static var reduce_motion_explicit := false
+## The Void as one continuous map (no scene change between islands). On by default; the options can turn it off (old route).
+static var open_world := true
 static var loaded := false
 ## So mexe no tamanho da janela depois que o jogador ESCOLHEU algo (arquivo com secao de video ou mudanca nas Opcoes):
 ## sem isso o jogo respeita a janela com que foi aberto (maximizada, --resolution, ferramentas de teste).
@@ -32,6 +34,7 @@ static func load_and_apply(path := PATH) -> void:
 	var motion_default := default_reduce_motion()
 	reduce_motion = bool(cfg.get_value("access", "reduce_motion", motion_default)) if ok else motion_default
 	reduce_motion_explicit = ok and bool(cfg.get_value("access", "reduce_motion_explicit", false))
+	open_world = not ok or bool(cfg.get_value("game", "open_world", true))
 	window_managed = ok and cfg.has_section_key("video", "resolution")
 	loaded = true
 	apply()
@@ -44,6 +47,7 @@ static func save(path := PATH) -> Error:
 		cfg.set_value("video", "resolution", resolution)
 	cfg.set_value("access", "reduce_motion", reduce_motion)
 	cfg.set_value("access", "reduce_motion_explicit", reduce_motion_explicit)
+	cfg.set_value("game", "open_world", open_world)
 	return cfg.save(path)
 
 
@@ -106,6 +110,11 @@ static func set_resolution(value: Vector2i) -> void:
 	resolution = _clean_resolution(value)
 	window_managed = true
 	apply()
+	save()
+
+
+static func set_open_world(on: bool) -> void:
+	open_world = on
 	save()
 
 

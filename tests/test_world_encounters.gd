@@ -243,11 +243,33 @@ func test_the_route_table_is_consistent_and_has_no_shortcut() -> void:
 			assert_str(info["b"]).is_equal(WorldMap.next_main(info["a"]))
 
 
-func test_the_lobby_door_target_is_redirected_to_region_01() -> void:
-	assert_str(WorldMap.redirect("res://levels/main.tscn")).is_equal(WorldMap.REGIONS["01_despertar"]["scene"])
+func test_the_lobby_door_enters_the_continuous_map_or_region_01_on_the_old_route() -> void:
+	var saved := MenuSettings.open_world
+	MenuSettings.open_world = true
+	if OS.get_environment(WorldMap.OPEN_WORLD_FLAG) == "":  # a forced environment decides: only the default is asserted then
+		assert_str(WorldMap.redirect("res://levels/main.tscn")).is_equal(WorldMap.OPEN_WORLD_SCENE)
+		assert_str(WorldMap.scene_for_region("04_travessia")).is_equal(WorldMap.OPEN_WORLD_SCENE)
+		MenuSettings.open_world = false  # the option that brings the old route back
+		assert_str(WorldMap.redirect("res://levels/main.tscn")).is_equal(WorldMap.REGIONS["01_despertar"]["scene"])
+		assert_str(WorldMap.scene_for_region("04_travessia")).is_equal(WorldMap.REGIONS["04_travessia"]["scene"])
+	MenuSettings.open_world = saved
 	assert_str(WorldMap.redirect("res://levels/dungeons/dungeon_1.tscn")).is_equal(
 		"res://levels/dungeons/dungeon_1.tscn"
 	)
+
+
+func test_the_continuous_map_option_is_saved_and_defaults_to_on() -> void:
+	var saved := MenuSettings.open_world
+	var path := "user://test_open_world_settings.cfg"
+	MenuSettings.load_and_apply("user://does_not_exist_open_world.cfg")
+	assert_bool(MenuSettings.open_world).is_true()  # no file = the default route is the continuous map
+	MenuSettings.open_world = false
+	assert_int(MenuSettings.save(path)).is_equal(OK)
+	MenuSettings.open_world = true
+	MenuSettings.load_and_apply(path)
+	assert_bool(MenuSettings.open_world).is_false()
+	DirAccess.remove_absolute(path)
+	MenuSettings.open_world = saved
 
 
 func test_every_layout_is_valid_and_every_marker_is_reachable_on_foot() -> void:

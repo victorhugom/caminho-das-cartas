@@ -1,0 +1,81 @@
+{
+  "name": "open_world_from_lobby",
+  "description": "OPEN WORLD fase 4: a porta do Lobby (caminho real do jogo: Door._leave_scene -> tela de carregamento) leva ao mapa continuo. Prova: a cena final e o WorldStage, a regiao corrente e 01 e o jogador esta na arvore.",
+  "seed": 9704,
+  "frames": 240,
+  "scene": "res://levels/lobby.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 1,
+      "node": "Player",
+      "method": "debug_reset_run",
+      "args": [
+        1212
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 2,
+      "node": "Player",
+      "method": "debug_deck",
+      "args": [
+        [
+          "basic",
+          "fire",
+          "water"
+        ],
+        []
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 10,
+      "node": "DoorMain",
+      "method": "_leave_scene",
+      "args": []
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 230,
+      "name": "arrived_in_the_open_world"
+    }
+  ],
+  "probes": [
+    {
+      "name": "scene",
+      "node": ".",
+      "prop": "scene_file_path"
+    },
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "current"
+    }
+  ],
+  "expect": [
+    {
+      "name": "ends in the continuous map",
+      "probe": "scene",
+      "eventually": "\"res://levels/world/world_void.tscn\"",
+      "from": 100,
+      "to": 240
+    },
+    {
+      "name": "starts on island 01",
+      "probe": "region",
+      "eventually": "\"01_despertar\"",
+      "from": 100,
+      "to": 240
+    }
+  ]
+}

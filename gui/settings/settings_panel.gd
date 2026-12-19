@@ -23,6 +23,7 @@ var pages: Array[Control] = []
 var tab_buttons: Array[Button] = []
 var fullscreen_box: CheckButton
 var motion_box: CheckButton
+var open_world_box: CheckButton
 var quality_option: OptionButton
 var universe_option: OptionButton
 var fps_box: CheckButton
@@ -107,6 +108,7 @@ func show_tab(index: int) -> void:
 func refresh() -> void:
 	fullscreen_box.set_pressed_no_signal(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 	motion_box.set_pressed_no_signal(MenuSettings.reduce_motion)
+	open_world_box.set_pressed_no_signal(MenuSettings.open_world)
 	resolution_option.select(MenuSettings.resolution_index())
 	quality_option.select(int(PerfProfile.quality))
 	universe_option.select(VoidUniverse.current_mode())
@@ -188,6 +190,12 @@ func _build_video_page() -> void:
 	motion_box.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
 	motion_box.toggled.connect(func(on: bool) -> void: MenuSettings.set_reduce_motion(on))
 	page.add_child(motion_box)
+	open_world_box = CheckButton.new()
+	open_world_box.name = "OpenWorld"
+	open_world_box.text = "Mapa contínuo do Vazio"
+	open_world_box.add_theme_font_size_override("font_size", UiTokens.FONT_BODY)
+	open_world_box.toggled.connect(func(on: bool) -> void: MenuSettings.set_open_world(on))
+	page.add_child(open_world_box)
 	var quality_row := HBoxContainer.new()
 	quality_row.add_theme_constant_override("separation", 12)
 	var quality_caption := UiTokens.label("Qualidade gráfica", UiTokens.FONT_BODY)

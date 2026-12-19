@@ -185,10 +185,18 @@ func test_far_islands_are_frozen_and_the_neighbours_stay_alive() -> void:
 
 
 func test_enemies_can_walk_from_one_island_to_the_next_across_the_bridge() -> void:
-	var stage := _stage()
-	await get_tree().process_frame
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	# its own World2D = its own navigation map: meshes left behind by other suites (orphans at the same coordinates) cannot interfere
+	var viewport := SubViewport.new()
+	viewport.world_2d = World2D.new()
+	NavigationServer2D.map_set_active(viewport.world_2d.navigation_map, true)
+	_root.add_child(viewport)
+	_extra.append(viewport)
+	Globals.start_new_run()
+	var stage := (load(WorldStage.SCENE) as PackedScene).instantiate() as WorldStage
+	viewport.add_child(stage)
+	for i in 6:  # the regions register their meshes with deferred calls, and the map syncs on physics frames
+		await get_tree().process_frame
+		await get_tree().physics_frame
 	var map := stage.get_viewport().world_2d.navigation_map
 	NavigationServer2D.map_force_update(map)
 	for bridge_id: String in WorldMap.BRIDGES:
@@ -208,10 +216,10 @@ func _inside_end(region: Region, bridge_id: String) -> Vector2:
 	return (Vector2(bridge.head_tile - bridge.direction * 2) + Vector2(0.5, 0.5)) * RegionBridge.TILE
 
 
-func test_the_gate_of_a_bridge_is_a_physical_wall_while_the_encounter_is_pending() -> void:
+func test_the_gate_of_a_bridge_is_a_physical_wall_until_the_obligatory_card_is_taken() -> void:
 	var stage := _stage()
 	var bridge := (stage.regions["01_despertar"] as Region).bridges["01_02"] as RegionBridge
-	assert_bool(bridge.locked).is_true()  # encounter READY: the main exit is closed
+	assert_bool(bridge.locked).is_true()  # a new profile has no mana card yet: the main exit of 01 is closed
 	assert_int(bridge.gate.collision_layer).is_equal(8)  # the "wall" layer: blocks player, enemies and shots like a wall
 	# the boss gate of 05 has its own physical gate too (the keys decide whether it is closed)
 	assert_object((stage.regions["05_corrupcao"] as Region).bridges.get("05_06")).is_not_null()
@@ -236,3 +244,42 @@ func test_coming_back_from_a_dungeon_puts_the_player_in_front_of_its_entrance() 
 	_extra.append(stage)
 	assert_str(stage.current).is_equal("04_travessia")
 	assert_vector(stage.player.global_position).is_equal_approx(expected, Vector2(1.0, 1.0))
+
+
+func _with_mana_cards(count: int) -> void:
+	var profile := PlayerProfile.create_new()
+	for i in count:
+		var id: StringName = UpgradeCatalog.DEMO_MANA[i]
+		profile.find_single_use(id, "test:%s" % id)
+		profile.consume(id)
+	Globals.profile = profile
+
+
+## The whole main route on foot inside ONE scene: with the obligatory cards and the five keys every main gate is open, and
+## walking 01 -> 06 hands the player from island to island with the run state following (no scene is ever swapped).
+func test_the_main_route_can_be_walked_from_01_to_06_in_one_scene() -> void:
+	_with_mana_cards(4)
+	var stage := _stage()
+	var scene := get_tree().current_scene
+	var inventory := stage.player.get_node("Inventory") as Inventory
+	for i in Region.BOSS_GATE_KEYS:
+		var key := InventoryItem.new()
+		key.item_type = Enums.ITEM_TYPE.Key_Gold
+		key.display_name = "Chave"
+		key.item_id = "TEST_KEY_%d" % i
+		inventory.add_item(key)
+	for id: String in stage.regions:
+		(stage.regions[id] as Region)._apply_locks()
+	var visited: Array[String] = []
+	for id: String in WorldMap.MAIN:
+		var region := stage.regions[id] as Region
+		var next := WorldMap.next_main(id)
+		if next != "":
+			var gate := region.bridges[WorldMap.BRIDGES.keys().filter(func(b: String) -> bool: return WorldMap.BRIDGES[b]["a"] == id and WorldMap.BRIDGES[b]["b"] == next)[0]] as RegionBridge
+			assert_bool(gate.locked).override_failure_message("gate of %s should be open" % id).is_false()
+		stage.player.global_position = region.island_rect().get_center()
+		stage._process(0.016)
+		visited.append(stage.current)
+		assert_str(Globals.current_run().world.current_region).is_equal(id)
+	assert_array(visited).is_equal(WorldMap.MAIN)
+	assert_object(get_tree().current_scene).is_same(scene)

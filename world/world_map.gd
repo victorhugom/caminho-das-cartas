@@ -8,7 +8,7 @@ extends RefCounted
 ## ligado so ao desafio). Nao existe atalho que pule uma regiao obrigatoria.
 
 const DIR := "res://levels/world/"
-const OPEN_WORLD_FLAG := "OMDC_OPEN_WORLD"  # debug: the lobby door enters the open-world stage instead of region 01
+const OPEN_WORLD_FLAG := "OMDC_OPEN_WORLD"  # 0/1 forces the continuous map off/on (default: the player's option, on)
 const OPEN_WORLD_SCENE := "res://levels/world/world_void.tscn"
 const LOBBY_DOOR_TARGET := "res://levels/main.tscn"  # o que a porta do Lobby aponta; a rota do mundo a desvia p/ 01
 const MAIN := ["01_despertar", "02_primeiro_contato", "03_descoberta", "04_travessia", "05_corrupcao", "06_encontro"]
@@ -146,9 +146,25 @@ static func next_main(id: String) -> String:
 
 ## A porta do Lobby aponta para o mapa antigo; com a rota do mundo ela entra na regiao 01 (o Lobby nao e editado).
 static func redirect(scene_path: String) -> String:
-	if scene_path == LOBBY_DOOR_TARGET and OS.get_environment(OPEN_WORLD_FLAG) == "1":
-		return OPEN_WORLD_SCENE  # open-world prototype (debug flag): the whole world in one scene
-	return REGIONS[MAIN[0]]["scene"] if scene_path == LOBBY_DOOR_TARGET else scene_path
+	if scene_path != LOBBY_DOOR_TARGET:
+		return scene_path
+	return OPEN_WORLD_SCENE if open_world_enabled() else REGIONS[MAIN[0]]["scene"]
+
+
+## The continuous map (one scene for the whole Void) is the default route. Off: the old route, one scene per region.
+## OMDC_OPEN_WORLD=0/1 forces it (tests, tools); otherwise the player's option (MenuSettings.open_world).
+static func open_world_enabled() -> bool:
+	var flag := OS.get_environment(OPEN_WORLD_FLAG)
+	if flag == "0":
+		return false
+	if flag == "1":
+		return true
+	return MenuSettings.open_world
+
+
+## The scene that holds region `id` right now: the open-world stage, or the region's own scene on the old route.
+static func scene_for_region(id: String) -> String:
+	return OPEN_WORLD_SCENE if open_world_enabled() else str(region(id).get("scene", ""))
 
 
 ## Problemas da propria tabela (usado pelo teste): regiao inexistente, ponte principal que pula regiao.

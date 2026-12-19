@@ -9,6 +9,7 @@ extends Level
 
 const SCENE := "res://levels/world/world_void.tscn"
 const PLAYER_SCENE := preload("res://player/player.tscn")
+const JUMP_ARRIVAL := "jump"  # debug jumps (playtest): start on `world.current_region`, at its arrival cell
 const NAV_SNAP := 0.25  # same snapping as Region._bake_navigation: shared corners are the same vertex
 const OWNER_MARGIN := 24.0
 
@@ -61,7 +62,7 @@ func _ready() -> void:
 ## The island the run starts on: the one the world state says (coming back from a dungeon), else the first.
 func _home() -> String:
 	var wanted := world.current_region
-	if world.arrival.begins_with("entrance:") and regions.has(wanted):
+	if (world.arrival.begins_with("entrance:") or world.arrival == JUMP_ARRIVAL) and regions.has(wanted):
 		return wanted
 	return islands[0]
 
@@ -165,3 +166,13 @@ static func bridge_deck_mesh(axis_path: Array[Vector2i]) -> NavigationPolygon:
 	for ring in rings:
 		polygon.add_polygon(ring)
 	return polygon
+
+
+## The Region the player is on, whether `scene` is a region scene (old route) or the stage (open world). Null otherwise.
+static func region_in(scene: Node) -> Region:
+	if scene is Region:
+		return scene as Region
+	if scene is WorldStage:
+		var stage := scene as WorldStage
+		return stage.regions.get(stage.current) as Region
+	return null
