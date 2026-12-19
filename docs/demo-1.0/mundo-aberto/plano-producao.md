@@ -1,6 +1,7 @@
 # Mundo aberto por mundo — plano de produção
 
-Status: **plano aprovado, nada implementado** (2026-12-18). Base: branch `feature/progression-rc12`, HEAD `9a2c83c1` (RC12.2).
+Status (2026-12-18): **fases 0–4 implementadas** na branch `feature/open-world-void` (a partir de `feature/progression-rc12`, RC12.2);
+fase 5 (mundo da Terra) e a medição no tablet (D4) pendentes. Relatórios: `fase2-relatorio.md`, `fase3-relatorio.md`, `fase4-relatorio.md`.
 Leitura obrigatória antes de começar: `CLAUDE.md`, `docs/demo-1.0/progression-rc12/mundo-continuo-avaliacao.md` (avaliação
 técnica anterior; este documento a substitui onde divergirem).
 
