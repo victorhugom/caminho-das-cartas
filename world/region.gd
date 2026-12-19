@@ -46,21 +46,60 @@ var spawn_positions: Array[Vector2] = []
 var arena_rect := Rect2()
 
 
+## Open-world fase 1: the old `_ready` is split into build() / enter() / the standalone tail, with the SAME order and
+## behaviour when the region runs alone (the scene as before). `embedded = true` (set by a WorldStage BEFORE adding the node,
+## together with `player`) means the stage owns what is global to the world: the player, the camera/ambient (Level._ready) and the
+## CanvasModulate; the region then only builds its own island and does not announce itself until `enter()`.
+var embedded := false
+var active := true  # set_active(): an inactive island is drawn but frozen (no AI, no encounter, no prop animation)
+var _built := false
+
+
 func _ready() -> void:
+	if not _load_data():
+		return
+	if not embedded:
+		enter()
+		var modulate_node := CanvasModulate.new()
+		modulate_node.name = "CanvasModulate"
+		add_child(modulate_node)
+	build()
+	if embedded:
+		return
+	super._ready()  # camera, cromatico e perfil ambiental (a cena esta no EnvironmentRegistry)
+	if composition != null or (art != null and art.replace_procedural_decor):
+		var controller := get_node_or_null("EnvironmentController") as EnvironmentController
+		if controller != null:
+			controller.decor_on = false  # the composition of this region is hand-made: no generated vegetation/ruins
+
+
+## The region's data (WorldMap entry + layout) and the run's world state. False = the region cannot be built.
+func _load_data() -> bool:
 	info = WorldMap.region(region_id)
 	layout = RegionLayout.load_file("res://world/layouts/%s.txt" % region_id)
 	if info.is_empty() or layout == null:
 		push_error("Region '%s': sem entrada no WorldMap ou sem planta" % region_id)
-		return
+		return false
 	y_sort_enabled = true
 	world = Globals.current_run().world
+	return true
+
+
+## "The player is here now": run state, audio and telemetry. Standalone = at load; in a WorldStage = when the player steps onto
+## this island.
+func enter() -> void:
 	world.current_region = region_id
 	world.visits[region_id] = int(world.visits.get(region_id, 0)) + 1
 	_audio_enter()
 	RunTelemetry.region(region_id, world_run_mana())
-	var modulate_node := CanvasModulate.new()
-	modulate_node.name = "CanvasModulate"
-	add_child(modulate_node)
+
+
+## Everything this island is made of (terrain, art, bridges, entrances, navigation, keys, pedestals, encounter, boss, locks).
+## Needs `world` and `info`/`layout` (see _load_data). Idempotent: a second call does nothing.
+func build() -> void:
+	if _built:
+		return
+	_built = true
 	_plan_bridges()
 	_build_terrain()
 	_attach_art()
@@ -73,7 +112,8 @@ func _ready() -> void:
 	if art != null:
 		spawn_positions.append_array(art.spawn_points())  # extra places authored in the editor
 	_build_bridges()
-	_place_player()
+	if not embedded:
+		_place_player()
 	_build_entrances()
 	_bake_navigation()
 	_build_keys()
@@ -81,15 +121,22 @@ func _ready() -> void:
 	_build_encounter()
 	_build_boss()
 	_apply_locks()
-	super._ready()  # camera, cromatico e perfil ambiental (a cena esta no EnvironmentRegistry)
-	if composition != null or (art != null and art.replace_procedural_decor):
-		var controller := get_node_or_null("EnvironmentController") as EnvironmentController
-		if controller != null:
-			controller.decor_on = false  # the composition of this region is hand-made: no generated vegetation/ruins
+
+
+## Freezes/unfreezes the island's life (a far island stays drawn but costs nothing): enemies, encounter, boss and the prop
+## animators. Terrain, art and the state in RunState.world are untouched, so nothing is lost by switching.
+func set_active(on: bool) -> void:
+	active = on
+	var mode := Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	for node: Node in [enemies_root, encounter, boss_encounter]:
+		if node != null and is_instance_valid(node):
+			node.process_mode = mode
+	if composition != null and composition.animator != null:
+		composition.animator.process_mode = mode
 
 
 func _process(delta: float) -> void:
-	if world != null and not get_tree().paused:
+	if world != null and active and not get_tree().paused:
 		world.add_time(region_id, delta)
 		if (bridges.has(BOSS_GATE_BRIDGE) or not mandatory_upgrades.is_empty()) and Engine.get_process_frames() % 20 == 0:
 			_apply_locks()  # the keys/cards can change while the player is here (pickups): the gates follow them
@@ -319,7 +366,7 @@ func _build_entrances() -> void:
 			entrances.append(node)
 	# volta de uma dungeon: cai diante da fachada por onde entrou (Sprint 09E)
 	var back := _entrance_for_arrival()
-	if back != null:
+	if back != null and player != null:
 		player.global_position = back.return_point()
 
 
