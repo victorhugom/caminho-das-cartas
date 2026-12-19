@@ -11,7 +11,7 @@ Branch `feature/open-world-void`. Mesma chave da fase 2: `OMDC_OPEN_WORLD=1` (ou
 * **Coleira:** não foi preciso código novo: `EnemyTriEye.tracking_distance` (250 px) já faz o inimigo parar de perseguir quando o jogador
   se afasta; ele fica onde está (não volta ao ponto de origem).
 * **Travas físicas:** os portões das pontes (`RegionBridge.gate`, camada "wall") continuam sendo os mesmos; teste confirma o portão da
-  01→02 fechado com o encontro pendente. A trava das chaves do chefe (05→06) é a mesma de antes.
+  01→02 fechado enquanto o perfil não tem a carta de mana obrigatória da ilha (a trava é essa, não o encontro). A trava das chaves do chefe (05→06) é a mesma de antes.
 * **Ativação:** com 9 ilhas, só a ilha corrente e as vizinhas por ponte ficam vivas; as outras ficam desenhadas e congeladas (teste: na 04
   vivem 04, 03, 05, d, s; 01, 02, 06 e x dormem).
 * **Volta de dungeon:** o estágio começa na região registrada no estado da run e põe o jogador diante da fachada (teste).
