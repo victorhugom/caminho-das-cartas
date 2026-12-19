@@ -107,3 +107,14 @@ func _neighbours(id: String) -> Array:
 		if regions.has(other):
 			out.append(other)
 	return out
+
+
+## Scenario/playtest hook (changes no rule): puts the player on bridge `bridge_id` at `fraction` (0 = from the first island of the
+## pair ... 1 = the other), measured on the bridge's own axis.
+func debug_on_bridge(bridge_arg: String, fraction: float) -> void:
+	var bridge_id := bridge_arg.trim_prefix("b:")  # the scenario driver turns "01_02" into a number: it sends "b:01_02"
+	for id: String in regions:
+		var bridge := (regions[id] as Region).bridges.get(bridge_id) as RegionBridge
+		if bridge != null:
+			player.global_position = bridge.axis_point(bridge.path_length() * clampf(fraction, 0.0, 1.0))
+			return

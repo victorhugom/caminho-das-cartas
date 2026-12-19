@@ -252,6 +252,8 @@ func _process(delta: float) -> void:
 	if scene != _scene:
 		_scene = scene
 		_on_scene_changed()
+	elif _scene != null and _scene.scene_file_path == WorldMap.OPEN_WORLD_SCENE:
+		region_id = _stage_region()  # open world: the "region" follows the island the player is on
 	step(delta)
 
 
@@ -306,6 +308,11 @@ func step(delta: float) -> void:
 		_mat.set_shader_parameter("twinkle_phase", fposmod(elapsed * TWINKLE_RATE, TAU))
 
 
+## The island the player is on inside the open-world stage ("" until the stage has one).
+func _stage_region() -> String:
+	return str(_scene.get("current")) if _scene != null and _scene.get("current") != null else ""
+
+
 ## Regiao do Mundo do Vazio: mostra e segue a regiao. Tela de carregamento e quadro sem cena (troca em curso): mantem tudo como
 ## esta (sem piscar nem reiniciar).
 ## Qualquer outra cena (lobby, dungeon, menu): esconde, sem custo de desenho.
@@ -316,7 +323,7 @@ func _on_scene_changed() -> void:
 	if path == LOADING_SCENE:
 		return
 	var was_active := active
-	region_id = WorldMap.region_of_scene(path)
+	region_id = _stage_region() if path == WorldMap.OPEN_WORLD_SCENE else WorldMap.region_of_scene(path)
 	active = region_id != ""
 	if active and was_active and _has_camera:  # costura: a camera nova ainda vai teleportar
 		_warp_frames = WARP_WINDOW

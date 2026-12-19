@@ -1,0 +1,129 @@
+{
+  "name": "open_world_bridge_01_02",
+  "description": "OPEN WORLD fase 2: o jogador esta na ilha 01 do WorldStage e e posto em 5 pontos do eixo da ponte 01_02 ate a ilha 02, sem trocar de cena. Prova: a regiao corrente muda, a cena e a mesma, e a paleta/atmosfera muda de forma continua. Evidencia, nao baseline.",
+  "seed": 9701,
+  "frames": 260,
+  "scene": "res://levels/world/world_void.tscn",
+  "window": [
+    960,
+    540
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "call",
+      "frame": 10,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:01_02",
+        0.0
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 60,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:01_02",
+        0.25
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 110,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:01_02",
+        0.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 160,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:01_02",
+        0.75
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 210,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:01_02",
+        1.0
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 35,
+      "name": "bridge_000"
+    },
+    {
+      "frame": 85,
+      "name": "bridge_025"
+    },
+    {
+      "frame": 135,
+      "name": "bridge_050"
+    },
+    {
+      "frame": 185,
+      "name": "bridge_075"
+    },
+    {
+      "frame": 235,
+      "name": "bridge_100"
+    }
+  ],
+  "probes": [
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "current"
+    },
+    {
+      "name": "scene",
+      "node": ".",
+      "prop": "scene_file_path"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "starts on island 01",
+      "probe": "region",
+      "always": "\"01_despertar\"",
+      "from": 1,
+      "to": 30
+    },
+    {
+      "name": "ends on island 02 without changing scene",
+      "probe": "region",
+      "eventually": "\"02_primeiro_contato\"",
+      "from": 200,
+      "to": 260
+    },
+    {
+      "name": "still the same scene",
+      "probe": "scene",
+      "always": "\"res://levels/world/world_void.tscn\"",
+      "from": 1,
+      "to": 260
+    }
+  ]
+}
