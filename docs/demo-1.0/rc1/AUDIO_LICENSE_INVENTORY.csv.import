@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c5qct4ndc2m1d"
+
+[deps]
+
+files=["res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.bytes.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.sha256.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.origem.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.licenca.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.acao.translation"]
+
+source_file="res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.csv"
+dest_files=["res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.bytes.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.sha256.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.origem.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.licenca.translation", "res://docs/demo-1.0/rc1/AUDIO_LICENSE_INVENTORY.acao.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
