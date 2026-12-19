@@ -69,6 +69,8 @@ func _ready() -> void:
 
 ## The controls leave the tree with the Player (Ultimate transformation, scene change): nothing may stay pressed.
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return  # only moving to another island of the open world: the finger is still on the stick
 	if combat != null:
 		cancel_everything()
 

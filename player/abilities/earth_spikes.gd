@@ -186,6 +186,8 @@ func _finish() -> void:
 
 
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return
 	for spike in _spike_nodes:
 		if is_instance_valid(spike):
 			spike.queue_free()

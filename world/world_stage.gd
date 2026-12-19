@@ -95,7 +95,9 @@ func _process(_delta: float) -> void:
 func _switch_to(id: String) -> void:
 	var region := regions[id] as Region
 	if player.get_parent() != region and player.get_parent() != null:
+		Player.reparenting = true  # the player's own cleanups (touch stick release, ...) are for real exits only
 		player.reparent(region, true)
+		Player.reparenting = false
 	current = id
 	region.enter()
 	var alive := IslandActivator.active_set(id, _neighbours)

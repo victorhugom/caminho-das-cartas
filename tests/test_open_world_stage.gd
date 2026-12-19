@@ -283,3 +283,18 @@ func test_the_main_route_can_be_walked_from_01_to_06_in_one_scene() -> void:
 		assert_str(Globals.current_run().world.current_region).is_equal(id)
 	assert_array(visited).is_equal(WorldMap.MAIN)
 	assert_object(get_tree().current_scene).is_same(scene)
+
+
+## Playtest: crossing a bridge dropped the held movement, because handing the Player to the next island (reparent) runs the
+## children's `_exit_tree` (the touch controls release the stick). The stage marks that hand-over so those cleanups skip it.
+func test_handing_the_player_to_the_next_island_is_marked_so_input_is_not_dropped() -> void:
+	var stage := _stage()
+	var seen: Array[bool] = []
+	var probe := Node.new()
+	stage.player.add_child(probe)
+	probe.tree_exiting.connect(func() -> void: seen.append(Player.reparenting))
+	stage.player.global_position = (stage.regions["02_primeiro_contato"] as Region).island_rect().get_center()
+	stage._process(0.016)
+	assert_str(stage.current).is_equal("02_primeiro_contato")
+	assert_array(seen).is_equal([true])  # it did leave the tree for the hand-over, and the flag was up
+	assert_bool(Player.reparenting).is_false()  # and it is down again afterwards (a real exit is never mistaken for one)

@@ -160,6 +160,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return
 	if is_open:
 		close(false)
 

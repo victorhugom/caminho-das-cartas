@@ -245,6 +245,8 @@ func _on_lobby_pressed() -> void:
 
 
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return
 	# a scene change (or freeing the Player) with the menu open must never leave the game slowed down, and the
 	# persisted Player must not come back "open"
 	close()

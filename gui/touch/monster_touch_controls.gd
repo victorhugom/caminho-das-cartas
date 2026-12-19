@@ -34,6 +34,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return
 	_release_all()
 
 

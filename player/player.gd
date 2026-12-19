@@ -28,6 +28,11 @@ const SHOT_SOUND = preload("res://assets/sounds/magicshoot.mp3")
 
 var is_dying = false
 var is_dashing = false
+## true only while a WorldStage hands the Player from one island to the next (Node.reparent leaves and re-enters the tree): the
+## children's `_exit_tree` cleanups (touch controls releasing the stick, spikes, menus, mouse mode) are for REAL exits and must not
+## run then. Without this, crossing a bridge dropped the held movement.
+static var reparenting := false
+
 var is_being_hit = false
 ## RC12 playtest: after a hit the player is untouchable for this long (the 0.4 s hit stun + a window to walk or dash away).
 ## Without it a melee enemy (a 0.9 s swing that restarts at once) chained hit -> stun -> hit and the player never got a free frame.

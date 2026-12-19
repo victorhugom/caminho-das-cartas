@@ -43,6 +43,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if Player.reparenting:
+		return
 	if not deterministic_run():
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
