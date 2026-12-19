@@ -1,7 +1,7 @@
 class_name WorldStage
 extends Level
 ## Open world (fase 2): ONE scene holds a whole world's islands at their global coordinates. The player walks across the
-## bridges: no scene change, no loading screen. Prototype: the islands in `ISLANDS` (01 + 02).
+## bridges: no scene change, no loading screen. Every region of the WorldMap is an island of this world (fase 3).
 ##
 ## The stage owns what is global: the player, the CanvasModulate, ONE EnvironmentController (driven by position through
 ## AtmosphereField) and the activation of the islands (IslandActivator). Each island is a Region in `embedded` mode.
@@ -9,7 +9,7 @@ extends Level
 
 const SCENE := "res://levels/world/world_void.tscn"
 const PLAYER_SCENE := preload("res://player/player.tscn")
-const ISLANDS: Array[String] = ["01_despertar", "02_primeiro_contato"]
+const NAV_SNAP := 0.25  # same snapping as Region._bake_navigation: shared corners are the same vertex
 const OWNER_MARGIN := 24.0
 
 signal island_changed(region_id: String)
@@ -22,6 +22,7 @@ var probe: PerfProbe
 var _rects: Dictionary = {}  # id -> Rect2
 var _profiles: Dictionary = {}  # id -> EnvironmentProfile
 var world: WorldState
+var islands: Array[String] = []  # the ids of this world's islands (default: every region of the WorldMap)
 
 
 func _ready() -> void:
@@ -33,18 +34,22 @@ func _ready() -> void:
 	if not is_instance_valid(player):
 		player = PLAYER_SCENE.instantiate() as Node2D
 	Globals.player = player
-	var islands := Node2D.new()
-	islands.name = "Islands"
-	add_child(islands)
-	for id in ISLANDS:
+	if islands.is_empty():
+		for key: String in WorldMap.REGIONS:
+			islands.append(key)
+	var island_root := Node2D.new()
+	island_root.name = "Islands"
+	add_child(island_root)
+	for id in islands:
 		var scene_path := str(WorldMap.region(id).get("scene", ""))
 		var region := (load(scene_path) as PackedScene).instantiate() as Region
 		region.embedded = true
 		region.player = player
-		islands.add_child(region)
+		island_root.add_child(region)
 		regions[id] = region
 		_rects[id] = region.island_rect()
 		_profiles[id] = EnvironmentRegistry.load_profile(str(WorldMap.region(id).get("profile", "")))
+	_build_bridge_navigation()
 	var home := _home()
 	regions[home].place_player_embedded()
 	super._ready()  # camera zoom (no VoidChromatic/EnvironmentController: this scene is not in their tables)
@@ -58,7 +63,7 @@ func _home() -> String:
 	var wanted := world.current_region
 	if world.arrival.begins_with("entrance:") and regions.has(wanted):
 		return wanted
-	return ISLANDS[0]
+	return islands[0]
 
 
 func _build_environment(home: String) -> void:
@@ -118,3 +123,45 @@ func debug_on_bridge(bridge_arg: String, fraction: float) -> void:
 		if bridge != null:
 			player.global_position = bridge.axis_point(bridge.path_length() * clampf(fraction, 0.0, 1.0))
 			return
+
+
+## Enemies may cross the bridges (decision D1): each island bakes its own navigation, so the bridge deck gets a walkable mesh of its
+## own, built from the same 32 px tiles. Its edge tiles share corners with the island's edge tiles, which is what joins the meshes
+## in the (single) navigation map. One mesh per bridge; the two islands draw the same deck, so it is built once, here.
+func _build_bridge_navigation() -> void:
+	var root := Node2D.new()
+	root.name = "BridgeNavigation"
+	add_child(root)
+	for bridge_id: String in WorldMap.BRIDGES:
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
+		var geometry := WorldMap.bridge_geometry(bridge_id)
+		if geometry.is_empty() or not regions.has(info["a"]) or not regions.has(info["b"]):
+			continue
+		var nav_region := NavigationRegion2D.new()
+		nav_region.name = "Deck_%s" % bridge_id
+		nav_region.navigation_polygon = bridge_deck_mesh(geometry["path"])
+		root.add_child(nav_region)
+
+
+## Walkable mesh of a bridge deck: one quad per floor tile, corners shared between neighbouring tiles.
+static func bridge_deck_mesh(axis_path: Array[Vector2i]) -> NavigationPolygon:
+	var polygon := NavigationPolygon.new()
+	var vertices := PackedVector2Array()
+	var corner_index := {}
+	var rings: Array[PackedInt32Array] = []
+	for tile: Vector2i in RegionBridge.tiles_of_path(axis_path):
+		var origin := Vector2(tile) * RegionBridge.TILE
+		var ring := PackedInt32Array()
+		for corner: Vector2 in [
+			origin, origin + Vector2(RegionBridge.TILE, 0), origin + Vector2(RegionBridge.TILE, RegionBridge.TILE), origin + Vector2(0, RegionBridge.TILE)
+		]:
+			var key := Vector2(snappedf(corner.x, NAV_SNAP), snappedf(corner.y, NAV_SNAP))
+			if not corner_index.has(key):
+				corner_index[key] = vertices.size()
+				vertices.append(key)
+			ring.append(corner_index[key])
+		rings.append(ring)
+	polygon.vertices = vertices
+	for ring in rings:
+		polygon.add_polygon(ring)
+	return polygon

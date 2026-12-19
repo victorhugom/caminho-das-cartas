@@ -94,7 +94,7 @@ func _stage() -> WorldStage:
 
 func test_stage_builds_both_islands_with_their_own_palette_and_one_player() -> void:
 	var stage := _stage()
-	assert_array(stage.regions.keys()).contains_exactly_in_any_order(WorldStage.ISLANDS)
+	assert_array(stage.regions.keys()).contains_exactly_in_any_order(WorldMap.REGIONS.keys())
 	assert_str(stage.current).is_equal("01_despertar")
 	assert_object(stage.player.get_parent()).is_same(stage.regions["01_despertar"])
 	var ts1 := (stage.regions["01_despertar"] as Region).ground.tile_set
@@ -150,3 +150,89 @@ func test_both_islands_are_alive_while_they_are_neighbours() -> void:
 	var stage := _stage()
 	assert_bool((stage.regions["01_despertar"] as Region).active).is_true()
 	assert_bool((stage.regions["02_primeiro_contato"] as Region).active).is_true()  # across the bridge: already running
+
+
+# ---------- fase 3: the whole Void ----------
+
+
+func test_the_whole_void_builds_and_every_bridge_walks_to_the_other_island() -> void:
+	var started := Time.get_ticks_msec()
+	var stage := _stage()
+	print("[open-world] build of %d islands: %d ms" % [stage.regions.size(), Time.get_ticks_msec() - started])
+	assert_int(stage.regions.size()).is_equal(WorldMap.REGIONS.size())
+	for bridge_id: String in WorldMap.BRIDGES:
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
+		for pair: Array in [[info["a"], info["b"]], [info["b"], info["a"]]]:
+			var target := (stage.regions[pair[1]] as Region).island_rect().get_center()
+			stage.player.global_position = target
+			stage._process(0.016)
+			assert_str(stage.current).is_equal(pair[1])
+			assert_bool((stage.regions[pair[1]] as Region).active).is_true()
+
+
+func test_far_islands_are_frozen_and_the_neighbours_stay_alive() -> void:
+	var stage := _stage()
+	var four := stage.regions["04_travessia"] as Region
+	stage.player.global_position = four.island_rect().get_center()
+	stage._process(0.016)
+	var alive: Array[String] = []
+	for id: String in stage.regions:
+		if (stage.regions[id] as Region).active:
+			alive.append(id)
+	# 04 plus what its bridges reach (03, 05, d, s); 01, 02, 06 and x sleep
+	assert_array(alive).contains_exactly_in_any_order(["04_travessia", "03_descoberta", "05_corrupcao", "d_desafio", "s_santuario"])
+	assert_int((stage.regions["01_despertar"] as Region).enemies_root.process_mode).is_equal(Node.PROCESS_MODE_DISABLED)
+
+
+func test_enemies_can_walk_from_one_island_to_the_next_across_the_bridge() -> void:
+	var stage := _stage()
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var map := stage.get_viewport().world_2d.navigation_map
+	NavigationServer2D.map_force_update(map)
+	for bridge_id: String in WorldMap.BRIDGES:
+		var info: Dictionary = WorldMap.BRIDGES[bridge_id]
+		var a := stage.regions[info["a"]] as Region
+		var b := stage.regions[info["b"]] as Region
+		var from := NavigationServer2D.map_get_closest_point(map, _inside_end(a, bridge_id))  # on the island's own mesh
+		var to := NavigationServer2D.map_get_closest_point(map, _inside_end(b, bridge_id))
+		var path := NavigationServer2D.map_get_path(map, from, to, true)
+		assert_bool(path.size() > 1 and path[path.size() - 1].distance_to(to) < 40.0) \
+			.override_failure_message("no walkable path %s -> %s over bridge %s" % [info["a"], info["b"], bridge_id]).is_true()
+
+
+## Two tiles inside an island, at the foot of the given bridge: where an enemy of that island stands when it reaches the bridge.
+func _inside_end(region: Region, bridge_id: String) -> Vector2:
+	var bridge := region.bridges[bridge_id] as RegionBridge
+	return (Vector2(bridge.head_tile - bridge.direction * 2) + Vector2(0.5, 0.5)) * RegionBridge.TILE
+
+
+func test_the_gate_of_a_bridge_is_a_physical_wall_while_the_encounter_is_pending() -> void:
+	var stage := _stage()
+	var bridge := (stage.regions["01_despertar"] as Region).bridges["01_02"] as RegionBridge
+	assert_bool(bridge.locked).is_true()  # encounter READY: the main exit is closed
+	assert_int(bridge.gate.collision_layer).is_equal(8)  # the "wall" layer: blocks player, enemies and shots like a wall
+	# the boss gate of 05 has its own physical gate too (the keys decide whether it is closed)
+	assert_object((stage.regions["05_corrupcao"] as Region).bridges.get("05_06")).is_not_null()
+
+
+func test_coming_back_from_a_dungeon_puts_the_player_in_front_of_its_entrance() -> void:
+	Globals.start_new_run()
+	var probe := (load(WorldMap.REGIONS["04_travessia"]["scene"]) as PackedScene).instantiate() as Region
+	_root.add_child(probe)
+	_extra.append(probe)
+	var entrance_name := str(probe.entrances[0].name)
+	var expected := probe.entrances[0].return_point()
+	probe.queue_free()
+	_extra.erase(probe)
+	await get_tree().process_frame
+	Globals.start_new_run()
+	var world := Globals.current_run().world
+	world.current_region = "04_travessia"
+	world.arrival = "entrance:%s" % entrance_name
+	var stage := (load(WorldStage.SCENE) as PackedScene).instantiate() as WorldStage
+	_root.add_child(stage)
+	_extra.append(stage)
+	assert_str(stage.current).is_equal("04_travessia")
+	assert_vector(stage.player.global_position).is_equal_approx(expected, Vector2(1.0, 1.0))

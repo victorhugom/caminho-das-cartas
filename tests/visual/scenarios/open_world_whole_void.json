@@ -1,0 +1,103 @@
+{
+  "name": "open_world_whole_void",
+  "description": "OPEN WORLD fase 3: o Vazio inteiro (9 ilhas) numa cena so, visto de longe, com o jogador no centro do mapa e depois em 3 pontos de ponte (atmosfera por posicao). Evidencia, nao baseline.",
+  "seed": 9702,
+  "frames": 200,
+  "scene": "res://levels/world/world_void.tscn",
+  "window": [
+    1000,
+    1250
+  ],
+  "fps": 30,
+  "user_data": {
+    "max_health": 9
+  },
+  "inputs": [
+    {
+      "op": "set",
+      "frame": 2,
+      "node": "/root/Globals",
+      "prop": "camera_zoom",
+      "value": 0.4
+    },
+    {
+      "op": "call",
+      "frame": 4,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:03_04",
+        0.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 70,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:04_05",
+        0.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 120,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:05_06",
+        0.5
+      ]
+    },
+    {
+      "op": "call",
+      "frame": 170,
+      "node": ".",
+      "method": "debug_on_bridge",
+      "args": [
+        "b:d_x",
+        0.5
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "frame": 50,
+      "name": "a_whole_void"
+    },
+    {
+      "frame": 100,
+      "name": "b_bridge_04_05"
+    },
+    {
+      "frame": 150,
+      "name": "c_bridge_05_06"
+    },
+    {
+      "frame": 195,
+      "name": "d_bridge_d_x"
+    }
+  ],
+  "probes": [
+    {
+      "name": "region",
+      "node": ".",
+      "prop": "current"
+    },
+    {
+      "name": "pos",
+      "node": "Player",
+      "prop": "global_position"
+    }
+  ],
+  "expect": [
+    {
+      "name": "all nine islands in one scene",
+      "probe": "region",
+      "eventually": "\"d_desafio\"",
+      "from": 150,
+      "to": 200
+    }
+  ]
+}
