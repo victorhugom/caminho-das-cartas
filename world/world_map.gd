@@ -8,6 +8,8 @@ extends RefCounted
 ## ligado so ao desafio). Nao existe atalho que pule uma regiao obrigatoria.
 
 const DIR := "res://levels/world/"
+const OPEN_WORLD_FLAG := "OMDC_OPEN_WORLD"  # debug: the lobby door enters the open-world stage instead of region 01
+const OPEN_WORLD_SCENE := "res://levels/world/world_void.tscn"
 const LOBBY_DOOR_TARGET := "res://levels/main.tscn"  # o que a porta do Lobby aponta; a rota do mundo a desvia p/ 01
 const MAIN := ["01_despertar", "02_primeiro_contato", "03_descoberta", "04_travessia", "05_corrupcao", "06_encontro"]
 
@@ -144,6 +146,8 @@ static func next_main(id: String) -> String:
 
 ## A porta do Lobby aponta para o mapa antigo; com a rota do mundo ela entra na regiao 01 (o Lobby nao e editado).
 static func redirect(scene_path: String) -> String:
+	if scene_path == LOBBY_DOOR_TARGET and OS.get_environment(OPEN_WORLD_FLAG) == "1":
+		return OPEN_WORLD_SCENE  # open-world prototype (debug flag): the whole world in one scene
 	return REGIONS[MAIN[0]]["scene"] if scene_path == LOBBY_DOOR_TARGET else scene_path
 
 

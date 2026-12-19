@@ -388,12 +388,16 @@ func disarm_for_arrival() -> void:
 	_grace = 0.5  # a costura continua armada: o jogador pode voltar pela mesma ponte logo apos chegar
 
 
+## false = the seam does not change scene (a WorldStage walks the bridge across; the stage reads the position instead).
+var seam_crosses := true
+
+
 func can_cross() -> bool:
 	return arm_seam and not locked and _grace <= 0.0
 
 
 func _on_seam_entered(body: Node2D) -> void:
-	if body != Globals.player or not can_cross():
+	if not seam_crosses or body != Globals.player or not can_cross():
 		return
 	crossed.emit(bridge_id)
 	_grace = 1.0  # um unico disparo por travessia

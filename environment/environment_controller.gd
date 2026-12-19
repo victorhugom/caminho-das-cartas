@@ -60,6 +60,10 @@ var _modulate: CanvasModulate
 var _decor_seed := 1
 ## Regiao do Mundo do Vazio: o fundo e o universo V04 (instancia unica na raiz, VoidUniverse), nao este ceu por cena.
 var _universe_scene := false
+## Open world: the controller belongs to a WorldStage (not in WorldMap's scene table). `universe_override` = it still is a
+## void-universe scene; `driven` = the profile is not chosen by scene/time but blended every frame by `drive()` from the position.
+var universe_override := false
+var driven := false
 
 
 ## Liga a atmosfera na cena se ela estiver na tabela `EnvironmentRegistry`. Devolve null para qualquer outra cena.
@@ -82,7 +86,7 @@ func _ready() -> void:
 	_modulate = _level.get_node_or_null("CanvasModulate") as CanvasModulate
 	if _modulate != null:
 		_ambient_original = _modulate.color
-	_universe_scene = WorldMap.region_of_scene(_level.scene_file_path) != ""
+	_universe_scene = universe_override or WorldMap.region_of_scene(_level.scene_file_path) != ""
 	_build_layers()
 	if _universe_scene:
 		VoidUniverse.ensure(get_tree())
@@ -116,10 +120,22 @@ func set_profile(target: EnvironmentProfile, instant := false) -> void:
 		_apply_discrete()
 
 
+## Driven mode: `live` = blend(a, b, t) now. No timed transition (the position IS the transition). Discrete fields (atlas, decor)
+## are not reapplied: each island keeps its own art.
+func drive(a: EnvironmentProfile, b: EnvironmentProfile, t: float) -> void:
+	if a == null or b == null:
+		return
+	driven = true
+	_t = 1.0
+	EnvironmentProfile.blend_into(live, a, b, clampf(t, 0.0, 1.0))
+	if profile == null:
+		profile = b if t >= 0.5 else a
+
+
 func _process(delta: float) -> void:
 	if profile == null:
 		return
-	if _t < 1.0:
+	if not driven and _t < 1.0:
 		_t = minf(_t + delta / maxf(transition_seconds, 0.01), 1.0)
 		var eased := _t * _t * (3.0 - 2.0 * _t)
 		EnvironmentProfile.blend_into(live, _from, profile, eased)

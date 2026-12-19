@@ -103,6 +103,7 @@ func build() -> void:
 	_plan_bridges()
 	_build_terrain()
 	_attach_art()
+	_retint_embedded_layers()
 	_attach_composition()
 	enemies_root = Node2D.new()
 	enemies_root.name = "Enemies"
@@ -121,6 +122,55 @@ func build() -> void:
 	_build_encounter()
 	_build_boss()
 	_apply_locks()
+
+
+## Place of the island in the world (px): its layout rectangle (origin/size are in the global master grid).
+func island_rect() -> Rect2:
+	var side := float(layout.scale * TILE)
+	return Rect2(Vector2(layout.origin) * side, Vector2(layout.width, layout.height) * side)
+
+
+## Embedded: puts the stage's player where it appears when the run starts here (the layout's arrival cell), or in front of
+## the dungeon entrance it came back from. Standalone does this inside build().
+func place_player_embedded() -> void:
+	_place_player()
+	var back := _entrance_for_arrival()
+	if back != null and player != null:
+		player.global_position = back.return_point()
+
+
+var _island_tiles: TileSet
+
+
+## Several islands share ONE TileSet resource, and the per-region recolor swaps ITS textures (VoidChromatic): two islands
+## with different palettes need two TileSets. Each embedded island gets its own copy with the atlas of its profile.
+func _island_tile_set() -> TileSet:
+	if _island_tiles != null:
+		return _island_tiles
+	_island_tiles = TILESET.duplicate(true) as TileSet
+	var profile := EnvironmentRegistry.load_profile(str(info.get("profile", "")))
+	var dir := profile.atlas_dir if profile != null else ""
+	if dir == "":
+		return _island_tiles
+	for i in _island_tiles.get_source_count():
+		var src := _island_tiles.get_source(_island_tiles.get_source_id(i)) as TileSetAtlasSource
+		if src == null or src.texture == null:
+			continue
+		var file := src.texture.resource_path.get_file()
+		if file in VoidChromatic.ATLASES:
+			var tex := load(dir.path_join(file)) as Texture2D
+			if tex != null:
+				src.texture = tex
+	return _island_tiles
+
+
+## The hand-made art scene has its own TileMapLayers pointing at the shared TileSet: in a stage they follow the island's copy.
+func _retint_embedded_layers() -> void:
+	if not embedded:
+		return
+	for layer: Node in find_children("*", "TileMapLayer", true, false):
+		if (layer as TileMapLayer).tile_set == TILESET:
+			(layer as TileMapLayer).tile_set = _island_tile_set()
 
 
 ## Freezes/unfreezes the island's life (a far island stays drawn but costs nothing): enemies, encounter, boss and the prop
@@ -230,7 +280,7 @@ func _build_terrain() -> void:
 func _new_layer(layer_name: String, z: int) -> TileMapLayer:
 	var layer := TileMapLayer.new()
 	layer.name = layer_name
-	layer.tile_set = TILESET
+	layer.tile_set = _island_tile_set() if embedded else TILESET
 	layer.z_index = z
 	add_child(layer)
 	return layer
@@ -348,6 +398,7 @@ func _build_bridges() -> void:
 		var plan: Dictionary = _bridge_plan[bridge_id]
 		var node := RegionBridge.new()
 		node.setup(bridge_id, region_id, plan["dir"], plan["head"], plan["path"], float(plan["seam"]))
+		node.seam_crosses = not embedded  # in a WorldStage the bridge is walked, not a scene change
 		add_child(node)
 		bridges[bridge_id] = node
 
